@@ -30,7 +30,7 @@ void near(double a,double b) {
 
 // Independently reconstruct the narrow or wide river action tree in src/solver.cpp.
 // A raise consumes one size. Jam remains available after two sized bets.
-std::vector<Action> menu(const State& s, int left, bool wide=false) {
+std::vector<Action> menu(const State& s, int left, bool wide=false, bool expanded=false) {
     std::vector<Action> actions;
     if (s.call()) actions.push_back({Kind::Fold});
     actions.push_back({s.call()?Kind::Call:Kind::Check});
@@ -42,8 +42,12 @@ std::vector<Action> menu(const State& s, int left, bool wide=false) {
                 Action a{Kind::Raise,std::clamp(amount,s.min_to(),s.max_to())};
                 if (a!=jam && a!=actions.back()) actions.push_back(a);
             };
-            if (wide && !s.call()) size(1./3);
+            // Independent attack sizes, never added to the solver's initial tree.
+            // Keep sorted order after clamping, including short effective stacks.
+            if ((wide || expanded) && !s.call()) size(1./3);
+            if (expanded && s.call()) size(.30);
             size(s.call()?.6:.75);
+            if (expanded && !s.call()) size(1.25);
         }
         actions.push_back(jam);
     }
@@ -123,7 +127,7 @@ struct Audit {
     }
 
     Tree build(State s, int left, River* net,
-               const std::map<std::string,PolicyTable>* prepared=nullptr,bool wide=false) {
+               const std::map<std::string,PolicyTable>* prepared=nullptr,bool wide=false,bool expanded=false) {
         Tree n;
         if (s.terminal) {
             n.folded=s.folded;
@@ -132,7 +136,7 @@ struct Audit {
         }
         ++decisions;
         n.actor=s.actor;
-        auto actions=menu(s,left,wide);
+        auto actions=menu(s,left,wide,expanded);
         if (net || prepared) {
             PolicyTable uncached;
             if (!prepared) uncached=net->predict_all(s,128);
@@ -151,7 +155,7 @@ struct Audit {
         for (auto a:actions) {
             State child=s;
             child.act(a);
-            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net,prepared,wide));
+            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net,prepared,wide,expanded));
         }
         return n;
     }
@@ -242,21 +246,26 @@ struct DefenseAudit {
     River& net;
     std::map<std::string,PolicyTable> cache;
     Json nodes=Json::array();
+    const std::map<std::string,PolicyTable>* prepared=nullptr;
 
     const PolicyTable& policy(const State& s) {
         auto key=encode(s).dump();
+        if (prepared) return prepared->at(key);
         if (!cache.contains(key)) cache.emplace(key,net.predict_all(s,64));
         return cache.at(key);
     }
 
-    void apply(Tree& n, const State& s, int left) {
+    void apply(Tree& n, const State& s, int left, bool expanded=false) {
         if (s.terminal) return;
         if (s.stack[1-s.actor]!=0) {
-            auto actions=menu(s,left);
+            // When both players have acted, no later first-action jam
+            // can trigger the v1.3.1 defense. Preserve legacy diagnostics.
+            if (expanded && !first_river_decision(s)) return;
+            auto actions=menu(s,left,expanded,expanded);
             for (size_t k=0;k<actions.size();++k) {
                 State child=s;
                 child.act(actions[k]);
-                apply(n.children.at(k),child,left-(actions[k].kind==Kind::Raise));
+                apply(n.children.at(k),child,left-(actions[k].kind==Kind::Raise),expanded);
             }
             return;
         }
@@ -279,7 +288,7 @@ struct DefenseAudit {
         if (!p.call()) checked.act({Kind::Check});
         const PolicyTable empty;
         auto r=solve_jam_defense(p,ranges,policy(s),
-            !p.call() && !checked.terminal ? policy(checked) : empty,30000);
+            !p.call() && !checked.terminal ? policy(checked) : empty,30000,1600,.3,false,JamPolicy::OpenJam);
         row["status"]=r.status;
         row["gap_pct_pre_jam"]=r.parent.error_pct;
         if (r.status=="ok" || r.status=="risk_rejected") {

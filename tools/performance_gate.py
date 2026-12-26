@@ -131,7 +131,7 @@ def validate(reply, expected, mode):
     check(reply["event"] == expected["event"], "stale decision")
     dist = validate_dist(reply["policy"], expected)
     check(dist.get(reply["action"], 0) > 0, "invalid sample")
-    scheduled = mode != "base" and (expected["street"] == 3 or (expected["street"] == 2 and mode != "river"))
+    scheduled = mode != "base" and (expected["street"] == 3 or (expected["street"] == 2 and mode not in ("river", "plan")))
     if mode == "defense":
         scheduled = expected["street"] == 3 and expected["legal"] == ["f", "c"]
     check(reply["scheduled"] is scheduled, "unexpected search schedule")
@@ -145,12 +145,16 @@ def validate(reply, expected, mode):
     eligible = (scheduled and status == "ok" and "candidate" in reply and
                 reply.get("approximate") is False and 0 <= reply.get("gap_pct", -1) <= .3)
     if source == "experimental_dcfr":
+        if mode == "plan":
+            check(reply.get("gap_scope") in ("river_root","locked_river_root") and
+                  reply.get("plan_solves",0)>0 and reply.get("locked",-1)>=0,
+                  "missing public plan diagnostics")
         if mode == "defense":
             check(reply.get("gap_scope") == "pre_jam_parent", "wrong defense scope")
             before, after = reply["defense_before"], reply["defense_after"]
             check(after["br_chips"] < before["br_chips"] and
                   after["jam_chips"] <= before["jam_chips"] + 1e-7, "defense risk increased")
-        check(mode in ("river", "hybrid", "defense") and eligible and reply["candidate"] == reply["policy"],
+        check(mode in ("river", "hybrid", "defense", "plan") and eligible and reply["candidate"] == reply["policy"],
               "unverified search adopted")
     size = reply["footprint_mib"]
     check(type(size) is int and size >= 0, "bad memory sample")
@@ -304,7 +308,7 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--expected-model-sha256")
-    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow", "defense"), default="base")
+    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow", "defense", "plan"), default="base")
     parser.add_argument("--include-defense", action="store_true", help="append the 32 frozen river jam positions")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeat", type=int, default=1)

@@ -27,9 +27,20 @@ SolveResult solve(const State&, const Ranges&, int budget_ms, int iterations = 3
 struct RiverPlan {
     SolveResult root;
     std::map<std::vector<int>, PolicyTable> tables;
+    State origin; // Unacted public state, for checking subsequent locks.
 };
 RiverPlan solve_river_plan(const State&, const Ranges&, int budget_ms, int iterations = 1600,
                            double target_pct = .3, bool wide = false);
+
+// Respond to a non-all-in opponent bet missing from the wide river tree.
+// Use the original pre-river-action ranges. Every earlier decision by the
+// current actor on this path is fixed to its prior public policy. The prior
+// may be empty if that player has not yet acted. Opponent choices stay free.
+// The gap is measured at the river root with these constraints, not for a
+// splice of separate solves. At most three non-all-in bets are supported.
+RiverPlan extend_river_plan(const State& root, const Ranges& ranges, const State& current,
+                            const RiverPlan& prior, int budget_ms, int iterations = 1600,
+                            double target_pct = .3);
 
 // Attacker's net payoff from the start of the hand under the same pre-jam
 // public ranges. BR here is restricted to jam or the passive alternatives.

@@ -9,6 +9,10 @@ python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
 python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
 ```
 
+## HU100 研究版 1.4.0
+
+[双人河牌求解](docs/river-plan.md)使用已有的 River v3 compact 模型。新策略在河牌开始时规划双方后续决策，遇到额外金额时锁定我方此前行动的分布再求解。用 `--mode plan` 启用。[版本卡](versions/hu100-v1.4.0/README.md) · [评测及已知退步](reports/hu100-v1.4.0.md)
+
 ## HU100 引擎
 
 每手 100 BB，盲注 50/100，无抽水、无前注。庄位逐手轮换。Mac 单桌完全在本地运行，使用已有的 River v3 权重，转牌和河牌可选局部 DCFR 求解。当前版本不使用玩家画像，不做跨手学习。
@@ -40,6 +44,7 @@ build/hu arena --mode base --opponent tag --deals 100 --seed 7
 | 名称 | CLI | 行为 |
 |---|---|---|
 | 基础策略，默认 | `base` | 每次从 River v3 的合法动作分布抽样。 |
+| 完整河牌决策，研究版 | `plan` | 使用本手的公共策略表，面对新的河牌下注金额时重新求解并保留已提交的策略。 |
 | 河牌全下防守，候选 | `defense` | 只在河牌面对全下时考虑调整跟弃。首注全下允许混合，面对加注全下沿用 1.2.0。默认仍用 `base`。见[原理与验证](docs/river-defense.md)和[混合条件](docs/river-mixture.md)。 |
 | 旁路求解 | `shadow` | 额外计算转河牌候选并返回诊断，以基础策略出牌。 |
 | 河牌求解，实验 | `river` | 仅河牌允许采用通过局部检查的候选。 |

@@ -44,6 +44,10 @@ void check_visibility(const Json& request, bool search) {
     std::set<std::string> fields = {"actions", "board", "button", "sequence"};
     if (search) fields.insert({"deadline", "committed", "wide"});
     else fields.insert("hand");
+    if (search && request.value("plan",false)) {
+        check(decode(request).street==3, "plan searched before river");
+        fields.insert("plan");
+    }
     if (search && request.value("defense",false)) {
         const auto s = decode(request);
         check(s.street==3 && s.call() && !s.stack[1-s.actor], "unexpected defense search");
@@ -105,6 +109,12 @@ int fixture_worker(const std::string& fault, bool search) {
             const double gap = injected("negative") ? -1 : injected("loose") ? .31 : .1;
             response["result"] = {{"status","ok"}, {"approximate",injected("approximate")},
                                   {"gap_pct",gap}, {"root",std::move(rows)}};
+            if (q.value("plan",false) && !injected("missing_plan")) {
+                auto& result=response["result"];
+                result["locked"]=injected("lock")?1:0;
+                result["extended"]=false;
+                result["gap_scope"]=injected("scope")?"subtree":"river_root";
+            }
             if (q.value("defense",false) && !injected("missing_guard")) {
                 auto& result = response["result"];
                 result["defense_mix"] = injected("mix") ? 1.1 : .9;
@@ -313,6 +323,52 @@ void memory_paths() {
 #endif
 }
 
+void plan_paths(const std::string& model) {
+    for (const auto* kind:{"scope","lock","missing_plan","loose","partial"}) {
+        Controller broken(config("search_"+std::string(kind),"plan"));
+        Rng rng(51);
+        auto start=river();
+        auto first=choose(broken,start,rng);
+        check(first.stats.at("source")=="river_v3" && first.stats.at("status")=="search_failed",
+              "malformed plan adopted");
+        start.act(first.action);
+        start.act({Kind::Raise,121});
+        check(choose(broken,start,rng).stats.at("status")=="plan_abandoned",
+              "resumed a plan after falling back");
+    }
+    Controller mock(config("reuse","plan"));
+    Rng rng(51);
+    auto start=river();
+    auto first=choose(mock,start,rng);
+    check(first.stats.at("source")=="experimental_dcfr","plan request leaked private data");
+    start.act(first.action);
+    start.act({Kind::Raise,300});
+    check(choose(mock,start,rng).stats.at("source")=="experimental_dcfr","missing plan commitment");
+    auto cfg=config(model,"plan");
+    cfg.limit_ms=2550;
+    Controller real(cfg);
+    real.warmup();
+    const Hand h={card("As"),card("Kd")};
+    const auto root=decode({{"board","Ts4d9d8c2s"},{"actions",{"c","x","x","x","x","x"}}});
+    for (int amount:{121,150}) {
+        real.new_hand();
+        State s=root;
+        Rng stream(51);
+        const auto d=real.choose(s,h,stream);
+        check(d.action.kind==Kind::Check && d.stats.at("source")=="experimental_dcfr" &&
+              d.stats.at("plan_solves")==1,"missing real river plan");
+        s.act(d.action);
+        s.act({Kind::Raise,amount});
+        auto next=real.choose(s,h,stream);
+        auto& j=next.stats;
+        check(j.at("status")=="ok" && j.at("source")=="experimental_dcfr" &&
+              j.at("plan_reused")==(amount==150) && j.at("extended")==(amount==121) &&
+              j.at("plan_solves")==(amount==121?2:1) && j.at("locked")==(amount==121?1:0),
+              "worker did not retain or extend the committed plan");
+        check(real.choose(s,h,stream).json()==next.json(),"plan replay not idempotent");
+    }
+}
+
 void privacy(const std::string& model) {
     auto cfg = config(model);
     cfg.limit_ms = 2000;
@@ -356,6 +412,7 @@ int main(int argc, char** argv) try {
     search_paths();
     defense_paths();
     memory_paths();
+    plan_paths(argc > 1 ? argv[1] : ".local/models/river.onnx");
     privacy(argc > 1 ? argv[1] : ".local/models/river.onnx");
     std::cout << "Controller: idempotency, public history, IPC faults, recovery and privacy passed\n";
     return 0;

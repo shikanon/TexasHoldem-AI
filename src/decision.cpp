@@ -3,6 +3,7 @@
 #include "hu/search_memory.hpp"
 #include "hu/river.hpp"
 #include "hu/solver.hpp"
+#include "hu/river_strategy.hpp"
 
 #include <algorithm>
 #include <cerrno>
@@ -36,7 +37,7 @@ namespace memory { Level test_pressure(Level actual); }
 #endif
 namespace {
 bool valid_mode(const std::string& mode) {
-    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense";
+    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense" || mode=="plan";
 }
 bool facing_river_jam(const State& s) {
     return s.initial==10000 && s.street==3 && !s.terminal && s.call()>0 &&
@@ -244,10 +245,14 @@ struct Search {
     River& model;
     int threads;
     std::list<Entry> preflop,postflop;
+    PlanSession session;
     Search(River& net,const Config& cfg):model(net),threads(cfg.threads) {}
     Json search(const State& s,const Json& data) {
         double start=now_ms(),end=data.at("deadline").get<double>();
         const bool defense=data.value("defense",false);
+        const bool plan=data.value("plan",false);
+        if (plan && (defense || s.street!=3))
+            throw std::invalid_argument("plan requires a live river");
         if (defense && !facing_river_jam(s))
             throw std::invalid_argument("defense requires river all-in");
         const auto settings=memory::limits(pressure(),threads);
@@ -284,13 +289,19 @@ struct Search {
         };
         // A jam is one possible attack at the parent, not evidence that the
         // attacker used our own network to select the hands that jam.
-        const auto prefix=s.history.size()-std::size_t(defense);
+        auto prefix=s.history.size()-std::size_t(defense);
+        // All on-river actions belong to a single public plan. In particular,
+        // an opponent's river bet is not used to narrow their starting range.
+        if (plan) {
+            while (prefix && s.history[prefix-1].street==3) --prefix;
+            if (committed.empty()) session=PlanSession{};
+        }
         for (std::size_t i=0;i<prefix;++i) {
             enqueue(p,true);
             advance(p,s.history[i].action,s.board);
         }
-        if (defense) {
-            if (!first_river_decision(p)) return {{"status","prior_river_action"}};
+        if (defense || plan) {
+            if (defense && !first_river_decision(p)) return {{"status","prior_river_action"}};
             // The River raise menu depends only on the public history. Reject an
             // off-menu amount before running up to 1,326 combinations per node.
             // Use a canonical unblocked hand, never the actual private cards.
@@ -304,6 +315,8 @@ struct Search {
                 likelihood(model.predict(q,hand_of(j)),a,off);
                 if (off) return {{"status","approximate_history"},{"approximate",true}};
             }
+        }
+        if (defense) {
             enqueue(s,false); // unmodified response, for the comparison
             if (!p.call()) {
                 State checked=p;
@@ -349,6 +362,39 @@ struct Search {
         trim();
         for (auto& r:ranges) normalize(r,s.board);
         double t=now_ms();
+        if (plan) {
+            Json response={{"range_ms",t-start},{"hits",hits},{"approximate",approx},
+                {"search_lanes",lanes},{"batch_size",settings.batch},{"river_event",prefix}};
+            if (approx) {
+                response["status"]="approximate_history";
+                return response;
+            }
+            const auto* policy=session.choose(p,ranges,s,int(end-t));
+            response.update({{"status",session.status},{"solve_ms",now_ms()-t},
+                {"iterations",session.iterations},{"gap_pct",session.gap_pct},
+                {"gap_scope",session.locked?"locked_river_root":"river_root"},
+                {"extended",session.extended},{"locked",session.locked},
+                {"plan_solves",session.solves},{"plan_reused",session.reused}});
+            if (!policy) return response;
+            // A worker may be restarted between two decisions. A recovered
+            // plan is usable only if every previously played table agrees.
+            State previous=p;
+            std::vector<int> path;
+            for (size_t i=prefix;i<s.history.size();++i) {
+                auto key=std::to_string(i);
+                if (committed.contains(key)) {
+                    auto* prior=session.table(path);
+                    if (!prior || pack(previous,*prior)!=committed.at(key))
+                        throw std::runtime_error("reconstructed river policy changed");
+                }
+                const auto action=s.history[i].action;
+                path.push_back(action.to);
+                previous.act(action);
+            }
+            if (now_ms()<end) response["root"]=pack(s,*policy);
+            else response["status"]="timeout";
+            return response;
+        }
         if (defense) {
             Json response={{"gap_scope","pre_jam_parent"},{"parent_pot_chips",p.pot()},
                 {"search_lanes",lanes},{"batch_size",settings.batch},
@@ -515,7 +561,7 @@ struct Controller::Impl {
     memory::Guard guard;
     explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
         if (!valid_mode(cfg.mode))
-            throw std::invalid_argument("expected base, shadow, river, hybrid or defense");
+            throw std::invalid_argument("expected base, shadow, river, hybrid, defense or plan");
         if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
             throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
         signal(SIGPIPE,SIG_IGN);
@@ -543,7 +589,7 @@ struct Controller::Impl {
                 throw std::invalid_argument("decision conflicts with committed event");
             return it->second.decision;
         }
-        bool prior_emergency=false;
+        bool prior_emergency=false, abandoned=false;
         for (auto& [n,c]:decisions) {
             const auto& p=c.state;
             if (n>=index || p.actor!=s.actor || p.button!=s.button || c.hand!=h ||
@@ -552,6 +598,7 @@ struct Controller::Impl {
                 c.decision.action!=s.history[n].action)
                 throw std::invalid_argument("history diverges from committed action");
             prior_emergency |= c.decision.stats.at("source")=="emergency";
+            abandoned |= p.street==3 && c.table.is_null();
         }
         auto call=encode(s);
         Dist fallback={{{s.call()?Kind::Fold:Kind::Check},1}};
@@ -560,8 +607,9 @@ struct Controller::Impl {
         const auto hard=started+cfg.limit_ms;
         const auto reserve=std::min(180.,cfg.limit_ms*.12);
         const bool defense=cfg.mode=="defense";
+        const bool plan=cfg.mode=="plan";
         const bool scheduled=defense ? facing_river_jam(s) :
-            cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river"));
+            cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river" && !plan));
         info["scheduled"]=scheduled;
         Json root;
         try {
@@ -583,6 +631,7 @@ struct Controller::Impl {
         }
         if (scheduled && info["source"]!="emergency") {
             if (prior_emergency) info["status"]="unreliable_history";
+            else if (plan && abandoned) info["status"]="plan_abandoned";
             else if (s.history.size()>32) info["status"]="history_truncated";
             else if (blocked_by) info["status"]="memory_pressure";
             else if (hard-now_ms()<reserve+100) info["status"]="no_budget";
@@ -593,6 +642,7 @@ struct Controller::Impl {
                 call["deadline"]=hard-std::min(500.,cfg.limit_ms*.23);
                 call["wide"]=cfg.wide;
                 if (defense) call["defense"]=true;
+                if (plan) call["plan"]=true;
                 long peak=0;
                 const auto watch=[&] {
                     auto current=memory();
@@ -634,6 +684,13 @@ struct Controller::Impl {
                             payoff(after,"br_chips")>=payoff(before,"br_chips")-1e-5 ||
                             payoff(after,"jam_chips")>payoff(before,"jam_chips"))
                             throw std::runtime_error("failed defense risk check");
+                    }
+                    if (plan) {
+                        const int locks=result.at("locked");
+                        if (locks<0 || locks>2 ||
+                            result.at("gap_scope")!=(locks?"locked_river_root":"river_root") ||
+                            (locks && !result.at("extended").get<bool>()))
+                            throw std::runtime_error("unverified river plan scope");
                     }
                     auto table=unpack(s,result.at("root"));
                     const bool approve=cfg.mode!="shadow" && !result.at("approximate").get<bool>() &&

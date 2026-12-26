@@ -13,7 +13,7 @@ namespace hu {
 namespace {
 using Clock = std::chrono::steady_clock;
 constexpr int max_hands = 1128; // C(48,2) on the turn
-constexpr int max_actions = 4;
+constexpr int max_actions = 5; // Up to one observed opponent size beyond the wide menu.
 // Blocker subtraction can lose small compatible weights. Limit the
 // amplification of that absolute error in the normalized BR to 10^6.
 constexpr double minimum_mass = 1e-6;
@@ -84,6 +84,62 @@ struct Node {
     std::size_t offset = 0;
     std::vector<Action> actions;
     std::vector<Node> children;
+    std::vector<Values> locked; // Optional immutable policy, action-major, compact hand order.
+};
+
+// A single public path augments the wide tree. Each extra bet belongs to
+// the opponent. The actor may not revise how often any of its hands took
+// an earlier action, including a check before the opponent's first bet.
+struct Extension {
+    const State& current;
+    const RiverPlan& prior;
+
+    void lock(Node& n, const State& s) const {
+        std::vector<int> key;
+        for (const auto& e : s.history)
+            if (e.street == 3) key.push_back(e.action.to); // Check has to == 0.
+        const auto found = prior.tables.find(key);
+        if (found == prior.tables.end() || found->second.size() != 1326)
+            throw std::invalid_argument("missing committed river policy");
+        n.locked.resize(n.actions.size());
+        int i = 0;
+        for (int id = 0; id < 1326; ++id) {
+            const auto& d = found->second[id];
+            if (blocked(hand_of(id), s.board)) {
+                if (!d.empty()) throw std::invalid_argument("board conflict in locked policy");
+                continue;
+            }
+            if (d.size() != n.actions.size()) throw std::invalid_argument("incomplete locked menu");
+            double sum = 0;
+            for (std::size_t k = 0; k < d.size(); ++k) {
+                auto [a, p] = d[k];
+                if (a != n.actions[k] || !std::isfinite(p) || p < 0 || p > 1)
+                    throw std::invalid_argument("invalid locked action or probability");
+                n.locked[k][i] = p;
+                sum += p;
+            }
+            if (std::abs(sum - 1.) > 1e-12) throw std::invalid_argument("invalid locked mass");
+            ++i;
+        }
+    }
+
+    void apply(Node& n, const State& s, Action observed) const {
+        const bool missing = std::find(n.actions.begin(), n.actions.end(), observed) == n.actions.end();
+        if (s.actor == current.actor) {
+            if (missing) throw std::invalid_argument("unplanned earlier hero action");
+            lock(n, s);
+        } else if (missing) {
+            // Include earlier extra sizes too, so a second extension reaches
+            // exactly the information sets of the first one.
+            if (observed.kind != Kind::Raise || !s.legal(observed))
+                throw std::invalid_argument("invalid extra bet");
+            auto pos = std::lower_bound(n.actions.begin(), n.actions.end(), observed.to,
+                                        [](Action a, int to) { return a.to < to; });
+            n.actions.insert(pos, observed);
+        } else if (s.history.size() + 1 == current.history.size()) {
+            throw std::invalid_argument("opponent bet already in wide tree");
+        }
+    }
 };
 
 // Shares only the public shape across rivers. The regret and average buffers
@@ -93,7 +149,7 @@ struct Tree {
     Card example_river;
     std::size_t entries = 0;
 
-    Node build(State state, int sizes_left) {
+    Node build(State state, int sizes_left, const Extension* path = nullptr) {
         Node n;
         if (state.folded < 0 && state.street == 3 && state.board.size() == 4) {
             n.type = Node::Chance;
@@ -123,13 +179,19 @@ struct Tree {
                 Action jam{Kind::Raise, state.max_to()};
                 if (n.actions.back() != jam) n.actions.push_back(jam);
             }
+            const Action* observed = nullptr;
+            if (path && state.history.size() < path->current.history.size()) {
+                observed = &path->current.history[state.history.size()].action;
+                path->apply(n, state, *observed);
+            }
             n.offset = entries;
             const int cards = state.street == 3 && example_river >= 0 ? 48 : 1;
             entries += cards * n.actions.size() * max_hands;
             for (auto action : n.actions) {
                 State child = state;
                 child.act(action);
-                n.children.push_back(build(child, sizes_left - (action.kind == Kind::Raise)));
+                n.children.push_back(build(child, sizes_left - (action.kind == Kind::Raise),
+                                           observed && action == *observed ? path : nullptr));
             }
         }
         return n;
@@ -173,7 +235,7 @@ struct Solver {
     double avg_weight = 0;
     double mass = 0;
 
-    Solver(const State& state, const Ranges& ranges, bool wide) {
+    Solver(const State& state, const Ranges& ranges, bool wide, const Extension* path) {
         state.validate();
         if (state.terminal || (state.street != 2 && state.street != 3))
             throw std::invalid_argument("expected a live turn or river decision");
@@ -233,9 +295,10 @@ struct Solver {
         }
         // Per street: check, bet, raise, jam, response. Scratch for the
         // current street is distinct from that of each river worker.
-        scratch.resize(5 * (workers + 1));
+        // A nested extension may add a third non-all-in bet on the river.
+        scratch.resize(state.street == 2 ? 5 * (workers + 1) : (path ? 6 : 5));
         Tree tree{wide, example};
-        root = tree.build(state, state.call() ? 1 : 2);
+        root = tree.build(state, state.call() ? 1 : 2, path);
         if (tree.entries * sizeof(float) * 2 > 512ULL * 1024 * 1024)
             throw std::length_error("strategy buffers exceed solver memory limit");
         regret.resize(tree.entries);
@@ -275,10 +338,31 @@ struct Solver {
             return;
         }
 
+        if (!n.locked.empty()) {
+            // In both regret updates and BR sweeps, the fixed player's
+            // own CFV is a policy-weighted sum. The other player sees
+            // exactly that same policy as a factor in opponent reach.
+            std::fill_n(out.data(), count, 0.);
+            auto& child = tmp->branch[0];
+            for (std::size_t a = 0; a < n.actions.size(); ++a) {
+                const auto& pi = n.locked[a];
+                if (n.seat == p) {
+                    walk<best_response>(n.children[a], p, r, reach, child, tmp + 1);
+                    for (int i = 0; i < count; ++i) out[i] += pi[i] * child[i];
+                } else {
+                    for (int i = 0; i < count; ++i) tmp->reach[i] = pi[i] * reach[i];
+                    walk<best_response>(n.children[a], p, r, tmp->reach, child, tmp + 1);
+                    for (int i = 0; i < count; ++i) out[i] += child[i];
+                }
+            }
+            return;
+        }
         switch (n.actions.size()) {
             case 2: return decision<best_response, 2>(n, p, r, reach, out, tmp);
             case 3: return decision<best_response, 3>(n, p, r, reach, out, tmp);
-            default: return decision<best_response, 4>(n, p, r, reach, out, tmp);
+            case 4: return decision<best_response, 4>(n, p, r, reach, out, tmp);
+            case 5: return decision<best_response, 5>(n, p, r, reach, out, tmp);
+            default: throw std::logic_error("unsupported solver action count");
         }
     }
 
@@ -385,6 +469,11 @@ struct Solver {
         PolicyTable table(1326);
         for (auto [i, x, y] : hands) {
             auto& d = table[combo(x, y)];
+            if (!node.locked.empty()) {
+                for (std::size_t a = 0; a < node.actions.size(); ++a)
+                    d.push_back({node.actions[a], node.locked[a][i]});
+                continue;
+            }
             double sum = 0;
             for (int a = 0; a < int(node.actions.size()); ++a) {
                 double v = average[node.offset + a * max_hands + i];
@@ -586,7 +675,8 @@ struct Solver {
 };
 
 SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, int iterations,
-                       double target_pct, bool wide, RiverPlan* plan = nullptr, DefenseResult* defense = nullptr,
+                       double target_pct, bool wide, RiverPlan* plan = nullptr,
+                       const Extension* path = nullptr, DefenseResult* defense = nullptr,
                        const PolicyTable& baseline = {}, const PolicyTable& after_check = {}, bool optimize_mix = true) {
     if (iterations < 1 || !std::isfinite(target_pct) || target_pct < 0)
         throw std::invalid_argument("invalid solver limits");
@@ -594,7 +684,7 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
     result.status = "timeout";
     if (budget_ms <= 0) return result;
     const auto deadline = Clock::now() + std::chrono::milliseconds(budget_ms);
-    Solver solver(state, ranges, wide);
+    Solver solver(state, ranges, wide, path);
     if (Clock::now() >= deadline) return result;
     for (int t = 1; t <= iterations; ++t) {
         const auto start = Clock::now();
@@ -619,6 +709,7 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
     if (plan) {
         std::vector<int> prefix;
         if (result.status != "timeout") {
+            plan->origin = state;
             plan->tables.emplace(prefix, result.table);
             if (!solver.collect(solver.root, *plan, prefix, deadline) || Clock::now() >= deadline)
                 result.status = "timeout";
@@ -632,6 +723,13 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
         solver.defense(state, baseline, after_check, *defense, deadline, optimize_mix);
     return result;
 }
+
+void validate_river_root(const State& state) {
+    state.validate();
+    if (state.terminal || state.street != 3 ||
+        std::any_of(state.history.begin(), state.history.end(), [](const Event& e) { return e.street == 3; }))
+        throw std::invalid_argument("expected a live river before either player has acted");
+}
 } // namespace
 
 SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int iterations,
@@ -641,12 +739,30 @@ SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int i
 
 RiverPlan solve_river_plan(const State& state, const Ranges& ranges, int budget_ms,
                            int iterations, double target_pct, bool wide) {
-    state.validate();
-    if (state.terminal || state.street != 3 ||
-        std::any_of(state.history.begin(), state.history.end(), [](const Event& e) { return e.street == 3; }))
-        throw std::invalid_argument("expected a live river before either player has acted");
+    validate_river_root(state);
     RiverPlan plan;
     plan.root = run_solver(state, ranges, budget_ms, iterations, target_pct, wide, &plan);
+    return plan;
+}
+
+RiverPlan extend_river_plan(const State& root, const Ranges& ranges, const State& current,
+                            const RiverPlan& prior, int budget_ms, int iterations, double target_pct) {
+    validate_river_root(root);
+    current.validate();
+    const auto& h = current.history;
+    if (current.terminal || current.street != 3 || current.button != root.button ||
+        current.initial != root.initial || current.board != root.board ||
+        h.size() <= root.history.size() || !std::equal(root.history.begin(), root.history.end(), h.begin()) ||
+        h.back().action.kind != Kind::Raise || !current.stack[1-current.actor])
+        throw std::invalid_argument("expected a non-all-in bet on the same river");
+    if (std::count_if(h.begin() + root.history.size(), h.end(),
+                      [](const Event& e) { return e.action.kind == Kind::Raise; }) > 3)
+        throw std::invalid_argument("too many non-all-in river bets");
+    if ((!prior.tables.empty() || h.size() > root.history.size() + 1) && prior.origin != root)
+        throw std::invalid_argument("missing or mismatched river plan");
+    const Extension path{current, prior};
+    RiverPlan plan;
+    plan.root = run_solver(root, ranges, budget_ms, iterations, target_pct, true, &plan, &path);
     return plan;
 }
 
@@ -669,7 +785,7 @@ DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
     const bool optimize_mix = policy==JamPolicy::MixAll ||
         (policy==JamPolicy::OpenJam && parent.call()==0);
     result.parent = run_solver(parent, ranges, budget_ms, iterations, target_pct, wide,
-                               nullptr, &result, baseline, after_check, optimize_mix);
+                               nullptr, nullptr, &result, baseline, after_check, optimize_mix);
     if (result.parent.status != "ok") result.status = result.parent.status;
     return result;
 }

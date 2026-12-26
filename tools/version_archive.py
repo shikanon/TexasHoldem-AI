@@ -35,7 +35,8 @@ summarize_trainer_rules.py portable_release.py version_archive.py version_card.p
 slumbot_match.py slumbot_player.cpp slumbot_report.py slumbot_segments.py scenarios.py import_reference.py
 defense_holdout.py defense_validation.py defense_recheck.py river_sample.cpp river_sample.py river_sample_report.py
 defense_offline.cpp defense_offline.py cache_soak.py memory_compare.py range_memory.cpp range_memory.py
-strength_review.py mix_terminal.py mix_study.py mix_audit.cpp paired_cfr.py cfr_pool.py plan_audit.cpp plan_study.py""".split()
+strength_review.py mix_terminal.py mix_study.py mix_audit.cpp paired_cfr.py cfr_pool.py plan_audit.cpp plan_study.py
+expanded_audit.cpp expanded_study.py plan_fixed.cpp plan_match.py open_guard_dump.cpp open_guard_bound.py""".split()
 TESTS = """cfr_cache_test.py cfr_deals.cpp cfr_exact_test.py cfr_menu.cpp cfr_menu_probability.py
 cfr_menu_test.py controller_test.cpp evaluate_test.py game_test.cpp lbr_test.cpp mine_test.py
 performance_gate_test.py river_audit_ranges.cpp river_audit_ranges.json river_audit_verify.cpp
@@ -43,7 +44,7 @@ river_test.cpp scorecard_test.py small_games.cpp solver_test.cpp system_test.py 
 verify_onnx.py verify_open_spiel.py verify_trainer.py version_archive_test.py version_card_test.py
 import_reference_test.py defense_test.py defense_fixtures.cpp defense_spots.json defense_validation_test.py river_reach.cpp river_sample_test.py scenarios_test.py
 slumbot_player_test.py slumbot_policy_replay.py slumbot_replay.py slumbot_report_test.py slumbot_segments_test.py
-defense_offline_test.py memory_compare_test.py strength_review_test.py mix_study_test.py cfr_pool_test.py""".split()
+defense_offline_test.py memory_compare_test.py strength_review_test.py mix_study_test.py cfr_pool_test.py plan_match_test.py expanded_study_test.py""".split()
 
 
 def require(condition, message):

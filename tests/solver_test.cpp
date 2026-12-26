@@ -390,6 +390,114 @@ void river_plan_tests() {
     invalid([&] { solve_river_plan(acted, ranges, 5000); });
 }
 
+// Independent constrained BR on small sparse ranges. Sum all compatible
+// hidden hands before maximizing and keep every earlier hero policy fixed.
+double plan_br(const State& s, const State& current, const RiverPlan& plan,
+               int responder, Hand own, const Support& others) {
+    if (s.terminal) {
+        double value = 0;
+        std::array<Hand, 2> cards;
+        cards[responder] = own;
+        for (auto [h, w] : others) {
+            cards[1-responder] = h;
+            value += w * s.payoff(responder, cards);
+        }
+        return value;
+    }
+    std::vector<int> key;
+    for (const auto& e : s.history) if (e.street == 3) key.push_back(e.action.to);
+    const auto& t = plan.tables.at(key);
+    const bool locked = s.actor == current.actor && s.history.size() < current.history.size() &&
+                        std::equal(s.history.begin(), s.history.end(), current.history.begin());
+    double value = (s.actor == responder && !locked) ? -INFINITY : 0.;
+    for (auto [a, p] : t[combo(own)]) {
+        auto child = s;
+        child.act(a);
+        auto next = others;
+        if (s.actor != responder)
+            for (auto& [h, w] : next) w *= prob(t[combo(h)], a);
+        const double v = plan_br(child, current, plan, responder, own, next);
+        if (s.actor != responder) value += v;
+        else if (locked) value += p * v;
+        else value = std::max(value, v);
+    }
+    return value;
+}
+
+void extension_tests(int button) {
+    const auto s = start(true, button, 250);
+    const auto r = inputs(s.actor);
+    auto extend = [&](const State& current, const RiverPlan& prior) {
+        auto plan = extend_river_plan(s, r, current, prior, 5000, 3, 0);
+        validate(s, plan.root);
+        check(plan.origin == s, "river origin changed");
+        std::vector<int> prefix;
+        for (std::size_t i = s.history.size(); i < current.history.size(); ++i) {
+            const auto& e = current.history[i];
+            const auto& t = plan.tables.at(prefix);
+            if (e.seat == current.actor) {
+                const auto& frozen = prior.tables.at(prefix);
+                for (int j = 0; j < 1326; ++j) {
+                    check(t[j].size() == frozen[j].size(), "altered locked menu");
+                    for (std::size_t k = 0; k < t[j].size(); ++k)
+                        check(t[j][k].action == frozen[j][k].action &&
+                              t[j][k].prob == frozen[j][k].prob, "altered locked policy");
+                }
+            }
+            prefix.push_back(e.action.to);
+        }
+        check(plan.tables.contains(prefix), "missing actual response");
+        for (int p : {0, 1}) {
+            double ev = 0;
+            for (auto [h, w] : (p == s.actor ? hero : villain)) {
+                Support compatible;
+                for (auto [o, v] : (p == s.actor ? villain : hero))
+                    if (!collision(h, o)) compatible.emplace_back(o, v);
+                double cfv = plan_br(s, current, plan, p, h, compatible);
+                near(plan.root.br_cfv[p][combo(h)], cfv);
+                ev += w * cfv;
+            }
+            near(plan.root.br_ev[p], ev / plan.root.compatible_mass);
+        }
+        return plan;
+    };
+    auto open = s;
+    open.act({Kind::Raise, 413});
+    auto first = extend(open, {});
+    check(first.tables.size() == 24, "missing added first bet or original continuation");
+    const auto prior = solve_river_plan(s, r, 5000, 3, 0, true);
+    auto lead = s;
+    lead.act({Kind::Raise, 375});
+    lead.act({Kind::Raise, 926});
+    extend(lead, prior);
+    auto checked = s;
+    checked.act({Kind::Check});
+    checked.act({Kind::Raise, 413});
+    auto after_check = extend(checked, prior);
+    auto third = checked;
+    third.act({Kind::Raise, 1209});
+    third.act({Kind::Raise, 2250});
+    auto nested = extend(third, after_check);
+    check(nested.tables.contains({0, 413, 1209, 2250, 9750}), "missing nested jam response");
+
+    auto expired = extend_river_plan(s, r, checked, prior, 0);
+    check(expired.root.status == "timeout" && expired.tables.empty(), "late extension published");
+    invalid([&] { extend(checked, {}); });
+    invalid([&] { extend(third, prior); }); // Wrong plan for the first extra size.
+    invalid([&] { extend(s, prior); });
+    auto ordinary = s;
+    ordinary.act({Kind::Raise, 375});
+    invalid([&] { extend(ordinary, prior); });
+    auto jam = s;
+    jam.act({Kind::Raise, jam.max_to()});
+    invalid([&] { extend(jam, prior); });
+    third.act({Kind::Raise, 4000});
+    invalid([&] { extend(third, nested); });
+    auto& locked = after_check.tables.at({})[combo(hole("AdKc"))];
+    locked[0].prob = std::numeric_limits<double>::quiet_NaN();
+    invalid([&] { extend(lead, after_check); });
+}
+
 void tree_and_limits() {
     State s = start(true, 1, 250);
     s.act({Kind::Check}); // IP acts first in the requested subtree
@@ -431,6 +539,7 @@ int main() {
         near_conflicting_ranges();
         tree_and_limits();
         river_plan_tests();
+        for (int button : {0, 1}) extension_tests(button);
         mixture_tests();
         for (int button : {0, 1}) jam_defense(button);
         std::cout << "Solver: range BR, 44-card runouts, DCFR weights, legal roots and limits passed\n";

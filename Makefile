@@ -175,3 +175,17 @@ plan-test: build/plan_audit build/solver_test build/mix_audit build/river_audit
 	build/river_audit --self-test
 	build/mix_audit --self-test
 	build/plan_audit --self-test
+
+build/expanded_audit: tools/expanded_audit.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) -o $@
+
+build/plan_fixed: tools/plan_fixed.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: live-plan-test
+live-plan-test: plan-test build/controller_test build/expanded_audit build/plan_fixed build/mine build/hu
+	build/expanded_audit --self-test
+	build/plan_fixed --self-test
+	build/controller_test $(TEST_MODEL)
+	python3 -B tests/plan_match_test.py
+	python3 -B tests/expanded_study_test.py

@@ -81,7 +81,7 @@ def stats(rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mode", choices=["base","shadow","river","hybrid","defense"], default="base")
+    ap.add_argument("--mode", choices=["base","shadow","river","hybrid","defense","plan"], default="base")
     ap.add_argument("--seed", type=int, default=211720)
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--limit-ms", type=int, default=2850)

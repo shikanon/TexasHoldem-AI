@@ -1,0 +1,21 @@
+{
+  "id": "hu100-v1.4.0",
+  "version": "1.4.0",
+  "title": "完整河牌策略与额外下注应对",
+  "parent": "hu100-v1.3.1",
+  "scenario": "hu100",
+  "players": 2,
+  "created": "2026-12-26T16:14:37+00:00",
+  "mode": "plan",
+  "rules": "HU100-50-100-0-0-v1",
+  "engine_sha256": "7a5f649419ad6fd06871d855e016c382919cc3cdb889f1c2ca63393e71de9329",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "archive_sha256": "aa1a4f652b1efc0a21868819225e1bc0c0dead1054fcf98dfd0523bf7effbd70",
+  "inventory_sha256": "495e169d699b2ab10bc8acc91cba9c78d3a97b7a67a48c8619eff7685906761b",
+  "upstream_before_compaction": {
+    "repo_id": "christianengel/river-hunl-rnad-v3",
+    "revision": "ccbcf991fed64d8834e969f38b323660f5677890",
+    "path": "onnx/rnad_v3_45b.onnx",
+    "sha256": "6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5"
+  }
+}

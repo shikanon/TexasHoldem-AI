@@ -1,0 +1,865 @@
+{
+  "batch": 16,
+  "budget_ms": 30000,
+  "cases": [
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.881594509497859,
+      "counts": {
+        "adopted": 12,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 3,
+        "old_scheduled": 6,
+        "reused": 8,
+        "scheduled": 12,
+        "statuses": {
+          "ok": 12
+        }
+      },
+      "exceptions": [],
+      "id": "srp_dry",
+      "mean_mapped_mass": 0.09080324233670144,
+      "model": {
+        "br_bb": [
+          6.873883981049612,
+          5.275884132912085
+        ],
+        "exploitability_pct": 60.74884056980849,
+        "self_play_bb": [
+          1.8459164684988496,
+          -1.8459164684988538
+        ]
+      },
+      "new": {
+        "br_bb": [
+          1.3482361079562264,
+          -1.1087639390450474
+        ],
+        "exploitability_pct": 1.1973608445558945,
+        "self_play_bb": [
+          1.3077730064562272,
+          -1.3077730064562265
+        ]
+      },
+      "old": {
+        "br_bb": [
+          4.730117752764667,
+          5.275884132912085
+        ],
+        "exploitability_pct": 50.03000942838377,
+        "self_play_bb": [
+          1.8459185434404861,
+          -1.845918543440492
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "status": "approximate_history"
+        },
+        {
+          "defender": 0,
+          "gap_pct_pre_jam": -1.0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "status": "prior_river_action"
+        },
+        {
+          "defender": 1,
+          "fold_after": 0.9507253232571296,
+          "fold_before": 0.9763528177009743,
+          "forced_jam_attacker_bb_after": 0.8404199458869742,
+          "forced_jam_attacker_bb_before": 2.6277176101983337,
+          "gap_pct_pre_jam": 0.23024999627349702,
+          "guard_br_attacker_bb_after": 2.655596663552757,
+          "guard_br_attacker_bb_before": 3.206172537669582,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r9500"
+          ],
+          "status": "ok",
+          "worst_combo_br_increase_bb": 3.018585875944477
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "status": "approximate_history"
+        },
+        {
+          "defender": 1,
+          "fold_after": 0.8373903652266921,
+          "fold_before": 0.9951728373146917,
+          "forced_jam_attacker_bb_after": -3.916846592381174,
+          "forced_jam_attacker_bb_before": 11.98928709844734,
+          "gap_pct_pre_jam": 0.22081915795382168,
+          "guard_br_attacker_bb_after": -3.167995719425305,
+          "guard_br_attacker_bb_before": 11.98928709844734,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "status": "ok",
+          "worst_combo_br_increase_bb": 15.389078773692178
+        },
+        {
+          "defender": 0,
+          "fold_after": 0.9037577934826928,
+          "fold_before": 0.9192321271813456,
+          "forced_jam_attacker_bb_after": -3.6872308833392093,
+          "forced_jam_attacker_bb_before": -3.0680176167343585,
+          "gap_pct_pre_jam": 0.2649006591691034,
+          "guard_br_attacker_bb_after": -1.5733626073260527,
+          "guard_br_attacker_bb_before": -1.0844119952119395,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r9500"
+          ],
+          "status": "ok",
+          "worst_combo_br_increase_bb": 1.7298154023163486
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.013821997214316172,
+      "pot_bb": 10.0,
+      "prior_river_actions": 0,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x",
+          "x"
+        ],
+        "board": "Kd7c2s5h9d",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x",
+          "x"
+        ],
+        "board": "Kd7c2s5h9d",
+        "button": 0
+      }
+    },
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8482370075236828,
+      "counts": {
+        "adopted": 6,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 0,
+        "old_scheduled": 3,
+        "reused": 3,
+        "scheduled": 6,
+        "statuses": {
+          "ok": 6
+        }
+      },
+      "exceptions": [],
+      "id": "limped_paired",
+      "mean_mapped_mass": 0.026307308655954296,
+      "model": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "new": {
+        "br_bb": [
+          2.5692300092109677,
+          -2.121165924741132
+        ],
+        "exploitability_pct": 2.2403204223491784,
+        "self_play_bb": [
+          2.1555834828713896,
+          -2.155583482871389
+        ]
+      },
+      "old": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "status": "approximate_history"
+        },
+        {
+          "defender": 0,
+          "gap_pct_pre_jam": -1.0,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "status": "prior_river_action"
+        },
+        {
+          "defender": 1,
+          "fold_before": 0.7955416479738948,
+          "forced_jam_attacker_bb_before": -7.416870771067369,
+          "gap_pct_pre_jam": 0.24642609209742689,
+          "guard_br_attacker_bb_before": 4.591604642564953,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r9500"
+          ],
+          "status": "risk_rejected"
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.008068375763549202,
+      "pot_bb": 10.0,
+      "prior_river_actions": 1,
+      "public": {
+        "actions": [
+          "c",
+          "x",
+          "r150",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x"
+        ],
+        "board": "9h9d6c3cTs",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "c",
+          "x",
+          "r150",
+          "c",
+          "x",
+          "r250",
+          "c"
+        ],
+        "board": "9h9d6c3cTs",
+        "button": 0
+      }
+    },
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.833634777103443,
+      "counts": {
+        "adopted": 2,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 1,
+        "old_scheduled": 1,
+        "reused": 0,
+        "scheduled": 2,
+        "statuses": {
+          "ok": 2
+        }
+      },
+      "exceptions": [],
+      "id": "threebet_flush",
+      "mean_mapped_mass": 4.149660901893706e-06,
+      "model": {
+        "br_bb": [
+          52.92323668396866,
+          25.829291749938307
+        ],
+        "exploitability_pct": 50.00160535486157,
+        "self_play_bb": [
+          -21.707249200645357,
+          21.70724920064538
+        ]
+      },
+      "new": {
+        "br_bb": [
+          -20.94964530364273,
+          21.386278174430046
+        ],
+        "exploitability_pct": 0.2772272195475024,
+        "self_play_bb": [
+          -21.376431743444158,
+          21.376431743444186
+        ]
+      },
+      "old": {
+        "br_bb": [
+          -20.950127496303253,
+          25.829291749938307
+        ],
+        "exploitability_pct": 3.097882065800034,
+        "self_play_bb": [
+          -25.708209525751602,
+          25.708209525751645
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 1,
+          "fold_after": 0.22032451471430048,
+          "fold_before": 0.9786902200514356,
+          "forced_jam_attacker_bb_after": -61.3913983344334,
+          "forced_jam_attacker_bb_before": 52.92323518513246,
+          "gap_pct_pre_jam": 0.02295541057971157,
+          "guard_br_attacker_bb_after": -20.95012749629739,
+          "guard_br_attacker_bb_before": 52.92323668395385,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "r1125",
+            "c",
+            "x",
+            "x",
+            "r3375",
+            "r7750"
+          ],
+          "status": "ok",
+          "worst_combo_br_increase_bb": 36.943318105461756
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.0,
+      "pot_bb": 78.75,
+      "prior_river_actions": 1,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      }
+    },
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9033123820277233,
+      "counts": {
+        "adopted": 4,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 1,
+        "old_scheduled": 2,
+        "reused": 1,
+        "scheduled": 4,
+        "statuses": {
+          "ok": 4
+        }
+      },
+      "exceptions": [],
+      "id": "short_straight",
+      "mean_mapped_mass": 2.4215879924061694e-07,
+      "model": {
+        "br_bb": [
+          5.906021151260039,
+          2.004355845603394
+        ],
+        "exploitability_pct": 3.5150982033698153,
+        "self_play_bb": [
+          1.5371318665967382,
+          -1.5371318665967377
+        ]
+      },
+      "new": {
+        "br_bb": [
+          0.3171668793124856,
+          0.12237115073446328
+        ],
+        "exploitability_pct": 0.19531551281858733,
+        "self_play_bb": [
+          0.01962909395825286,
+          -0.01962909395828187
+        ]
+      },
+      "old": {
+        "br_bb": [
+          5.906021151260039,
+          0.8923867892492484
+        ],
+        "exploitability_pct": 3.020977577545897,
+        "self_play_bb": [
+          1.7040483659958807,
+          -1.7040483659958854
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 1,
+          "fold_before": 0.17050563287436205,
+          "forced_jam_attacker_bb_before": 13.773649401934982,
+          "gap_pct_pre_jam": 0.014129173795394082,
+          "guard_br_attacker_bb_before": 25.025493894258748,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1688",
+            "c",
+            "r2813",
+            "c",
+            "x",
+            "r4374"
+          ],
+          "status": "risk_rejected"
+        },
+        {
+          "defender": 0,
+          "fold_after": 0.3082948005693791,
+          "fold_before": 0.35815655331787105,
+          "forced_jam_attacker_bb_after": -0.24038979177647676,
+          "forced_jam_attacker_bb_before": 0.5281630977570271,
+          "gap_pct_pre_jam": 0.2045656165563109,
+          "guard_br_attacker_bb_after": 0.8923867963718638,
+          "guard_br_attacker_bb_before": 2.0043558520437488,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1688",
+            "c",
+            "r2813",
+            "c",
+            "r4374"
+          ],
+          "status": "ok",
+          "worst_combo_br_increase_bb": 4.715468162678886
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.16796503589248832,
+      "pot_bb": 112.52,
+      "prior_river_actions": 0,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1688",
+          "c",
+          "r2813",
+          "c"
+        ],
+        "board": "8d7s4h9c6d",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1688",
+          "c",
+          "r2813",
+          "c"
+        ],
+        "board": "8d7s4h9c6d",
+        "button": 0
+      }
+    },
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9324404510999824,
+      "counts": {
+        "adopted": 4,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 0,
+        "old_scheduled": 2,
+        "reused": 1,
+        "scheduled": 4,
+        "statuses": {
+          "ok": 4
+        }
+      },
+      "exceptions": [],
+      "id": "face_bet",
+      "mean_mapped_mass": 0.010028079902107481,
+      "model": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "new": {
+        "br_bb": [
+          -3.6440320796155556,
+          16.37575177695576
+        ],
+        "exploitability_pct": 18.188170996200288,
+        "self_play_bb": [
+          -12.84872103399619,
+          12.848721033996227
+        ]
+      },
+      "old": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "c",
+            "x",
+            "r1500",
+            "r4500",
+            "r9000"
+          ],
+          "status": "approximate_history"
+        },
+        {
+          "defender": 0,
+          "gap_pct_pre_jam": -1.0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "c",
+            "x",
+            "r1500",
+            "r9000"
+          ],
+          "status": "prior_river_action"
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.0,
+      "pot_bb": 35.0,
+      "prior_river_actions": 2,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "x",
+          "r750",
+          "c",
+          "x",
+          "r1500"
+        ],
+        "board": "QhTc8cKs3c",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "x",
+          "r750",
+          "c"
+        ],
+        "board": "QhTc8cKs3c",
+        "button": 0
+      }
+    },
+    {
+      "approximate_pre_river": false,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8644026039501291,
+      "counts": {
+        "adopted": 1,
+        "extended": 0,
+        "fallback": 0,
+        "old_adopted": 0,
+        "old_scheduled": 1,
+        "reused": 0,
+        "scheduled": 1,
+        "statuses": {
+          "ok": 1
+        }
+      },
+      "exceptions": [],
+      "id": "face_jam",
+      "mean_mapped_mass": 0.0,
+      "model": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "new": {
+        "br_bb": [
+          23.152351910005127,
+          -16.52843546894497
+        ],
+        "exploitability_pct": 2.284109117606951,
+        "self_play_bb": [
+          16.528435468944927,
+          -16.52843546894497
+        ]
+      },
+      "old": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "old_responses": [
+        {
+          "defender": 0,
+          "fold_before": 0.4095934676525358,
+          "forced_jam_attacker_bb_before": -40.43021171554222,
+          "gap_pct_pre_jam": 0.20544769516983352,
+          "guard_br_attacker_bb_before": -12.7839290585,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1125",
+            "c",
+            "x",
+            "r2250",
+            "c",
+            "r5500"
+          ],
+          "status": "risk_rejected"
+        }
+      ],
+      "plan_mapped_mass_per_adopted_combo": 0.0,
+      "pot_bb": 145.0,
+      "prior_river_actions": 1,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1125",
+          "c",
+          "x",
+          "r2250",
+          "c",
+          "r5500"
+        ],
+        "board": "AdAs4h4c7d",
+        "button": 0
+      },
+      "river_start": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1125",
+          "c",
+          "x",
+          "r2250",
+          "c"
+        ],
+        "board": "AdAs4h4c7d",
+        "button": 0
+      }
+    }
+  ],
+  "inference_lanes": 5,
+  "iterations": 1600,
+  "projection": "Original narrow menu, nearest raise-to chips, lower amount wins ties.",
+  "ranges": "Fixed fixture weights for BR. Independent native pre-river reach for plan decisions.",
+  "scope": "Fixed conditional river roots, equal weights, completed offline solves. BR in BB, BTN then BB.",
+  "self_test": true,
+  "suite": "hu100-plan-fixed-v1",
+  "summary": {
+    "counts": {
+      "adopted": 29,
+      "extended": 0,
+      "fallback": 0,
+      "old_adopted": 5,
+      "old_scheduled": 15,
+      "reused": 13,
+      "scheduled": 29
+    },
+    "model": {
+      "exploitability_pct": 25.269539591199006,
+      "worst_pct": 60.74884056980849
+    },
+    "new": {
+      "exploitability_pct": 4.063750685513067,
+      "worst_pct": 18.188170996200288
+    },
+    "old": {
+      "exploitability_pct": 15.583427081813982,
+      "worst_pct": 50.03000942838377
+    },
+    "vs_model": {
+      "any_seat_worse": 1,
+      "delta_pp": -21.205788905685942,
+      "improved": 5,
+      "regressed": 1,
+      "regressions": [
+        "face_jam"
+      ],
+      "unchanged": 0,
+      "worst_increase_pp": 1.4539913055830695
+    },
+    "vs_old": {
+      "any_seat_worse": 2,
+      "delta_pp": -11.519676396300916,
+      "improved": 5,
+      "regressed": 1,
+      "regressions": [
+        "face_jam"
+      ],
+      "unchanged": 0,
+      "worst_increase_pp": 1.4539913055830695
+    }
+  },
+  "versions": {
+    "model": "hu100-v1",
+    "new": "plan",
+    "old": "hu100-v1.3.1"
+  }
+}

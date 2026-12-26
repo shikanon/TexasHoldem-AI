@@ -64,7 +64,7 @@ const std::set<std::string> training = {
     "river", "tag", "lag", "nit", "station", "maniac", "delay", "min", "overbet",
     "nearjam", "odd", "limpraise", "long", "lbr", "lbr-wide", "cfr", "cfr-menu"
 };
-const std::set<std::string> modes = {"base", "river", "shadow", "hybrid", "defense"};
+const std::set<std::string> modes = {"base", "river", "shadow", "hybrid", "defense", "plan"};
 
 std::uint64_t validate_header(const Json& h) {
     check_fields(h, {"deals","offset","opponent","rules","mode","old","model","old_model",
@@ -211,7 +211,7 @@ struct Stats {
         const bool planned = mode == "defense"
             ? (state.street == 3 && state.call() > 0 && state.stack[1-state.actor] == 0)
             : mode != "base" &&
-            (state.street == 3 || (state.street == 2 && mode != "river"));
+            (state.street == 3 || (state.street == 2 && mode != "river" && mode != "plan"));
         if (planned) {
             ++scheduled;
             statuses[status] = statuses.value(status, 0) + 1;

@@ -25,18 +25,18 @@ struct PublicTables {
         age[key]=++tick;
         if (inserted) jobs.push_back({s,&it->second});
     }
-    void visit(const State& s,int left,bool wide) {
+    void visit(const State& s,int left,bool wide,bool expanded) {
         if (s.terminal) return;
         schedule(s);
-        for (auto a:menu(s,left,wide)) {
+        for (auto a:menu(s,left,wide,expanded)) {
             auto child=s;
             child.act(a);
-            visit(child,left-(a.kind==Kind::Raise),wide);
+            visit(child,left-(a.kind==Kind::Raise),wide,expanded);
         }
     }
 
     // The LRU survives across fixtures. Only evict between complete trees.
-    void prepare(const State& root,int left,bool wide=false) {
+    void prepare(const State& root,int left,bool wide=false,bool expanded=false) {
         while (age.size()>64) {
             auto oldest=std::min_element(age.begin(),age.end(),
                 [](const auto& a,const auto& b){return a.second<b.second;});
@@ -56,7 +56,7 @@ struct PublicTables {
             advance(p,root.history[i].action,root.board);
         }
         require(p==root,"root replay mismatch");
-        visit(root,left,wide);
+        visit(root,left,wide,expanded);
 
         // No map mutation while workers are running. Only one writer per
         // table. All input buffers and outputs are local to predict_all.

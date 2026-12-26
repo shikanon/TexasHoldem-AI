@@ -177,7 +177,7 @@ def solo(folder, side, snap, include_jams=False):
     with (out/'river.json').open('x') as f:
         # The solver in this evaluation tool must match the candidate binary.
         # The reference is the pinned base network and never runs this solver.
-        if snap['mode']=='defense':
+        if snap['mode'] in ('defense','plan'):
             require(digest(ROOT/ENGINE)==snap['files'][ENGINE], 'use matching defense source/build for audit')
         command([ROOT/'build/river_audit','--model',root/MODEL,
                  '--ranges',ROOT/'tests/river_audit_ranges.json'] +
@@ -190,7 +190,22 @@ def solo(folder, side, snap, include_jams=False):
         command([ROOT/'build/river_audit_verify',root/MODEL,out/'river.json'], stdout=f)
     require(read(out/'attacks.json')['verified'],'independent attack verification failed')
     perf.pop('rows')
-    selected='defense' if snap['mode']=='defense' else 'model'
+    if snap['mode']=='plan':
+        # A base-only audit cannot certify a policy that also changes
+        # non-terminal river actions. Keep the original model cross-check.
+        with (out/'plan-fixed.json').open('x') as f:
+            command([ROOT/'build/plan_fixed','--model',root/MODEL,
+                     '--ranges',ROOT/'tests/river_audit_ranges.json'],stdout=f)
+        fixed=read(out/'plan-fixed.json')
+        require(fixed['self_test'] and len(fixed['cases'])==6,'missing plan audit')
+        for a,b in zip(river['cases'],fixed['cases']):
+            require(a['id']==b['id'] and
+                    abs(a['model']['exploitability_pct']-b['model']['exploitability_pct'])<1e-7,
+                    'plan audit model or fixture drift')
+            a['plan']=b['new']
+        values=[r['plan']['exploitability_pct'] for r in river['cases']]
+        river['summary']['plan']=dict(exploitability_pct=sum(values)/len(values),worst_pct=max(values))
+    selected=snap['mode'] if snap['mode'] in ('plan','defense') else 'model'
     return dict(performance=perf, river=river['summary'], river_policy=selected,
                 river_by_case={r['id']:r[selected]['exploitability_pct'] for r in river['cases']})
 
@@ -247,7 +262,9 @@ def verdict(plan, scores, tests, probe=None):
             reasons.append(side+' search coverage below target')
         if spec['mode']=='defense' and tests[side].get('river_policy')!='defense':
             reasons.append(side+' missing defense audit')
-        if spec['mode'] in ('river','hybrid','defense'):
+        if spec['mode']=='plan' and tests[side].get('river_policy')!='plan':
+            reasons.append(side+' missing full river plan audit')
+        if spec['mode'] in ('river','hybrid','defense','plan'):
             for name, opp in scores['opponents'].items():
                 stats = opp['runtime'][side]
                 if not stats['scheduled'] or stats['adopted'] < .95*stats['scheduled']:
@@ -308,7 +325,7 @@ def markdown(result):
         lines.append('| '+' | '.join([p['versions'][side]['name'],
                      fmt(t['river'][t.get('river_policy','model')]['exploitability_pct']), fmt(perf['complex']['p95_ms']),
                      fmt(perf['warm']['max_ms']), fmt(perf['cold_ms']), fmt(perf['sampled_peak_mib'])])+' |')
-    lines += ['', '河牌评测使用固定范围和受限动作树。defense 额外计入离线完成的河牌全下防守。其他模式只评基础权重。性能测试是单桌样本，峰值来自采样。主面板的最坏风险只覆盖已测对手。',
+    lines += ['', '河牌评测使用固定范围和受限动作树。defense 额外计入离线完成的河牌全下防守。plan 重建整条公共河牌策略。其他模式只评基础权重。性能测试是单桌样本，峰值来自采样。主面板的最坏风险只覆盖已测对手。',
               '', '详情见同目录的 report.json、plan.json 及各版本子目录。']
     return '\n'.join(lines)+'\n'
 
@@ -332,7 +349,8 @@ def run(args):
                 'defense audit supports only base or matching defense builds')
         require(all(v['mode']!='defense' or v['files'][ENGINE]==digest(ROOT/ENGINE)
                     for v in versions.values()),'wrong engine for defense audit')
-    bench = hashed(ROOT,BENCH)
+    assets=BENCH+(['build/plan_fixed'] if any(v['mode']=='plan' for v in versions.values()) else [])
+    bench = hashed(ROOT,assets)
     cache = None if args.profile=='smoke' else cfr_identity()
     n, seed, pool, probes, look = design(args.profile,args.deals)
     plan = dict(schema=SCHEMA, id=ident, started=now(), profile=args.profile, rules=RULES,
@@ -352,7 +370,7 @@ def run(args):
         checks[side] = solo(folder, side, snap, any(v['mode']=='defense' for v in versions.values()))
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
         list(workers.map(lambda name:play(folder,plan,name), probes+pool))
-    require(bench==hashed(ROOT,BENCH) and all(version(v['name'])==v for v in versions.values())
+    require(bench==hashed(ROOT,assets) and all(version(v['name'])==v for v in versions.values())
             and read(folder/'plan.json')==plan, 'protocol drift during run')
     def panel(names):
         def paths(side):
