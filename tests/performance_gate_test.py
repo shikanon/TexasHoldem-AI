@@ -44,6 +44,27 @@ class PerformanceGate(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unverified search"):
             gate.validate(dict(reply, source="experimental_dcfr"), state, "river")
 
+    def test_defense_gate(self):
+        spots = gate.jam_fixtures()
+        self.assertEqual(len(spots), 32)
+        for _, _, request in spots:
+            state = gate.replay(request)
+            self.assertEqual(state["street"], 3)
+            self.assertEqual(state["legal"], ["f","c"])
+        reply = dict(state=state, source="experimental_dcfr", event=state["event"], action="c",
+                     policy=[["c",1]], candidate=[["c",1]], footprint_mib=400,
+                     scheduled=True, status="ok", gap_scope="pre_jam_parent",
+                     approximate=False, gap_pct=.05, defense_before=dict(br_chips=50,jam_chips=0),
+                     defense_after=dict(br_chips=25,jam_chips=-20))
+        self.assertTrue(gate.validate(reply,state,"defense")["eligible"])
+        for changes in (dict(scheduled=False),dict(approximate=True),dict(gap_scope="jam"),
+                        dict(defense_after=dict(br_chips=55,jam_chips=-20)),
+                        dict(defense_after=dict(br_chips=25,jam_chips=2))):
+            with self.assertRaises(ValueError):
+                gate.validate(dict(reply,**changes),state,"defense")
+        fallback = dict(reply, source="river_v3", status="risk_rejected")
+        self.assertFalse(gate.validate(fallback,state,"defense")["eligible"])
+
     def test_strict_limits(self):
         def failures(ms, street=2, source="river_v3", size=100):
             return gate.violations(dict(street=street, wall_ms=ms, source=source, footprint_mib=size))

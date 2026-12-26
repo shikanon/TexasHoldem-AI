@@ -74,6 +74,7 @@ release-test:
 slumbot-test: build/slumbot_player
 	python3 -B tests/slumbot_replay.py --self-test
 	python3 -B tests/slumbot_report_test.py
+	python3 -B tests/slumbot_segments_test.py
 	.local/graph/bin/python -B tests/slumbot_player_test.py
 .PHONY: eval-tools eval-test
 eval-tools: build/hu build/mine build/river_audit build/river_audit_verify build/cfr_deals build/cfr_menu_test
@@ -90,3 +91,24 @@ build/measure_core: tools/measure_core.cpp $(CORE)
 .PHONY: io-bench
 io-bench: build/hu build/measure_core
 	python3 tools/measure_io.py $(TEST_MODEL)
+
+build/defense_fixtures: tests/defense_fixtures.cpp build/game.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+.PHONY: defense-test
+defense-test: build/hu build/solver_test build/controller_test build/river_audit build/defense_fixtures
+	build/solver_test
+	build/controller_test $(TEST_MODEL)
+	build/river_audit --self-test
+	python3 -B tests/defense_test.py
+	python3 -B tests/defense_validation_test.py
+	python3 -B tests/river_sample_test.py
+	python3 -B tests/performance_gate_test.py
+build/river_reach: tests/river_reach.cpp build/game.o build/river.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: conditional-reach
+conditional-reach: build/river_reach
+	@python3 -B -c 'import sys;sys.path.insert(0,"tools");import scorecard as s; s.require(s.digest(s.ROOT/s.OPPONENT)==s.BASE and s.digest(s.ROOT/"tests/river_audit_ranges.json")==s.RANGES,"unexpected model or fixtures")'
+	@build/river_reach
+build/river_sample: tools/river_sample.cpp build/game.o build/river.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@

@@ -380,30 +380,149 @@ struct Solver {
         result.error_pct = 50 * std::max(0., gap) / state.pot();
     }
 
-    PolicyTable policy() const {
+    PolicyTable policy(const Node& node) const {
         PolicyTable table(1326);
         for (auto [i, x, y] : hands) {
             auto& d = table[combo(x, y)];
             double sum = 0;
-            for (int a = 0; a < int(root.actions.size()); ++a) {
-                double v = average[root.offset + a * max_hands + i];
-                d.push_back({root.actions[a], v});
+            for (int a = 0; a < int(node.actions.size()); ++a) {
+                double v = average[node.offset + a * max_hands + i];
+                d.push_back({node.actions[a], v});
                 sum += v;
             }
             // A hand absent from our input range has zero accumulated
             // reach. Its explicit completion is check, otherwise fold.
-            if (!std::isfinite(sum) || (sum == 0 && weights[root.seat][i] > 0))
+            if (!std::isfinite(sum) || (sum == 0 && weights[node.seat][i] > 0))
                 throw std::runtime_error("invalid average strategy mass");
             if (!sum) d.front().prob = 1;
             else for (auto& choice : d) choice.prob /= sum;
         }
         return table;
     }
-};
-} // namespace
 
-SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int iterations,
-                  double target_pct, bool wide) {
+    // Only the last jam response changes. Compare two strategies at that
+    // information set while keeping earlier reaches and all other play fixed.
+    // Direct compatible-pair sums avoid depending on the solver's BR sweeps.
+    void defense(const State& parent, const PolicyTable& baseline, const PolicyTable& after_check,
+                 DefenseResult& result, Clock::time_point deadline) const {
+        State jam = parent;
+        jam.act({Kind::Raise, parent.max_to()});
+        const Node& response = root.children.back();
+        if (root.actions.back() != jam.history.back().action || response.type != Node::Decision ||
+            response.seat != jam.actor || response.actions.size() != 2)
+            throw std::logic_error("missing jam response");
+        auto candidate = policy(response);
+        State checked = parent;
+        if (!parent.call()) checked.act({Kind::Check});
+        const bool open = !parent.call() && !checked.terminal;
+        if (baseline.size() != 1326 || (open ? after_check.size() != 1326 : !after_check.empty()))
+            throw std::invalid_argument("missing or unexpected defense policy");
+        auto validate = [](const State& s, const Dist& d) {
+            double sum = 0;
+            if (d.size() > 32) throw std::invalid_argument("oversized defense policy");
+            for (std::size_t k = 0; k < d.size(); ++k) {
+                auto [a, p] = d[k];
+                if (!s.legal(a) || !std::isfinite(p) || p < 0 || p > 1)
+                    throw std::invalid_argument("invalid defense probability or action");
+                for (std::size_t l = 0; l < k; ++l)
+                    if (d[l].action == a) throw std::invalid_argument("duplicate defense action");
+                sum += p;
+            }
+            if (std::abs(sum-1) > 1e-9) throw std::invalid_argument("incomplete defense policy");
+        };
+        const int attacker = parent.actor, defender = 1 - attacker;
+        const double ours = parent.initial - parent.stack[defender];
+        const double theirs = parent.initial - parent.stack[attacker];
+        std::array<int, max_hands> rank{};
+        Values old_fold{}, new_fold{};
+        // Slot zero is a check-back. Every public bet size gets its own
+        // information set where the attacker can call or fold after checking.
+        std::vector<int> amounts{0};
+        std::vector<std::vector<std::pair<int,double>>> replies(count);
+        for (auto [i,a,b] : hands) {
+            const int id = combo(a,b);
+            rank[i] = rank7({a,b}, parent.board);
+            validate(jam, baseline[id]);
+            if (!weights[defender][i] || !available[defender][i]) candidate[id] = baseline[id];
+            validate(jam, candidate[id]);
+            old_fold[i] = prob(baseline[id], {Kind::Fold});
+            new_fold[i] = prob(candidate[id], {Kind::Fold});
+            if (!open) continue;
+            validate(checked, after_check[id]);
+            for (auto [act, p] : after_check[id]) {
+                if (!p) continue;
+                auto it = std::find(amounts.begin(), amounts.end(), act.to);
+                const int slot = int(it - amounts.begin());
+                if (it == amounts.end()) amounts.push_back(act.to);
+                replies[i].emplace_back(slot, p);
+            }
+        }
+        struct Reply { double reach = 0, net_wins = 0; };
+        std::vector<Reply> sums(amounts.size());
+        for (auto a : hands) {
+            if (Clock::now() >= deadline) return;
+            const int j = a.index;
+            if (!weights[attacker][j] || !available[attacker][j]) continue;
+            std::fill(sums.begin(), sums.end(), Reply{});
+            double net_wins = 0, old_jam = 0, new_jam = 0, old_folds = 0, new_folds = 0;
+            for (auto d : hands) {
+                const int i = d.index;
+                const double w = weights[defender][i];
+                if (!w || d.a==a.a || d.a==a.b || d.b==a.a || d.b==a.b) continue;
+                const double sign = (rank[j] > rank[i]) - (rank[j] < rank[i]);
+                const double showdown = sign * parent.initial;
+                old_jam += w * (showdown + old_fold[i] * (ours - showdown));
+                new_jam += w * (showdown + new_fold[i] * (ours - showdown));
+                old_folds += w * old_fold[i];
+                new_folds += w * new_fold[i];
+                net_wins += w * sign;
+                if (open) for (auto [slot, p] : replies[i]) {
+                    sums[slot].reach += w * p;
+                    sums[slot].net_wins += w * p * sign;
+                }
+            }
+            // No max until the defender's hidden cards have been summed.
+            // Non-jam bets by the attacker and re-raises after a check are
+            // omitted. This guard does not measure their continuation values.
+            const double compatible = available[attacker][j];
+            double passive = ours * net_wins;
+            if (parent.call()) passive = std::max(passive, -theirs * compatible);
+            if (open) {
+                passive = ours * sums[0].net_wins;
+                for (std::size_t k = 1; k < sums.size(); ++k)
+                    passive += std::max(-theirs * sums[k].reach,
+                                        (ours + amounts[k]) * sums[k].net_wins);
+            }
+            const double factor = weights[attacker][j] / mass;
+            auto record = [&](DefenseRisk& risk, double ev, double folds) {
+                const double br = std::max(passive, ev);
+                risk.br_chips += factor * br;
+                risk.jam_chips += factor * ev;
+                risk.fold_prob += factor * folds;
+                return br;
+            };
+            const double old_br = record(result.baseline, old_jam, old_folds);
+            const double new_br = record(result.candidate, new_jam, new_folds);
+            result.worst_br_increase_chips = std::max(result.worst_br_increase_chips,
+                                                      (new_br - old_br) / compatible);
+        }
+        if (Clock::now() >= deadline) return;
+        // A purely diagnostic, zero-equity bluff at the range-average fold
+        // rate. The risk is the full remaining stack, including any call.
+        // Blockers can give individual bluffs very different fold equity.
+        const double risk = parent.stack[attacker];
+        const bool overfold = result.baseline.fold_prob * (parent.pot() + risk) > risk;
+        if (overfold && result.candidate.br_chips < result.baseline.br_chips - 1e-5 &&
+            result.candidate.jam_chips <= result.baseline.jam_chips) {
+            result.status = "ok";
+            result.table = std::move(candidate);
+        } else result.status = "risk_rejected";
+    }
+};
+
+SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, int iterations,
+                       double target_pct, bool wide, DefenseResult* defense = nullptr,
+                       const PolicyTable& baseline = {}, const PolicyTable& after_check = {}) {
     if (iterations < 1 || !std::isfinite(target_pct) || target_pct < 0)
         throw std::invalid_argument("invalid solver limits");
     SolveResult result;
@@ -430,8 +549,35 @@ SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int i
         }
         if (last || Clock::now() + elapsed * 3 >= deadline) break;
     }
-    result.table = solver.policy();
+    result.table = solver.policy(solver.root);
     if (Clock::now() >= deadline) result.status = "timeout";
+    if (defense && result.status == "ok")
+        solver.defense(state, baseline, after_check, *defense, deadline);
+    return result;
+}
+} // namespace
+
+SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int iterations,
+                  double target_pct, bool wide) {
+    return run_solver(state, ranges, budget_ms, iterations, target_pct, wide);
+}
+
+DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
+                                const PolicyTable& baseline, const PolicyTable& after_check,
+                                int budget_ms, int iterations, double target_pct, bool wide) {
+    parent.validate();
+    if (parent.initial != 10000 || parent.street != 3 ||
+        !parent.legal({Kind::Raise, parent.max_to()}))
+        throw std::invalid_argument("expected live HU100 river before jam");
+    DefenseResult result;
+    result.status = "timeout";
+    if (!first_river_decision(parent)) {
+        result.status = "prior_river_action";
+        return result;
+    }
+    result.parent = run_solver(parent, ranges, budget_ms, iterations, target_pct, wide,
+                               &result, baseline, after_check);
+    if (result.parent.status != "ok") result.status = result.parent.status;
     return result;
 }
 } // namespace hu

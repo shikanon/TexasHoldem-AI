@@ -17,4 +17,32 @@ struct SolveResult {
 // an empty table and error_pct == -1. The caller enforces the hard deadline.
 SolveResult solve(const State&, const Ranges&, int budget_ms, int iterations = 300,
                   double target_pct = 0.3, bool wide = false);
+
+// Attacker's net payoff from the start of the hand under the same pre-jam
+// public ranges. BR here is restricted to jam or the passive alternatives.
+struct DefenseRisk {
+    double br_chips = 0, jam_chips = 0, fold_prob = 0;
+};
+struct DefenseResult {
+    SolveResult parent; // All convergence diagnostics refer to the pre-jam tree.
+    PolicyTable table;  // Response to the jam, populated only on acceptance.
+    DefenseRisk baseline, candidate;
+    double worst_br_increase_chips = 0;
+    std::string status; // ok, risk_rejected, prior_river_action, timeout, iteration_limit
+};
+
+// A check is also an action. Conditioning on a prior river action by the
+// attacker can hide changes to its optimal strategy earlier on this street.
+inline bool first_river_decision(const State& parent) {
+    for (auto e : parent.history) if (e.street == 3 && e.seat == parent.actor) return false;
+    return true;
+}
+
+// HU100 river only. Supply the unmodified policy after jam. If the attacker
+// opens the river, also supply the unmodified policy after its nonterminal
+// check. Otherwise pass {}. The guard is not an unrestricted safety proof.
+DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
+                                const PolicyTable& baseline, const PolicyTable& after_check,
+                                int budget_ms, int iterations = 1600,
+                                double target_pct = .3, bool wide = false);
 }

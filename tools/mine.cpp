@@ -64,7 +64,7 @@ const std::set<std::string> training = {
     "river", "tag", "lag", "nit", "station", "maniac", "delay", "min", "overbet",
     "nearjam", "odd", "limpraise", "long", "lbr", "lbr-wide", "cfr", "cfr-menu"
 };
-const std::set<std::string> modes = {"base", "river", "shadow", "hybrid"};
+const std::set<std::string> modes = {"base", "river", "shadow", "hybrid", "defense"};
 
 std::uint64_t validate_header(const Json& h) {
     check_fields(h, {"deals","offset","opponent","rules","mode","old","model","old_model",
@@ -208,7 +208,9 @@ struct Stats {
         require(ms >= 0 && p > 0 && p <= 1.000001, "invalid decision measurement");
         require(source == "experimental_dcfr" || source == "river_v3" || source == "emergency",
                 "unknown decision source");
-        const bool planned = mode != "base" &&
+        const bool planned = mode == "defense"
+            ? (state.street == 3 && state.call() > 0 && state.stack[1-state.actor] == 0)
+            : mode != "base" &&
             (state.street == 3 || (state.street == 2 && mode != "river"));
         if (planned) {
             ++scheduled;

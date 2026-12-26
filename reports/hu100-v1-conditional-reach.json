@@ -1,0 +1,347 @@
+{
+  "cases": [
+    {
+      "board": "Kd7c2s5h9d",
+      "conditional_prefix_probability": 0.0007281020077849227,
+      "id": "srp_dry",
+      "max_range_error": 4.85722573273506e-17,
+      "steps": [
+        {
+          "action": "r250",
+          "conditional_probability": 0.10277530393303431,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.4448762158298307,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.6127649005440997,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "r250",
+          "conditional_probability": 0.0722009914774519,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.7553561500649634,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.8889768136633383,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.5360249751847539,
+          "seat": 0,
+          "street": 2
+        }
+      ]
+    },
+    {
+      "board": "9h9d6c3cTs",
+      "conditional_prefix_probability": 6.143789222457408e-05,
+      "id": "limped_paired",
+      "max_range_error": 3.469446951953614e-17,
+      "steps": [
+        {
+          "action": "c",
+          "conditional_probability": 0.5393730798297875,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.6225594929645228,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "r150",
+          "conditional_probability": 0.033919379745800206,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.5576486590458494,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.5084074701826431,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "r250",
+          "conditional_probability": 0.09840472373984759,
+          "seat": 0,
+          "street": 2
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.24093433210220982,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.8024741614742213,
+          "seat": 1,
+          "street": 3
+        }
+      ]
+    },
+    {
+      "board": "AhJh4sTh2c",
+      "conditional_prefix_probability": 2.0551649802070818e-09,
+      "id": "threebet_flush",
+      "max_range_error": 2.3592239273284576e-16,
+      "steps": [
+        {
+          "action": "r250",
+          "conditional_probability": 0.10209911665780885,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "r1125",
+          "conditional_probability": 0.022540463809332955,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.21387146761826636,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "r1125",
+          "conditional_probability": 2.4052475594870597e-05,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.4644925870281853,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.6238384210245107,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.694851289594323,
+          "seat": 0,
+          "street": 2
+        },
+        {
+          "action": "r3375",
+          "conditional_probability": 0.8621968900413514,
+          "seat": 1,
+          "street": 3
+        }
+      ]
+    },
+    {
+      "board": "8d7s4h9c6d",
+      "conditional_prefix_probability": 9.061374053221029e-11,
+      "id": "short_straight",
+      "max_range_error": 1.6653345369377348e-16,
+      "steps": [
+        {
+          "action": "r250",
+          "conditional_probability": 0.09906396021328194,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "r1125",
+          "conditional_probability": 0.0291976102158174,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.20256051239117642,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.8036591533067363,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "r1688",
+          "conditional_probability": 0.27357684941051164,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.10694084882725827,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "r2813",
+          "conditional_probability": 1.4800076960632964e-05,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.4444444011632289,
+          "seat": 0,
+          "street": 2
+        }
+      ]
+    },
+    {
+      "board": "QhTc8cKs3c",
+      "conditional_prefix_probability": 1.1128717129941392e-05,
+      "id": "face_bet",
+      "max_range_error": 6.938893903907228e-17,
+      "steps": [
+        {
+          "action": "r250",
+          "conditional_probability": 0.09943992807633886,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.442386020616601,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.7778466397924547,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.6793802535328207,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "r750",
+          "conditional_probability": 0.01464582685125356,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.27663733041818783,
+          "seat": 0,
+          "street": 2
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.9695724733611634,
+          "seat": 1,
+          "street": 3
+        },
+        {
+          "action": "r1500",
+          "conditional_probability": 0.12186277123739366,
+          "seat": 0,
+          "street": 3
+        }
+      ]
+    },
+    {
+      "board": "AdAs4h4c7d",
+      "conditional_prefix_probability": 3.245682625456266e-14,
+      "id": "face_jam",
+      "max_range_error": 4.440892098500626e-16,
+      "steps": [
+        {
+          "action": "r250",
+          "conditional_probability": 0.1023960148886743,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "r1125",
+          "conditional_probability": 0.023039727215885538,
+          "seat": 1,
+          "street": 0
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.21718650144855114,
+          "seat": 0,
+          "street": 0
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.7411377424234225,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "r1125",
+          "conditional_probability": 0.005387827013474898,
+          "seat": 0,
+          "street": 1
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.5654286517474575,
+          "seat": 1,
+          "street": 1
+        },
+        {
+          "action": "x",
+          "conditional_probability": 0.9886026090589318,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "r2250",
+          "conditional_probability": 8.535733244354195e-05,
+          "seat": 0,
+          "street": 2
+        },
+        {
+          "action": "c",
+          "conditional_probability": 0.6271042254411421,
+          "seat": 1,
+          "street": 2
+        },
+        {
+          "action": "r5500",
+          "conditional_probability": 0.0005301760860182743,
+          "seat": 1,
+          "street": 3
+        }
+      ]
+    }
+  ],
+  "scope": "P(exact action prefix | fixed board), base vs base; not full-game occurrence rates"
+}

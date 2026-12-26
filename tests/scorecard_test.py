@@ -97,6 +97,18 @@ class Gate(unittest.TestCase):
     def decision(self):
         return card.verdict(self.plan,self.scores,self.tests)[0]
 
+    def test_defense_requires_its_own_policy_and_no_per_spot_regression(self):
+        self.plan['versions']['new']['mode']='defense'
+        self.assertEqual(self.decision(),'inconclusive')
+        new=self.tests['new']
+        new['river_policy']='defense'
+        new['river']['defense']=dict(exploitability_pct=2,worst_pct=7)
+        new['river_by_case']['flush']=3.001
+        self.assertEqual(self.decision(),'inconclusive')
+        new['river_by_case']['flush']=2
+        new['performance']['search_coverage_target_met']=False
+        self.assertEqual(self.decision(),'inconclusive')
+
     def test_retains_baseline_unless_confirmed(self):
         self.assertEqual(self.decision(),'improved_on_panel')
         self.plan['profile']='pilot'

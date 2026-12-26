@@ -28,7 +28,7 @@ SOURCES += ['include/hu/'+s+'.hpp' for s in ('game','river','policy','lbr','cfr'
 SOURCES += ['build/'+s+'.o' for s in ('game','common','river','lbr','cfr','arena')]
 BENCH = ['tools/'+s+'.py' for s in ('scorecard','benchmark','performance_gate','evaluate',
          'league','cfr_cache','cfr_bridge','cfr_download')]
-BENCH += ['build/mine','build/river_audit','build/river_audit_verify','tests/river_audit_ranges.json',ORT]
+BENCH += ['tests/defense_spots.json','build/mine','build/river_audit','build/river_audit_verify','tests/river_audit_ranges.json',ORT]
 RANGES = '39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c'
 BUDGET, THREADS = 2550, 2
 SCHEMA = 'hu100-scorecard-v1'
@@ -160,13 +160,14 @@ def play(folder, plan, name):
     print('replayed', name, n, 'deals per version',flush=True)
 
 
-def solo(folder, side, snap):
+def solo(folder, side, snap, include_jams=False):
     out = folder/side
     root = VERSIONS/snap['name']
     path = out/'performance.json'
     proc = subprocess.run([sys.executable,'tools/performance_gate.py','--engine',root/ENGINE,
               '--model',root/MODEL,'--mode',snap['mode'],'--output',path,'--threads',str(THREADS),
-              '--limit-ms',str(BUDGET),'--expected-model-sha256',snap['files'][MODEL]],cwd=ROOT,
+              '--limit-ms',str(BUDGET),'--expected-model-sha256',snap['files'][MODEL]] +
+              (['--include-defense'] if include_jams else []),cwd=ROOT,
               stdout=subprocess.DEVNULL)
     require(proc.returncode in (0,1) and path.exists(), 'invalid performance run')
     perf = read(path)
@@ -174,8 +175,13 @@ def solo(folder, side, snap):
             perf['model_sha256']==snap['files'][MODEL] and perf['passed']==(proc.returncode==0),
             'performance run identity or status mismatch')
     with (out/'river.json').open('x') as f:
+        # The solver in this evaluation tool must match the candidate binary.
+        # The reference is the pinned base network and never runs this solver.
+        if snap['mode']=='defense':
+            require(digest(ROOT/ENGINE)==snap['files'][ENGINE], 'use matching defense source/build for audit')
         command([ROOT/'build/river_audit','--model',root/MODEL,
-                 '--ranges',ROOT/'tests/river_audit_ranges.json'], stdout=f)
+                 '--ranges',ROOT/'tests/river_audit_ranges.json'] +
+                 (['--policy','defense'] if snap['mode']=='defense' else []), stdout=f)
     river = read(out/'river.json')
     require(river['self_test'] and river['suite']=='hu100-river-6-v1' and
             len(river['cases'])==6 and river['reference_ranges_source_sha256']==BASE,
@@ -184,8 +190,9 @@ def solo(folder, side, snap):
         command([ROOT/'build/river_audit_verify',root/MODEL,out/'river.json'], stdout=f)
     require(read(out/'attacks.json')['verified'],'independent attack verification failed')
     perf.pop('rows')
-    return dict(performance=perf, river=river['summary'],
-                river_by_case={r['id']:r['model']['exploitability_pct'] for r in river['cases']})
+    selected='defense' if snap['mode']=='defense' else 'model'
+    return dict(performance=perf, river=river['summary'], river_policy=selected,
+                river_by_case={r['id']:r[selected]['exploitability_pct'] for r in river['cases']})
 
 
 def comparison(checks):
@@ -238,7 +245,9 @@ def verdict(plan, scores, tests, probe=None):
             reasons.append(side+' shadow is diagnostic only')
         if tests[side]['performance']['search_coverage_target_met'] is False:
             reasons.append(side+' search coverage below target')
-        if spec['mode'] in ('river','hybrid'):
+        if spec['mode']=='defense' and tests[side].get('river_policy')!='defense':
+            reasons.append(side+' missing defense audit')
+        if spec['mode'] in ('river','hybrid','defense'):
             for name, opp in scores['opponents'].items():
                 stats = opp['runtime'][side]
                 if not stats['scheduled'] or stats['adopted'] < .95*stats['scheduled']:
@@ -246,11 +255,12 @@ def verdict(plan, scores, tests, probe=None):
     if any(f['sample_sd_bb']==0 for f in scores['families'].values()):
         reasons.append('zero-variance family difference')
     for key in ('exploitability_pct','worst_pct'):
-        if candidate['river']['model'][key] > tests['old']['river']['model'][key]+1e-7:
-            reasons.append('restricted base policy regression: '+key)
+        if candidate['river'][candidate.get('river_policy','model')][key] > (
+                tests['old']['river'][tests['old'].get('river_policy','model')][key]+1e-7):
+            reasons.append('restricted policy regression: '+key)
     for case, value in candidate['river_by_case'].items():
         if value > tests['old']['river_by_case'][case]+1e-7:
-            reasons.append('restricted base policy regression: '+case)
+            reasons.append('restricted policy regression: '+case)
     if reasons:
         return 'inconclusive', reasons
     if signal=='risk_improvement':
@@ -296,9 +306,9 @@ def markdown(result):
         def fmt(x):
             return '—' if x is None else f'{x:.2f}'
         lines.append('| '+' | '.join([p['versions'][side]['name'],
-                     fmt(t['river']['model']['exploitability_pct']), fmt(perf['complex']['p95_ms']),
+                     fmt(t['river'][t.get('river_policy','model')]['exploitability_pct']), fmt(perf['complex']['p95_ms']),
                      fmt(perf['warm']['max_ms']), fmt(perf['cold_ms']), fmt(perf['sampled_peak_mib'])])+' |')
-    lines += ['', '河牌只评基础权重在固定范围和受限动作树上的表现。性能测试是单桌样本，峰值来自采样。主面板的最坏风险只覆盖已测对手。',
+    lines += ['', '河牌评测使用固定范围和受限动作树。defense 额外计入离线完成的河牌全下防守。其他模式只评基础权重。性能测试是单桌样本，峰值来自采样。主面板的最坏风险只覆盖已测对手。',
               '', '详情见同目录的 report.json、plan.json 及各版本子目录。']
     return '\n'.join(lines)+'\n'
 
@@ -317,6 +327,11 @@ def run(args):
             'incompatible arena, opponent or rules sources; start a new panel')
     require(args.jobs==1 or all(s['mode']=='base' for s in versions.values()),
             'run search policies serially (--jobs 1)')
+    if any(v['mode']=='defense' for v in versions.values()):
+        require(all(v['mode'] in ('base','defense') for v in versions.values()),
+                'defense audit supports only base or matching defense builds')
+        require(all(v['mode']!='defense' or v['files'][ENGINE]==digest(ROOT/ENGINE)
+                    for v in versions.values()),'wrong engine for defense audit')
     bench = hashed(ROOT,BENCH)
     cache = None if args.profile=='smoke' else cfr_identity()
     n, seed, pool, probes, look = design(args.profile,args.deals)
@@ -334,7 +349,7 @@ def run(args):
     for side, snap in versions.items():
         print('serial performance and river audit',snap['name'],flush=True)
         (folder/side).mkdir()
-        checks[side] = solo(folder, side, snap)
+        checks[side] = solo(folder, side, snap, any(v['mode']=='defense' for v in versions.values()))
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
         list(workers.map(lambda name:play(folder,plan,name), probes+pool))
     require(bench==hashed(ROOT,BENCH) and all(version(v['name'])==v for v in versions.values())
@@ -380,7 +395,7 @@ def history():
         v,s,t=r['plan']['versions'],r['panel'],r['checks']['new']
         print(p.parent.name,r['plan']['profile'],v['new']['name'],v.get('old',{}).get('name','-'),
               round(s['risk']['new']['estimate'],3),round(s['equal_family_mean']['mean'],3),
-              round(t['river']['model']['exploitability_pct'],4),t['performance']['complex']['p95_ms'],
+              round(t['river'][t.get('river_policy','model')]['exploitability_pct'],4),t['performance']['complex']['p95_ms'],
               r['verdict'],sep='\t')
 
 

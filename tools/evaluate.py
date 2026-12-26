@@ -28,7 +28,7 @@ FAMILY = {
     }.items()
     for name in names.split()
 }
-MODES = {"base", "shadow", "river", "hybrid"}
+MODES = {"base", "shadow", "river", "hybrid", "defense"}
 CFR_RELEASE = "v0.5.3"
 CFR_DIGEST = "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e"
 CFR_MODES = {"exact": {"positive-mass"}, "translated": {"positive-mass-witness"},

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <numeric>
 #include <set>
 
@@ -226,7 +227,79 @@ Json metrics(const Outcome& o,const Pair& reference,int pot) {
             {"exploitability_pct",exploitability(o.br,pot)}};
 }
 
-Json run_case(const Json& fixture, River& net) {
+// Enumerate the deployed defense in the benchmark tree. Reconstruct the *native*
+// pre-jam ranges from the exact public prefix, not the projected audit menu.
+// Other actions retain the existing model projection. The outer BR is computed
+// separately over every audit size, not just the local risk guard's actions.
+struct DefenseAudit {
+    River& net;
+    std::map<std::string,PolicyTable> cache;
+    Json nodes=Json::array();
+
+    const PolicyTable& policy(const State& s) {
+        auto key=encode(s).dump();
+        if (!cache.contains(key)) cache.emplace(key,net.predict_all(s,64));
+        return cache.at(key);
+    }
+
+    void apply(Tree& n, const State& s, int left) {
+        if (s.terminal) return;
+        if (s.stack[1-s.actor]!=0) {
+            auto actions=menu(s,left);
+            for (size_t k=0;k<actions.size();++k) {
+                State child=s;
+                child.act(actions[k]);
+                apply(n.children.at(k),child,left-(actions[k].kind==Kind::Raise));
+            }
+            return;
+        }
+        require(s.call()>0 && n.policy.size()==2,"bad jam response");
+        Json row={{"history",encode(s).at("actions")},{"defender",s.actor}};
+        State p=State::start(s.button);
+        Ranges ranges;
+        for(auto& r:ranges) r.fill(1.);
+        for(size_t i=0;i+1<s.history.size();++i) {
+            auto act=s.history[i].action;
+            if(condition(ranges[p.actor],p,policy(p),act)) {
+                row["status"]="approximate_history";
+                nodes.push_back(row);
+                return;
+            }
+            advance(p,act,s.board);
+        }
+        for(auto& r:ranges) normalize(r,s.board);
+        State checked=p;
+        if (!p.call()) checked.act({Kind::Check});
+        const PolicyTable empty;
+        auto r=solve_jam_defense(p,ranges,policy(s),
+            !p.call() && !checked.terminal ? policy(checked) : empty,30000);
+        row["status"]=r.status;
+        row["gap_pct_pre_jam"]=r.parent.error_pct;
+        if (r.status=="ok" || r.status=="risk_rejected") {
+            row["fold_before"]=r.baseline.fold_prob;
+            row["forced_jam_attacker_bb_before"]=r.baseline.jam_chips/100;
+            row["guard_br_attacker_bb_before"]=r.baseline.br_chips/100;
+        }
+        if(r.status=="ok") {
+            for (int i=0;i<1326;++i) if(!blocked(hand_of(i),s.board)) {
+                check_policy(s,r.table.at(i));
+                n.policy[0][i]=prob(r.table[i],{Kind::Fold});
+                n.policy[1][i]=prob(r.table[i],{Kind::Call});
+                near(n.policy[0][i]+n.policy[1][i],1.);
+            }
+            row["fold_after"]=r.candidate.fold_prob;
+            row["forced_jam_attacker_bb_after"]=r.candidate.jam_chips/100;
+            row["guard_br_attacker_bb_after"]=r.candidate.br_chips/100;
+            row["worst_combo_br_increase_bb"]=r.worst_br_increase_chips/100;
+            // This is a separate full pair enumeration on the same pre-jam ranges.
+            Audit forced(s,ranges);
+            near(forced.score(n,Policy::Model).fixed[p.actor],r.candidate.jam_chips);
+        }
+        nodes.push_back(row);
+    }
+};
+
+Json run_case(const Json& fixture, River& net, bool defense) {
     auto state=decode(fixture);
     const auto& ranges=fixture.at("ranges");
     require(ranges.size()==2 && ranges[0].size()==1326 && ranges[1].size()==1326,
@@ -248,7 +321,7 @@ Json run_case(const Json& fixture, River& net) {
         require(actions[i]==actual[i].action,"root action mismatch");
         root_actions.push_back(token(actions[i]));
     }
-    return {{"id",fixture.at("id")},{"public",encode(state)},{"pot_bb",state.pot()/100.},
+    Json result={{"id",fixture.at("id")},{"public",encode(state)},{"pot_bb",state.pot()/100.},
             {"root_actions",root_actions},{"public_decisions",audit.decisions},
             {"compatible_mass",audit.mass},{"compatible_hand_pairs",audit.compatible},
             {"mean_mapped_mass",audit.mapped/audit.queried},
@@ -257,6 +330,14 @@ Json run_case(const Json& fixture, River& net) {
             {"reference",{{"br_bb",bb(reference.br_ev)},
                           {"exploitability_pct",reference.error_pct},
                           {"btn_game_value_bb_bounds",{-reference.br_ev[1]/100,reference.br_ev[0]/100}}}}};
+    if(defense) {
+        DefenseAudit substitutions{net,{},Json::array()};
+        substitutions.apply(tree,state,left);
+        auto revised=audit.score(tree,Policy::Model);
+        result["defense"]=metrics(revised,reference.br_ev,state.pot());
+        result["jam_responses"]=std::move(substitutions.nodes);
+    }
+    return result;
 }
 
 void self_test() {
@@ -295,6 +376,7 @@ void self_test() {
 } // namespace
 
 int main(int argc,char** argv) try {
+    bool defense=false;
     std::string model, ranges="tests/river_audit_ranges.json";
     if (argc==2 && std::string(argv[1])=="--self-test") {
         self_test();
@@ -305,6 +387,7 @@ int main(int argc,char** argv) try {
         std::string key=argv[i];
         if (i+1==argc) throw std::invalid_argument("missing option argument");
         if (key=="--model") model=argv[i+1];
+        else if (key=="--policy" && std::string(argv[i+1])=="defense") defense=true;
         else if (key=="--ranges") ranges=argv[i+1];
         else throw std::invalid_argument("unknown option "+key);
     }
@@ -318,9 +401,10 @@ int main(int argc,char** argv) try {
     std::set<std::string> ids;
     for (const auto& fixture:cases) {
         require(ids.insert(fixture.at("id").get<std::string>()).second,"duplicate fixture");
-        rows.push_back(run_case(fixture,net));
+        rows.push_back(run_case(fixture,net,defense));
     }
-    for (auto label:{"model","control","reference"}) {
+    for (auto label:{"model","control","reference","defense"}) {
+        if (!defense && std::string(label)=="defense") continue;
         double sum=0,worst=0;
         for (auto& row:rows) {
             double value=row.at(label).at("exploitability_pct");
@@ -334,6 +418,7 @@ int main(int argc,char** argv) try {
                  {"projection","nearest raise-to chips, lower wins ties, checks calls folds unchanged"},
                  {"control_policy","check or fold"},{"dcfr_iterations",iterations},
                  {"reference_ranges_source_sha256","a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"}};
+    if (defense) report["policy_scope"]="offline defense with completed searches; production timeouts evaluated separately";
     std::cout << report.dump(2) << '\n';
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';

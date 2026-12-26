@@ -1,0 +1,480 @@
+{
+  "bytes": 50748915,
+  "filename": "hu100-v1.1.0.zip",
+  "files": {
+    ".local/include/nlohmann/json.hpp": {
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    ".local/models/LICENSE": {
+      "bytes": 1072,
+      "sha256": "7c4afc00e5b6cb8a52589a1624b0a3551078db817d276bd8966e10530084d275"
+    },
+    ".local/models/river-compact.onnx": {
+      "bytes": 43525451,
+      "copy": "candidate/river-compact.onnx",
+      "sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"
+    },
+    ".local/onnx/LICENSE": {
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    ".local/onnx/include/onnxruntime_c_api.h": {
+      "bytes": 401136,
+      "sha256": "e035e30c27e74c8c00e0f483e576e12b4067d17f12e9237fd6eff8b346c9b381"
+    },
+    ".local/onnx/include/onnxruntime_cxx_api.h": {
+      "bytes": 169936,
+      "sha256": "a738d39d35473e6986f7f4e444c49e5c17add5cc4e62a7f20c1200d7688a7db0"
+    },
+    ".local/onnx/include/onnxruntime_cxx_inline.h": {
+      "bytes": 158088,
+      "sha256": "05f5c93a6b10f9e364b694749ff708c3e2a4dd3300af2a7ce20e57fc7b14cda4"
+    },
+    ".local/onnx/include/onnxruntime_ep_c_api.h": {
+      "bytes": 156950,
+      "sha256": "e6c986c9e98583f8113b2c6bc3864814883b806d501cf24da4d239c45753e235"
+    },
+    ".local/onnx/include/onnxruntime_error_code.h": {
+      "bytes": 2775,
+      "sha256": "5ce3b054e798eced8d14f5b86e98692fd33470463f96194ce0700a2d53dd8721"
+    },
+    ".local/onnx/include/onnxruntime_float16.h": {
+      "bytes": 17991,
+      "sha256": "88b242845d25981633a0bbd1c148e273cf8bfb016ea3f57c4af41a06530f72b0"
+    },
+    ".local/onnx/lib/libonnxruntime.1.dylib": {
+      "bytes": 33209560,
+      "sha256": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    ".local/onnx/lib/libonnxruntime.dylib": {
+      "bytes": 33209560,
+      "copy": ".local/onnx/lib/libonnxruntime.1.dylib",
+      "sha256": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    "Makefile": {
+      "bytes": 5196,
+      "sha256": "8ef0830ec1246727f2c2ffbef18f3e28140e268768a9392d93e9dfe1b4837d19"
+    },
+    "build/hu": {
+      "bytes": 942688,
+      "sha256": "1ddb9c54fd7633b8c00b1b636567579140727b93128a92b8412f826c2a621f36"
+    },
+    "candidate/river-compact.onnx": {
+      "bytes": 43525451,
+      "sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"
+    },
+    "include/hu/cfr.hpp": {
+      "bytes": 1760,
+      "sha256": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d"
+    },
+    "include/hu/decision.hpp": {
+      "bytes": 2021,
+      "sha256": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886"
+    },
+    "include/hu/game.hpp": {
+      "bytes": 2707,
+      "sha256": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3"
+    },
+    "include/hu/lbr.hpp": {
+      "bytes": 616,
+      "sha256": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119"
+    },
+    "include/hu/policy.hpp": {
+      "bytes": 911,
+      "sha256": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100"
+    },
+    "include/hu/range.hpp": {
+      "bytes": 1671,
+      "sha256": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05"
+    },
+    "include/hu/river.hpp": {
+      "bytes": 825,
+      "sha256": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517"
+    },
+    "include/hu/solver.hpp": {
+      "bytes": 2440,
+      "sha256": "657fd90cee933b71c34158501530d82a4aad5b04f8a81b717a04824f60934409"
+    },
+    "src/arena.cpp": {
+      "bytes": 12241,
+      "sha256": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1"
+    },
+    "src/cfr.cpp": {
+      "bytes": 5593,
+      "sha256": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005"
+    },
+    "src/common.cpp": {
+      "bytes": 4253,
+      "sha256": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa"
+    },
+    "src/decision.cpp": {
+      "bytes": 24973,
+      "sha256": "4ae857aee606ebfc5d6758fdc9f95df1ef355c7a9b06e3748d0a57d207400244"
+    },
+    "src/game.cpp": {
+      "bytes": 9139,
+      "sha256": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e"
+    },
+    "src/lbr.cpp": {
+      "bytes": 5541,
+      "sha256": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d"
+    },
+    "src/main.cpp": {
+      "bytes": 15599,
+      "sha256": "6ff58ab0fbd50414e1a03c561c96b3d81b970fd73dc13c249d9fe2f4cd070762"
+    },
+    "src/river.cpp": {
+      "bytes": 11253,
+      "sha256": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea"
+    },
+    "src/solver.cpp": {
+      "bytes": 26438,
+      "sha256": "06fa30cb69272f21af07e6e4e0b99b57406c036c5c0117496202664e2429d7aa"
+    },
+    "tests/cfr_cache_test.py": {
+      "bytes": 2591,
+      "sha256": "1d145231f040d67bba699752b53cb1c331c2fbe44ebfca7fe7badb9cc484dec9"
+    },
+    "tests/cfr_deals.cpp": {
+      "bytes": 1339,
+      "sha256": "9041bb5e506ae68df55996f0cff6372a6f49f7bdb7b7f79e4ed0daf4d4fb96a1"
+    },
+    "tests/cfr_exact_test.py": {
+      "bytes": 1466,
+      "sha256": "cf3d5af9728cc0411cd9f6327963aa91e6685a95715016b45f11c0da64a344ee"
+    },
+    "tests/cfr_menu.cpp": {
+      "bytes": 716,
+      "sha256": "2d501a97c5f292c6598d03d23108576ce3565f727d8c775da7280792f5788762"
+    },
+    "tests/cfr_menu_probability.py": {
+      "bytes": 5483,
+      "sha256": "f6176a95a8d8b570def5b5295b851d9089ed347f79f516a2f0dd01c8b6da504c"
+    },
+    "tests/cfr_menu_test.py": {
+      "bytes": 4756,
+      "sha256": "9da3a606907dc2dee47fad7bc4a4cad07e57f94de253a4a5972ac45e41e68fd6"
+    },
+    "tests/controller_test.cpp": {
+      "bytes": 13060,
+      "sha256": "b9d02bc28c5724d4b1bd2444bb04d09bcf031cd90b947c0db0a9b5e0d1e96211"
+    },
+    "tests/defense_fixtures.cpp": {
+      "bytes": 2688,
+      "sha256": "1d67552ca0af49853ba441961fcb05b9df1b1a10f1ed2c5fa77fd100fcf43e89"
+    },
+    "tests/defense_spots.json": {
+      "bytes": 7871,
+      "sha256": "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4"
+    },
+    "tests/defense_test.py": {
+      "bytes": 3204,
+      "sha256": "cc474c323b760f42cfbe1c38c8a69741694f634ee602f968cec1d927f0fae8c5"
+    },
+    "tests/defense_validation_test.py": {
+      "bytes": 7678,
+      "sha256": "dbae7330f2dedaa305dc4a0ff4995e868fe0402c8bb5ff4778d97d0a17adafd0"
+    },
+    "tests/evaluate_test.py": {
+      "bytes": 10592,
+      "sha256": "56674b31bbc3274ddcc0468c5653a2b3a3e539dfb68a29398c1c7ad5a8449d57"
+    },
+    "tests/game_test.cpp": {
+      "bytes": 13646,
+      "sha256": "13e22fed4a01e98c1fef33d8c3afa6f90ddb1be6b2b931c30badce0903d356f7"
+    },
+    "tests/import_reference_test.py": {
+      "bytes": 8777,
+      "sha256": "21a28cf7a016cd1cb6422c3ff1422043d9badd023b442596697a0b8b2aea14f1"
+    },
+    "tests/lbr_test.cpp": {
+      "bytes": 5454,
+      "sha256": "d29c22dabd007280fc08de1328c910f9d21c3408a3c2ea96124e86be4947c191"
+    },
+    "tests/mine_test.py": {
+      "bytes": 5897,
+      "sha256": "29b4ad75687e959252a592410ee28c35593b456947e63344d9b59ef1b8f0d769"
+    },
+    "tests/performance_gate_test.py": {
+      "bytes": 5313,
+      "sha256": "f631db36aef6737d052beb8ff17e58f3501004ae9e4d38f2cef008430502f45b"
+    },
+    "tests/river_audit_ranges.cpp": {
+      "bytes": 2325,
+      "sha256": "dde6d984c0edecf0bd5c5fe2d5ee42682eeb6e49d8819ed939b801232d2d1564"
+    },
+    "tests/river_audit_ranges.json": {
+      "bytes": 301269,
+      "sha256": "39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c"
+    },
+    "tests/river_audit_verify.cpp": {
+      "bytes": 3840,
+      "sha256": "b282e8f0de66fac98eaa4d5fe85d3398cd3c356c1db0e427bc76449aaaf8d5d5"
+    },
+    "tests/river_reach.cpp": {
+      "bytes": 3212,
+      "sha256": "6ae822fbb33cf725fb3a4856c91f0df76431494c9e3595b4dfa7aacace744333"
+    },
+    "tests/river_sample_test.py": {
+      "bytes": 1150,
+      "sha256": "2fc75db1220e1e1b7cae28b0922b408e880b1c6e18cae42b779c293d20d8c7e2"
+    },
+    "tests/river_test.cpp": {
+      "bytes": 8041,
+      "sha256": "0eaf21786d924d6b6d3bf80ef6880e8d4eabad6bd63746150ce17232b720a0cd"
+    },
+    "tests/scenarios_test.py": {
+      "bytes": 5857,
+      "sha256": "656c1c86f751180b58febfa1a9a9933e26084f8b6e664ff28529a8f2b1232898"
+    },
+    "tests/scorecard_test.py": {
+      "bytes": 7216,
+      "sha256": "969ac30cef5ca0c4f2f8a1cae24a8027c22095051b50fd8f200832652a2a9b5d"
+    },
+    "tests/slumbot_player_test.py": {
+      "bytes": 5284,
+      "sha256": "25cd82d0b4f821f2fc4dd104ff2b87310c683bb90c345b74e5f7a0cd1c97f39d"
+    },
+    "tests/slumbot_policy_replay.py": {
+      "bytes": 5886,
+      "sha256": "2a29ff937a54581f6e30c09192a8961e739cd017523b69dc171dc52155e23325"
+    },
+    "tests/slumbot_replay.py": {
+      "bytes": 9326,
+      "sha256": "db376a391190e64974be019d783b69f5c94722c87846e8dfd9e3c26d05b98653"
+    },
+    "tests/slumbot_report_test.py": {
+      "bytes": 3493,
+      "sha256": "5140f1ed8caf8aa0b40a82a0778fadc65f7e2bece420552b6b9640f6853fbcf8"
+    },
+    "tests/slumbot_segments_test.py": {
+      "bytes": 4492,
+      "sha256": "e7df86de304949c71b29fc3d0d4089d96ebc83a897402d96b36c712e07b565f6"
+    },
+    "tests/small_games.cpp": {
+      "bytes": 10864,
+      "sha256": "8defc71b7fcb1f181f5bfdc1f5b7d7ddf32930691ab123c70f5907d6bbd82820"
+    },
+    "tests/solver_test.cpp": {
+      "bytes": 13434,
+      "sha256": "9e4e87d4a34f1998e5a148ecaaacc67ba19d29aecca96326b387ae61cc8e578c"
+    },
+    "tests/system_test.py": {
+      "bytes": 6617,
+      "sha256": "e9b0b89411241275173c18279d59a26cac55d21e4160751ad1de0c5105ed894d"
+    },
+    "tests/verify_cfr_match.py": {
+      "bytes": 10941,
+      "sha256": "0b30cdf6536953216eb459a3b51645538db856071af4d645d0b2ac65fb504fbe"
+    },
+    "tests/verify_onnx.py": {
+      "bytes": 5910,
+      "sha256": "e0cbc783df58694151c7887b9bd07f1c89e7e35a98be080aa457383c6ecf0ad0"
+    },
+    "tests/verify_open_spiel.py": {
+      "bytes": 4572,
+      "sha256": "079046004d1c1b0674acd7fdbc36a5189a0bf52b6c22a567a57360d5e0d3e3a9"
+    },
+    "tests/verify_trainer.py": {
+      "bytes": 3610,
+      "sha256": "c652e3450d8162396cea391a683874098b405d6b237c4fb41e15ec688a882786"
+    },
+    "tests/version_archive_test.py": {
+      "bytes": 4904,
+      "sha256": "ad66373e8ca9d769df32543fe153712e48ec3d66d4e7b2b21cc938f2f2df3f94"
+    },
+    "tests/version_card_test.py": {
+      "bytes": 1663,
+      "sha256": "9e1af7d85c89ee8b62707454c51aa31e270596650d0c09a5d4037c2747a60d31"
+    },
+    "third_party/nlohmann-json-LICENSE.txt": {
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    "third_party/onnxruntime-1.30.0-ThirdPartyNotices.txt": {
+      "bytes": 338088,
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+    },
+    "tools/benchmark.py": {
+      "bytes": 6724,
+      "sha256": "4540421a7d83e9b10721c5da3d6a0aae99f330ae3f09e1b816adf73a579a2cf7"
+    },
+    "tools/benchmark_trainer.py": {
+      "bytes": 4065,
+      "sha256": "e6a5bc1d191ce340c0d73e9dca4eb81d0a061a3fab17be1221a1d3e5f7ee5b5e"
+    },
+    "tools/benchmark_trainer_rules.mjs": {
+      "bytes": 4698,
+      "sha256": "44097895a09feea5e06950bfec7414c26bc8e3305369c3b6b00fe56219989cd6"
+    },
+    "tools/cfr_breakdown.py": {
+      "bytes": 3362,
+      "sha256": "ca741d265ab4f0c7f40845497a5dd4c909af56d8bf1921ef137bb751335389d4"
+    },
+    "tools/cfr_bridge.py": {
+      "bytes": 10373,
+      "sha256": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10"
+    },
+    "tools/cfr_cache.py": {
+      "bytes": 8323,
+      "sha256": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6"
+    },
+    "tools/cfr_compare.py": {
+      "bytes": 2318,
+      "sha256": "9c7ff4fecc13f1e610fee72e59be9f0ce157516cbb0d8396d154b38bfa0f4e07"
+    },
+    "tools/cfr_download.py": {
+      "bytes": 10030,
+      "sha256": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82"
+    },
+    "tools/cfr_exact.py": {
+      "bytes": 4614,
+      "sha256": "940242c520860e09127d75aacc8edcd43e1b9f8b7084010e76bd3c76d09a9a59"
+    },
+    "tools/cfr_match.py": {
+      "bytes": 7535,
+      "sha256": "5732829a838f745477a4213b5bbfbd0326a775d1704b248e346fecf2e8138027"
+    },
+    "tools/compact.sh": {
+      "bytes": 1724,
+      "sha256": "816b7c90d63140f015eef21b713c12c98a2ed89fb7c4f5b735cade3fabd356f1"
+    },
+    "tools/compact_onnx.py": {
+      "bytes": 3352,
+      "sha256": "6f8fef26c6e565c1aed3c629434aec6e80290a35f249f2062b2d8483ba33089d"
+    },
+    "tools/defense_holdout.py": {
+      "bytes": 3785,
+      "sha256": "58b9cfb54b8bb04e5dbf7e0f76bf7d764e5a21528e9e66e425286d5ebb9d64c1"
+    },
+    "tools/defense_recheck.py": {
+      "bytes": 3552,
+      "sha256": "8669e4919d21fbe7c79ee7674cdca2b66325b192027d2631650ad917554674b5"
+    },
+    "tools/defense_validation.py": {
+      "bytes": 15902,
+      "sha256": "6e799ebfaddc6a9f14a43d9d02b5bdf1976682c9777689309b2f66b003b7f121"
+    },
+    "tools/evaluate.py": {
+      "bytes": 23911,
+      "sha256": "5aa40bac2282b27121586977e6b256503456768efe758b754f930ba2cbdc1db6"
+    },
+    "tools/import_reference.py": {
+      "bytes": 5640,
+      "sha256": "b3f669f89bfc6ad0482cc3433dc8530604c2d833f5ce59a2b99a795a361a25d9"
+    },
+    "tools/league.py": {
+      "bytes": 3567,
+      "sha256": "f3c03f14d357d7d05e3385e4f8fa7e28094750ff4e752070c9d8848126638ff5"
+    },
+    "tools/measure_core.cpp": {
+      "bytes": 2089,
+      "sha256": "ab2222cd2fcb9e3fc13a8972b51dcadc0d649603cf23a9d0813825e9e323f74e"
+    },
+    "tools/measure_io.py": {
+      "bytes": 2953,
+      "sha256": "3047a3e15af7fa62e84cd894522d9a14871407ef0f8c20f18f0945265debddbb"
+    },
+    "tools/mine.cpp": {
+      "bytes": 18755,
+      "sha256": "e1fc8fc8f9dee256da1b24dde3b052544ea5f4f9e2bb83137bb01623ad82c3f3"
+    },
+    "tools/performance_gate.py": {
+      "bytes": 15035,
+      "sha256": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7"
+    },
+    "tools/portable_release.py": {
+      "bytes": 2899,
+      "sha256": "d09adb478f0cd0e0c72c15c931f9b56eda57e3bc859c04a8bdba48fe556d1ca2"
+    },
+    "tools/river_audit.cpp": {
+      "bytes": 17698,
+      "sha256": "c910237e41a4681ed490f7aac21cf134acdd68e182c6b2345209737a4d1fd86c"
+    },
+    "tools/river_sample.cpp": {
+      "bytes": 2954,
+      "sha256": "3983c9b52d73d036451cd6f48d189ae65d3a4451c2d3efa2fa2ec6503646b9d7"
+    },
+    "tools/river_sample.py": {
+      "bytes": 6066,
+      "sha256": "d6b39ee6ada18f1f9fbf9be15b40f76bf1d5bf96d825468c151b6304f8bcebd0"
+    },
+    "tools/river_sample_report.py": {
+      "bytes": 4197,
+      "sha256": "363619686e7d45799c76495179282da7673be0dd9c89f1465816fa61068a5606"
+    },
+    "tools/scenarios.py": {
+      "bytes": 6193,
+      "sha256": "0c733f190ae6584a303ff71cd304b7481535b80811378a55a3be55628c4af029"
+    },
+    "tools/scorecard.py": {
+      "bytes": 22035,
+      "sha256": "ce180c742694e0cb2a9d0d39c4e2d591380cffbcfed6267b29bc11cc5eec6cdf"
+    },
+    "tools/setup_json.sh": {
+      "bytes": 507,
+      "sha256": "473e1fb6442643fe3663a81f5127b5443e422d115cd30a5e9cff9742a7c3325c"
+    },
+    "tools/setup_model.py": {
+      "bytes": 5579,
+      "sha256": "7c6c0e07c656031d0ce34510fe2003bd7a326c18dae05e2076ddc7859282f493"
+    },
+    "tools/slumbot_match.py": {
+      "bytes": 6592,
+      "sha256": "4e534f1bd8dfccc1298470a6da8d82b697c0643a1e45cfaf3bc3241062abb881"
+    },
+    "tools/slumbot_player.cpp": {
+      "bytes": 3731,
+      "sha256": "3aaa433b5921eeebac721c3dccdc1545a33e6f6a2eefdfb9093c77b0111f4475"
+    },
+    "tools/slumbot_report.py": {
+      "bytes": 6065,
+      "sha256": "a3a86f793d8ddc6c690ae1914c9018763f8d6890ecdd1f756c56fcc2e3e0094b"
+    },
+    "tools/slumbot_segments.py": {
+      "bytes": 7457,
+      "sha256": "475fa6566d570c7e0ca3a055c831d1f36acc8c8b64e71168cf0de572da798841"
+    },
+    "tools/summarize_trainer_rules.py": {
+      "bytes": 2467,
+      "sha256": "54e05ce577b43ae58a0fd920371b47646710f4efd85c28f684058baa00065b1a"
+    },
+    "tools/version_archive.py": {
+      "bytes": 11538,
+      "sha256": "c72cda5c07583b66b1e67ed669e47eb4326890a3ffe227ac410b153534185125"
+    },
+    "tools/version_card.py": {
+      "bytes": 4689,
+      "sha256": "7fb50f1324fcdb27be4294692356870efc3387bdd497b6754c48d0dc1275433a"
+    },
+    "version.json": {
+      "bytes": 2388,
+      "sha256": "eda0cebfe5006aa3a55632ed1c0b90f0640367c1256b9daf625b173c199f3d7f"
+    },
+    "versions/hu100-v1/archive.json": {
+      "bytes": 12098,
+      "sha256": "cb782e786ff6227aa02b8cee2fee5aedc8b75f181884ea412e2ea5a5340e1fc2"
+    },
+    "versions/hu100-v1/hu100-v1-portable.zip.sha256": {
+      "bytes": 88,
+      "sha256": "951ae2506b98d8a409c290f33fbe287a1f1a570aa39fbdf53d13086beed056f7"
+    },
+    "versions/hu100-v1/release.json": {
+      "bytes": 813,
+      "sha256": "4127bad2a81a7c12e5b2b515d59011d08731e2a86b97b9608c153f57ce799d3b"
+    },
+    "versions/scenarios.json": {
+      "bytes": 817,
+      "sha256": "061129219308ba567ba2e1117e4fa0b3bc813c6c5399301d3a5aa460e1b39082"
+    }
+  },
+  "machine": "arm64",
+  "mode": "defense",
+  "name": "hu100-v1.1.0",
+  "rebuild_verified": true,
+  "rules": "HU100-50-100-0-0-v1",
+  "schema": "hu100-offline-zip-v1",
+  "sha256": "94f001d76e0f82e3bc6b6c0d721b57df632c39ff375ae3bcd3c56e29975a9ca9",
+  "system": "Darwin"
+}

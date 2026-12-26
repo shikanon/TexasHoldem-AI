@@ -205,6 +205,81 @@ void near_conflicting_ranges() {
     near(prob(rare.table[combo(hole("As5d"))],{Kind::Call}),.9,1e-6);
 }
 
+PolicyTable constant_response(const Board& board, Action a) {
+    PolicyTable table(1326);
+    for (int i=0; i<1326; ++i)
+        if (!blocked(hand_of(i),board)) table[i] = {{a,1}};
+    return table;
+}
+
+void jam_defense(int button) {
+    const auto river = start(true, button);
+    auto folds = constant_response(river.board, {Kind::Fold});
+    auto calls = constant_response(river.board, {Kind::Call});
+    const int weak = combo(hole("8s3d")), strong = combo(hole("AdKc"));
+    for (bool raised : {false, true}) {
+        State parent = river;
+        parent.act(raised ? Action{Kind::Raise,500} : Action{Kind::Check});
+        Ranges ranges{};
+        ranges[parent.actor][weak] = 3;
+        ranges[1-parent.actor][strong] = 8;
+        auto result = solve_jam_defense(parent, ranges, folds, {}, 5000);
+        check(result.status == "ok", "profitable bluff not guarded");
+        validate(parent, result.parent);
+        near(result.baseline.fold_prob, 1);
+        near(result.baseline.br_chips, raised ? 8000 : 7500);
+        near(result.baseline.jam_chips, result.baseline.br_chips);
+        near(result.candidate.br_chips, -7500);
+        near(result.candidate.jam_chips, -10000);
+        near(result.candidate.fold_prob, 0);
+        near(prob(result.table[strong], {Kind::Call}), 1);
+        // No invented play for absent defender hands.
+        near(prob(result.table[weak], {Kind::Fold}), 1);
+        auto rejected = solve_jam_defense(parent, ranges, calls, {}, 5000);
+        check(rejected.status == "risk_rejected" && rejected.table.empty(),
+              "equivalent defense accepted");
+        auto late = solve_jam_defense(parent, ranges, folds, {}, 0);
+        check(late.status == "timeout" && late.table.empty(), "late defense accepted");
+        auto unfinished = solve_jam_defense(parent, ranges, folds, {}, 5000, 1, 0);
+        check(unfinished.status == "iteration_limit" && unfinished.table.empty(),
+              "unverified defense accepted");
+        parent.act({Kind::Raise, parent.max_to()});
+        invalid([&]{solve_jam_defense(parent, ranges, folds, {}, 5000);});
+    }
+    State prior = river;
+    prior.act({Kind::Check});
+    prior.act({Kind::Raise,500});
+    Ranges dummy{};
+    auto skip = solve_jam_defense(prior,dummy,folds,{},5000);
+    check(skip.status=="prior_river_action" && skip.table.empty(),"unreliable check-raise reach");
+    // A first-to-act check does not end this river. QcQd beats 8s3d but
+    // loses to AdKc. Ignore the conflicting hand and aggregate hidden hands
+    // before choosing a response at each publicly observed amount.
+    Ranges ranges{};
+    ranges[river.actor][combo(hole("QcQd"))] = 1;
+    ranges[1-river.actor][strong] = 1;
+    ranges[1-river.actor][weak] = 1;
+    ranges[1-river.actor][combo(hole("Qc5s"))] = 8;
+    auto after = constant_response(river.board, {Kind::Raise,2500});
+    auto pooled = solve_jam_defense(river, ranges, calls, after, 5000);
+    check(pooled.status == "risk_rejected", "spurious pooled improvement");
+    near(pooled.parent.compatible_mass, .2);
+    near(pooled.baseline.br_chips, 0);
+    near(pooled.baseline.jam_chips, 0);
+    after[strong] = {{{Kind::Raise,500},1}};
+    auto split = solve_jam_defense(river, ranges, calls, after, 5000);
+    near(split.baseline.br_chips, 1250); // fold for -7500, call for +10000
+    after[weak] = {{{Kind::Check},1}};
+    auto check_back = solve_jam_defense(river, ranges, calls, after, 5000);
+    near(check_back.baseline.br_chips, 0);
+    invalid([&]{solve_jam_defense(river, ranges, calls, {}, 5000);});
+    invalid([&]{solve_jam_defense(river, ranges, {}, after, 5000);});
+    invalid([&]{solve_jam_defense(start(false), ranges, calls, after, 5000);});
+    invalid([&]{solve_jam_defense(start(true,0,7500,20000), ranges, calls, after, 5000);});
+    after[strong] = {{{Kind::Fold},1}};
+    invalid([&]{solve_jam_defense(river, ranges, calls, after, 5000);});
+}
+
 void tree_and_limits() {
     State s = start(true, 1, 250);
     s.act({Kind::Check}); // IP acts first in the requested subtree
@@ -245,6 +320,7 @@ int main() {
         short_turn();
         near_conflicting_ranges();
         tree_and_limits();
+        for (int button : {0, 1}) jam_defense(button);
         std::cout << "Solver: range BR, 44-card runouts, DCFR weights, legal roots and limits passed\n";
     } catch (const std::exception& e) {
         std::cerr << "Solver test failed: " << e.what() << '\n';

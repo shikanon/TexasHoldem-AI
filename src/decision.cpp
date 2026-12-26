@@ -26,6 +26,18 @@
 extern char** environ;
 namespace hu {
 namespace {
+bool valid_mode(const std::string& mode) {
+    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense";
+}
+bool facing_river_jam(const State& s) {
+    return s.initial==10000 && s.street==3 && !s.terminal && s.call()>0 &&
+           !s.stack[1-s.actor] && !s.history.empty() && s.history.back().street==3 &&
+           s.history.back().action.kind==Kind::Raise;
+}
+Json risk_metrics(const DefenseRisk& r) {
+    return {{"br_chips",r.br_chips},{"jam_chips",r.jam_chips},{"fold_prob",r.fold_prob}};
+}
+
 long footprint(pid_t pid) {
 #ifdef __APPLE__
     rusage_info_v4 info{};
@@ -190,6 +202,9 @@ struct Search {
     }
     Json search(const State& s,const Json& data) {
         double start=now_ms(),end=data.at("deadline").get<double>();
+        const bool defense=data.value("defense",false);
+        if (defense && !facing_river_jam(s))
+            throw std::invalid_argument("defense requires river all-in");
         State p=State::start(s.button);
         Ranges ranges;
         for (auto& r:ranges) r.fill(1);
@@ -198,20 +213,48 @@ struct Search {
         std::vector<size_t> missing;
         int hits=0;
         bool approx=false;
-        for (auto e:s.history) {
-            auto key=std::to_string(p.history.size());
-            work.push_back({p,{}});
+        auto enqueue=[&](const State& state,bool prefix) {
+            auto key=std::to_string(state.history.size());
+            work.push_back({state,{}});
             auto& row=work.back().table;
-            if (committed.contains(key)) row=unpack(p,committed.at(key));
+            if (prefix && committed.contains(key)) row=unpack(state,committed.at(key));
             else {
-                for (const auto& entry:cache) if (entry.s==p) {
+                for (const auto& entry:cache) if (entry.s==state) {
                     ++hits;
                     row=entry.table;
                     break;
                 }
                 if (row.empty()) missing.push_back(work.size()-1);
             }
-            advance(p,e.action,s.board);
+        };
+        // A jam is one possible attack at the parent, not evidence that the
+        // attacker used our own network to select the hands that jam.
+        const auto prefix=s.history.size()-std::size_t(defense);
+        for (std::size_t i=0;i<prefix;++i) {
+            enqueue(p,true);
+            advance(p,s.history[i].action,s.board);
+        }
+        if (defense) {
+            if (!first_river_decision(p)) return {{"status","prior_river_action"}};
+            // The River raise menu depends only on the public history. Reject an
+            // off-menu amount before running up to 1,326 combinations per node.
+            // Use a canonical unblocked hand, never the actual private cards.
+            for (auto i:missing) {
+                auto a = s.history[i].action;
+                if (a.kind!=Kind::Raise) continue;
+                const State& q=work[i].s;
+                int j=0;
+                while(blocked(hand_of(j),q.board)) ++j;
+                bool off=false;
+                likelihood(model.predict(q,hand_of(j)),a,off);
+                if (off) return {{"status","approximate_history"},{"approximate",true}};
+            }
+            enqueue(s,false); // unmodified response, for the comparison
+            if (!p.call()) {
+                State checked=p;
+                checked.act({Kind::Check});
+                if (!checked.terminal) enqueue(checked,false);
+            }
         }
         // Longest prefixes first. Commit only complete tables, never partial
         // ranges; a late reply is discarded by the parent process.
@@ -233,18 +276,44 @@ struct Search {
             fill(model);
             for (auto& f:jobs) f.get();
         }
-        for (auto& entry:work) {
+        for (std::size_t i=0;i<work.size();++i) {
+            auto& entry=work[i];
             if (entry.table.empty())
                 return {{"status","range_budget"},{"hits",hits},{"range_ms",now_ms()-start}};
-            const auto& q=entry.s;
-            approx |= condition(ranges[q.actor],q,entry.table,s.history[q.history.size()].action);
+            if (i<prefix)
+                approx |= condition(ranges[entry.s.actor],entry.s,entry.table,s.history[i].action);
         }
         for (auto i:missing) {
             if (cache.size()>=96) cache.pop_front();
-            cache.push_back(std::move(work[i]));
+            if (i<prefix) cache.push_back(std::move(work[i]));
+            else cache.push_back(work[i]);
         }
         for (auto& r:ranges) normalize(r,s.board);
         double t=now_ms();
+        if (defense) {
+            Json response={{"gap_scope","pre_jam_parent"},{"parent_pot_chips",p.pot()},
+                {"hits",hits},{"approximate",approx},{"range_ms",t-start}};
+            if (approx) {
+                response["status"]="approximate_history";
+                return response;
+            }
+            const PolicyTable empty;
+            const auto& after_check=work.size()>prefix+1?work[prefix+1].table:empty;
+            auto result=solve_jam_defense(p,ranges,work[prefix].table,after_check,int(end-t),
+                                          1600,.3,data.value("wide",false));
+            const auto& parent=result.parent;
+            response.update({{"status",result.status},{"solve_ms",now_ms()-t},
+                {"iterations",parent.iterations},{"gap_pct",parent.error_pct},
+                {"br_chips",parent.br_ev},{"compatible_mass",parent.compatible_mass}});
+            if (result.status=="ok" || result.status=="risk_rejected") {
+                response["defense_before"]=risk_metrics(result.baseline);
+                response["defense_after"]=risk_metrics(result.candidate);
+                response["worst_br_increase_chips"]=result.worst_br_increase_chips;
+            }
+            if (result.status=="ok" && now_ms()<end) response["root"]=pack(s,result.table);
+            else if (result.status=="ok") response["status"]="timeout";
+            return response;
+        }
         auto result=solve(s,ranges,int(end-t),s.street==3 ? 1600 : 500,.3,data.value("wide",false));
         Json response={{"status",result.status},{"hits",hits},{"approximate",approx},
             {"range_ms",t-start},{"solve_ms",now_ms()-t},{"iterations",result.iterations},
@@ -296,7 +365,7 @@ struct TablePlayer::Impl {
         proc.group=true;
         if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
             throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
-        if (cfg.mode!="base" && cfg.mode!="shadow" && cfg.mode!="river" && cfg.mode!="hybrid")
+        if (!valid_mode(cfg.mode))
             throw std::invalid_argument("unknown mode");
         auto q=options();
         q["warmup"]=true;
@@ -310,7 +379,7 @@ struct TablePlayer::Impl {
 TablePlayer::TablePlayer(const Config& cfg):impl(std::make_unique<Impl>(cfg)) {}
 TablePlayer::~TablePlayer()=default;
 void TablePlayer::new_hand(std::string mode) {
-    if (mode!="base" && mode!="shadow" && mode!="river" && mode!="hybrid")
+    if (!valid_mode(mode))
         throw std::invalid_argument("unknown mode");
     impl->proc.cfg.mode=std::move(mode);
     impl->degraded=false;
@@ -377,8 +446,8 @@ struct Controller::Impl {
     std::map<size_t,Commit> decisions;
     double pause_until=0;
     explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
-        if (cfg.mode!="base" && cfg.mode!="shadow" && cfg.mode!="river" && cfg.mode!="hybrid")
-            throw std::invalid_argument("expected base, shadow, river or hybrid");
+        if (!valid_mode(cfg.mode))
+            throw std::invalid_argument("expected base, shadow, river, hybrid or defense");
         if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
             throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
         signal(SIGPIPE,SIG_IGN);
@@ -418,7 +487,9 @@ struct Controller::Impl {
         auto& info=d.stats;
         const auto hard=started+cfg.limit_ms;
         const auto reserve=std::min(180.,cfg.limit_ms*.12);
-        const bool scheduled=cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river"));
+        const bool defense=cfg.mode=="defense";
+        const bool scheduled=defense ? facing_river_jam(s) :
+            cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river"));
         info["scheduled"]=scheduled;
         Json root;
         try {
@@ -443,11 +514,26 @@ struct Controller::Impl {
                     call["committed"][std::to_string(n)]=c.table;
                 call["deadline"]=hard-std::min(500.,cfg.limit_ms*.23);
                 call["wide"]=cfg.wide;
+                if (defense) call["defense"]=true;
                 auto result=search.request(call,hard-reserve);
                 if (result.contains("root")) {
                     const double gap=result.at("gap_pct").get<double>();
                     if (!std::isfinite(gap) || gap<0 || gap>.3 || result.at("status")!="ok")
                         throw std::runtime_error("unverified solver output");
+                    if (defense) {
+                        const auto& before=result.at("defense_before");
+                        const auto& after=result.at("defense_after");
+                        auto payoff=[](const Json& risk,const char* key) {
+                            const double x=risk.at(key).get<double>();
+                            if (!std::isfinite(x) || std::abs(x)>10000.000001)
+                                throw std::runtime_error("invalid defense risk");
+                            return x;
+                        };
+                        if (result.at("gap_scope")!="pre_jam_parent" ||
+                            payoff(after,"br_chips")>=payoff(before,"br_chips")-1e-5 ||
+                            payoff(after,"jam_chips")>payoff(before,"jam_chips"))
+                            throw std::runtime_error("failed defense risk check");
+                    }
                     auto table=unpack(s,result.at("root"));
                     const bool approve=cfg.mode!="shadow" && !result.at("approximate").get<bool>() &&
                         result.at("status")=="ok" && result.at("gap_pct").get<double>()<=.3 &&

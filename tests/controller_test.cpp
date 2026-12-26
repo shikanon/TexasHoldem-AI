@@ -33,6 +33,11 @@ void check_visibility(const Json& request, bool search) {
     std::set<std::string> fields = {"actions", "board", "button", "sequence"};
     if (search) fields.insert({"deadline", "committed", "wide"});
     else fields.insert("hand");
+    if (search && request.value("defense",false)) {
+        const auto s = decode(request);
+        check(s.street==3 && s.call() && !s.stack[1-s.actor], "unexpected defense search");
+        fields.insert("defense");
+    }
     for (const auto& [key, value] : request.items())
         check(fields.erase(key) == 1, "unexpected field in worker request");
     check(fields.empty(), "incomplete worker request");
@@ -89,6 +94,13 @@ int fixture_worker(const std::string& fault, bool search) {
             const double gap = injected("negative") ? -1 : injected("loose") ? .31 : .1;
             response["result"] = {{"status","ok"}, {"approximate",injected("approximate")},
                                   {"gap_pct",gap}, {"root",std::move(rows)}};
+            if (q.value("defense",false) && !injected("missing_guard")) {
+                auto& result = response["result"];
+                result["gap_scope"] = injected("scope") ? "post_jam" : "pre_jam_parent";
+                result["defense_before"] = {{"br_chips",1000},{"jam_chips",900}};
+                result["defense_after"] = {{"br_chips",injected("risk") ? 1100 : 950},
+                                            {"jam_chips",injected("jam_risk") ? 920 : 850}};
+            }
         }
         send(response);
     }
@@ -220,6 +232,35 @@ void search_paths() {
           "lost committed strategy on next decision");
 }
 
+void defense_paths() {
+    Rng rng(736);
+    auto river_start = river();
+    auto ordinary = river_start;
+    ordinary.act({Kind::Raise, 150});
+    auto all_in = river_start;
+    all_in.act({Kind::Raise, all_in.max_to()});
+    State earlier;
+    earlier.act({Kind::Raise, earlier.max_to()});
+    Controller ctrl(config("normal", "defense"));
+    for (const auto& s : {State{}, earlier, river_start, ordinary}) {
+        ctrl.new_hand();
+        auto decision = choose(ctrl, s, rng);
+        check(decision.stats["source"] == "river_v3" && decision.stats["scheduled"] == false,
+              "defense changed a non-jam or pre-river decision");
+    }
+    ctrl.new_hand();
+    auto d = choose(ctrl, all_in, rng);
+    check(d.stats["scheduled"] == true && d.stats["source"] == "experimental_dcfr" &&
+          d.stats["gap_scope"] == "pre_jam_parent", "missing guarded defense");
+    check(choose(ctrl, all_in, rng).json() == d.json(), "defense was not committed");
+    for (auto kind : {"scope", "risk", "jam_risk", "missing_guard", "approximate", "hang"}) {
+        Controller broken(config("search_" + std::string(kind), "defense"));
+        auto fallback = choose(broken, all_in, rng);
+        check(fallback.stats["source"] == "river_v3" && fallback.action.kind == Kind::Call,
+              "unchecked defense replaced base");
+    }
+}
+
 void privacy(const std::string& model) {
     auto cfg = config(model);
     cfg.limit_ms = 2000;
@@ -261,6 +302,7 @@ int main(int argc, char** argv) try {
     commitments();
     recoveries();
     search_paths();
+    defense_paths();
     privacy(argc > 1 ? argv[1] : ".local/models/river.onnx");
     std::cout << "Controller: idempotency, public history, IPC faults, recovery and privacy passed\n";
     return 0;

@@ -26,6 +26,8 @@ from benchmark import cases
 SCHEMA = "hu100-performance-v1"
 SEED = 32781
 SUITE = "497dba2abc2bb91628a609e12558d75eff05f3a187d7731febac5fba87b823da"
+JAMS = Path(__file__).resolve().parents[1]/"tests/defense_spots.json"
+JAM_SHA = "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4"
 COLD = (0, "cold", dict(button=0, hand="AsAh", board="", actions=[]))
 STREETS = ("preflop", "flop", "turn", "river")
 DEADLINE_MS = 10000
@@ -54,6 +56,13 @@ def fixtures():
     warm = list(cases(SEED))
     check(fingerprint([COLD, *warm]) == SUITE, "fixture drift, review cases and version the suite")
     return warm
+
+
+def jam_fixtures():
+    check(digest(JAMS) == JAM_SHA, "river defense fixture drift")
+    rows = json.loads(JAMS.read_bytes())
+    check(len({q["id"] for q in rows}) == len(rows) == 32, "duplicate or missing jam fixtures")
+    return [(3, "jam/" + q.pop("id"), q) for q in rows]
 
 
 def host():
@@ -123,6 +132,8 @@ def validate(reply, expected, mode):
     dist = validate_dist(reply["policy"], expected)
     check(dist.get(reply["action"], 0) > 0, "invalid sample")
     scheduled = mode != "base" and (expected["street"] == 3 or (expected["street"] == 2 and mode != "river"))
+    if mode == "defense":
+        scheduled = expected["street"] == 3 and expected["legal"] == ["f", "c"]
     check(reply["scheduled"] is scheduled, "unexpected search schedule")
     source, status = reply["source"], reply["status"]
     check(source in ("river_v3", "experimental_dcfr", "emergency"), "unknown source")
@@ -134,7 +145,12 @@ def validate(reply, expected, mode):
     eligible = (scheduled and status == "ok" and "candidate" in reply and
                 reply.get("approximate") is False and 0 <= reply.get("gap_pct", -1) <= .3)
     if source == "experimental_dcfr":
-        check(mode in ("river", "hybrid") and eligible and reply["candidate"] == reply["policy"],
+        if mode == "defense":
+            check(reply.get("gap_scope") == "pre_jam_parent", "wrong defense scope")
+            before, after = reply["defense_before"], reply["defense_after"]
+            check(after["br_chips"] < before["br_chips"] and
+                  after["jam_chips"] <= before["jam_chips"] + 1e-7, "defense risk increased")
+        check(mode in ("river", "hybrid", "defense") and eligible and reply["candidate"] == reply["policy"],
               "unverified search adopted")
     size = reply["footprint_mib"]
     check(type(size) is int and size >= 0, "bad memory sample")
@@ -190,12 +206,17 @@ def violations(row):
 
 def measure(args):
     warm = fixtures()
+    include_jams = args.mode == "defense" or getattr(args,"include_defense",False)
+    if include_jams:
+        warm += jam_fixtures()
     context = host()
     model_hash = digest(args.model)
     engine_hash = digest(args.engine)
     protocol = dict(schema=SCHEMA, suite_sha256=SUITE, seed=SEED, threads=args.threads,
                     limit_ms=args.limit_ms, repeat=args.repeat, script_sha256=digest(Path(__file__)),
                     deadline_ms=DEADLINE_MS, complex_lt_ms=COMPLEX_MS, max_sampled_mib=MAX_MIB)
+    if include_jams:
+        protocol["extra_jams_sha256"] = JAM_SHA
     report = dict(**protocol, protocol_sha256=fingerprint(protocol), host=context, mode=args.mode,
                   engine_sha256=engine_hash, model_sha256=model_hash, load_before=os.getloadavg(),
                   model_check="Explicit --model path hashed before/after. No in-process weight attestation.",
@@ -266,6 +287,8 @@ def measure(args):
         failures.append("engine_or_model_missing")
     measured = rows[1:]
     streets = {s: summarize([r for r in measured if r["street"] == i]) for i, s in enumerate(STREETS)}
+    if include_jams:
+        report["river_jams"] = summarize([r for r in measured if r["group"].startswith("jam/")])
     coverage = [s["coverage"] for s in streets.values() if s["scheduled"]]
     report.update(passed=not failures, failures=failures, load_after=os.getloadavg(), rows=rows,
                   cold_ms=cold_ms, warm=summarize(measured), by_street=streets,
@@ -281,7 +304,8 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--expected-model-sha256")
-    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow"), default="base")
+    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow", "defense"), default="base")
+    parser.add_argument("--include-defense", action="store_true", help="append the 32 frozen river jam positions")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--threads", type=int, default=2)

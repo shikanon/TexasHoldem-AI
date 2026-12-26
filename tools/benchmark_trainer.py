@@ -46,7 +46,7 @@ def summary(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", required=True, type=int)
-    parser.add_argument("--mode", choices=["base", "river", "hybrid", "shadow"], default="base")
+    parser.add_argument("--mode", choices=["base", "river", "hybrid", "shadow", "defense"], default="base")
     parser.add_argument("--seed", type=int, default=32781)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

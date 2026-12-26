@@ -1,0 +1,574 @@
+[
+  {
+    "actions": [
+      "r250",
+      "r775",
+      "c",
+      "x",
+      "r1162",
+      "r3196",
+      "c",
+      "x",
+      "x",
+      "r5956",
+      "r6029"
+    ],
+    "board": "Kd9cQd7d2c",
+    "button": 0,
+    "hand": "9h9s",
+    "id": "river-614-1"
+  },
+  {
+    "actions": [
+      "r250",
+      "r1125",
+      "r2156",
+      "c",
+      "x",
+      "r3234",
+      "c",
+      "x",
+      "x",
+      "r4610"
+    ],
+    "board": "2d4h8sAc3d",
+    "button": 0,
+    "hand": "9h9s",
+    "id": "river-664-0"
+  },
+  {
+    "actions": [
+      "c",
+      "x",
+      "r200",
+      "r800",
+      "r1700",
+      "c",
+      "r2700",
+      "c",
+      "x",
+      "r5500"
+    ],
+    "board": "Jc3h6h8sQc",
+    "button": 0,
+    "hand": "Js6d",
+    "id": "river-760-1"
+  },
+  {
+    "actions": [
+      "c",
+      "r600",
+      "c",
+      "x",
+      "r900",
+      "c",
+      "x",
+      "r2250",
+      "c",
+      "x",
+      "r6250"
+    ],
+    "board": "5h4d6h3c9c",
+    "button": 0,
+    "hand": "AhAc",
+    "id": "river-798-1"
+  },
+  {
+    "actions": [
+      "r200",
+      "r650",
+      "r1288",
+      "r2742",
+      "c",
+      "x",
+      "x",
+      "r4113",
+      "c",
+      "r3145"
+    ],
+    "board": "4d9sQs6c2s",
+    "button": 0,
+    "hand": "8d9d",
+    "id": "river-939-0"
+  },
+  {
+    "actions": [
+      "r212",
+      "c",
+      "r212",
+      "c",
+      "r424",
+      "c",
+      "x",
+      "r1696",
+      "r4240",
+      "r9152"
+    ],
+    "board": "KdKcJc3sJs",
+    "button": 0,
+    "hand": "9sKs",
+    "id": "river-1181-1"
+  },
+  {
+    "actions": [
+      "c",
+      "r600",
+      "c",
+      "x",
+      "r900",
+      "r2475",
+      "c",
+      "r4612",
+      "c",
+      "r2313"
+    ],
+    "board": "6d8c9sQh6c",
+    "button": 0,
+    "hand": "JhQs",
+    "id": "river-1285-0"
+  },
+  {
+    "actions": [
+      "r325",
+      "r1387",
+      "r2671",
+      "c",
+      "x",
+      "x",
+      "r4006",
+      "c",
+      "r3323"
+    ],
+    "board": "6c7c4c3sKh",
+    "button": 0,
+    "hand": "5d5c",
+    "id": "river-1371-0"
+  },
+  {
+    "actions": [
+      "r200",
+      "r650",
+      "c",
+      "x",
+      "r975",
+      "c",
+      "x",
+      "r2438",
+      "c",
+      "x",
+      "r5937"
+    ],
+    "board": "9c9sTs7s5h",
+    "button": 0,
+    "hand": "AdAs",
+    "id": "river-1583-1"
+  },
+  {
+    "actions": [
+      "c",
+      "r600",
+      "c",
+      "r900",
+      "c",
+      "r2250",
+      "c",
+      "x",
+      "r6250"
+    ],
+    "board": "KsTd4cKd2h",
+    "button": 0,
+    "hand": "KcAh",
+    "id": "river-1938-1"
+  },
+  {
+    "actions": [
+      "r250",
+      "c",
+      "x",
+      "r375",
+      "c",
+      "x",
+      "r938",
+      "r3126",
+      "c",
+      "r5626",
+      "r6249"
+    ],
+    "board": "2c7d5d4sKc",
+    "button": 0,
+    "hand": "4h2h",
+    "id": "river-1990-1"
+  },
+  {
+    "actions": [
+      "r325",
+      "r963",
+      "r1929",
+      "c",
+      "r2894",
+      "c",
+      "x",
+      "x",
+      "r5177"
+    ],
+    "board": "Jh7hAcTh3c",
+    "button": 0,
+    "hand": "Js8s",
+    "id": "river-1992-0"
+  },
+  {
+    "actions": [
+      "r250",
+      "r400",
+      "c",
+      "r100",
+      "r775",
+      "c",
+      "x",
+      "r1762",
+      "r3524",
+      "c",
+      "r5301"
+    ],
+    "board": "7s9c7dKcJs",
+    "button": 0,
+    "hand": "Qs7c",
+    "id": "cfr-106-0"
+  },
+  {
+    "actions": [
+      "r400",
+      "c",
+      "x",
+      "r400",
+      "c",
+      "x",
+      "x",
+      "x",
+      "r2400",
+      "r8400",
+      "r9200"
+    ],
+    "board": "TdAhAs3cQc",
+    "button": 0,
+    "hand": "JcTs",
+    "id": "cfr-413-1"
+  },
+  {
+    "actions": [
+      "c",
+      "r400",
+      "c",
+      "x",
+      "x",
+      "r600",
+      "r3600",
+      "c",
+      "x",
+      "r6000"
+    ],
+    "board": "9d5s8dQh3h",
+    "button": 0,
+    "hand": "7s6c",
+    "id": "cfr-703-1"
+  },
+  {
+    "actions": [
+      "c",
+      "r200",
+      "c",
+      "r100",
+      "r850",
+      "c",
+      "r3150",
+      "c",
+      "r5800"
+    ],
+    "board": "Ts9d5dAc9s",
+    "button": 0,
+    "hand": "5c9c",
+    "id": "cfr-1035-0"
+  },
+  {
+    "actions": [
+      "r300",
+      "c",
+      "x",
+      "r1200",
+      "c",
+      "r2250",
+      "c",
+      "x",
+      "r6250"
+    ],
+    "board": "Ts9d5dAc9s",
+    "button": 0,
+    "hand": "JsQc",
+    "id": "cfr-1035-1"
+  },
+  {
+    "actions": [
+      "r300",
+      "c",
+      "x",
+      "r300",
+      "c",
+      "x",
+      "x",
+      "x",
+      "r600",
+      "r3300",
+      "r9400"
+    ],
+    "board": "AhJdTc8s8h",
+    "button": 0,
+    "hand": "QhJs",
+    "id": "cfr-1130-1"
+  },
+  {
+    "actions": [
+      "r250",
+      "c",
+      "r100",
+      "c",
+      "r100",
+      "r700",
+      "r4900",
+      "r9625",
+      "c",
+      "r25"
+    ],
+    "board": "KdKcJc3sJs",
+    "button": 0,
+    "hand": "6dKh",
+    "id": "cfr-1181-0"
+  },
+  {
+    "actions": [
+      "r250",
+      "c",
+      "r500",
+      "c",
+      "r100",
+      "c",
+      "x",
+      "r1275",
+      "r9150"
+    ],
+    "board": "8dQdKh5s6h",
+    "button": 0,
+    "hand": "Jc9c",
+    "id": "cfr-1267-0"
+  },
+  {
+    "actions": [
+      "r325",
+      "r650",
+      "r1381",
+      "c",
+      "r100",
+      "c",
+      "r4443",
+      "c",
+      "r4076"
+    ],
+    "board": "6c7c4c3sKh",
+    "button": 0,
+    "hand": "5d5c",
+    "id": "cfr-1371-0"
+  },
+  {
+    "actions": [
+      "c",
+      "r600",
+      "c",
+      "x",
+      "x",
+      "x",
+      "r1800",
+      "c",
+      "x",
+      "r7600"
+    ],
+    "board": "KdJhQcTdKc",
+    "button": 0,
+    "hand": "QhAd",
+    "id": "cfr-1654-1"
+  },
+  {
+    "actions": [
+      "r200",
+      "c",
+      "x",
+      "r600",
+      "c",
+      "x",
+      "r1600",
+      "c",
+      "x",
+      "r7600"
+    ],
+    "board": "4d7sAsKhKd",
+    "button": 0,
+    "hand": "5s4s",
+    "id": "cfr-1768-1"
+  },
+  {
+    "actions": [
+      "r500",
+      "c",
+      "x",
+      "r500",
+      "r1625",
+      "c",
+      "x",
+      "r2125",
+      "c",
+      "x",
+      "r5750"
+    ],
+    "board": "6cJh3hTc7c",
+    "button": 0,
+    "hand": "QdJs",
+    "id": "cfr-1781-1"
+  },
+  {
+    "actions": [
+      "r325",
+      "c",
+      "r325",
+      "c",
+      "x",
+      "r975",
+      "r2600",
+      "c",
+      "r6750"
+    ],
+    "board": "4dJd2hAd8h",
+    "button": 0,
+    "hand": "2d9d",
+    "id": "cfr-1860-0"
+  },
+  {
+    "actions": [
+      "c",
+      "x",
+      "x",
+      "r200",
+      "c",
+      "r300",
+      "c",
+      "r100",
+      "r1075",
+      "r2050",
+      "r5294",
+      "r9400"
+    ],
+    "board": "8c8dQd5d7s",
+    "button": 0,
+    "hand": "7d8h",
+    "id": "cfr-1873-0"
+  },
+  {
+    "actions": [
+      "r250",
+      "c",
+      "x",
+      "r250",
+      "c",
+      "x",
+      "x",
+      "r9500"
+    ],
+    "board": "Kd7c2s5h9d",
+    "button": 0,
+    "hand": "QhQc",
+    "id": "srp_dry"
+  },
+  {
+    "actions": [
+      "c",
+      "x",
+      "r150",
+      "c",
+      "x",
+      "r250",
+      "c",
+      "x",
+      "r9500"
+    ],
+    "board": "9h9d6c3cTs",
+    "button": 0,
+    "hand": "QhQc",
+    "id": "limped_paired"
+  },
+  {
+    "actions": [
+      "r250",
+      "r1125",
+      "c",
+      "r1125",
+      "c",
+      "x",
+      "x",
+      "r3375",
+      "r7750"
+    ],
+    "board": "AhJh4sTh2c",
+    "button": 0,
+    "hand": "QhQc",
+    "id": "threebet_flush"
+  },
+  {
+    "actions": [
+      "r250",
+      "r1125",
+      "c",
+      "x",
+      "r1688",
+      "c",
+      "r2813",
+      "c",
+      "r4374"
+    ],
+    "board": "8d7s4h9c6d",
+    "button": 0,
+    "hand": "QhQc",
+    "id": "short_straight"
+  },
+  {
+    "actions": [
+      "r250",
+      "c",
+      "x",
+      "x",
+      "r750",
+      "c",
+      "x",
+      "r1500",
+      "r9000"
+    ],
+    "board": "QhTc8cKs3c",
+    "button": 0,
+    "hand": "2c4c",
+    "id": "face_bet"
+  },
+  {
+    "actions": [
+      "r250",
+      "r1125",
+      "c",
+      "x",
+      "r1125",
+      "c",
+      "x",
+      "r2250",
+      "c",
+      "r5500"
+    ],
+    "board": "AdAs4h4c7d",
+    "button": 0,
+    "hand": "QhQc",
+    "id": "face_jam"
+  }
+]

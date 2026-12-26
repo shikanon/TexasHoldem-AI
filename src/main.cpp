@@ -98,6 +98,7 @@ class Table {
             ai={{"ms",d.stats.at("ms")},{"status",d.stats.at("status")},{"source",d.stats.at("source")}};
             if (d.stats.value("approximate",false)) ai["approximate"]=true;
             if (d.stats.contains("gap_pct") && d.stats.at("gap_pct")>=0) ai["gap_pct"]=d.stats.at("gap_pct");
+            if (d.stats.contains("gap_scope")) ai["gap_scope"]=d.stats.at("gap_scope");
             auto row=ai;
             row.update({{"event",s.history.size()},{"street",s.street},{"action",token(d.action)},
                         {"policy",encode(d.policy)}});
@@ -300,8 +301,9 @@ int main(int argc,char** argv) try {
   hu opponent                 Persistent JSONL opponent for TexasHoldem-Trainer
   hu table                    Local game JSONL with dealer and settlement
   hu batch                    Independent decision JSONL, one public state per line
-Options: --mode base|shadow|river|hybrid --seed INTEGER --limit-ms 2850 --threads 2 --wide
+Options: --mode base|shadow|river|hybrid|defense --seed INTEGER --limit-ms 2850 --threads 2 --wide
 Only base is enabled by default. Search modes are research candidates.
+Defense considers only river all-in responses. Its gap refers to the pre-jam parent tree.
 )";
         return 0;
     }
