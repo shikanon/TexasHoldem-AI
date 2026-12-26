@@ -1,0 +1,162 @@
+{
+  "plan": {
+    "version": "hu100-v1",
+    "mode": "base",
+    "initial": 20000,
+    "blinds": [
+      50,
+      100
+    ],
+    "endpoint": "https://slumbot.com/slumbot/api/",
+    "count": 1024,
+    "action_seed": "202612261916",
+    "digests": {
+      "build/slumbot_player": "2f92aa5e538d56a5ed8f4aa54572258e02ef87502b5d54d51d2a911ecb1d4491",
+      "tools/slumbot_player.cpp": "3aaa433b5921eeebac721c3dccdc1545a33e6f6a2eefdfb9093c77b0111f4475",
+      "tools/slumbot_match.py": "4e534f1bd8dfccc1298470a6da8d82b697c0643a1e45cfaf3bc3241062abb881",
+      ".local/bench/versions/hu100-v1/candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"
+    },
+    "created": "2026-12-26T11:15:45.977498+00:00",
+    "concurrent_requests": 1,
+    "protocol": "fixed completed hands; no optional stopping; no action retries; record interruptions"
+  },
+  "receipt": {
+    "hands": 1024,
+    "interrupted_requests": 2,
+    "sessions": 3,
+    "wall_s": 1493.6558446669999,
+    "sha256": {
+      "plan.json": "862eeb737c5966b365a41bd27077e973931d952c35e74b9e5c0c18295d1d72ca",
+      "hands.jsonl": "4826bdc9a197b2f3208495aa4162cdb66b458bf431ac04d38b780ef6d473d126",
+      "errors.jsonl": "7f0fde4468f7679cf169d44b6bed33b4f37e9188226975215bc2ac32c8b71000"
+    }
+  },
+  "settlement": {
+    "verified": true,
+    "log_sha256": "4826bdc9a197b2f3208495aa4162cdb66b458bf431ac04d38b780ef6d473d126",
+    "engine": "independent-python-high-seven-v1",
+    "first_index": 0,
+    "rules": "HU200-50-100",
+    "net_bb": -197.57,
+    "bb100": -19.2939453125,
+    "by_seat": {
+      "BB": {
+        "hands": 513,
+        "net_chips": 31700,
+        "bb100": 61.79337231968811
+      },
+      "BTN": {
+        "hands": 511,
+        "net_chips": -51457,
+        "bb100": -100.6986301369863
+      }
+    },
+    "hands": 1024,
+    "net_chips": -19757,
+    "actions": 6319,
+    "decisions": 3180,
+    "showdowns": 282,
+    "folds": 742,
+    "wins": 505,
+    "losses": 503,
+    "ties": 16
+  },
+  "policy": {
+    "verified": true,
+    "hands": 1024,
+    "decisions": 3180,
+    "probabilities": 26111,
+    "log_sha256": "4826bdc9a197b2f3208495aa4162cdb66b458bf431ac04d38b780ef6d473d126",
+    "player_sha256": "2f92aa5e538d56a5ed8f4aa54572258e02ef87502b5d54d51d2a911ecb1d4491",
+    "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "interrupted_hand_rng_draws": 8,
+    "exact_actions_and_distributions": true
+  },
+  "sessions": {
+    "1": {
+      "n": 217,
+      "chips": -25938,
+      "baseline": -13888
+    },
+    "2": {
+      "n": 140,
+      "chips": -5936,
+      "baseline": 714
+    },
+    "3": {
+      "n": 667,
+      "chips": 12117,
+      "baseline": -12383
+    }
+  },
+  "observed_winnings": {
+    "mean": -19.2939453125,
+    "sample_sd_bb": 15.770790224129406,
+    "t95": [
+      -116.00267927276084,
+      77.41478864776084
+    ],
+    "bootstrap95": [
+      -118.4447998046875,
+      76.68991699218743
+    ],
+    "unit": "bb/100",
+    "bootstrap_draws": 10000,
+    "bootstrap_unit": "hand within seat",
+    "independent_hands_assumed": true,
+    "duplicate_deals": false
+  },
+  "local_decision_ms": {
+    "n": 3180,
+    "p50": 1.697687499984113,
+    "p95": 4.182109749994641,
+    "maximum": 28.945207999981903
+  },
+  "scope": "external online HU200 exploratory session, unpaired, no HU100 pooling",
+  "network": "one outstanding request, anonymous, Slumbot deals; only the client RNG is seeded",
+  "baseline_winnings": {
+    "mean": -24.9580078125,
+    "sample_sd_bb": 18.9793291404913,
+    "t95": [
+      -141.3419598216849,
+      91.4259441966849
+    ],
+    "bootstrap95": [
+      -142.8056884765625,
+      92.21079101562498
+    ],
+    "unit": "bb/100",
+    "bootstrap_draws": 10000,
+    "bootstrap_unit": "hand within seat",
+    "independent_hands_assumed": true,
+    "duplicate_deals": false,
+    "hands": 1024,
+    "total_chips": -25557,
+    "total_bb": -255.57,
+    "source": "Slumbot API baseline_winnings",
+    "interpretation": "client minus Slumbot self-play, same cards and seat",
+    "role": "secondary relative performance, not cash settlement"
+  },
+  "interruption_audit": {
+    "requests": [
+      {
+        "after": 217,
+        "session": 1,
+        "kind": "timeout",
+        "actions": 3
+      },
+      {
+        "after": 357,
+        "session": 2,
+        "kind": "timeout",
+        "actions": 5
+      }
+    ],
+    "max_unobserved_hands": 2,
+    "sensitivity_bb100": [
+      -58.24269005847953,
+      19.730019493177387
+    ],
+    "scope": "Worst-case net if each interruption omitted up to one HU200 hand. Not a confidence interval."
+  }
+}
