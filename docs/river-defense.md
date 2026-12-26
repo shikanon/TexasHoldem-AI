@@ -38,3 +38,30 @@ make -s conditional-reach
 .local/cfr-env/bin/python -B tools/defense_holdout.py run future-holdout
 python3 -B tools/defense_validation.py .local/bench/holdout/future-holdout
 ```
+
+## 补充分析
+
+以下命令分别用于资源回退复盘和自然河牌起点评测。运行目录必须在满足既有模型、编译单元和平台验证条件的仓库内。复盘只读取完成的配对对局。不指定种子时自然河牌起点测试会生成新的 1,024 副牌并提取 96 个局面，全程在本机离线执行。16 次分批只用于复用六局面求解程序。汇总以外层 `hu100-natural-river-v1` 计划、实际编号和文件摘要标识样本。
+
+```bash
+python3 -B tools/defense_recheck.py .local/bench/holdout/hu100-v1.1.0-restore-01
+make build/river_sample build/river_audit build/mine
+python3 -B tools/river_sample.py .local/future-river-sample
+python3 -B tools/river_sample_report.py .local/future-river-sample
+```
+
+对每一座位，局部保障损失的变化等于对手最佳响应值之差。原策略和候选面对同一局部博弈，博弈值相减抵消。再按双方平均得到局面可利用度的变化，除以该局面的起始底池并乘 100 即为百分点差。不同局面底池不同，应逐局面计算后取平均。
+
+
+### 复算样本与全下跟弃的条件期望
+
+如需重放报告里的 96 个自然河牌局面，使用 `python3 -B tools/river_sample.py .local/replay-rivers --replay-seed 1575096418391308458`。输出标注为重复测量，不能把 96 个样本算成 192 个。
+
+`tools/defense_offline.py` 针对整场全下决策都回退的特殊情况。它先独立复核原始日志，确认两版均未在目标决策前改变策略，且所有河牌全下面对的最终跟弃都相同。C++ 评估进程只接收己方底牌、按钮、公共牌和可见历史。对局结束后 Python 进程才用双方底牌计算跟注和弃牌的收益差。程序逐手估计 (候选跟注概率 − 基准跟注概率) × (跟注净收益 − 弃牌净收益)。两次座次互换先取均值，三名对手再等权平均，每副牌提供一个统计观测值。未到达这些节点的牌保留零差值。
+
+```bash
+make defense-offline-test
+.local/cfr-env/bin/python -B tools/defense_offline.py .local/bench/holdout/hu100-v1.1.0-restore-01
+```
+
+该离线程序用于测量求解完成后策略的条件期望。求解阶段单点允许 30 秒，若超时则拒绝出具完整报告。它没有接入实时对战路径。实际程序仍受 2,550 ms 决策预算和系统内存保护控制。重放记录、事后条件期望和实际盈亏必须分别报告。

@@ -1,0 +1,724 @@
+{
+  "plan": {
+    "id": "hu100-v1.1.0-restore-01",
+    "schema": "hu100-defense-holdout-v1",
+    "profile": "holdout",
+    "rules": "HU100-50-100-0-0-v1",
+    "versions": {
+      "new": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1.1.0",
+        "mode": "defense",
+        "files": {
+          "build/hu": "1ddb9c54fd7633b8c00b1b636567579140727b93128a92b8412f826c2a621f36",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T11:18:41+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      },
+      "old": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1",
+        "mode": "base",
+        "files": {
+          "build/hu": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T08:56:17+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      }
+    },
+    "opponents": [
+      "river",
+      "cfr",
+      "maniac"
+    ],
+    "family": {
+      "river": "T1",
+      "cfr": "T2",
+      "maniac": "T3"
+    },
+    "probes": [],
+    "probe_deals": 0,
+    "seed": "330914331757787361",
+    "probe_seed": null,
+    "deals": 5000,
+    "jobs": 1,
+    "planned": "2026-12-26T11:32:12+00:00",
+    "budget_ms": 2550,
+    "threads": 2,
+    "bench": {
+      "tools/scorecard.py": "ce180c742694e0cb2a9d0d39c4e2d591380cffbcfed6267b29bc11cc5eec6cdf",
+      "tools/benchmark.py": "4540421a7d83e9b10721c5da3d6a0aae99f330ae3f09e1b816adf73a579a2cf7",
+      "tools/performance_gate.py": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7",
+      "tools/evaluate.py": "5aa40bac2282b27121586977e6b256503456768efe758b754f930ba2cbdc1db6",
+      "tools/league.py": "f3c03f14d357d7d05e3385e4f8fa7e28094750ff4e752070c9d8848126638ff5",
+      "tools/cfr_cache.py": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6",
+      "tools/cfr_bridge.py": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10",
+      "tools/cfr_download.py": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82",
+      "tests/defense_spots.json": "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4",
+      "build/mine": "c48bd9c43e97504adfc0b7b7a4837b67c416184d08edf955d0a3d70115b80a8c",
+      "build/river_audit": "cb2a2f42ff93ac88245f751dbf926917c7e61d25db0898063f5da909791ffbae",
+      "build/river_audit_verify": "e89ed14bd7e01a6205e4b61df4247b028e1d78066ab0783626191397af7ae2c4",
+      "tests/river_audit_ranges.json": "39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c",
+      ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+      "tools/defense_holdout.py": "58b9cfb54b8bb04e5dbf7e0f76bf7d764e5a21528e9e66e425286d5ebb9d64c1"
+    },
+    "cfr_cache": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+    "bootstrap": 2000,
+    "alpha": 0.05,
+    "endpoint": "equal-opponent mean paired bb/100 difference over whole duplicate deals",
+    "policy": "fresh validation, fixed count, no omissions, no promotion or claims of equivalence"
+  },
+  "panel": {
+    "config": {
+      "deals": 5000,
+      "limit_ms": 2550,
+      "mode": "defense",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "330914331757787361",
+      "threads": 2,
+      "wide": false
+    },
+    "reference_config": {
+      "deals": 5000,
+      "limit_ms": 2550,
+      "mode": "base",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "330914331757787361",
+      "threads": 2,
+      "wide": false
+    },
+    "units": "bb/100 unless marked",
+    "independent_deals": 5000,
+    "hands": 60000,
+    "opponents": {
+      "river": {
+        "family": "T1",
+        "by_seat": {
+          "new": {
+            "BTN": 16.0058,
+            "BB": -36.5246
+          },
+          "old": {
+            "BTN": 16.0058,
+            "BB": -36.5246
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 29035,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 25.081083297729492,
+            "sampled_peak_mib": 171,
+            "scheduled": 27,
+            "statuses": {
+              "memory_pressure": 27
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 29035,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 15.826916694641113,
+            "sampled_peak_mib": 168,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 74.17689924955368,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "reference_elapsed_s": 68.38070891666412,
+        "new": {
+          "mean": -10.2594,
+          "sample_sd_bb": 4.771623581076351,
+          "t95": [
+            -23.488625803722407,
+            2.9698258037224097
+          ],
+          "bootstrap95": [
+            -23.927315,
+            2.862667499999985
+          ],
+          "simultaneous95": [
+            -29.20994485507396,
+            8.691144855073961
+          ],
+          "attacker": {
+            "mean": 10.2594,
+            "simultaneous95": [
+              -8.691144855073961,
+              29.20994485507396
+            ]
+          }
+        },
+        "old": {
+          "mean": -10.2594,
+          "sample_sd_bb": 4.771623581076351,
+          "t95": [
+            -23.488625803722407,
+            2.9698258037224097
+          ],
+          "bootstrap95": [
+            -23.927315,
+            2.862667499999985
+          ],
+          "simultaneous95": [
+            -29.20994485507396,
+            8.691144855073961
+          ],
+          "attacker": {
+            "mean": 10.2594,
+            "simultaneous95": [
+              -8.691144855073961,
+              29.20994485507396
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cfr": {
+        "family": "T2",
+        "by_seat": {
+          "new": {
+            "BTN": 43.2478,
+            "BB": -14.9128
+          },
+          "old": {
+            "BTN": 43.2478,
+            "BB": -14.9128
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 24175,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 15.053458213806152,
+            "sampled_peak_mib": 107,
+            "scheduled": 68,
+            "statuses": {
+              "memory_pressure": 68
+            },
+            "cfr": {
+              "exact": 22936,
+              "translated": 725,
+              "uniform": 88,
+              "total": 23749,
+              "fallback_rate": 0.0037054191755442334,
+              "by_street": {
+                "preflop": {
+                  "exact": 10898,
+                  "translated": 263,
+                  "uniform": 4,
+                  "total": 11165,
+                  "fallback_rate": 0.00035826242722794446
+                },
+                "flop": {
+                  "exact": 5889,
+                  "translated": 176,
+                  "uniform": 6,
+                  "total": 6071,
+                  "fallback_rate": 0.0009883050568275408
+                },
+                "turn": {
+                  "exact": 3632,
+                  "translated": 152,
+                  "uniform": 15,
+                  "total": 3799,
+                  "fallback_rate": 0.003948407475651487
+                },
+                "river": {
+                  "exact": 2517,
+                  "translated": 134,
+                  "uniform": 63,
+                  "total": 2714,
+                  "fallback_rate": 0.023212969786293294
+                }
+              },
+              "reasons": {
+                "positive-mass": 22936,
+                "positive-mass-witness": 725,
+                "missing-key": 87,
+                "zero-mass": 1
+              },
+              "bound_reached": 0,
+              "descriptive_hand_groups": {
+                "with_fallback": {
+                  "hands": 78,
+                  "net_chips": 147177,
+                  "bb100": 1886.8846153846155
+                },
+                "without_fallback": {
+                  "hands": 9922,
+                  "net_chips": -5502,
+                  "bb100": -0.5545252973190888
+                }
+              }
+            }
+          },
+          "external_actions": {
+            "exact": 22936,
+            "fallback": 88,
+            "translated": 725,
+            "uniform": 88
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 24175,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 2.3670835494995117,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {},
+            "cfr": {
+              "exact": 22936,
+              "translated": 725,
+              "uniform": 88,
+              "total": 23749,
+              "fallback_rate": 0.0037054191755442334,
+              "by_street": {
+                "preflop": {
+                  "exact": 10898,
+                  "translated": 263,
+                  "uniform": 4,
+                  "total": 11165,
+                  "fallback_rate": 0.00035826242722794446
+                },
+                "flop": {
+                  "exact": 5889,
+                  "translated": 176,
+                  "uniform": 6,
+                  "total": 6071,
+                  "fallback_rate": 0.0009883050568275408
+                },
+                "turn": {
+                  "exact": 3632,
+                  "translated": 152,
+                  "uniform": 15,
+                  "total": 3799,
+                  "fallback_rate": 0.003948407475651487
+                },
+                "river": {
+                  "exact": 2517,
+                  "translated": 134,
+                  "uniform": 63,
+                  "total": 2714,
+                  "fallback_rate": 0.023212969786293294
+                }
+              },
+              "reasons": {
+                "positive-mass": 22936,
+                "positive-mass-witness": 725,
+                "missing-key": 87,
+                "zero-mass": 1
+              },
+              "bound_reached": 0,
+              "descriptive_hand_groups": {
+                "with_fallback": {
+                  "hands": 78,
+                  "net_chips": 147177,
+                  "bb100": 1886.8846153846155
+                },
+                "without_fallback": {
+                  "hands": 9922,
+                  "net_chips": -5502,
+                  "bb100": -0.5545252973190888
+                }
+              }
+            }
+          }
+        },
+        "elapsed_s": 31.592744166374207,
+        "opponent_release": "v0.5.3",
+        "opponent_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+        "reference_elapsed_s": 27.103330749988555,
+        "new": {
+          "mean": 14.1675,
+          "sample_sd_bb": 9.291537421380037,
+          "t95": [
+            -11.59309165661297,
+            39.92809165661297
+          ],
+          "bootstrap95": [
+            -11.7817275,
+            39.04018249999998
+          ],
+          "simultaneous95": [
+            -22.733922269512238,
+            51.06892226951224
+          ],
+          "attacker": {
+            "mean": -14.1675,
+            "simultaneous95": [
+              -51.06892226951224,
+              22.733922269512238
+            ]
+          }
+        },
+        "old": {
+          "mean": 14.1675,
+          "sample_sd_bb": 9.291537421380037,
+          "t95": [
+            -11.59309165661297,
+            39.92809165661297
+          ],
+          "bootstrap95": [
+            -11.7817275,
+            39.04018249999998
+          ],
+          "simultaneous95": [
+            -22.733922269512238,
+            51.06892226951224
+          ],
+          "attacker": {
+            "mean": -14.1675,
+            "simultaneous95": [
+              -51.06892226951224,
+              22.733922269512238
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "maniac": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 146.0084,
+            "BB": 142.3572
+          },
+          "old": {
+            "BTN": 146.0084,
+            "BB": 142.3572
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 26742,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.6119585037231445,
+            "sampled_peak_mib": 107,
+            "scheduled": 327,
+            "statuses": {
+              "memory_pressure": 327
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 26742,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 4.487874984741211,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 27.277786041736604,
+        "reference_elapsed_s": 27.41774183320999,
+        "new": {
+          "mean": 144.1828,
+          "sample_sd_bb": 19.08750847791285,
+          "t95": [
+            91.26308506560972,
+            197.10251493439026
+          ],
+          "bootstrap95": [
+            91.64498,
+            196.84125999999998
+          ],
+          "simultaneous95": [
+            68.37659285976747,
+            219.9890071402325
+          ],
+          "attacker": {
+            "mean": -144.1828,
+            "simultaneous95": [
+              -219.9890071402325,
+              -68.37659285976747
+            ]
+          }
+        },
+        "old": {
+          "mean": 144.1828,
+          "sample_sd_bb": 19.08750847791285,
+          "t95": [
+            91.26308506560972,
+            197.10251493439026
+          ],
+          "bootstrap95": [
+            91.64498,
+            196.84125999999998
+          ],
+          "simultaneous95": [
+            68.37659285976747,
+            219.9890071402325
+          ],
+          "attacker": {
+            "mean": -144.1828,
+            "simultaneous95": [
+              -219.9890071402325,
+              -68.37659285976747
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "risk": {
+      "new": {
+        "estimate": 10.2594,
+        "simultaneous95": [
+          0.0,
+          29.20994485507396
+        ],
+        "bootstrap95": [
+          0.0,
+          24.324472499999985
+        ]
+      },
+      "old": {
+        "estimate": 10.2594,
+        "simultaneous95": [
+          0.0,
+          29.20994485507396
+        ],
+        "bootstrap95": [
+          0.0,
+          24.324472499999985
+        ]
+      },
+      "delta": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          -29.20994485507396,
+          29.20994485507396
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+    "secondary_metric": "new_minus_old",
+    "families": {
+      "T2": {
+        "members": [
+          "cfr"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      },
+      "T3": {
+        "members": [
+          "maniac"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      },
+      "T1": {
+        "members": [
+          "river"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "worst_family": {
+      "estimate": 0.0,
+      "simultaneous95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "equal_family_mean": {
+      "mean": 0.0,
+      "sample_sd_bb": 0.0,
+      "t95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "simultaneous95": [
+        0.0,
+        0.0
+      ]
+    },
+    "bonferroni": {
+      "comparisons": 10,
+      "familywise_alpha": 0.05
+    },
+    "bootstrap": {
+      "method": "paired_deal_percentile",
+      "draws": 2000,
+      "seed": 20261226
+    },
+    "margin_screen": "inconclusive",
+    "runtime_failures_new": [],
+    "decision": "inconclusive",
+    "warnings": [
+      "Development pool only. No blind evaluation or release certification.",
+      "Requires independent deals. Correlated load would require block resampling.",
+      "Fallback hand groups are descriptive. Their difference is not a causal effect.",
+      "Zero sample variance gives a point interval, not evidence of exact equality."
+    ]
+  },
+  "probe": null,
+  "verdict": "exploratory",
+  "completed": "2026-12-26T11:36:58+00:00"
+}

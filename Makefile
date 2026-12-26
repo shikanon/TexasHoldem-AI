@@ -112,3 +112,10 @@ conditional-reach: build/river_reach
 	@build/river_reach
 build/river_sample: tools/river_sample.cpp build/game.o build/river.o build/common.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+
+build/defense_offline: tools/defense_offline.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: defense-offline-test
+defense-offline-test: build/defense_offline
+	python3 -B tests/defense_offline_test.py

@@ -1,0 +1,2715 @@
+{
+  "plan": {
+    "schema": "hu100-scorecard-v1",
+    "id": "hu100-defense-pilot-restore-01",
+    "started": "2026-12-26T11:37:00+00:00",
+    "profile": "pilot",
+    "rules": "HU100-50-100-0-0-v1",
+    "versions": {
+      "new": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1.1.0",
+        "mode": "defense",
+        "files": {
+          "build/hu": "1ddb9c54fd7633b8c00b1b636567579140727b93128a92b8412f826c2a621f36",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T11:18:41+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      },
+      "old": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1",
+        "mode": "base",
+        "files": {
+          "build/hu": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T08:56:17+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      }
+    },
+    "opponents": [
+      "river",
+      "tag",
+      "lag",
+      "nit",
+      "station",
+      "maniac",
+      "delay",
+      "min",
+      "overbet",
+      "nearjam",
+      "odd",
+      "limpraise",
+      "long",
+      "cfr"
+    ],
+    "family": {
+      "river": "T1",
+      "tag": "T3",
+      "lag": "T3",
+      "nit": "T3",
+      "station": "T3",
+      "maniac": "T3",
+      "delay": "T3",
+      "min": "T4",
+      "overbet": "T4",
+      "nearjam": "T4",
+      "odd": "T4",
+      "limpraise": "T4",
+      "long": "T4",
+      "cfr": "T2"
+    },
+    "seed": "6110936",
+    "deals": 2000,
+    "probe_seed": "7110936",
+    "probes": [
+      "lbr",
+      "lbr-wide"
+    ],
+    "probe_deals": 32,
+    "jobs": 1,
+    "budget_ms": 2550,
+    "threads": 2,
+    "bench": {
+      "tools/scorecard.py": "ce180c742694e0cb2a9d0d39c4e2d591380cffbcfed6267b29bc11cc5eec6cdf",
+      "tools/benchmark.py": "4540421a7d83e9b10721c5da3d6a0aae99f330ae3f09e1b816adf73a579a2cf7",
+      "tools/performance_gate.py": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7",
+      "tools/evaluate.py": "5aa40bac2282b27121586977e6b256503456768efe758b754f930ba2cbdc1db6",
+      "tools/league.py": "f3c03f14d357d7d05e3385e4f8fa7e28094750ff4e752070c9d8848126638ff5",
+      "tools/cfr_cache.py": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6",
+      "tools/cfr_bridge.py": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10",
+      "tools/cfr_download.py": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82",
+      "tests/defense_spots.json": "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4",
+      "build/mine": "c48bd9c43e97504adfc0b7b7a4837b67c416184d08edf955d0a3d70115b80a8c",
+      "build/river_audit": "cb2a2f42ff93ac88245f751dbf926917c7e61d25db0898063f5da909791ffbae",
+      "build/river_audit_verify": "e89ed14bd7e01a6205e4b61df4247b028e1d78066ab0783626191397af7ae2c4",
+      "tests/river_audit_ranges.json": "39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c",
+      ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    "cfr_cache": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+    "looks": null,
+    "alpha": 0.05,
+    "bootstrap": 2000,
+    "endpoint": "worst attacker gain clipped at zero, full fixed pool",
+    "risk_improve_lt": 0,
+    "risk_regression_gt": 1,
+    "minimum_family_delta": -2,
+    "policy": "fixed n, no exclusions, no early success, no automatic promotion"
+  },
+  "checks": {
+    "new": {
+      "performance": {
+        "schema": "hu100-performance-v1",
+        "suite_sha256": "497dba2abc2bb91628a609e12558d75eff05f3a187d7731febac5fba87b823da",
+        "seed": 32781,
+        "threads": 2,
+        "limit_ms": 2550,
+        "repeat": 1,
+        "script_sha256": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7",
+        "deadline_ms": 10000,
+        "complex_lt_ms": 3000,
+        "max_sampled_mib": 8192,
+        "extra_jams_sha256": "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4",
+        "protocol_sha256": "63544e380529555233c44fc7121dd2149fcb22687731721fcda679525451e532",
+        "host": {
+          "machine": "arm64",
+          "platform": "macOS-27.2.1-arm64-arm-64bit",
+          "python": "3.11.16",
+          "logical_cpus": 18,
+          "cpu": "Apple M5 Pro",
+          "memory_bytes": 51539607552
+        },
+        "mode": "defense",
+        "engine_sha256": "1ddb9c54fd7633b8c00b1b636567579140727b93128a92b8412f826c2a621f36",
+        "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "load_before": [
+          6.80078125,
+          9.140625,
+          9.39794921875
+        ],
+        "model_check": "Explicit --model path hashed before/after. No in-process weight attestation.",
+        "scope": "Serial batch wall time through JSON parsing. Complex = all turn/river inputs. First response includes process launch and warmup. Footprint sampled per decision.",
+        "river_jams": {
+          "n": 32,
+          "p50_ms": 1.1721253395080566,
+          "p95_ms": 1.318708062171936,
+          "p99_ms": 1.342708244919777,
+          "max_ms": 1.342708244919777,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 66,
+          "sources": {
+            "river_v3": 32
+          },
+          "status": {
+            "memory_pressure": 32
+          },
+          "scheduled": 32,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": 0.0
+        },
+        "passed": true,
+        "failures": [],
+        "load_after": [
+          6.80078125,
+          9.140625,
+          9.39794921875
+        ],
+        "cold_ms": 64.23641601577401,
+        "warm": {
+          "n": 332,
+          "p50_ms": 1.0450840927660465,
+          "p95_ms": 1.276833936572075,
+          "p99_ms": 1.6097906045615673,
+          "max_ms": 2.457707654684782,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 66,
+          "sources": {
+            "river_v3": 332
+          },
+          "status": {
+            "not_requested": 300,
+            "memory_pressure": 32
+          },
+          "scheduled": 32,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": 0.0
+        },
+        "by_street": {
+          "preflop": {
+            "n": 75,
+            "p50_ms": 0.8758329786360264,
+            "p95_ms": 1.0519581846892834,
+            "p99_ms": 2.063291147351265,
+            "max_ms": 2.063291147351265,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "flop": {
+            "n": 75,
+            "p50_ms": 0.983749981969595,
+            "p95_ms": 1.165166962891817,
+            "p99_ms": 1.1730003170669079,
+            "max_ms": 1.1730003170669079,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "turn": {
+            "n": 75,
+            "p50_ms": 1.0615410283207893,
+            "p95_ms": 1.2556249275803566,
+            "p99_ms": 1.276833936572075,
+            "max_ms": 1.276833936572075,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "river": {
+            "n": 107,
+            "p50_ms": 1.1691250838339329,
+            "p95_ms": 1.457500271499157,
+            "p99_ms": 2.441165968775749,
+            "max_ms": 2.457707654684782,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 66,
+            "sources": {
+              "river_v3": 107
+            },
+            "status": {
+              "not_requested": 75,
+              "memory_pressure": 32
+            },
+            "scheduled": 32,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": 0.0
+          }
+        },
+        "complex": {
+          "n": 182,
+          "p50_ms": 1.1357502080500126,
+          "p95_ms": 1.3246247544884682,
+          "p99_ms": 2.441165968775749,
+          "max_ms": 2.457707654684782,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 66,
+          "sources": {
+            "river_v3": 182
+          },
+          "status": {
+            "not_requested": 150,
+            "memory_pressure": 32
+          },
+          "scheduled": 32,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": 0.0
+        },
+        "normal": {
+          "n": 150,
+          "p50_ms": 0.9493748657405376,
+          "p95_ms": 1.1520409025251865,
+          "p99_ms": 1.1730003170669079,
+          "max_ms": 2.063291147351265,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 150
+          },
+          "status": {
+            "not_requested": 150
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "sampled_peak_mib": 66,
+        "search_coverage_target_met": false
+      },
+      "river": {
+        "control": {
+          "exploitability_pct": 40.70118575943293,
+          "worst_pct": 50.000000000031285
+        },
+        "defense": {
+          "exploitability_pct": 15.583427081813982,
+          "worst_pct": 50.03000942838377
+        },
+        "model": {
+          "exploitability_pct": 25.269539591199006,
+          "worst_pct": 60.74884056980849
+        },
+        "reference": {
+          "exploitability_pct": 0.0014946211228998002,
+          "worst_pct": 0.006474349723330874
+        }
+      },
+      "river_policy": "defense",
+      "river_by_case": {
+        "srp_dry": 50.03000942838377,
+        "limped_paired": 16.717967369224574,
+        "threebet_flush": 3.097882065800034,
+        "short_straight": 3.020977577545897,
+        "face_bet": 19.80360823790573,
+        "face_jam": 0.8301178120238812
+      }
+    },
+    "old": {
+      "performance": {
+        "schema": "hu100-performance-v1",
+        "suite_sha256": "497dba2abc2bb91628a609e12558d75eff05f3a187d7731febac5fba87b823da",
+        "seed": 32781,
+        "threads": 2,
+        "limit_ms": 2550,
+        "repeat": 1,
+        "script_sha256": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7",
+        "deadline_ms": 10000,
+        "complex_lt_ms": 3000,
+        "max_sampled_mib": 8192,
+        "extra_jams_sha256": "9e739da4d8b626b806fac2a6a30c4b6c5cf11eaac614d8a8ea1e01fc803c1df4",
+        "protocol_sha256": "63544e380529555233c44fc7121dd2149fcb22687731721fcda679525451e532",
+        "host": {
+          "machine": "arm64",
+          "platform": "macOS-27.2.1-arm64-arm-64bit",
+          "python": "3.11.16",
+          "logical_cpus": 18,
+          "cpu": "Apple M5 Pro",
+          "memory_bytes": 51539607552
+        },
+        "mode": "base",
+        "engine_sha256": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+        "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "load_before": [
+          6.5791015625,
+          8.7529296875,
+          9.240234375
+        ],
+        "model_check": "Explicit --model path hashed before/after. No in-process weight attestation.",
+        "scope": "Serial batch wall time through JSON parsing. Complex = all turn/river inputs. First response includes process launch and warmup. Footprint sampled per decision.",
+        "river_jams": {
+          "n": 32,
+          "p50_ms": 1.2056250125169754,
+          "p95_ms": 1.3432921841740608,
+          "p99_ms": 1.4555826783180237,
+          "max_ms": 1.4555826783180237,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 32
+          },
+          "status": {
+            "not_requested": 32
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "passed": true,
+        "failures": [],
+        "load_after": [
+          6.5791015625,
+          8.7529296875,
+          9.240234375
+        ],
+        "cold_ms": 69.3693752400577,
+        "warm": {
+          "n": 332,
+          "p50_ms": 1.0715406388044357,
+          "p95_ms": 1.2676669284701347,
+          "p99_ms": 1.3568340800702572,
+          "max_ms": 2.0929169841110706,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 332
+          },
+          "status": {
+            "not_requested": 332
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "by_street": {
+          "preflop": {
+            "n": 75,
+            "p50_ms": 0.893165823072195,
+            "p95_ms": 1.0961252264678478,
+            "p99_ms": 2.0929169841110706,
+            "max_ms": 2.0929169841110706,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "flop": {
+            "n": 75,
+            "p50_ms": 1.0200832039117813,
+            "p95_ms": 1.1214162223041058,
+            "p99_ms": 1.1733327992260456,
+            "max_ms": 1.1733327992260456,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "turn": {
+            "n": 75,
+            "p50_ms": 1.07533298432827,
+            "p95_ms": 1.2077917344868183,
+            "p99_ms": 1.236374955624342,
+            "max_ms": 1.236374955624342,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "river": {
+            "n": 107,
+            "p50_ms": 1.1822078377008438,
+            "p95_ms": 1.3291249051690102,
+            "p99_ms": 1.4054998755455017,
+            "max_ms": 1.4555826783180237,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 107
+            },
+            "status": {
+              "not_requested": 107
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          }
+        },
+        "complex": {
+          "n": 182,
+          "p50_ms": 1.1413325555622578,
+          "p95_ms": 1.3189581222832203,
+          "p99_ms": 1.4054998755455017,
+          "max_ms": 1.4555826783180237,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 182
+          },
+          "status": {
+            "not_requested": 182
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "normal": {
+          "n": 150,
+          "p50_ms": 0.9700409136712551,
+          "p95_ms": 1.1206669732928276,
+          "p99_ms": 1.2622908689081669,
+          "max_ms": 2.0929169841110706,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 150
+          },
+          "status": {
+            "not_requested": 150
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "sampled_peak_mib": 65,
+        "search_coverage_target_met": null
+      },
+      "river": {
+        "control": {
+          "exploitability_pct": 40.70118575943293,
+          "worst_pct": 50.000000000031285
+        },
+        "model": {
+          "exploitability_pct": 25.269539591199006,
+          "worst_pct": 60.74884056980849
+        },
+        "reference": {
+          "exploitability_pct": 0.0014946211228998002,
+          "worst_pct": 0.006474349723330874
+        }
+      },
+      "river_policy": "model",
+      "river_by_case": {
+        "srp_dry": 60.74884056980849,
+        "limped_paired": 16.717967369224574,
+        "threebet_flush": 50.00160535486157,
+        "short_straight": 3.5150982033698153,
+        "face_bet": 19.80360823790573,
+        "face_jam": 0.8301178120238812
+      }
+    }
+  },
+  "panel": {
+    "config": {
+      "deals": 2000,
+      "limit_ms": 2550,
+      "mode": "defense",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "6110936",
+      "threads": 2,
+      "wide": false
+    },
+    "reference_config": {
+      "deals": 2000,
+      "limit_ms": 2550,
+      "mode": "base",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "6110936",
+      "threads": 2,
+      "wide": false
+    },
+    "units": "bb/100 unless marked",
+    "independent_deals": 2000,
+    "hands": 112000,
+    "opponents": {
+      "river": {
+        "family": "T1",
+        "by_seat": {
+          "new": {
+            "BTN": 29.7905,
+            "BB": -29.6185
+          },
+          "old": {
+            "BTN": 29.7905,
+            "BB": -29.6185
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11590,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 14.860958099365234,
+            "sampled_peak_mib": 170,
+            "scheduled": 12,
+            "statuses": {
+              "memory_pressure": 12
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11590,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.343082904815674,
+            "sampled_peak_mib": 168,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 34.453355207920076,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "reference_elapsed_s": 34.131123166561125,
+        "new": {
+          "mean": 0.086,
+          "sample_sd_bb": 5.670840742585166,
+          "t95": [
+            -24.782155815900563,
+            24.95415581590056
+          ],
+          "bootstrap95": [
+            -25.55279375,
+            26.49379374999995
+          ],
+          "simultaneous95": [
+            -40.18891418090147,
+            40.36091418090147
+          ],
+          "attacker": {
+            "mean": -0.086,
+            "simultaneous95": [
+              -40.36091418090147,
+              40.18891418090147
+            ]
+          }
+        },
+        "old": {
+          "mean": 0.086,
+          "sample_sd_bb": 5.670840742585166,
+          "t95": [
+            -24.782155815900563,
+            24.95415581590056
+          ],
+          "bootstrap95": [
+            -25.55279375,
+            26.49379374999995
+          ],
+          "simultaneous95": [
+            -40.18891418090147,
+            40.36091418090147
+          ],
+          "attacker": {
+            "mean": -0.086,
+            "simultaneous95": [
+              -40.36091418090147,
+              40.18891418090147
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tag": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 99.6225,
+            "BB": 35.273
+          },
+          "old": {
+            "BTN": 99.6225,
+            "BB": 35.273
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9571,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 114.13937520980835,
+            "sampled_peak_mib": 108,
+            "scheduled": 16,
+            "statuses": {
+              "memory_pressure": 16
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9571,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.993124961853027,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 17.088195875167848,
+        "reference_elapsed_s": 17.308669041633607,
+        "new": {
+          "mean": 67.44775,
+          "sample_sd_bb": 7.957109574832226,
+          "t95": [
+            32.553692886889266,
+            102.34180711311073
+          ],
+          "bootstrap95": [
+            33.50875,
+            104.58623124999997
+          ],
+          "simultaneous95": [
+            10.935511374109097,
+            123.9599886258909
+          ],
+          "attacker": {
+            "mean": -67.44775,
+            "simultaneous95": [
+              -123.9599886258909,
+              -10.935511374109097
+            ]
+          }
+        },
+        "old": {
+          "mean": 67.44775,
+          "sample_sd_bb": 7.957109574832226,
+          "t95": [
+            32.553692886889266,
+            102.34180711311073
+          ],
+          "bootstrap95": [
+            33.50875,
+            104.58623124999997
+          ],
+          "simultaneous95": [
+            10.935511374109097,
+            123.9599886258909
+          ],
+          "attacker": {
+            "mean": -67.44775,
+            "simultaneous95": [
+              -123.9599886258909,
+              -10.935511374109097
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "lag": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 65.008,
+            "BB": -10.49
+          },
+          "old": {
+            "BTN": 65.008,
+            "BB": -10.49
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11974,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 8.789791584014893,
+            "sampled_peak_mib": 109,
+            "scheduled": 43,
+            "statuses": {
+              "memory_pressure": 43
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11974,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 8.893833637237549,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 20.296238041877746,
+        "reference_elapsed_s": 17.054031749725343,
+        "new": {
+          "mean": 27.259,
+          "sample_sd_bb": 11.538783113906547,
+          "t95": [
+            -23.34165507530004,
+            77.85965507530004
+          ],
+          "bootstrap95": [
+            -21.21014375,
+            77.55318749999999
+          ],
+          "simultaneous95": [
+            -54.690665095473605,
+            109.2086650954736
+          ],
+          "attacker": {
+            "mean": -27.259,
+            "simultaneous95": [
+              -109.2086650954736,
+              54.690665095473605
+            ]
+          }
+        },
+        "old": {
+          "mean": 27.259,
+          "sample_sd_bb": 11.538783113906547,
+          "t95": [
+            -23.34165507530004,
+            77.85965507530004
+          ],
+          "bootstrap95": [
+            -21.21014375,
+            77.55318749999999
+          ],
+          "simultaneous95": [
+            -54.690665095473605,
+            109.2086650954736
+          ],
+          "attacker": {
+            "mean": -27.259,
+            "simultaneous95": [
+              -109.2086650954736,
+              54.690665095473605
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nit": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 90.3165,
+            "BB": 58.6785
+          },
+          "old": {
+            "BTN": 90.3165,
+            "BB": 58.6785
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 6437,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 3.4910836219787598,
+            "sampled_peak_mib": 108,
+            "scheduled": 5,
+            "statuses": {
+              "memory_pressure": 5
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 6437,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 2.4644579887390137,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 7.398600500106811,
+        "reference_elapsed_s": 7.797018541812896,
+        "new": {
+          "mean": 74.4975,
+          "sample_sd_bb": 5.358818124383408,
+          "t95": [
+            50.997646952550895,
+            97.99735304744911
+          ],
+          "bootstrap95": [
+            51.59165625,
+            100.37140624999996
+          ],
+          "simultaneous95": [
+            36.438603644499004,
+            112.556396355501
+          ],
+          "attacker": {
+            "mean": -74.4975,
+            "simultaneous95": [
+              -112.556396355501,
+              -36.438603644499004
+            ]
+          }
+        },
+        "old": {
+          "mean": 74.4975,
+          "sample_sd_bb": 5.358818124383408,
+          "t95": [
+            50.997646952550895,
+            97.99735304744911
+          ],
+          "bootstrap95": [
+            51.59165625,
+            100.37140624999996
+          ],
+          "simultaneous95": [
+            36.438603644499004,
+            112.556396355501
+          ],
+          "attacker": {
+            "mean": -74.4975,
+            "simultaneous95": [
+              -112.556396355501,
+              -36.438603644499004
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "station": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 237.9435,
+            "BB": 131.843
+          },
+          "old": {
+            "BTN": 237.9435,
+            "BB": 131.843
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 15418,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.993166446685791,
+            "sampled_peak_mib": 109,
+            "scheduled": 6,
+            "statuses": {
+              "memory_pressure": 6
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 15418,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 8.21500015258789,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 24.271059499740602,
+        "reference_elapsed_s": 18.478504791736604,
+        "new": {
+          "mean": 184.89325,
+          "sample_sd_bb": 9.92900564379339,
+          "t95": [
+            141.35190037390407,
+            228.43459962609592
+          ],
+          "bootstrap95": [
+            143.70285625,
+            230.42593125
+          ],
+          "simultaneous95": [
+            114.37639573490078,
+            255.41010426509922
+          ],
+          "attacker": {
+            "mean": -184.89325,
+            "simultaneous95": [
+              -255.41010426509922,
+              -114.37639573490078
+            ]
+          }
+        },
+        "old": {
+          "mean": 184.89325,
+          "sample_sd_bb": 9.92900564379339,
+          "t95": [
+            141.35190037390407,
+            228.43459962609592
+          ],
+          "bootstrap95": [
+            143.70285625,
+            230.42593125
+          ],
+          "simultaneous95": [
+            114.37639573490078,
+            255.41010426509922
+          ],
+          "attacker": {
+            "mean": -184.89325,
+            "simultaneous95": [
+              -255.41010426509922,
+              -114.37639573490078
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "maniac": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 73.3555,
+            "BB": 83.594
+          },
+          "old": {
+            "BTN": 73.3555,
+            "BB": 83.594
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 10648,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 14.995208263397217,
+            "sampled_peak_mib": 109,
+            "scheduled": 92,
+            "statuses": {
+              "memory_pressure": 92
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 10648,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.065749645233154,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 9.896587500095368,
+        "reference_elapsed_s": 10.744193624973297,
+        "new": {
+          "mean": 78.47475,
+          "sample_sd_bb": 19.24062247369693,
+          "t95": [
+            -5.900533911198195,
+            162.85003391119818
+          ],
+          "bootstrap95": [
+            -7.6058875,
+            162.47624374999984
+          ],
+          "simultaneous95": [
+            -58.17419750015637,
+            215.12369750015637
+          ],
+          "attacker": {
+            "mean": -78.47475,
+            "simultaneous95": [
+              -215.12369750015637,
+              58.17419750015637
+            ]
+          }
+        },
+        "old": {
+          "mean": 78.47475,
+          "sample_sd_bb": 19.24062247369693,
+          "t95": [
+            -5.900533911198195,
+            162.85003391119818
+          ],
+          "bootstrap95": [
+            -7.6058875,
+            162.47624374999984
+          ],
+          "simultaneous95": [
+            -58.17419750015637,
+            215.12369750015637
+          ],
+          "attacker": {
+            "mean": -78.47475,
+            "simultaneous95": [
+              -215.12369750015637,
+              58.17419750015637
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "delay": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 184.618,
+            "BB": 109.128
+          },
+          "old": {
+            "BTN": 184.618,
+            "BB": 109.128
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 16375,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 13.696083545684814,
+            "sampled_peak_mib": 109,
+            "scheduled": 40,
+            "statuses": {
+              "memory_pressure": 40
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 16375,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.083374977111816,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 17.9388484582901,
+        "reference_elapsed_s": 17.187663833141325,
+        "new": {
+          "mean": 146.873,
+          "sample_sd_bb": 10.879341875863906,
+          "t95": [
+            99.16417141101368,
+            194.5818285889863
+          ],
+          "bootstrap95": [
+            99.5079625,
+            194.38612499999996
+          ],
+          "simultaneous95": [
+            69.60675672416424,
+            224.13924327583572
+          ],
+          "attacker": {
+            "mean": -146.873,
+            "simultaneous95": [
+              -224.13924327583572,
+              -69.60675672416424
+            ]
+          }
+        },
+        "old": {
+          "mean": 146.873,
+          "sample_sd_bb": 10.879341875863906,
+          "t95": [
+            99.16417141101368,
+            194.5818285889863
+          ],
+          "bootstrap95": [
+            99.5079625,
+            194.38612499999996
+          ],
+          "simultaneous95": [
+            69.60675672416424,
+            224.13924327583572
+          ],
+          "attacker": {
+            "mean": -146.873,
+            "simultaneous95": [
+              -224.13924327583572,
+              -69.60675672416424
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "min": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 44.684,
+            "BB": 28.201
+          },
+          "old": {
+            "BTN": 44.684,
+            "BB": 28.201
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 14031,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 10.920458316802979,
+            "sampled_peak_mib": 107,
+            "scheduled": 20,
+            "statuses": {
+              "memory_pressure": 20
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 14031,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.799166679382324,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 15.693782208442688,
+        "reference_elapsed_s": 15.213969041347504,
+        "new": {
+          "mean": 36.4425,
+          "sample_sd_bb": 11.704297269877667,
+          "t95": [
+            -14.883978988766295,
+            87.76897898876629
+          ],
+          "bootstrap95": [
+            -15.130731249999998,
+            85.47503124999996
+          ],
+          "simultaneous95": [
+            -46.682664237497185,
+            119.56766423749718
+          ],
+          "attacker": {
+            "mean": -36.4425,
+            "simultaneous95": [
+              -119.56766423749718,
+              46.682664237497185
+            ]
+          }
+        },
+        "old": {
+          "mean": 36.4425,
+          "sample_sd_bb": 11.704297269877667,
+          "t95": [
+            -14.883978988766295,
+            87.76897898876629
+          ],
+          "bootstrap95": [
+            -15.130731249999998,
+            85.47503124999996
+          ],
+          "simultaneous95": [
+            -46.682664237497185,
+            119.56766423749718
+          ],
+          "attacker": {
+            "mean": -36.4425,
+            "simultaneous95": [
+              -119.56766423749718,
+              46.682664237497185
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "overbet": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 7.476,
+            "BB": 94.484
+          },
+          "old": {
+            "BTN": 7.476,
+            "BB": 94.484
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9307,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 16.289166927337646,
+            "sampled_peak_mib": 107,
+            "scheduled": 50,
+            "statuses": {
+              "memory_pressure": 50
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9307,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 1.7405834197998047,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 8.449022166252137,
+        "reference_elapsed_s": 8.365815833091736,
+        "new": {
+          "mean": 50.98,
+          "sample_sd_bb": 13.911326205951905,
+          "t95": [
+            -10.024892113708873,
+            111.98489211370887
+          ],
+          "bootstrap95": [
+            -12.250174999999999,
+            108.42734374999996
+          ],
+          "simultaneous95": [
+            -47.81971851084378,
+            149.77971851084376
+          ],
+          "attacker": {
+            "mean": -50.98,
+            "simultaneous95": [
+              -149.77971851084376,
+              47.81971851084378
+            ]
+          }
+        },
+        "old": {
+          "mean": 50.98,
+          "sample_sd_bb": 13.911326205951905,
+          "t95": [
+            -10.024892113708873,
+            111.98489211370887
+          ],
+          "bootstrap95": [
+            -12.250174999999999,
+            108.42734374999996
+          ],
+          "simultaneous95": [
+            -47.81971851084378,
+            149.77971851084376
+          ],
+          "attacker": {
+            "mean": -50.98,
+            "simultaneous95": [
+              -149.77971851084376,
+              47.81971851084378
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nearjam": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 338.8095,
+            "BB": 273.573
+          },
+          "old": {
+            "BTN": 338.8095,
+            "BB": 273.573
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 7644,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.089041709899902,
+            "sampled_peak_mib": 109,
+            "scheduled": 20,
+            "statuses": {
+              "memory_pressure": 20
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 7644,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.345208168029785,
+            "sampled_peak_mib": 113,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 7.248257083415985,
+        "reference_elapsed_s": 6.1120989170074465,
+        "new": {
+          "mean": 306.19125,
+          "sample_sd_bb": 22.163812006538368,
+          "t95": [
+            208.99699689500795,
+            403.3855031049921
+          ],
+          "bootstrap95": [
+            205.8372375,
+            409.34752499999996
+          ],
+          "simultaneous95": [
+            148.78149948776183,
+            463.6010005122382
+          ],
+          "attacker": {
+            "mean": -306.19125,
+            "simultaneous95": [
+              -463.6010005122382,
+              -148.78149948776183
+            ]
+          }
+        },
+        "old": {
+          "mean": 306.19125,
+          "sample_sd_bb": 22.163812006538368,
+          "t95": [
+            208.99699689500795,
+            403.3855031049921
+          ],
+          "bootstrap95": [
+            205.8372375,
+            409.34752499999996
+          ],
+          "simultaneous95": [
+            148.78149948776183,
+            463.6010005122382
+          ],
+          "attacker": {
+            "mean": -306.19125,
+            "simultaneous95": [
+              -463.6010005122382,
+              -148.78149948776183
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "odd": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 66.865,
+            "BB": -59.9885
+          },
+          "old": {
+            "BTN": 66.865,
+            "BB": -59.9885
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11703,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 4.828624725341797,
+            "sampled_peak_mib": 109,
+            "scheduled": 38,
+            "statuses": {
+              "memory_pressure": 38
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11703,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.625124931335449,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 11.018814208030701,
+        "reference_elapsed_s": 12.241636666774749,
+        "new": {
+          "mean": 3.43825,
+          "sample_sd_bb": 12.078153829586679,
+          "t95": [
+            -49.527690155401345,
+            56.40419015540134
+          ],
+          "bootstrap95": [
+            -49.184581249999994,
+            53.00915624999998
+          ],
+          "simultaneous95": [
+            -82.3420832929737,
+            89.21858329297369
+          ],
+          "attacker": {
+            "mean": -3.43825,
+            "simultaneous95": [
+              -89.21858329297369,
+              82.3420832929737
+            ]
+          }
+        },
+        "old": {
+          "mean": 3.43825,
+          "sample_sd_bb": 12.078153829586679,
+          "t95": [
+            -49.527690155401345,
+            56.40419015540134
+          ],
+          "bootstrap95": [
+            -49.184581249999994,
+            53.00915624999998
+          ],
+          "simultaneous95": [
+            -82.3420832929737,
+            89.21858329297369
+          ],
+          "attacker": {
+            "mean": -3.43825,
+            "simultaneous95": [
+              -89.21858329297369,
+              82.3420832929737
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "limpraise": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 62.3425,
+            "BB": -5.2325
+          },
+          "old": {
+            "BTN": 62.3425,
+            "BB": -5.2325
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 13386,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.6142497062683105,
+            "sampled_peak_mib": 109,
+            "scheduled": 43,
+            "statuses": {
+              "memory_pressure": 43
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 13386,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 5.933541774749756,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 15.60200429201126,
+        "reference_elapsed_s": 14.396445916652679,
+        "new": {
+          "mean": 28.555,
+          "sample_sd_bb": 11.776184989798562,
+          "t95": [
+            -23.08672589859711,
+            80.19672589859711
+          ],
+          "bootstrap95": [
+            -23.614393749999998,
+            76.27599999999997
+          ],
+          "simultaneous95": [
+            -55.08071847132228,
+            112.19071847132227
+          ],
+          "attacker": {
+            "mean": -28.555,
+            "simultaneous95": [
+              -112.19071847132227,
+              55.08071847132228
+            ]
+          }
+        },
+        "old": {
+          "mean": 28.555,
+          "sample_sd_bb": 11.776184989798562,
+          "t95": [
+            -23.08672589859711,
+            80.19672589859711
+          ],
+          "bootstrap95": [
+            -23.614393749999998,
+            76.27599999999997
+          ],
+          "simultaneous95": [
+            -55.08071847132228,
+            112.19071847132227
+          ],
+          "attacker": {
+            "mean": -28.555,
+            "simultaneous95": [
+              -112.19071847132227,
+              55.08071847132228
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "long": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 267.618,
+            "BB": 251.978
+          },
+          "old": {
+            "BTN": 267.618,
+            "BB": 251.978
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 18636,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.178708553314209,
+            "sampled_peak_mib": 107,
+            "scheduled": 52,
+            "statuses": {
+              "memory_pressure": 52
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 18636,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 71.5837082862854,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 20.56854608297348,
+        "reference_elapsed_s": 22.63721004152298,
+        "new": {
+          "mean": 259.798,
+          "sample_sd_bb": 22.620920716709033,
+          "t95": [
+            160.59920274620728,
+            358.9967972537927
+          ],
+          "bootstrap95": [
+            161.47244375,
+            360.5110625
+          ],
+          "simultaneous95": [
+            99.14181480388575,
+            420.4541851961143
+          ],
+          "attacker": {
+            "mean": -259.798,
+            "simultaneous95": [
+              -420.4541851961143,
+              -99.14181480388575
+            ]
+          }
+        },
+        "old": {
+          "mean": 259.798,
+          "sample_sd_bb": 22.620920716709033,
+          "t95": [
+            160.59920274620728,
+            358.9967972537927
+          ],
+          "bootstrap95": [
+            161.47244375,
+            360.5110625
+          ],
+          "simultaneous95": [
+            99.14181480388575,
+            420.4541851961143
+          ],
+          "attacker": {
+            "mean": -259.798,
+            "simultaneous95": [
+              -420.4541851961143,
+              -99.14181480388575
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cfr": {
+        "family": "T2",
+        "by_seat": {
+          "new": {
+            "BTN": 73.61,
+            "BB": -15.165
+          },
+          "old": {
+            "BTN": 73.61,
+            "BB": -15.165
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9773,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.117916584014893,
+            "sampled_peak_mib": 108,
+            "scheduled": 14,
+            "statuses": {
+              "memory_pressure": 14
+            },
+            "cfr": {
+              "exact": 9209,
+              "translated": 278,
+              "uniform": 30,
+              "total": 9517,
+              "fallback_rate": 0.0031522538615109804,
+              "by_street": {
+                "preflop": {
+                  "exact": 4350,
+                  "translated": 106,
+                  "uniform": 2,
+                  "total": 4458,
+                  "fallback_rate": 0.00044863167339614175
+                },
+                "flop": {
+                  "exact": 2353,
+                  "translated": 58,
+                  "uniform": 1,
+                  "total": 2412,
+                  "fallback_rate": 0.00041459369817578774
+                },
+                "turn": {
+                  "exact": 1534,
+                  "translated": 52,
+                  "uniform": 4,
+                  "total": 1590,
+                  "fallback_rate": 0.0025157232704402514
+                },
+                "river": {
+                  "exact": 972,
+                  "translated": 62,
+                  "uniform": 23,
+                  "total": 1057,
+                  "fallback_rate": 0.021759697256385997
+                }
+              },
+              "reasons": {
+                "positive-mass": 9209,
+                "positive-mass-witness": 278,
+                "missing-key": 30
+              },
+              "bound_reached": 0,
+              "descriptive_hand_groups": {
+                "with_fallback": {
+                  "hands": 30,
+                  "net_chips": 26525,
+                  "bb100": 884.1666666666666
+                },
+                "without_fallback": {
+                  "hands": 3970,
+                  "net_chips": 90365,
+                  "bb100": 22.761964735516372
+                }
+              }
+            }
+          },
+          "external_actions": {
+            "exact": 9209,
+            "fallback": 30,
+            "translated": 278,
+            "uniform": 30
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9773,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.423875331878662,
+            "sampled_peak_mib": 107,
+            "scheduled": 0,
+            "statuses": {},
+            "cfr": {
+              "exact": 9209,
+              "translated": 278,
+              "uniform": 30,
+              "total": 9517,
+              "fallback_rate": 0.0031522538615109804,
+              "by_street": {
+                "preflop": {
+                  "exact": 4350,
+                  "translated": 106,
+                  "uniform": 2,
+                  "total": 4458,
+                  "fallback_rate": 0.00044863167339614175
+                },
+                "flop": {
+                  "exact": 2353,
+                  "translated": 58,
+                  "uniform": 1,
+                  "total": 2412,
+                  "fallback_rate": 0.00041459369817578774
+                },
+                "turn": {
+                  "exact": 1534,
+                  "translated": 52,
+                  "uniform": 4,
+                  "total": 1590,
+                  "fallback_rate": 0.0025157232704402514
+                },
+                "river": {
+                  "exact": 972,
+                  "translated": 62,
+                  "uniform": 23,
+                  "total": 1057,
+                  "fallback_rate": 0.021759697256385997
+                }
+              },
+              "reasons": {
+                "positive-mass": 9209,
+                "positive-mass-witness": 278,
+                "missing-key": 30
+              },
+              "bound_reached": 0,
+              "descriptive_hand_groups": {
+                "with_fallback": {
+                  "hands": 30,
+                  "net_chips": 26525,
+                  "bb100": 884.1666666666666
+                },
+                "without_fallback": {
+                  "hands": 3970,
+                  "net_chips": 90365,
+                  "bb100": 22.761964735516372
+                }
+              }
+            }
+          }
+        },
+        "elapsed_s": 13.695760749816895,
+        "opponent_release": "v0.5.3",
+        "opponent_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+        "reference_elapsed_s": 13.267962083339691,
+        "new": {
+          "mean": 29.2225,
+          "sample_sd_bb": 9.572624918134348,
+          "t95": [
+            -12.756024673365427,
+            71.20102467336542
+          ],
+          "bootstrap95": [
+            -11.75748125,
+            70.95897499999997
+          ],
+          "simultaneous95": [
+            -38.76330044201087,
+            97.20830044201087
+          ],
+          "attacker": {
+            "mean": -29.2225,
+            "simultaneous95": [
+              -97.20830044201087,
+              38.76330044201087
+            ]
+          }
+        },
+        "old": {
+          "mean": 29.2225,
+          "sample_sd_bb": 9.572624918134348,
+          "t95": [
+            -12.756024673365427,
+            71.20102467336542
+          ],
+          "bootstrap95": [
+            -11.75748125,
+            70.95897499999997
+          ],
+          "simultaneous95": [
+            -38.76330044201087,
+            97.20830044201087
+          ],
+          "attacker": {
+            "mean": -29.2225,
+            "simultaneous95": [
+              -97.20830044201087,
+              38.76330044201087
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "risk": {
+      "new": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          0.0,
+          82.3420832929737
+        ],
+        "bootstrap95": [
+          0.0,
+          49.85710625
+        ]
+      },
+      "old": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          0.0,
+          82.3420832929737
+        ],
+        "bootstrap95": [
+          0.0,
+          49.85710625
+        ]
+      },
+      "delta": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          -82.3420832929737,
+          82.3420832929737
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+    "secondary_metric": "new_minus_old",
+    "families": {
+      "T2": {
+        "members": [
+          "cfr"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      },
+      "T3": {
+        "members": [
+          "delay",
+          "lag",
+          "maniac",
+          "nit",
+          "station",
+          "tag"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      },
+      "T4": {
+        "members": [
+          "limpraise",
+          "long",
+          "min",
+          "nearjam",
+          "odd",
+          "overbet"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      },
+      "T1": {
+        "members": [
+          "river"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "worst_family": {
+      "estimate": 0.0,
+      "simultaneous95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "equal_family_mean": {
+      "mean": 0.0,
+      "sample_sd_bb": 0.0,
+      "t95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "simultaneous95": [
+        0.0,
+        0.0
+      ]
+    },
+    "bonferroni": {
+      "comparisons": 33,
+      "familywise_alpha": 0.05
+    },
+    "bootstrap": {
+      "method": "paired_deal_percentile",
+      "draws": 2000,
+      "seed": 20261226
+    },
+    "margin_screen": "inconclusive",
+    "runtime_failures_new": [],
+    "decision": "inconclusive",
+    "warnings": [
+      "Development pool only. No blind evaluation or release certification.",
+      "Requires independent deals. Correlated load would require block resampling.",
+      "Fallback hand groups are descriptive. Their difference is not a causal effect.",
+      "Zero sample variance gives a point interval, not evidence of exact equality."
+    ]
+  },
+  "probe": {
+    "config": {
+      "deals": 32,
+      "limit_ms": 2550,
+      "mode": "defense",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "7110936",
+      "threads": 2,
+      "wide": false
+    },
+    "reference_config": {
+      "deals": 32,
+      "limit_ms": 2550,
+      "mode": "base",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "7110936",
+      "threads": 2,
+      "wide": false
+    },
+    "units": "bb/100 unless marked",
+    "independent_deals": 32,
+    "hands": 256,
+    "opponents": {
+      "lbr": {
+        "family": "T5",
+        "by_seat": {
+          "new": {
+            "BTN": -256.6875,
+            "BB": 112.84375
+          },
+          "old": {
+            "BTN": -256.6875,
+            "BB": 112.84375
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 165,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 2014.0387916564941,
+            "sampled_peak_mib": 450,
+            "scheduled": 3,
+            "statuses": {
+              "memory_pressure": 2,
+              "range_budget": 1
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 165,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 10.067749977111816,
+            "sampled_peak_mib": 204,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 61.379454541683195,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "reference_elapsed_s": 120.19695983314514,
+        "new": {
+          "mean": -71.921875,
+          "sample_sd_bb": 4.449904150721096,
+          "t95": [
+            -232.35802820980317,
+            88.51427820980317
+          ],
+          "bootstrap95": [
+            -254.49921874999998,
+            33.59726562499989
+          ],
+          "simultaneous95": [
+            -293.6210847433457,
+            149.7773347433457
+          ],
+          "attacker": {
+            "mean": 71.921875,
+            "simultaneous95": [
+              -149.7773347433457,
+              293.6210847433457
+            ]
+          }
+        },
+        "old": {
+          "mean": -71.921875,
+          "sample_sd_bb": 4.449904150721096,
+          "t95": [
+            -232.35802820980317,
+            88.51427820980317
+          ],
+          "bootstrap95": [
+            -254.49921874999998,
+            33.59726562499989
+          ],
+          "simultaneous95": [
+            -293.6210847433457,
+            149.7773347433457
+          ],
+          "attacker": {
+            "mean": 71.921875,
+            "simultaneous95": [
+              -149.7773347433457,
+              293.6210847433457
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "lbr-wide": {
+        "family": "T5",
+        "by_seat": {
+          "new": {
+            "BTN": -255.125,
+            "BB": 23.0
+          },
+          "old": {
+            "BTN": -255.125,
+            "BB": 23.0
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 169,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 1979.4634585380554,
+            "sampled_peak_mib": 509,
+            "scheduled": 3,
+            "statuses": {
+              "memory_pressure": 2,
+              "range_budget": 1
+            }
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 169,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 7.039750099182129,
+            "sampled_peak_mib": 213,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 133.1796372079849,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "reference_elapsed_s": 177.44373754167557,
+        "new": {
+          "mean": -116.0625,
+          "sample_sd_bb": 4.891570720423372,
+          "t95": [
+            -292.42243112599044,
+            60.297431125990414
+          ],
+          "bootstrap95": [
+            -312.594140625,
+            20.275390624999947
+          ],
+          "simultaneous95": [
+            -359.7660330178553,
+            127.64103301785528
+          ],
+          "attacker": {
+            "mean": 116.0625,
+            "simultaneous95": [
+              -127.64103301785528,
+              359.7660330178553
+            ]
+          }
+        },
+        "old": {
+          "mean": -116.0625,
+          "sample_sd_bb": 4.891570720423372,
+          "t95": [
+            -292.42243112599044,
+            60.297431125990414
+          ],
+          "bootstrap95": [
+            -312.594140625,
+            20.275390624999947
+          ],
+          "simultaneous95": [
+            -359.7660330178553,
+            127.64103301785528
+          ],
+          "attacker": {
+            "mean": 116.0625,
+            "simultaneous95": [
+              -127.64103301785528,
+              359.7660330178553
+            ]
+          }
+        },
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "risk": {
+      "new": {
+        "estimate": 116.0625,
+        "simultaneous95": [
+          0.0,
+          359.7660330178553
+        ],
+        "bootstrap95": [
+          0.0,
+          312.594140625
+        ]
+      },
+      "old": {
+        "estimate": 116.0625,
+        "simultaneous95": [
+          0.0,
+          359.7660330178553
+        ],
+        "bootstrap95": [
+          0.0,
+          312.594140625
+        ]
+      },
+      "delta": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          -359.7660330178553,
+          359.7660330178553
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+    "secondary_metric": "new_minus_old",
+    "families": {
+      "T5": {
+        "members": [
+          "lbr",
+          "lbr-wide"
+        ],
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "simultaneous95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "worst_family": {
+      "estimate": 0.0,
+      "simultaneous95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "equal_family_mean": {
+      "mean": 0.0,
+      "sample_sd_bb": 0.0,
+      "t95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "simultaneous95": [
+        0.0,
+        0.0
+      ]
+    },
+    "bonferroni": {
+      "comparisons": 6,
+      "familywise_alpha": 0.05
+    },
+    "bootstrap": {
+      "method": "paired_deal_percentile",
+      "draws": 2000,
+      "seed": 20261226
+    },
+    "margin_screen": "inconclusive",
+    "runtime_failures_new": [],
+    "decision": "inconclusive",
+    "warnings": [
+      "Development pool only. No blind evaluation or release certification.",
+      "Requires independent deals. Correlated load would require block resampling.",
+      "Below the suggested 2000-deal pilot. Interpret intervals as descriptive.",
+      "Zero sample variance gives a point interval, not evidence of exact equality."
+    ]
+  },
+  "comparison": {
+    "river_change_pp": {
+      "srp_dry": -10.718831141424722,
+      "limped_paired": 0.0,
+      "threebet_flush": -46.90372328906153,
+      "short_straight": -0.49412062582391814,
+      "face_bet": 0.0,
+      "face_jam": 0.0
+    },
+    "complex_p95_change_ms": 0.005666632205247879
+  },
+  "verdict": "exploratory",
+  "reasons": [
+    "development data, never promote"
+  ],
+  "completed": "2026-12-26T11:54:23+00:00"
+}

@@ -81,3 +81,7 @@ build/hu analyze --model candidate/river-compact.onnx --mode base --hand AhKd --
 恢复目标必须不存在。内部 ZIP 去除了相同文件的重复副本，解压后需要恢复工具补全。单独携带时可使用带恢复脚本的 portable.zip，按包内 RESTORE.md 操作。验证代码和二进制属于特定平台，其他平台需另行构建、评测并记录产物摘要。
 
 在仓库根目录用 `python3 -B tools/portable_release.py 版本ID` 创建便携包，已存在时拒绝覆盖。用 `--report 报告文件名` 可附带 reports 目录下的指定 Markdown 或 JSON 文件，可重复指定。该工具不会收集本地牌谱、令牌或虚拟环境。先自行检查拟分发的版本说明与报告，再发布。外层 ZIP 的校验值写入同目录的 .sha256 文件。
+
+## 研究候选与永久版本的边界
+
+[hu100-v1.1.0 实验报告](../reports/hu100-v1.1.0.md)区分有时间预算的实测与离线策略复算。研究版本必须显式选择。`hu100-v1` 的 Git 标签、发行包和默认场景映射均保持不变。版本包封存可运行引擎，封存后增加的分析工具随 Git 研究分支保留。恢复后复现实验还需要另存的原始日志。

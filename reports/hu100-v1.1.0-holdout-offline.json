@@ -1,0 +1,4354 @@
+{
+  "run": "hu100-v1.1.0-restore-01",
+  "checksums_sha256": "3d585d3f6670544c3df49abe0373669e0e9c8c16e29b6819f559a6e4102bd994",
+  "deals": 5000,
+  "jams": 422,
+  "inputs": {
+    "tools/defense_offline.py": "8f008b7ea674ea3850b57f9f1c46711e5bef89494972e316c335b338e41458cd",
+    "tools/defense_offline.cpp": "2a0c4369ee8beb4fd4bbff76f5c0bd9425e5bee83fa3b35590f249f2cbf747b8",
+    "build/defense_offline": "89fef61628d9761dfda93bfdd625dd6b0294c3c00e49c06605600b62cbb4b503",
+    "tools/defense_recheck.py": "8669e4919d21fbe7c79ee7674cdca2b66325b192027d2631650ad917554674b5",
+    "tools/defense_validation.py": "6e799ebfaddc6a9f14a43d9d02b5bdf1976682c9777689309b2f66b003b7f121",
+    "src/solver.cpp": "06fa30cb69272f21af07e6e4e0b99b57406c036c5c0117496202664e2429d7aa",
+    "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+    "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+    "include/hu/solver.hpp": "657fd90cee933b71c34158501530d82a4aad5b04f8a81b717a04824f60934409",
+    ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+  },
+  "unit": "bb/100",
+  "scope": "Offline completed solves on previously observed hands. No new hands, latency or promotion claims. Both seats per deal. Terminal action integrated.",
+  "paired": {
+    "mean": 0.8710217306622424,
+    "sample_sd_bb": 1.1495430382083918,
+    "t95": [
+      -2.3160621130565215,
+      4.058105574381006
+    ],
+    "bootstrap95": null
+  },
+  "opponents": {
+    "river": {
+      "mean": 1.880827801617042,
+      "sample_sd_bb": 1.2174716423196457,
+      "t95": [
+        -1.4945866652219841,
+        5.256242268456068
+      ],
+      "bootstrap95": null
+    },
+    "cfr": {
+      "mean": 1.8195065444384046,
+      "sample_sd_bb": 1.0782207714243215,
+      "t95": [
+        -1.1698378179302908,
+        4.8088509068071
+      ],
+      "bootstrap95": null
+    },
+    "maniac": {
+      "mean": -1.0872691540687194,
+      "sample_sd_bb": 3.0341625466688833,
+      "t95": [
+        -9.499420861564822,
+        7.324882553427383
+      ],
+      "bootstrap95": null
+    }
+  },
+  "statuses": {
+    "risk_rejected": 154,
+    "ok": 68,
+    "prior_river_action": 49,
+    "approximate_history": 151
+  },
+  "rows": [
+    {
+      "opponent": "river",
+      "index": 163,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 9.296203145388767e-18,
+      "before": 9.296203145388767e-18,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 261,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.3064042495969034,
+      "before": 1.8931215199285397e-07,
+      "range_fold": 0.2974902675727466,
+      "status": "ok",
+      "delta_chips": 5419.675018316682
+    },
+    {
+      "opponent": "river",
+      "index": 407,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.7120066698974491,
+      "before": 1.2241798067395265e-08,
+      "range_fold": 0.7177025057757664,
+      "status": "ok",
+      "delta_chips": -4984.046603589558
+    },
+    {
+      "opponent": "river",
+      "index": 430,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.001438557435798375,
+      "before": 0.0008957158071085596,
+      "range_fold": 0.990268783337968,
+      "status": "ok",
+      "delta_chips": -2.6463529398628505
+    },
+    {
+      "opponent": "river",
+      "index": 497,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 3.3536563043722054e-11,
+      "before": 3.3536563043722054e-11,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 568,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 6.261508653527747e-15,
+      "range_fold": 0.547592531554308,
+      "status": "ok",
+      "delta_chips": 3.326739547619292e-11
+    },
+    {
+      "opponent": "river",
+      "index": 733,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.8700731400910154,
+      "before": 1.2267683880927064e-06,
+      "range_fold": 0.46416546467510833,
+      "status": "ok",
+      "delta_chips": 12235.821317056108
+    },
+    {
+      "opponent": "river",
+      "index": 1167,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.39252525966950974,
+      "before": 0.012863626647259027,
+      "range_fold": 0.8598990968799674,
+      "status": "ok",
+      "delta_chips": -2183.0543898779415
+    },
+    {
+      "opponent": "river",
+      "index": 1202,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999990312,
+      "before": 0.9999999999990312,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "river",
+      "index": 1435,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0037945950037963174,
+      "before": 4.715818485745653e-06,
+      "range_fold": 0.5557759223885919,
+      "status": "ok",
+      "delta_chips": -26.65422031028925
+    },
+    {
+      "opponent": "river",
+      "index": 1546,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999999999891094,
+      "range_fold": 0.28386611822964375,
+      "status": "ok",
+      "delta_chips": 1.7443508837367006e-07
+    },
+    {
+      "opponent": "river",
+      "index": 1562,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9935361518716543,
+      "before": 0.9935361518716543,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "river",
+      "index": 1620,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.6314340204686547,
+      "before": 0.07740486736074793,
+      "range_fold": 0.24028610440262693,
+      "status": "ok",
+      "delta_chips": 8947.570822692694
+    },
+    {
+      "opponent": "river",
+      "index": 1631,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999853,
+      "before": 0.9999999999999853,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "river",
+      "index": 1631,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.999999999999978,
+      "before": 0.999999999999978,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 1652,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 5.214032159793884e-09,
+      "before": 5.214032159793884e-09,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 1758,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9058451368435986,
+      "before": 0.9999998518381699,
+      "range_fold": 0.4103118632894186,
+      "status": "ok",
+      "delta_chips": -1530.0141186617834
+    },
+    {
+      "opponent": "river",
+      "index": 2140,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9489257989614915,
+      "before": 0.9856520357607719,
+      "range_fold": 0.4519771416363023,
+      "status": "ok",
+      "delta_chips": 211.1758615958619
+    },
+    {
+      "opponent": "river",
+      "index": 2175,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 0.9940496897267467,
+      "range_fold": 0.43927420641872655,
+      "status": "ok",
+      "delta_chips": 1938.396894967156
+    },
+    {
+      "opponent": "river",
+      "index": 2751,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999999999099582,
+      "range_fold": 0.38566695443916227,
+      "status": "ok",
+      "delta_chips": -5.627609489522456e-08
+    },
+    {
+      "opponent": "river",
+      "index": 2868,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999996421852325,
+      "before": 0.9999996421852325,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "river",
+      "index": 2897,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 4.2314221012961286e-19,
+      "before": 4.2314221012961286e-19,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 2996,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999991148103,
+      "before": 0.9999999991148103,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "river",
+      "index": 3241,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0050515704391993895,
+      "before": 0.01112063362937951,
+      "range_fold": 0.37234990186200245,
+      "status": "ok",
+      "delta_chips": 31.29815887175888
+    },
+    {
+      "opponent": "river",
+      "index": 4147,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9030997286455027,
+      "before": 0.3630027238601173,
+      "range_fold": 0.10756911577248186,
+      "status": "ok",
+      "delta_chips": -1249.2443720685967
+    },
+    {
+      "opponent": "river",
+      "index": 4406,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9146484615393434,
+      "before": 0.9146484615393434,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "river",
+      "index": 4862,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 4.1104716268896844e-16,
+      "before": 4.1104716268896844e-16,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 35,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999978663039463,
+      "before": 0.9999978663039463,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 243,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999984157648,
+      "before": 0.9999999984157648,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 388,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.004535128269990246,
+      "before": 0.004535128269990246,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 401,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999991,
+      "before": 0.9999999999999991,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 407,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.8125190437911127,
+      "before": 0.6352184085752409,
+      "range_fold": 0.7352370235245191,
+      "status": "ok",
+      "delta_chips": -842.1780172753911
+    },
+    {
+      "opponent": "cfr",
+      "index": 412,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.00097756504976165,
+      "before": 0.00097756504976165,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 432,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.125074468200536e-17,
+      "before": 3.125074468200536e-17,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 468,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999789555865,
+      "before": 0.9999999789555865,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 506,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.463116825114839e-05,
+      "before": 1.463116825114839e-05,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 731,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999968436013971,
+      "before": 0.9999968436013971,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 755,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999998927747409,
+      "before": 0.9999998927747409,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 761,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.05090058596176917,
+      "before": 2.4197693715187284e-15,
+      "range_fold": 0.6065270283197405,
+      "status": "ok",
+      "delta_chips": 631.1672659259077
+    },
+    {
+      "opponent": "cfr",
+      "index": 818,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999509,
+      "before": 0.9999999999999509,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 826,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 6.0923620736622e-09,
+      "before": 6.0923620736622e-09,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 862,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999964,
+      "before": 0.9999999999999964,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 867,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 7.639663794879992e-14,
+      "before": 7.639663794879992e-14,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 877,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9985232695198416,
+      "before": 0.9985232695198416,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 881,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.02881464886064791,
+      "range_fold": 0.007849709087890178,
+      "status": "ok",
+      "delta_chips": 13353.798578166092
+    },
+    {
+      "opponent": "cfr",
+      "index": 944,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.2235131117740575e-11,
+      "before": 3.2235131117740575e-11,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1029,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999998835786508,
+      "before": 0.9999998835786508,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1126,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.140710270393917e-09,
+      "before": 1.140710270393917e-09,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1162,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.565928185368377,
+      "before": 3.3364075196516936e-05,
+      "range_fold": 0.6161125546754858,
+      "status": "ok",
+      "delta_chips": 7017.095784035438
+    },
+    {
+      "opponent": "cfr",
+      "index": 1202,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999999999999645,
+      "before": 0.999999999999645,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1348,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0008617106689547213,
+      "before": 0.0008617106689547213,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1438,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999994964213,
+      "before": 0.9999999994964213,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1453,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999998623175,
+      "before": 0.9999999998623175,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1534,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999900252335,
+      "before": 0.9999999900252335,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1697,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.42630456600163086,
+      "before": 0.42630456600163086,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1809,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9996216545357912,
+      "before": 0.9996216545357912,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1851,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.5782065583107854e-13,
+      "before": 2.5782065583107854e-13,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1889,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999999999960445,
+      "before": 0.999999999960445,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 1897,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999314,
+      "before": 0.9999999999999314,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2106,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.2305794226133914e-07,
+      "before": 2.2305794226133914e-07,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2207,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999029469897609,
+      "before": 0.9999029469897609,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2231,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.005936795871828479,
+      "before": 0.005936795871828479,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2348,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999997611,
+      "before": 0.9999999999997611,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2366,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9950849439185604,
+      "before": 0.9950849439185604,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2401,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999681235,
+      "before": 0.9999999999681235,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2422,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999999976,
+      "before": 0.9999999999999976,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2444,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.8996985063433925,
+      "before": 0.8996985063433925,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2505,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999991507649,
+      "before": 0.9999999991507649,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2603,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9900982251952561,
+      "before": 0.9900982251952561,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2630,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 5.235187987901403e-12,
+      "before": 5.235187987901403e-12,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2660,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999924124363092,
+      "before": 0.9999924124363092,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2687,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.3335938818193083e-06,
+      "before": 1.3335938818193083e-06,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 2731,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.1842405280766542e-09,
+      "before": 1.1842405280766542e-09,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3042,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999993127417,
+      "before": 0.9999999993127417,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3046,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.5865904765019036e-05,
+      "before": 2.5865904765019036e-05,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3107,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.940546932970364,
+      "before": 0.940546932970364,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3280,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999920073689,
+      "before": 0.9999999920073689,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3376,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999283484731,
+      "before": 0.9999999283484731,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3731,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0003955610035266797,
+      "before": 0.0003955610035266797,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3769,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999094453408223,
+      "before": 0.9999094453408223,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3805,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.4060380868805201,
+      "before": 0.4060380868805201,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 3878,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0032526119824936683,
+      "before": 0.0032526119824936683,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4097,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.5418121570840757e-06,
+      "before": 3.5418121570840757e-06,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4162,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 2.6265308502775536e-15,
+      "range_fold": 0.5045573971923829,
+      "status": "ok",
+      "delta_chips": 1.4971225846582057e-11
+    },
+    {
+      "opponent": "cfr",
+      "index": 4205,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.1617696077095228e-13,
+      "before": 1.1617696077095228e-13,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4247,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999960596,
+      "before": 0.9999999999960596,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4307,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9968575874640092,
+      "before": 0.9968575874640092,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4409,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999544688973571,
+      "before": 0.9999544688973571,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4535,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 9.00977193567152e-05,
+      "before": 9.00977193567152e-05,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4648,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9899872329398964,
+      "before": 0.9899872329398964,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4649,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0009098397616112036,
+      "before": 0.0009098397616112036,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4740,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.1826110742939299,
+      "before": 0.1826110742939299,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4757,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 7.027269336453537e-12,
+      "before": 7.027269336453537e-12,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "cfr",
+      "index": 4834,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.29112189103516606,
+      "before": 3.771822508969382e-05,
+      "range_fold": 0.655398196853947,
+      "status": "ok",
+      "delta_chips": -1964.8181664680155
+    },
+    {
+      "opponent": "cfr",
+      "index": 4936,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.09975059188805312,
+      "before": 0.09975059188805312,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999162379208575,
+      "before": 0.9999162379208575,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 6,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999691137714,
+      "before": 0.9999999691137714,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 25,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9995674070879663,
+      "before": 0.9995674070879663,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 49,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9959250213866329,
+      "before": 0.9959250213866329,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 56,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.669907772075835e-09,
+      "before": 2.669907772075835e-09,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 64,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999991,
+      "before": 0.9999999999999991,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 73,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.4102146585742323e-05,
+      "before": 3.4102146585742323e-05,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 100,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.7406912969228765,
+      "before": 0.9999656327580161,
+      "range_fold": 0.5264252808865965,
+      "status": "ok",
+      "delta_chips": -3629.840701691954
+    },
+    {
+      "opponent": "maniac",
+      "index": 106,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.5667191880030488,
+      "before": 0.002675351117030401,
+      "range_fold": 0.3837905268154991,
+      "status": "ok",
+      "delta_chips": 7896.613716404257
+    },
+    {
+      "opponent": "maniac",
+      "index": 124,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999993794,
+      "before": 0.9999999999993794,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 132,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999463250693,
+      "before": 0.9999999463250693,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 137,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.999999953667542,
+      "before": 0.999999953667542,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 148,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.5935009773948159,
+      "before": 1.901602306821667e-06,
+      "range_fold": 0.06883488420792315,
+      "status": "ok",
+      "delta_chips": -2136.5966728530325
+    },
+    {
+      "opponent": "maniac",
+      "index": 153,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.27190972357737e-06,
+      "before": 1.27190972357737e-06,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 165,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999992439,
+      "before": 0.9999999999992439,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 169,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999729,
+      "before": 0.9999999999999729,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 184,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.7020499190235306,
+      "before": 0.7020499190235306,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 196,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0016602632368186484,
+      "before": 0.0016602632368186484,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 214,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9997177668798308,
+      "before": 0.9997177668798308,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 277,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.812537330042299e-09,
+      "before": 1.812537330042299e-09,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 280,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999993339,
+      "before": 0.9999999999993339,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 282,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.04780011628213711,
+      "before": 0.04780011628213711,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 292,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0167897748044153e-11,
+      "before": 1.0167897748044153e-11,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 333,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999980789447934,
+      "before": 0.9999980789447934,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 344,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9843836486330242,
+      "before": 6.898367905719009e-09,
+      "range_fold": 0.5224593401602045,
+      "status": "ok",
+      "delta_chips": 12993.864070897464
+    },
+    {
+      "opponent": "maniac",
+      "index": 380,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999998475,
+      "before": 0.9999999999998475,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 388,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.9002443180915047e-05,
+      "before": 1.9002443180915047e-05,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 401,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999997489,
+      "before": 0.9999999999997489,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 407,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999999970349165,
+      "range_fold": 0.17004861972823526,
+      "status": "ok",
+      "delta_chips": 4.862736959765357e-05
+    },
+    {
+      "opponent": "maniac",
+      "index": 423,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9151956365141947,
+      "before": 2.578941295282054e-06,
+      "range_fold": 0.2616223926913543,
+      "status": "ok",
+      "delta_chips": -3294.6950072624377
+    },
+    {
+      "opponent": "maniac",
+      "index": 429,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999985364678,
+      "before": 0.9999999985364678,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 437,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999830625668284,
+      "before": 0.999830625668284,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 440,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999982574417,
+      "before": 0.9999999982574417,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 446,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 1.0,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 464,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9995032382193582,
+      "before": 0.9995032382193582,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 511,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9910418494604094,
+      "before": 0.9910418494604094,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 524,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999980978704,
+      "before": 0.9999999980978704,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 527,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.2810557165011593e-10,
+      "before": 1.2810557165011593e-10,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 531,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.680616285370754e-11,
+      "before": 3.680616285370754e-11,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 544,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.05346603697245898,
+      "before": 0.05346603697245898,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 571,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 6.714970063797018e-07,
+      "before": 6.714970063797018e-07,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 602,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.999999994270613,
+      "range_fold": 0.7113055689396149,
+      "status": "ok",
+      "delta_chips": 7.161733706073647e-05
+    },
+    {
+      "opponent": "maniac",
+      "index": 620,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999876708768701,
+      "before": 0.9999876708768701,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 636,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0005557354563985949,
+      "before": 0.0005557354563985949,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 639,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9698483914726875,
+      "before": 0.9698483914726875,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 649,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.3318036010598767,
+      "before": 0.3318036010598767,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 692,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.6400933174288967,
+      "before": 0.7559156468333829,
+      "range_fold": 0.7732417122989265,
+      "status": "ok",
+      "delta_chips": -1621.5126116628055
+    },
+    {
+      "opponent": "maniac",
+      "index": 693,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9909244318422609,
+      "before": 0.9909244318422609,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 697,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 5.861536665210318e-08,
+      "before": 5.861536665210318e-08,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 705,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.016180251639917362,
+      "before": 0.016180251639917362,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 722,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.4835865296319783e-16,
+      "before": 2.4835865296319783e-16,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 727,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999766562,
+      "before": 0.9999999999766562,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 736,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9957567187611603,
+      "before": 0.9957567187611603,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 752,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0027843661385684995,
+      "before": 0.5371174982271112,
+      "range_fold": 0.9917325783140173,
+      "status": "ok",
+      "delta_chips": 2778.532286860422
+    },
+    {
+      "opponent": "maniac",
+      "index": 760,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999998467708,
+      "before": 0.9999999998467708,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 762,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.958495882105153e-07,
+      "before": 2.958495882105153e-07,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 763,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.024482626305978916,
+      "before": 0.024482626305978916,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 775,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.3094992737628032e-12,
+      "before": 1.3094992737628032e-12,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 823,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999998,
+      "before": 0.9999999999999998,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 828,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 4.188715872340665e-09,
+      "before": 4.188715872340665e-09,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 844,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.4407464799337284e-09,
+      "before": 1.4407464799337284e-09,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 853,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.3830138933000363,
+      "before": 0.9427860963593028,
+      "range_fold": 0.5051480903195598,
+      "status": "ok",
+      "delta_chips": -7333.015860076391
+    },
+    {
+      "opponent": "maniac",
+      "index": 877,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9984957748580174,
+      "before": 0.9984957748580174,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 885,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.011868142405173967,
+      "before": 0.011868142405173967,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 909,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 1.0851754848727384e-18,
+      "range_fold": 0.5069271146809512,
+      "status": "ok",
+      "delta_chips": 6.51105290923643e-15
+    },
+    {
+      "opponent": "maniac",
+      "index": 961,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9408228367526631,
+      "before": 0.9408228367526631,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 971,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999274007,
+      "before": 0.9999999999274007,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 977,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999200392634264,
+      "before": 0.9999200392634264,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 994,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999316,
+      "before": 0.9999999999999316,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1003,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.17605306753342798,
+      "before": 0.17605306753342798,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1029,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.240490535038681e-05,
+      "before": 2.240490535038681e-05,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1052,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 3.0650259594759236e-11,
+      "before": 3.0650259594759236e-11,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1076,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.036511710664147205,
+      "before": 0.036511710664147205,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1085,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999869313982,
+      "before": 0.9999999869313982,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1098,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9978303856990466,
+      "before": 0.9978303856990466,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1112,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.7405530424714756,
+      "before": 0.999999999919083,
+      "range_fold": 0.6381581320023912,
+      "status": "ok",
+      "delta_chips": -3632.2574042665033
+    },
+    {
+      "opponent": "maniac",
+      "index": 1114,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999983704125676,
+      "before": 0.9999983704125676,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1115,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999956,
+      "before": 0.9999999999999956,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1119,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9994907267614517,
+      "before": 0.9994907267614517,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1126,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.641172703521714e-12,
+      "before": 3.641172703521714e-12,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1135,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.7810458776446338,
+      "before": 0.7810458776446338,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1140,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999970908,
+      "before": 0.9999999999970908,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1143,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.005474280102759467,
+      "before": 0.005474280102759467,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1143,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999981149989691,
+      "before": 0.9999981149989691,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1145,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9994216202919749,
+      "before": 0.9994216202919749,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1168,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.703832099786094e-13,
+      "before": 1.703832099786094e-13,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1193,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.00048576850503748566,
+      "before": 0.00048576850503748566,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1197,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 2.0554364880108902e-10,
+      "range_fold": 0.9776843626893672,
+      "status": "ok",
+      "delta_chips": -2.7526405447441843e-06
+    },
+    {
+      "opponent": "maniac",
+      "index": 1198,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 7.663768889929908e-12,
+      "before": 7.663768889929908e-12,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1211,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999994710115452,
+      "before": 0.9999994710115452,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1260,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999042089354588,
+      "before": 0.9999042089354588,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1267,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.8720789707314915,
+      "before": 0.7096438235774621,
+      "range_fold": 0.15942078467864637,
+      "status": "ok",
+      "delta_chips": 2663.9364133260824
+    },
+    {
+      "opponent": "maniac",
+      "index": 1275,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999985472423,
+      "before": 0.9999999985472423,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1300,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999992868752824,
+      "range_fold": 0.4439131808730482,
+      "status": "ok",
+      "delta_chips": 0.009983746046549058
+    },
+    {
+      "opponent": "maniac",
+      "index": 1310,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999904119384,
+      "before": 0.9999999904119384,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1349,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.4361833925511923e-05,
+      "before": 2.4361833925511923e-05,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1359,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999872517273304,
+      "before": 0.9999872517273304,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1366,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999969229215517,
+      "before": 0.9999969229215517,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1376,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999998466544,
+      "before": 0.9999999998466544,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1384,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.299967858413252e-19,
+      "before": 2.299967858413252e-19,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1391,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.4724982799692855e-15,
+      "before": 2.4724982799692855e-15,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1422,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0201983989019078e-15,
+      "before": 1.0201983989019078e-15,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1428,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999678299306604,
+      "before": 0.9999678299306604,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1451,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999998623695013,
+      "before": 0.9999998623695013,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1453,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999021,
+      "before": 0.9999999999999021,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1479,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.1317501720553646e-14,
+      "before": 1.1317501720553646e-14,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1485,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999998631748,
+      "before": 0.9999999998631748,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1487,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.3133597236090363,
+      "before": 0.30283184485955295,
+      "range_fold": 0.5989352845300879,
+      "status": "ok",
+      "delta_chips": 131.59848436854193
+    },
+    {
+      "opponent": "maniac",
+      "index": 1522,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 7.448354403543277e-18,
+      "before": 7.448354403543277e-18,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1538,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999982939116,
+      "before": 0.9999999982939116,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1539,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999999999921672,
+      "before": 0.999999999921672,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1543,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 7.868675793954071e-12,
+      "before": 7.868675793954071e-12,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1546,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999964932309,
+      "before": 0.9999999964932309,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1547,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999518,
+      "before": 0.9999999999999518,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1551,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999307,
+      "before": 0.9999999999999307,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1570,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.4158469269592468e-07,
+      "before": 1.4158469269592468e-07,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1570,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9997285903586992,
+      "before": 0.9997285903586992,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1579,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9996299419975504,
+      "before": 0.9996299419975504,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1580,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9169779038950769,
+      "before": 0.9169779038950769,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1596,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999381031,
+      "before": 0.9999999999381031,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1596,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999982728864325,
+      "before": 0.9999982728864325,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1606,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999978200230749,
+      "before": 0.9999978200230749,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1634,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999097155116,
+      "before": 0.9999999097155116,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1701,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999922,
+      "before": 0.9999999999999922,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1725,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.011137267218977984,
+      "before": 0.10627547370222504,
+      "range_fold": 0.791140797464342,
+      "status": "ok",
+      "delta_chips": -1331.9348907654587
+    },
+    {
+      "opponent": "maniac",
+      "index": 1746,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999999999975508,
+      "before": 0.999999999975508,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1749,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999997999469,
+      "before": 0.9999999997999469,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1769,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0544845182073962,
+      "before": 8.857735861504182e-07,
+      "range_fold": 0.5820187997382992,
+      "status": "ok",
+      "delta_chips": 762.7708540733406
+    },
+    {
+      "opponent": "maniac",
+      "index": 1775,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 9.50767306000943e-08,
+      "before": 9.50767306000943e-08,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1777,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999982,
+      "before": 0.9999999999999982,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1789,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0004295232084164478,
+      "before": 0.0004295232084164478,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1813,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.8637226454747079,
+      "before": 0.8637226454747079,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1867,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999920413,
+      "before": 0.9999999999920413,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1889,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999195830379669,
+      "before": 0.9999195830379669,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1897,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999714,
+      "before": 0.9999999999999714,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1929,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999993,
+      "before": 0.9999999999999993,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1939,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9984648561298584,
+      "before": 0.9984648561298584,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1969,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.7209362947478704,
+      "before": 7.387184033400147e-06,
+      "range_fold": 0.12180598726530033,
+      "status": "ok",
+      "delta_chips": -2595.344067229813
+    },
+    {
+      "opponent": "maniac",
+      "index": 1977,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.024020536684436763,
+      "before": 0.024020536684436763,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1982,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999891194298861,
+      "before": 0.9999891194298861,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 1986,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.02559299880889155,
+      "before": 2.3999557130307524e-06,
+      "range_fold": 0.9946083497309162,
+      "status": "ok",
+      "delta_chips": -92.12615587144268
+    },
+    {
+      "opponent": "maniac",
+      "index": 2007,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999993646558,
+      "before": 0.9999999993646558,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2014,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9995749672657481,
+      "before": 0.9995749672657481,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2015,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9666531402010171,
+      "before": 0.9666531402010171,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2016,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 5.222325633206277e-08,
+      "before": 5.222325633206277e-08,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2027,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.847303369650492e-08,
+      "before": 1.847303369650492e-08,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2038,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999980009,
+      "before": 0.9999999999980009,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2075,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.02153450475286556,
+      "before": 0.02153450475286556,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2090,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.17342596498092325,
+      "before": 0.17342596498092325,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2096,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.8891070343773048,
+      "before": 0.8891070343773048,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2121,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999992872366577,
+      "before": 0.9999992872366577,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2148,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999251137143,
+      "before": 0.9999999251137143,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2174,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 4.060563087132614e-11,
+      "before": 4.060563087132614e-11,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2184,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.987212815418227e-07,
+      "before": 1.987212815418227e-07,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2220,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.1907654538253255e-14,
+      "before": 1.1907654538253255e-14,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2228,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.560186629825721,
+      "before": 0.560186629825721,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2231,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.03539399060988332,
+      "before": 0.03539399060988332,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2236,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.075820134916461e-13,
+      "before": 3.075820134916461e-13,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2251,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.387144386792848e-08,
+      "before": 2.387144386792848e-08,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2299,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.6687190802679924,
+      "before": 0.6687190802679924,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2303,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999920292456,
+      "before": 0.9999999920292456,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2311,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9934918294378214,
+      "before": 1.4831124111262855e-06,
+      "range_fold": 0.5109148057416003,
+      "status": "ok",
+      "delta_chips": 13304.822717989895
+    },
+    {
+      "opponent": "maniac",
+      "index": 2335,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999497470118627,
+      "before": 0.9999497470118627,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2375,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999786613,
+      "before": 0.9999999999786613,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2380,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999688304249371,
+      "before": 0.9999688304249371,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2387,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999828962373675,
+      "before": 0.9999828962373675,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2438,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999818,
+      "before": 0.9999999999999818,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2443,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0036927600573894116,
+      "before": 0.0036927600573894116,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2481,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 9.421840683084363e-06,
+      "before": 9.421840683084363e-06,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2489,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999862788,
+      "before": 0.9999999999862788,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2503,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999114959,
+      "before": 0.9999999999114959,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2524,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999752010358,
+      "before": 0.9999999752010358,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2526,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.1704158961146878e-14,
+      "before": 1.1704158961146878e-14,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2538,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.999999949831622,
+      "before": 0.999999949831622,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2575,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.07207003296029872,
+      "before": 2.287404973302248e-11,
+      "range_fold": 0.5968315074163113,
+      "status": "ok",
+      "delta_chips": 954.9279364208769
+    },
+    {
+      "opponent": "maniac",
+      "index": 2582,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 9.630091800143764e-13,
+      "before": 9.630091800143764e-13,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2586,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.8946566494790862,
+      "before": 0.8946566494790862,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2586,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.00018041980173274635,
+      "before": 0.00018041980173274635,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2589,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.00026306840891412054,
+      "before": 2.1875569569837076e-08,
+      "range_fold": 0.6662659533776707,
+      "status": "ok",
+      "delta_chips": -1.5782792000673043
+    },
+    {
+      "opponent": "maniac",
+      "index": 2604,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9213320476065184,
+      "before": 0.9213320476065184,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2630,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999868559661,
+      "before": 0.9999999868559661,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2632,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 1.0,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2658,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 3.211999290958922e-12,
+      "before": 3.211999290958922e-12,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2679,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999999978,
+      "before": 0.9999999999999978,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2680,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999987,
+      "before": 0.9999999999999987,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2687,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999957054722,
+      "before": 0.9999999957054722,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2702,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999944713931,
+      "before": 0.9999999944713931,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2708,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9960109173028812,
+      "before": 0.9960109173028812,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2712,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.0406843776855897e-09,
+      "before": 2.0406843776855897e-09,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2755,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.3378954041460504e-06,
+      "before": 2.3378954041460504e-06,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2774,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.8165317160254142,
+      "before": 0.9998077792761428,
+      "range_fold": 0.4539244120790723,
+      "status": "ok",
+      "delta_chips": -2565.864885510201
+    },
+    {
+      "opponent": "maniac",
+      "index": 2779,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.999999999996336,
+      "before": 0.999999999996336,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2784,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 5.57748548165624e-16,
+      "before": 5.57748548165624e-16,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2788,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999675764,
+      "before": 0.9999999999675764,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2801,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999927529233757,
+      "before": 0.9999927529233757,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2802,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.8997170469445605e-05,
+      "before": 1.8997170469445605e-05,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2850,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999996754,
+      "before": 0.9999999999996754,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2867,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999998994377929,
+      "before": 0.9999998994377929,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2897,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 2.9315889885043274e-15,
+      "range_fold": 0.9810288754307821,
+      "status": "ok",
+      "delta_chips": 1.9934805121829426e-11
+    },
+    {
+      "opponent": "maniac",
+      "index": 2907,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0592323503640226e-10,
+      "before": 1.0592323503640226e-10,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2946,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999992011,
+      "before": 0.9999999999992011,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 2970,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999799906669,
+      "before": 0.9999999799906669,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3012,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.3056611432634074e-08,
+      "before": 1.3056611432634074e-08,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3028,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999405156870379,
+      "before": 0.0012016005654872245,
+      "range_fold": 0.35083444249646845,
+      "status": "ok",
+      "delta_chips": 12484.236439019383
+    },
+    {
+      "opponent": "maniac",
+      "index": 3030,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999957669,
+      "before": 0.9999999999957669,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3032,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9994548600026306,
+      "before": 0.9994548600026306,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3080,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999011793224,
+      "before": 0.9999999011793224,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3091,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 6.647330746543792e-10,
+      "before": 6.647330746543792e-10,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3096,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.525400710699063e-06,
+      "before": 1.525400710699063e-06,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3106,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 4.091438546988746e-09,
+      "before": 4.091438546988746e-09,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3106,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 7.742674517967528e-16,
+      "before": 7.742674517967528e-16,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3120,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999953,
+      "before": 0.9999999999999953,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3148,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 3.250564837628532e-13,
+      "before": 3.250564837628532e-13,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3176,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999995875920769,
+      "before": 0.9999995875920769,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3183,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999998247199974,
+      "before": 0.9999998247199974,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3200,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999997662137,
+      "before": 0.9999999997662137,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3215,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999056886,
+      "before": 0.9999999999056886,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3215,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.2008973638332053e-08,
+      "before": 1.2008973638332053e-08,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3239,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.9231404532170145e-15,
+      "before": 2.9231404532170145e-15,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3242,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999831,
+      "before": 0.9999999999999831,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3250,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9997241305152684,
+      "before": 0.9997241305152684,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3289,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999902226271227,
+      "before": 0.9999902226271227,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3295,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999898636164,
+      "before": 0.9999999898636164,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3315,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.1190567101762292,
+      "before": 1.8254783886931521e-10,
+      "range_fold": 0.6634240609438867,
+      "status": "ok",
+      "delta_chips": 1488.208874921017
+    },
+    {
+      "opponent": "maniac",
+      "index": 3319,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.1661584930434767e-12,
+      "before": 3.1661584930434767e-12,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3324,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9923663224269469,
+      "before": 0.003859735516208075,
+      "range_fold": 0.2069478631035249,
+      "status": "ok",
+      "delta_chips": 16211.508025336116
+    },
+    {
+      "opponent": "maniac",
+      "index": 3337,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999643,
+      "before": 0.9999999999999643,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3350,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 3.1528784840856365e-06,
+      "before": 3.1528784840856365e-06,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3411,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.025814640051337698,
+      "before": 0.025814640051337698,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3423,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.6900542381821521,
+      "before": 0.8184186956819097,
+      "range_fold": 0.2794280081674191,
+      "status": "ok",
+      "delta_chips": -1951.1397539963166
+    },
+    {
+      "opponent": "maniac",
+      "index": 3431,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.2765635544456387e-11,
+      "before": 1.2765635544456387e-11,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3431,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.002703677114125738,
+      "before": 0.002703677114125738,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3444,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9964495087916895,
+      "before": 0.7664771936457142,
+      "range_fold": 0.4950930973361877,
+      "status": "ok",
+      "delta_chips": -1379.8338908758517
+    },
+    {
+      "opponent": "maniac",
+      "index": 3448,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0003087719727135181,
+      "before": 0.0003087719727135181,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3485,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999226833687,
+      "before": 0.9999999226833687,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3492,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 0.9999913707193877,
+      "range_fold": 0.9900111099202095,
+      "status": "ok",
+      "delta_chips": -13199.886093495918
+    },
+    {
+      "opponent": "maniac",
+      "index": 3499,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9989668500629584,
+      "before": 0.9989668500629584,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3560,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999995626501147,
+      "before": 0.9999995626501147,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3562,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0851824756983952e-07,
+      "before": 1.0851824756983952e-07,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3578,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999999958418802,
+      "range_fold": 0.4371575303552277,
+      "status": "ok",
+      "delta_chips": 5.8213677878171666e-05
+    },
+    {
+      "opponent": "maniac",
+      "index": 3620,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9991285829025344,
+      "before": 0.2693156557566543,
+      "range_fold": 0.4008801391251269,
+      "status": "ok",
+      "delta_chips": 9122.661589323501
+    },
+    {
+      "opponent": "maniac",
+      "index": 3630,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999994678,
+      "before": 0.9999999999994678,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3674,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 5.746680493810857e-16,
+      "before": 5.746680493810857e-16,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3681,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 3.2351449858797854e-07,
+      "before": 3.2351449858797854e-07,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3690,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.06477227867475294,
+      "before": 0.06477227867475294,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3698,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999188899867,
+      "before": 0.9999999188899867,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3699,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999806611103,
+      "before": 0.9999999806611103,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3728,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.4019660504378376e-08,
+      "before": 1.4019660504378376e-08,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3730,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 2.5632712776655307e-06,
+      "range_fold": 0.7230421374275149,
+      "status": "ok",
+      "delta_chips": -0.03588579788731743
+    },
+    {
+      "opponent": "maniac",
+      "index": 3737,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.01900619946915642,
+      "before": 0.01900619946915642,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3760,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.3859825087787513,
+      "before": 0.9999999997429945,
+      "range_fold": 0.9278465855620083,
+      "status": "ok",
+      "delta_chips": -8105.03088072801
+    },
+    {
+      "opponent": "maniac",
+      "index": 3762,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999997773408,
+      "before": 0.9999999997773408,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3763,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9997655360102985,
+      "before": 0.9997655360102985,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3778,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.18701259614960375,
+      "before": 0.18701259614960375,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3799,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999988209474,
+      "before": 0.9999999988209474,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3812,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9980254480222729,
+      "before": 0.9999999922916202,
+      "range_fold": 0.47817553045624844,
+      "status": "ok",
+      "delta_chips": -27.64361977086205
+    },
+    {
+      "opponent": "maniac",
+      "index": 3819,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.344986380402962e-14,
+      "before": 1.344986380402962e-14,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3830,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.4473012549582263,
+      "before": 0.9998144643080502,
+      "range_fold": 0.5440914777372946,
+      "status": "ok",
+      "delta_chips": 3651.0072873836366
+    },
+    {
+      "opponent": "maniac",
+      "index": 3857,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999086108028,
+      "before": 0.9999999086108028,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3871,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999997471521977,
+      "before": 0.9999997471521977,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3882,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9954185635100512,
+      "before": 0.9954185635100512,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3897,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999203097,
+      "before": 0.9999999999203097,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3908,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999994483995914,
+      "before": 0.9999994483995914,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3916,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9856754942639387,
+      "before": 0.9856754942639387,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3920,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999958,
+      "before": 0.9999999999999958,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3927,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999998762583,
+      "before": 0.9999999998762583,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3931,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.8243976306714457e-06,
+      "before": 2.8243976306714457e-06,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3953,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.020858237161015668,
+      "before": 0.020858237161015668,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3971,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999665512,
+      "before": 0.9999999999665512,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 3973,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0009876846332737142,
+      "before": 0.0009876846332737142,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4001,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999888018213,
+      "before": 0.9999999888018213,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4004,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999976,
+      "before": 0.9999999999999976,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4019,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9838829353338462,
+      "before": 0.9838829353338462,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4110,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.999999995157568,
+      "before": 0.999999995157568,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4147,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999997382985,
+      "before": 0.9999999997382985,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4197,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999994262,
+      "before": 0.9999999999994262,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4203,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999952908998,
+      "before": 0.9999999952908998,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4205,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.1715805575586987e-12,
+      "before": 2.1715805575586987e-12,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4207,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.7859564899397896,
+      "before": 0.7859564899397896,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4213,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9963167800405929,
+      "before": 0.9963167800405929,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4219,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999998868794,
+      "before": 0.9999999998868794,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4224,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.653933420340913e-10,
+      "before": 1.653933420340913e-10,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4231,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 6.584788948536595e-15,
+      "before": 6.584788948536595e-15,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4249,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.2192063245725036,
+      "before": 0.2192063245725036,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4264,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.8755119176182034e-05,
+      "before": 2.8755119176182034e-05,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4304,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.3071161839437306,
+      "before": 2.0702534226474116e-05,
+      "range_fold": 0.4126515504585873,
+      "status": "ok",
+      "delta_chips": 4299.336739733058
+    },
+    {
+      "opponent": "maniac",
+      "index": 4324,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999992334892662,
+      "before": 0.9999992334892662,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4324,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.999999946598739,
+      "before": 0.999999946598739,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4350,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 0.9999982187004901,
+      "range_fold": 0.9961721263664731,
+      "status": "ok",
+      "delta_chips": -13391.976144836963
+    },
+    {
+      "opponent": "maniac",
+      "index": 4365,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999989266806,
+      "before": 0.9999999989266806,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4372,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 2.232639831141281e-10,
+      "before": 2.232639831141281e-10,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4392,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0003012868986794116,
+      "before": 0.0003012868986794116,
+      "status": "prior_river_action",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4404,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999521403619,
+      "before": 0.9999999521403619,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4418,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999998678899117,
+      "before": 0.9999998678899117,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4423,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999877442217,
+      "before": 0.9999999877442217,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4427,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.418823967237143e-12,
+      "before": 1.418823967237143e-12,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4446,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999998215,
+      "before": 0.9999999999998215,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4452,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999999891,
+      "before": 0.9999999999999891,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4478,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 1.0077552479037682e-08,
+      "range_fold": 0.7412454732606755,
+      "status": "ok",
+      "delta_chips": 6.046531487422609e-05
+    },
+    {
+      "opponent": "maniac",
+      "index": 4492,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0037428930834458515,
+      "before": 0.0037428930834458515,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4520,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 8.845436929832011e-11,
+      "before": 8.845436929832011e-11,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4526,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.012551797941421911,
+      "before": 0.012551797941421911,
+      "status": "prior_river_action",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4584,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999972253676358,
+      "before": 0.9999972253676358,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4611,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.9995248741144538e-05,
+      "before": 1.9995248741144538e-05,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4616,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999321415409741,
+      "before": 0.9999321415409741,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4631,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.5126597414115718,
+      "before": 0.9999999998907427,
+      "range_fold": 0.2946800657773152,
+      "status": "ok",
+      "delta_chips": -7992.380239058403
+    },
+    {
+      "opponent": "maniac",
+      "index": 4633,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.04767294357821119,
+      "before": 0.04767294357821119,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4635,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999899646256,
+      "before": 0.9999999899646256,
+      "status": "risk_rejected",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4667,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 6.851659994168479e-14,
+      "before": 6.851659994168479e-14,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4699,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.8920575968980824,
+      "before": 3.488425818501693e-06,
+      "range_fold": 0.5427702083910606,
+      "status": "ok",
+      "delta_chips": -6065.9679376113945
+    },
+    {
+      "opponent": "maniac",
+      "index": 4706,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999998753300519,
+      "before": 0.9999998753300519,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4723,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 1.408353924916165e-05,
+      "before": 1.408353924916165e-05,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4740,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0028172821498913905,
+      "before": 0.9987294095932981,
+      "range_fold": 0.9883094437598329,
+      "status": "ok",
+      "delta_chips": -15137.864337139783
+    },
+    {
+      "opponent": "maniac",
+      "index": 4759,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 2.085210742334467e-05,
+      "before": 2.085210742334467e-05,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4771,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 6.04365716935509e-15,
+      "before": 6.04365716935509e-15,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4808,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 1.0,
+      "before": 0.9999999999996827,
+      "range_fold": 0.3451786756214784,
+      "status": "ok",
+      "delta_chips": 4.696065758480472e-09
+    },
+    {
+      "opponent": "maniac",
+      "index": 4830,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.0,
+      "before": 5.6408244489775416e-05,
+      "range_fold": 0.9313234142041754,
+      "status": "ok",
+      "delta_chips": 0.3892168869794504
+    },
+    {
+      "opponent": "maniac",
+      "index": 4878,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999996558125274,
+      "before": 0.9999996558125274,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4881,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.74039719402994,
+      "before": 0.9999999987512531,
+      "range_fold": 0.4878328599601126,
+      "status": "ok",
+      "delta_chips": -3440.2563681668416
+    },
+    {
+      "opponent": "maniac",
+      "index": 4918,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.04273335363264192,
+      "before": 0.04273335363264192,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4924,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.11505578761431769,
+      "before": 1.095436036371381e-13,
+      "range_fold": 0.3928169488915993,
+      "status": "ok",
+      "delta_chips": -690.3347256852489
+    },
+    {
+      "opponent": "maniac",
+      "index": 4938,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.997621156678565,
+      "before": 0.997621156678565,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4943,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.00014044984643796083,
+      "before": 0.00014044984643796083,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4977,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9999999999985565,
+      "before": 0.9999999999985565,
+      "status": "approximate_history",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4979,
+      "seat": 0,
+      "original": "memory_pressure",
+      "after": 0.9999999999996994,
+      "before": 0.9999999999996994,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4986,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.9998591384363281,
+      "before": 0.9998591384363281,
+      "status": "risk_rejected",
+      "delta_chips": 0.0
+    },
+    {
+      "opponent": "maniac",
+      "index": 4992,
+      "seat": 1,
+      "original": "memory_pressure",
+      "after": 0.0021680839268032426,
+      "before": 0.0021680839268032426,
+      "status": "approximate_history",
+      "delta_chips": -0.0
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "verified": true,
+  "run_id": "hu100-defense-pilot-restore-01",
+  "profile": "pilot",
+  "checksums_sha256": "ebf9ed12620e6faf04b5c3e1651d939d7dcf608fde12f96050dbf1e83a13f766",
+  "candidate": "hu100-v1.1.0",
+  "reference": "hu100-v1",
+  "panel": {
+    "deals": 2000,
+    "seed": "6110936",
+    "deck_sha256": "96229da05df9c132bf896dcda37061093ba30716242bd199340a1e46e3d62e5d",
+    "opponents": {
+      "river": {
+        "paired_hands": 4000,
+        "scheduled": 12,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 12,
+        "fallback_reasons": {
+          "memory_pressure": 12
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "tag": {
+        "paired_hands": 4000,
+        "scheduled": 16,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 16,
+        "fallback_reasons": {
+          "memory_pressure": 16
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "lag": {
+        "paired_hands": 4000,
+        "scheduled": 43,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 43,
+        "fallback_reasons": {
+          "memory_pressure": 43
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "nit": {
+        "paired_hands": 4000,
+        "scheduled": 5,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 5,
+        "fallback_reasons": {
+          "memory_pressure": 5
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "station": {
+        "paired_hands": 4000,
+        "scheduled": 6,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 6,
+        "fallback_reasons": {
+          "memory_pressure": 6
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "maniac": {
+        "paired_hands": 4000,
+        "scheduled": 92,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 92,
+        "fallback_reasons": {
+          "memory_pressure": 92
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "delay": {
+        "paired_hands": 4000,
+        "scheduled": 40,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 40,
+        "fallback_reasons": {
+          "memory_pressure": 40
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "min": {
+        "paired_hands": 4000,
+        "scheduled": 20,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 20,
+        "fallback_reasons": {
+          "memory_pressure": 20
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "overbet": {
+        "paired_hands": 4000,
+        "scheduled": 50,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 50,
+        "fallback_reasons": {
+          "memory_pressure": 50
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "nearjam": {
+        "paired_hands": 4000,
+        "scheduled": 20,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 20,
+        "fallback_reasons": {
+          "memory_pressure": 20
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "odd": {
+        "paired_hands": 4000,
+        "scheduled": 38,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 38,
+        "fallback_reasons": {
+          "memory_pressure": 38
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "limpraise": {
+        "paired_hands": 4000,
+        "scheduled": 43,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 43,
+        "fallback_reasons": {
+          "memory_pressure": 43
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "long": {
+        "paired_hands": 4000,
+        "scheduled": 52,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 52,
+        "fallback_reasons": {
+          "memory_pressure": 52
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "cfr": {
+        "paired_hands": 4000,
+        "scheduled": 14,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 14,
+        "fallback_reasons": {
+          "memory_pressure": 14
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      }
+    },
+    "overall": {
+      "paired_hands": 56000,
+      "scheduled": 451,
+      "adopted": 0,
+      "adoption_reasons": {},
+      "fallbacks": 451,
+      "fallback_reasons": {
+        "memory_pressure": 451
+      },
+      "changed_hands": 0,
+      "changed_deals": 0,
+      "changes": {},
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "total_delta_chips": 0,
+      "total_rb_delta_chips": 0.0
+    },
+    "equal_family": {
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      }
+    }
+  },
+  "probe": {
+    "deals": 32,
+    "seed": "7110936",
+    "deck_sha256": "0cc04f8774b91e18c54d91711aa50d6e8cb34563d10756e2ce274066c2817974",
+    "opponents": {
+      "lbr": {
+        "paired_hands": 64,
+        "scheduled": 3,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 3,
+        "fallback_reasons": {
+          "memory_pressure": 2,
+          "range_budget": 1
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "lbr-wide": {
+        "paired_hands": 64,
+        "scheduled": 3,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 3,
+        "fallback_reasons": {
+          "range_budget": 1,
+          "memory_pressure": 2
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      }
+    },
+    "overall": {
+      "paired_hands": 128,
+      "scheduled": 6,
+      "adopted": 0,
+      "adoption_reasons": {},
+      "fallbacks": 6,
+      "fallback_reasons": {
+        "memory_pressure": 4,
+        "range_budget": 2
+      },
+      "changed_hands": 0,
+      "changed_deals": 0,
+      "changes": {},
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "total_delta_chips": 0,
+      "total_rb_delta_chips": 0.0
+    },
+    "equal_family": {
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      }
+    }
+  },
+  "units": "means and t95 in bb/100, sample_sd_bb per duplicate deal, totals in chips",
+  "pairing": "candidate minus reference, all hands, both seats per deal, common indices across opponents",
+  "overall_weighting": "equal opponents, separate equal-family mean, probes excluded",
+  "rb_scope": "conditional expectation over final hero call/fold only, using logged action mass",
+  "scope": "sampled actions and selected-action probabilities, no full policy equivalence claim",
+  "intervals": "descriptive pointwise paired t intervals, no correction or promotion decision",
+  "caveat": "no or rare changes can produce misleadingly narrow intervals"
+}

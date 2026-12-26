@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "base",
+    "pressure": 2,
+    "status": "not_requested",
+    "source": "river_v3",
+    "elapsed_ms": 2.290832996368408,
+    "policy": [
+      [
+        "f",
+        0.9999988818864242
+      ],
+      [
+        "c",
+        1.1181135759384405e-06
+      ]
+    ],
+    "action": "f"
+  },
+  {
+    "mode": "defense",
+    "pressure": 2,
+    "status": "memory_pressure",
+    "source": "river_v3",
+    "elapsed_ms": 3.9028749465942383,
+    "policy": [
+      [
+        "f",
+        0.9999988818864242
+      ],
+      [
+        "c",
+        1.1181135759384405e-06
+      ]
+    ],
+    "action": "f"
+  }
+]

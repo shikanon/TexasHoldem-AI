@@ -1,0 +1,175 @@
+{
+  "verified": true,
+  "run_id": "hu100-v1.1.0-restore-01",
+  "profile": "holdout",
+  "checksums_sha256": "3d585d3f6670544c3df49abe0373669e0e9c8c16e29b6819f559a6e4102bd994",
+  "candidate": "hu100-v1.1.0",
+  "reference": "hu100-v1",
+  "panel": {
+    "deals": 5000,
+    "seed": "330914331757787361",
+    "deck_sha256": "a535301592fa84478c4a0dd673ef0dd4b1b73ec2532280448249fbb2c2744d48",
+    "opponents": {
+      "river": {
+        "paired_hands": 10000,
+        "scheduled": 27,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 27,
+        "fallback_reasons": {
+          "memory_pressure": 27
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "cfr": {
+        "paired_hands": 10000,
+        "scheduled": 68,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 68,
+        "fallback_reasons": {
+          "memory_pressure": 68
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      },
+      "maniac": {
+        "paired_hands": 10000,
+        "scheduled": 327,
+        "adopted": 0,
+        "adoption_reasons": {},
+        "fallbacks": 327,
+        "fallback_reasons": {
+          "memory_pressure": 327
+        },
+        "changed_hands": 0,
+        "changed_deals": 0,
+        "changes": {},
+        "delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.0,
+          "sample_sd_bb": 0.0,
+          "t95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 0,
+        "total_rb_delta_chips": 0.0
+      }
+    },
+    "overall": {
+      "paired_hands": 30000,
+      "scheduled": 422,
+      "adopted": 0,
+      "adoption_reasons": {},
+      "fallbacks": 422,
+      "fallback_reasons": {
+        "memory_pressure": 422
+      },
+      "changed_hands": 0,
+      "changed_deals": 0,
+      "changes": {},
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "total_delta_chips": 0,
+      "total_rb_delta_chips": 0.0
+    },
+    "equal_family": {
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      }
+    }
+  },
+  "probe": null,
+  "units": "means and t95 in bb/100, sample_sd_bb per duplicate deal, totals in chips",
+  "pairing": "candidate minus reference, all hands, both seats per deal, common indices across opponents",
+  "overall_weighting": "equal opponents, separate equal-family mean, probes excluded",
+  "rb_scope": "conditional expectation over final hero call/fold only, using logged action mass",
+  "scope": "sampled actions and selected-action probabilities, no full policy equivalence claim",
+  "intervals": "descriptive pointwise paired t intervals, no correction or promotion decision",
+  "caveat": "no or rare changes can produce misleadingly narrow intervals"
+}
