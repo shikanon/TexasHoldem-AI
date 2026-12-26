@@ -1,0 +1,117 @@
+{
+  "schema": "hu100-cache-soak-v1",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "logical_cpus": 18,
+    "cpu": "Apple M5 Pro",
+    "memory_bytes": 51539607552
+  },
+  "inputs": {
+    "build/hu": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b",
+    ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+    "tools/cache_soak.py": "b03d1911ca5deb93a693977d9b6ffff860f6468b395ccb2137fd006d1996d590",
+    "tools/performance_gate.py": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7",
+    "tools/memory_compare.py": "b8208fce47d30a4cd7ac60856f6a87fd5ca8aa52ab03be1329aff48d260be66d"
+  },
+  "query": {
+    "button": 0,
+    "hand": "AcJd",
+    "board": "AhJh4sTh2c",
+    "actions": [
+      "r250",
+      "r1125",
+      "c",
+      "r1125",
+      "c",
+      "x",
+      "x",
+      "r3375",
+      "r7750"
+    ]
+  },
+  "seed": 32781,
+  "threads": 2,
+  "budget_ms": 2550,
+  "block": 64,
+  "interval_ms": 25.0,
+  "first_search_ms": 916.279417,
+  "repeated": 512,
+  "table_hits": 4608,
+  "statuses": {
+    "ok": 512
+  },
+  "blocks": [
+    {
+      "through": 64,
+      "median_mib": 189.04845428466797,
+      "peak_mib": 189.06407928466797,
+      "median_ms": 5.579165999999969,
+      "max_ms": 7.73745800000003
+    },
+    {
+      "through": 128,
+      "median_mib": 189.06407928466797,
+      "peak_mib": 189.06407928466797,
+      "median_ms": 5.503603999999829,
+      "max_ms": 5.75166699999996
+    },
+    {
+      "through": 192,
+      "median_mib": 189.06407928466797,
+      "peak_mib": 189.06407928466797,
+      "median_ms": 5.492937499999906,
+      "max_ms": 5.734791000000072
+    },
+    {
+      "through": 256,
+      "median_mib": 189.11095428466797,
+      "peak_mib": 189.11095428466797,
+      "median_ms": 5.552688000000083,
+      "max_ms": 6.686832999999837
+    },
+    {
+      "through": 320,
+      "median_mib": 189.95475006103516,
+      "peak_mib": 189.95475006103516,
+      "median_ms": 5.772770500000135,
+      "max_ms": 8.218459000000067
+    },
+    {
+      "through": 384,
+      "median_mib": 184.47037506103516,
+      "peak_mib": 189.95475006103516,
+      "median_ms": 5.564041499999783,
+      "max_ms": 6.360083000000127
+    },
+    {
+      "through": 448,
+      "median_mib": 184.47037506103516,
+      "peak_mib": 184.47037506103516,
+      "median_ms": 5.542166000000126,
+      "max_ms": 5.772625000000087
+    },
+    {
+      "through": 512,
+      "median_mib": 184.47037506103516,
+      "peak_mib": 184.47037506103516,
+      "median_ms": 5.54766650000027,
+      "max_ms": 6.2810420000003475
+    }
+  ],
+  "first_to_last_median_mib": -4.5780792236328125,
+  "threshold_mib": 16,
+  "memory": {
+    "samples": 1057,
+    "incomplete": 0,
+    "max_processes": 3,
+    "peak_tree_rss_mib": 231.765625,
+    "peak_tree_footprint_mib": 189.95475006103516,
+    "pressure_samples": {
+      "2": 1057
+    }
+  },
+  "failures": []
+}

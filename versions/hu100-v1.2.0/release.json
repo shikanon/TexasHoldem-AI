@@ -1,0 +1,21 @@
+{
+  "id": "hu100-v1.2.0",
+  "version": "1.2.0",
+  "title": "低内存河牌防守候选",
+  "parent": "hu100-v1.1.0",
+  "scenario": "hu100",
+  "players": 2,
+  "created": "2026-12-26T12:26:18+00:00",
+  "mode": "defense",
+  "rules": "HU100-50-100-0-0-v1",
+  "engine_sha256": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "archive_sha256": "61c155004b25b15f72c9f4d37f616a849311a275185aa01c7f785fd2da59dde0",
+  "inventory_sha256": "0afa46b7d0309e27a1b84034e2307b369c7c9ac1acdeb2d3739a664811e8191d",
+  "upstream_before_compaction": {
+    "repo_id": "christianengel/river-hunl-rnad-v3",
+    "revision": "ccbcf991fed64d8834e969f38b323660f5677890",
+    "path": "onnx/rnad_v3_45b.onnx",
+    "sha256": "6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5"
+  }
+}

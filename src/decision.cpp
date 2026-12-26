@@ -1,5 +1,6 @@
 #include "hu/decision.hpp"
 #include "hu/range.hpp"
+#include "hu/search_memory.hpp"
 #include "hu/river.hpp"
 #include "hu/solver.hpp"
 
@@ -7,9 +8,10 @@
 #include <cerrno>
 #include <csignal>
 #include <cstring>
-#include <deque>
+#include <functional>
 #include <fcntl.h>
 #include <iostream>
+#include <list>
 #include <future>
 #include <atomic>
 #include <map>
@@ -17,14 +19,21 @@
 #include <spawn.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
+#include <thread>
 #include <unistd.h>
 #ifdef __APPLE__
+#include <dispatch/dispatch.h>
 #include <libproc.h>
 #include <sys/sysctl.h>
+static_assert(DISPATCH_MEMORYPRESSURE_NORMAL==1 && DISPATCH_MEMORYPRESSURE_WARN==2 &&
+              DISPATCH_MEMORYPRESSURE_CRITICAL==4);
 #endif
 
 extern char** environ;
 namespace hu {
+#ifdef HU_TEST_MEMORY
+namespace memory { Level test_pressure(Level actual); }
+#endif
 namespace {
 bool valid_mode(const std::string& mode) {
     return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense";
@@ -41,37 +50,52 @@ Json risk_metrics(const DefenseRisk& r) {
 long footprint(pid_t pid) {
 #ifdef __APPLE__
     rusage_info_v4 info{};
-    if (proc_pid_rusage(pid,RUSAGE_INFO_V4,reinterpret_cast<rusage_info_t*>(&info))==0)
-        return long(info.ri_phys_footprint>>20);
+    for (int attempt=0;attempt<2;++attempt)
+        if (proc_pid_rusage(pid,RUSAGE_INFO_V4,reinterpret_cast<rusage_info_t*>(&info))==0)
+            return long((info.ri_phys_footprint+((1<<20)-1))>>20);
+    return -1;
 #else
     (void)pid;
-#endif
     return 0;
+#endif
 }
-bool pressure() {
+memory::Level host_pressure() {
 #ifdef __APPLE__
     int level=0;
     size_t len=sizeof(level);
-    if (!sysctlbyname("kern.memorystatus_vm_pressure_level",&level,&len,nullptr,0))
-        return level>1;
+    if (!sysctlbyname("kern.memorystatus_vm_pressure_level",&level,&len,nullptr,0) && len==sizeof(level))
+        return memory::level(level);
+    return memory::Level::unknown;
+#else
+    return memory::Level::normal;
 #endif
-    return false;
+}
+memory::Level pressure() {
+#ifdef HU_TEST_MEMORY
+    return memory::test_pressure(host_pressure());
+#else
+    return host_pressure();
+#endif
 }
 
 // Bounded, length-prefixed messages. No descriptor is inherited by another
 // worker. Invalid, truncated or late messages invalidate the entire channel.
 constexpr uint32_t frame_limit=2<<20;
-void transfer(int fd,void *buf,size_t n,bool writing,double end) {
+using Watch = std::function<void()>;
+void transfer(int fd,void *buf,size_t n,bool writing,double end,const Watch& watch={}) {
     auto p=static_cast<char*>(buf);
     while (n) {
         if (end>0) {
+            if (watch) watch();
             const double left=end-now_ms();
             if (left<=0) throw std::runtime_error("deadline");
             pollfd f{fd,short(writing?POLLOUT:POLLIN),0};
-            int ready=poll(&f,1,int(std::ceil(left)));
+            // During search, check the whole process tree even when a worker
+            // is busy in ONNX or the solver and has not begun replying.
+            int ready=poll(&f,1,int(std::ceil(watch ? std::min(25.,left) : left)));
             if (ready<0 && errno==EINTR) continue;
             if (ready<0) throw std::runtime_error("poll failed");
-            if (!ready) throw std::runtime_error("deadline");
+            if (!ready) continue;
         }
         ssize_t m=writing?write(fd,p,n):read(fd,p,n);
         if (m<0 && (errno==EINTR || errno==EAGAIN)) continue;
@@ -80,19 +104,19 @@ void transfer(int fd,void *buf,size_t n,bool writing,double end) {
         n-=m;
     }
 }
-void send_frame(int fd,const Json& obj,double end) {
+void send_frame(int fd,const Json& obj,double end,const Watch& watch={}) {
     auto data=Json::to_msgpack(obj);
     if (data.size()>frame_limit) throw std::runtime_error("oversized request");
     auto n=uint32_t(data.size());
-    transfer(fd,&n,sizeof(n),true,end);
-    transfer(fd,data.data(),n,true,end);
+    transfer(fd,&n,sizeof(n),true,end,watch);
+    transfer(fd,data.data(),n,true,end,watch);
 }
-Json receive(int fd,double end) {
+Json receive(int fd,double end,const Watch& watch={}) {
     uint32_t n;
-    transfer(fd,&n,sizeof(n),false,end);
+    transfer(fd,&n,sizeof(n),false,end,watch);
     if (!n || n>frame_limit) throw std::runtime_error("bad response size");
     std::vector<uint8_t> data(n);
-    transfer(fd,data.data(),n,false,end);
+    transfer(fd,data.data(),n,false,end,watch);
     return Json::from_msgpack(data);
 }
 
@@ -105,16 +129,37 @@ struct Process {
     uint64_t sequence=0;
     Process(const Config& c,bool is_search):cfg(c),search(is_search) {}
     Process(const Process&)=delete;
-    ~Process() { stop(); }
+    ~Process() {
+        stop();
+        // A controller can be replaced mid-session. Bound the synchronous
+        // wait even when the kernel is slow to finish terminating a child.
+        const double until=now_ms()+25;
+        while (stopping>0 && now_ms()<until) {
+            usleep(1000);
+            stop();
+        }
+        if (stopping>0) {
+            try {
+                std::thread([child=stopping] {
+                    while (waitpid(child,nullptr,0)<0 && errno==EINTR) {}
+                }).detach();
+            } catch (const std::system_error&) { stop(); }
+        }
+    }
     void stop() {
         if (fd>=0) close(fd);
         fd=-1;
         if (pid>0) {
-            kill(group?-pid:pid,SIGKILL);
+            if (group) {
+                if (kill(-pid,SIGKILL)<0) kill(pid,SIGKILL);
+            } else kill(pid,SIGKILL);
             stopping=pid;
             pid=-1;
         }
-        if (stopping>0 && waitpid(stopping,nullptr,WNOHANG)==stopping) stopping=-1;
+        if (stopping>0) {
+            const auto reaped=waitpid(stopping,nullptr,WNOHANG);
+            if (reaped==stopping || (reaped<0 && errno==ECHILD)) stopping=-1;
+        }
     }
     void start(double end) {
         if (fd>=0) return;
@@ -158,12 +203,13 @@ struct Process {
         pid=child;
         fd=pair[0];
     }
-    Json request(Json j,double end) {
+    Json request(Json j,double end,const Watch& watch={}) {
         try {
             start(end);
             j["sequence"]=++sequence;
-            send_frame(fd,j,end);
-            auto r=receive(fd,end);
+            send_frame(fd,j,end,watch);
+            auto r=receive(fd,end,watch);
+            if (watch) watch();
             if (now_ms()>=end) throw std::runtime_error("deadline");
             if (r.at("sequence")!=sequence) throw std::runtime_error("stale worker response");
             if (r.contains("error")) throw std::runtime_error(r["error"].get<std::string>());
@@ -190,21 +236,27 @@ PolicyTable unpack(const State& s,const Json& rows) {
     }
     return t;
 }
-struct Entry { State s; PolicyTable table; };
+// Immutable tables can be referenced by the current solve even if evicted.
+// Public prefixes recur across hands. A small, separate preflop LRU prevents
+// one long board-specific history from pushing out those reusable prefixes.
+struct Entry { State s; std::shared_ptr<const PolicyTable> table; };
 struct Search {
     River& model;
-    std::array<std::unique_ptr<River>,2> extra;
-    std::deque<Entry> cache;
-    Search(River& net,const Config& cfg):model(net) {
-        // Only independent PUBLIC prefixes may be evaluated concurrently.
-        // Separate sessions keep ORT's intra-op pools small and predictable.
-        for (auto& x:extra) x=std::make_unique<River>(cfg.model,std::min(cfg.threads,4));
-    }
+    int threads;
+    std::list<Entry> preflop,postflop;
+    Search(River& net,const Config& cfg):model(net),threads(cfg.threads) {}
     Json search(const State& s,const Json& data) {
         double start=now_ms(),end=data.at("deadline").get<double>();
         const bool defense=data.value("defense",false);
         if (defense && !facing_river_jam(s))
             throw std::invalid_argument("defense requires river all-in");
+        const auto settings=memory::limits(pressure(),threads);
+        auto trim=[&] {
+            while (preflop.size()>settings.preflop) preflop.pop_back();
+            while (postflop.size()>settings.postflop) postflop.pop_back();
+        };
+        trim();
+        if (!settings.lanes) return {{"status","memory_pressure"},{"memory_reason","critical"}};
         State p=State::start(s.button);
         Ranges ranges;
         for (auto& r:ranges) r.fill(1);
@@ -217,14 +269,17 @@ struct Search {
             auto key=std::to_string(state.history.size());
             work.push_back({state,{}});
             auto& row=work.back().table;
-            if (prefix && committed.contains(key)) row=unpack(state,committed.at(key));
+            if (prefix && committed.contains(key))
+                row=std::make_shared<PolicyTable>(unpack(state,committed.at(key)));
             else {
-                for (const auto& entry:cache) if (entry.s==state) {
+                auto& cache=state.street==0 ? preflop : postflop;
+                auto it=std::find_if(cache.begin(),cache.end(),[&](const Entry& x){return x.s==state;});
+                if (it==cache.end()) missing.push_back(work.size()-1);
+                else {
                     ++hits;
-                    row=entry.table;
-                    break;
+                    row=it->table;
+                    cache.splice(cache.begin(),cache,it);
                 }
-                if (row.empty()) missing.push_back(work.size()-1);
             }
         };
         // A jam is one possible attack at the parent, not evidence that the
@@ -258,48 +313,54 @@ struct Search {
         }
         // Longest prefixes first. Commit only complete tables, never partial
         // ranges; a late reply is discarded by the parent process.
+        const auto lanes=std::min(missing.size(),size_t(settings.lanes));
         if (!missing.empty()) {
             std::reverse(missing.begin(),missing.end());
             std::atomic<size_t> cursor{0};
-            auto fill=[&](River& engine) {
+            // CPU Session::Run supports concurrent calls. Inputs, outputs,
+            // work slots and temporary observation buffers are per call.
+            auto fill=[&]() {
                 for (;;) {
                     size_t i=cursor++;
                     if (i>=missing.size() || now_ms()>=end-100) return;
                     auto& entry=work[missing[i]];
-                    entry.table=engine.predict_all(entry.s,64,[end]{ return now_ms()>=end-100; });
-                    if (entry.table.empty()) return;
+                    auto table=model.predict_all(entry.s,settings.batch,[end]{return now_ms()>=end-100;});
+                    if (table.empty()) return;
+                    entry.table=std::make_shared<PolicyTable>(std::move(table));
                 }
             };
             std::vector<std::future<void>> jobs;
-            for (size_t i=0;i<extra.size() && i+1<missing.size();++i)
-                jobs.emplace_back(std::async(std::launch::async,fill,std::ref(*extra[i])));
-            fill(model);
+            for (size_t i=1;i<lanes;++i)
+                jobs.emplace_back(std::async(std::launch::async,fill));
+            fill();
             for (auto& f:jobs) f.get();
         }
         for (std::size_t i=0;i<work.size();++i) {
             auto& entry=work[i];
-            if (entry.table.empty())
+            if (!entry.table)
                 return {{"status","range_budget"},{"hits",hits},{"range_ms",now_ms()-start}};
             if (i<prefix)
-                approx |= condition(ranges[entry.s.actor],entry.s,entry.table,s.history[i].action);
+                approx |= condition(ranges[entry.s.actor],entry.s,*entry.table,s.history[i].action);
         }
         for (auto i:missing) {
-            if (cache.size()>=96) cache.pop_front();
-            if (i<prefix) cache.push_back(std::move(work[i]));
-            else cache.push_back(work[i]);
+            auto& cache=work[i].s.street==0 ? preflop : postflop;
+            cache.push_front(work[i]);
         }
+        trim();
         for (auto& r:ranges) normalize(r,s.board);
         double t=now_ms();
         if (defense) {
             Json response={{"gap_scope","pre_jam_parent"},{"parent_pot_chips",p.pot()},
+                {"search_lanes",lanes},{"batch_size",settings.batch},
+                {"cache_tables",preflop.size()+postflop.size()},
                 {"hits",hits},{"approximate",approx},{"range_ms",t-start}};
             if (approx) {
                 response["status"]="approximate_history";
                 return response;
             }
             const PolicyTable empty;
-            const auto& after_check=work.size()>prefix+1?work[prefix+1].table:empty;
-            auto result=solve_jam_defense(p,ranges,work[prefix].table,after_check,int(end-t),
+            const auto& after_check=work.size()>prefix+1?*work[prefix+1].table:empty;
+            auto result=solve_jam_defense(p,ranges,*work[prefix].table,after_check,int(end-t),
                                           1600,.3,data.value("wide",false));
             const auto& parent=result.parent;
             response.update({{"status",result.status},{"solve_ms",now_ms()-t},
@@ -423,7 +484,7 @@ int worker(const Config& cfg,bool searching) {
         try { j=receive(STDIN_FILENO,0); } catch (...) { return 0; }
         Json response={{"sequence",j.at("sequence")}};
         try {
-            if (!net) net=std::make_unique<River>(cfg.model,cfg.threads);
+            if (!net) net=std::make_unique<River>(cfg.model,searching?std::min(2,cfg.threads):cfg.threads);
             if (searching && !search) search=std::make_unique<Search>(*net,cfg);
             auto s=decode(j);
             if (j.value("warmup",false)) {
@@ -444,7 +505,7 @@ struct Controller::Impl {
     Process base,search;
     struct Commit { State state; Hand hand; Decision decision; Json table; };
     std::map<size_t,Commit> decisions;
-    double pause_until=0;
+    memory::Guard guard;
     explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
         if (!valid_mode(cfg.mode))
             throw std::invalid_argument("expected base, shadow, river, hybrid or defense");
@@ -454,8 +515,12 @@ struct Controller::Impl {
     }
     long memory() const {
         long n=footprint(getpid());
-        for (auto p:{&base,&search})
-            if (p->pid>0) n+=footprint(p->pid);
+        if (n<0) return -1;
+        for (auto p:{&base,&search}) if (p->pid>0) {
+            const long value=footprint(p->pid);
+            if (value<0) return -1;
+            n+=value;
+        }
         return n;
     }
     Decision choose(const State& s,Hand h,Rng& rng) {
@@ -502,11 +567,17 @@ struct Controller::Impl {
             info["error"]=e.what();
         }
         info["base_ms"]=now_ms()-started;
-        if (pressure() || memory()>=5500) { search.stop(); pause_until=now_ms()+30000; }
+        const auto level=pressure();
+        const char* blocked_by=guard.check(level,memory(),now_ms());
+        if (blocked_by) search.stop();
+        if (scheduled) {
+            info["memory_level"]=memory::name(level);
+            if (blocked_by) info["memory_reason"]=blocked_by;
+        }
         if (scheduled && info["source"]!="emergency") {
             if (prior_emergency) info["status"]="unreliable_history";
             else if (s.history.size()>32) info["status"]="history_truncated";
-            else if (now_ms()<pause_until) info["status"]="memory_pressure";
+            else if (blocked_by) info["status"]="memory_pressure";
             else if (hard-now_ms()<reserve+100) info["status"]="no_budget";
             else try {
                 call["committed"]=Json::object();
@@ -515,7 +586,24 @@ struct Controller::Impl {
                 call["deadline"]=hard-std::min(500.,cfg.limit_ms*.23);
                 call["wide"]=cfg.wide;
                 if (defense) call["defense"]=true;
-                auto result=search.request(call,hard-reserve);
+                long peak=0;
+                const auto watch=[&] {
+                    auto current=memory();
+                    peak=std::max(peak,current);
+                    const auto observed=pressure();
+                    if (const char* reason=guard.check(observed,current,now_ms())) {
+                        info["memory_reason"]=reason;
+                        info["memory_level"]=memory::name(observed);
+                        info["search_peak_mib"]=peak;
+                        throw std::runtime_error("search memory guard");
+                    }
+                };
+                auto result=search.request(call,hard-reserve,watch);
+                info["search_peak_mib"]=peak;
+                if (result.at("status")=="memory_pressure") {
+                    search.stop();
+                    guard.check(memory::Level::critical,0,now_ms());
+                }
                 if (result.contains("root")) {
                     const double gap=result.at("gap_pct").get<double>();
                     if (!std::isfinite(gap) || gap<0 || gap>.3 || result.at("status")!="ok")
@@ -549,11 +637,14 @@ struct Controller::Impl {
                 }
                 info.update(result);
             } catch (const std::exception& e) {
-                info["status"]="search_failed";
+                info["status"]=info.contains("memory_reason")?"memory_pressure":"search_failed";
                 info["error"]=e.what();
             }
         }
-        info["footprint_mib"]=memory();
+        const long size=memory();
+        // Existing clients treat zero as missing.
+        info["footprint_mib"]=std::max(0L,size);
+        if (size<0) info["footprint_unavailable"]=true;
         if (!root.is_null() && now_ms()>hard-10) {
             d.policy=distribution(info.at("baseline"),s);
             info["source"]="river_v3";
@@ -575,8 +666,9 @@ void Controller::new_hand() { impl->decisions.clear(); }
 Decision Controller::choose(const State& s,Hand h,Rng& rng) { return impl->choose(s,h,rng); }
 long Controller::footprint_mb() const { return impl->memory(); }
 void Controller::warmup() {
+    // A cold search starts within its first decision's monitored deadline.
+    // Base-only hands need no resident search worker or second startup wait.
     const Json msg={{"warmup",true}};
     impl->base.request(msg,now_ms()+5000);
-    if (impl->cfg.mode!="base" && !pressure()) impl->search.request(msg,now_ms()+5000);
 }
 } // namespace hu

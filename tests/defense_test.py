@@ -4,6 +4,7 @@ Run after make build/hu with python3 -B tests/defense_test.py.
 Uses the real workers and requires sufficient local time and memory for a solve.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import unittest
@@ -20,10 +21,12 @@ def request(*tail, hand='AcJd', button=0):
 
 def run(mode, rows):
     proc = subprocess.run(
-        ['build/hu', 'batch', '--mode', mode, '--model', '.local/models/river-compact.onnx',
+        [os.environ.get('HU_TEST_ENGINE', 'build/hu'), 'batch', '--mode', mode, '--model', '.local/models/river-compact.onnx',
          '--limit-ms', '2550', '--threads', '2', '--seed', '11'],
         input=''.join(json.dumps(row) + '\n' for row in rows), cwd=ROOT,
         capture_output=True, text=True, check=True, timeout=45)
+    if 'Sanitizer' in proc.stderr or 'runtime error:' in proc.stderr:
+        raise AssertionError(proc.stderr)
     return [json.loads(line) for line in proc.stdout.splitlines()]
 
 
@@ -44,6 +47,12 @@ class DefenseTest(unittest.TestCase):
             self.assertEqual(answer['status'], 'ok')
             self.assertEqual(answer['baseline'], base[i]['policy'])
             self.assertEqual(answer['gap_scope'], 'pre_jam_parent')
+            self.assertIn(answer['memory_level'], ('normal', 'warning', 'unknown'))
+            self.assertEqual(answer['batch_size'], 16)
+            self.assertGreaterEqual(answer['search_lanes'], 0)
+            self.assertLessEqual(answer['search_lanes'], 6)
+            self.assertLessEqual(answer['cache_tables'], 80)
+            self.assertNotIn('memory_reason', answer)
             self.assertTrue(0 <= answer['gap_pct'] <= .3)
             before, after = answer['defense_before'], answer['defense_after']
             self.assertLess(after['br_chips'], before['br_chips'] - 1e-5)
@@ -63,6 +72,18 @@ class DefenseTest(unittest.TestCase):
             self.assertEqual(answers[i]['status'], status)
             self.assertEqual(answers[i]['source'], 'river_v3')
             self.assertEqual(answers[i]['policy'], base[i]['policy'])
+
+    def test_repeated_public_history(self):
+        # Each line is an independent hand. Under both memory plans, the
+        # three preflop and six board-specific tables fit the two LRUs.
+        answers = run('defense', [request(*JAM)] * 12)
+        self.assertEqual(len(answers), 12)
+        first = answers[0]
+        self.assertEqual((first['status'], first['hits'], first['cache_tables']), ('ok', 0, 9))
+        for row in answers[1:]:
+            self.assertEqual((row['hits'], row['cache_tables'], row['search_lanes']), (9, 9, 0))
+            self.assertEqual(row['policy'], first['policy'])
+            self.assertEqual(row['defense_after'], first['defense_after'])
 
 
 if __name__ == '__main__':

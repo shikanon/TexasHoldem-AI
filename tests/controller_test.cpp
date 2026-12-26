@@ -1,4 +1,5 @@
 #include "hu/decision.hpp"
+#include "hu/search_memory.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -8,6 +9,16 @@
 #include <thread>
 
 using namespace hu;
+#ifdef HU_TEST_MEMORY
+namespace hu::memory {
+// Only the test controller uses this hook, never an environment variable.
+int polls_until_critical=-1;
+Level test_pressure(Level real) {
+    if (polls_until_critical>0 && --polls_until_critical==0) return Level::critical;
+    return real;
+}
+}
+#endif
 namespace {
 using namespace std::chrono_literals;
 
@@ -261,6 +272,43 @@ void defense_paths() {
     }
 }
 
+void memory_paths() {
+    using namespace hu::memory;
+    static_assert(level(1)==Level::normal && level(2)==Level::warning &&
+                  level(4)==Level::critical && level(6)==Level::critical);
+    static_assert(level(-1)==Level::unknown && level(0)==Level::unknown);
+    static_assert(limits(Level::critical,2).lanes==0 && limits(Level::unknown,2).stop_mib==512);
+    Guard guard;
+    auto reason=[&](Level p,long mib,double now) {
+        auto r=guard.check(p,mib,now);
+        return std::string_view(r ? r : "");
+    };
+    check(!guard.check(Level::normal,5499,1), "normal search disabled");
+    check(reason(Level::normal,-1,1)=="footprint_unknown", "missing footprint counted as zero");
+    check(!guard.check(Level::warning,511,2) && !guard.check(Level::warning,511,3),
+          "warning disabled bounded search");
+    check(reason(Level::critical,60,5)=="critical", "missed critical");
+    check(reason(Level::warning,60,30004)=="cooldown", "lost cooldown");
+    check(!guard.check(Level::warning,60,30005), "warning incorrectly extended cooldown");
+    check(reason(Level::warning,512,30006)=="footprint_cap", "warning cap");
+    check(!guard.check(Level::normal,100,60006), "failed to recover");
+    check(reason(Level::normal,5500,60007)=="footprint_cap", "normal cap");
+#ifdef HU_TEST_MEMORY
+    auto s=river();
+    s.act({Kind::Raise,s.max_to()});
+    Rng rng(97);
+    Controller ctrl(config("search_hang","defense"));
+    polls_until_critical=5; // initial check, two writes, then wait on the stalled search
+    auto response=choose(ctrl,s,rng);
+    check(response.stats.at("source")=="river_v3" && response.action.kind==Kind::Call &&
+          response.stats.at("status")=="memory_pressure" && response.stats.at("memory_reason")=="critical",
+          "mid-search pressure failed to preserve base policy");
+    ctrl.new_hand();
+    check(choose(ctrl,s,rng).stats.at("memory_reason")=="cooldown","new hand lost protection");
+    polls_until_critical=-1;
+#endif
+}
+
 void privacy(const std::string& model) {
     auto cfg = config(model);
     cfg.limit_ms = 2000;
@@ -303,6 +351,7 @@ int main(int argc, char** argv) try {
     recoveries();
     search_paths();
     defense_paths();
+    memory_paths();
     privacy(argc > 1 ? argv[1] : ".local/models/river.onnx");
     std::cout << "Controller: idempotency, public history, IPC faults, recovery and privacy passed\n";
     return 0;

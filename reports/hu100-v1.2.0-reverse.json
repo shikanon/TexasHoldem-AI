@@ -1,0 +1,397 @@
+{
+  "schema": "hu100-range-memory-v1",
+  "host": {
+    "cpu": "Apple M5 Pro",
+    "memory_bytes": 51539607552,
+    "os": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "inputs": {
+    "build/range_memory": "39ad4e231abd888e2aa4eccb761ced416d7576fd164482588f746085d4abc180",
+    ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+    "tools/range_memory.cpp": "152e72e5c8f367fd081849d05f7987d9d907d586c5b29e942f0021d255f2dd27",
+    "tools/range_memory.py": "ea6482b9b47094fc8287b026bcc3ecaebffc7854886abbac3c2453310702f4d5",
+    "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea"
+  },
+  "scope": "One search worker per profile. Full ranges and jam policy only. No controller, fallback, cache, solver or wall-time admission gate.",
+  "fixture_label": "AcJd",
+  "hole_cards_supplied": false,
+  "public": {
+    "button": 0,
+    "board": "AhJh4sTh2c",
+    "actions": [
+      "r250",
+      "r1125",
+      "c",
+      "r1125",
+      "c",
+      "x",
+      "x",
+      "r3375",
+      "r7750"
+    ]
+  },
+  "rounds": 4,
+  "pressure_flags": {
+    "1": "normal",
+    "2": "warning",
+    "4": "critical, abort"
+  },
+  "process_order": [
+    "shared6",
+    "shared5",
+    "legacy"
+  ],
+  "profiles": {
+    "shared6": {
+      "batch": 16,
+      "intra": 2,
+      "lanes": 6,
+      "lifetime_peak_bytes": 136151664,
+      "load": {
+        "after_bytes": 66404904,
+        "before_bytes": 2015664,
+        "lifetime_peak_bytes": 66437672,
+        "pressure_after": 2,
+        "pressure_before": 2,
+        "pressure_samples": {
+          "normal": 0,
+          "warning": 6
+        },
+        "sampled_peak_bytes": 66404904,
+        "wall_ms": 42.72304153442383
+      },
+      "profile": "shared6",
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375",
+          "r7750"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "rounds": [
+        {
+          "actions": 77487,
+          "after_bytes": 130728560,
+          "before_bytes": 66404904,
+          "lifetime_peak_bytes": 130794096,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 70
+          },
+          "released_bytes": 130728560,
+          "sampled_peak_bytes": 130728560,
+          "wall_ms": 843.9805417060852,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 135234160,
+          "before_bytes": 130728560,
+          "lifetime_peak_bytes": 135496304,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 68
+          },
+          "released_bytes": 135234160,
+          "sampled_peak_bytes": 135496304,
+          "wall_ms": 818.0775003433228,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 135660144,
+          "before_bytes": 135234160,
+          "lifetime_peak_bytes": 135922288,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 68
+          },
+          "released_bytes": 135676528,
+          "sampled_peak_bytes": 135922288,
+          "wall_ms": 820.7815418243408,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 135889520,
+          "before_bytes": 135676528,
+          "lifetime_peak_bytes": 136151664,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 70
+          },
+          "released_bytes": 135889520,
+          "sampled_peak_bytes": 136151664,
+          "wall_ms": 840.7804169654846,
+          "max_abs_probability_error": 0.0
+        }
+      ],
+      "sampling_interval_ms": 10,
+      "sessions": 1,
+      "tables": 9,
+      "summary": {
+        "sampled_peak_mib": 129.84434509277344,
+        "macos_lifetime_peak_mib": 129.84434509277344,
+        "after_release_mib": 129.59434509277344,
+        "first_wall_ms": 843.9805417060852,
+        "warm_median_ms": 820.7815418243408,
+        "worst_wall_ms": 843.9805417060852,
+        "all_actions_identical": true,
+        "max_abs_probability_error": 0.0
+      }
+    },
+    "shared5": {
+      "batch": 16,
+      "intra": 2,
+      "lanes": 5,
+      "lifetime_peak_bytes": 127124104,
+      "load": {
+        "after_bytes": 66617920,
+        "before_bytes": 2032048,
+        "lifetime_peak_bytes": 66650688,
+        "pressure_after": 2,
+        "pressure_before": 2,
+        "pressure_samples": {
+          "normal": 0,
+          "warning": 6
+        },
+        "sampled_peak_bytes": 66617920,
+        "wall_ms": 43.67816686630249
+      },
+      "profile": "shared5",
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375",
+          "r7750"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "rounds": [
+        {
+          "actions": 77487,
+          "after_bytes": 124650120,
+          "before_bytes": 66617920,
+          "lifetime_peak_bytes": 124715656,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 69
+          },
+          "released_bytes": 124650120,
+          "sampled_peak_bytes": 124650120,
+          "wall_ms": 821.903666973114,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 126698120,
+          "before_bytes": 124650120,
+          "lifetime_peak_bytes": 126911112,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 71
+          },
+          "released_bytes": 126698120,
+          "sampled_peak_bytes": 126911112,
+          "wall_ms": 854.2508749961853,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 126845576,
+          "before_bytes": 126698120,
+          "lifetime_peak_bytes": 127025800,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 69
+          },
+          "released_bytes": 126812808,
+          "sampled_peak_bytes": 127025800,
+          "wall_ms": 827.0453333854675,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 126911112,
+          "before_bytes": 126812808,
+          "lifetime_peak_bytes": 127124104,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 69
+          },
+          "released_bytes": 126911112,
+          "sampled_peak_bytes": 127124104,
+          "wall_ms": 828.8623332977295,
+          "max_abs_probability_error": 0.0
+        }
+      ],
+      "sampling_interval_ms": 10,
+      "sessions": 1,
+      "tables": 9,
+      "summary": {
+        "sampled_peak_mib": 121.23499298095703,
+        "macos_lifetime_peak_mib": 121.23499298095703,
+        "after_release_mib": 121.03186798095703,
+        "first_wall_ms": 821.903666973114,
+        "warm_median_ms": 828.8623332977295,
+        "worst_wall_ms": 854.2508749961853,
+        "all_actions_identical": true,
+        "max_abs_probability_error": 0.0
+      }
+    },
+    "legacy": {
+      "batch": 64,
+      "intra": 2,
+      "lanes": 3,
+      "lifetime_peak_bytes": 339297168,
+      "load": {
+        "after_bytes": 163840672,
+        "before_bytes": 2032048,
+        "lifetime_peak_bytes": 163873440,
+        "pressure_after": 2,
+        "pressure_before": 2,
+        "pressure_samples": {
+          "normal": 0,
+          "warning": 11
+        },
+        "sampled_peak_bytes": 163840672,
+        "wall_ms": 106.48333358764648
+      },
+      "profile": "legacy",
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375",
+          "r7750"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "rounds": [
+        {
+          "actions": 77487,
+          "after_bytes": 311378784,
+          "before_bytes": 163840672,
+          "lifetime_peak_bytes": 311444320,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 79
+          },
+          "released_bytes": 311378784,
+          "sampled_peak_bytes": 311378784,
+          "wall_ms": 956.2185831069946,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 336577424,
+          "before_bytes": 311378784,
+          "lifetime_peak_bytes": 336675728,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 80
+          },
+          "released_bytes": 336577424,
+          "sampled_peak_bytes": 336675728,
+          "wall_ms": 953.0262084007263,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 339182480,
+          "before_bytes": 336577424,
+          "lifetime_peak_bytes": 339297168,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 74
+          },
+          "released_bytes": 339182480,
+          "sampled_peak_bytes": 339297168,
+          "wall_ms": 887.8741250038147,
+          "max_abs_probability_error": 0.0
+        },
+        {
+          "actions": 77487,
+          "after_bytes": 339182480,
+          "before_bytes": 339182480,
+          "lifetime_peak_bytes": 339297168,
+          "pressure_after": 2,
+          "pressure_before": 2,
+          "pressure_samples": {
+            "normal": 0,
+            "warning": 80
+          },
+          "released_bytes": 339182480,
+          "sampled_peak_bytes": 339297168,
+          "wall_ms": 964.5145001411438,
+          "max_abs_probability_error": 0.0
+        }
+      ],
+      "sampling_interval_ms": 10,
+      "sessions": 3,
+      "tables": 9,
+      "summary": {
+        "sampled_peak_mib": 323.57899475097656,
+        "macos_lifetime_peak_mib": 323.57899475097656,
+        "after_release_mib": 323.46961975097656,
+        "first_wall_ms": 956.2185831069946,
+        "warm_median_ms": 953.0262084007263,
+        "worst_wall_ms": 964.5145001411438,
+        "all_actions_identical": true,
+        "max_abs_probability_error": 0.0
+      }
+    }
+  },
+  "all_actions_identical": true,
+  "unblocked_combos_per_round": 10748,
+  "probabilities_per_round": 77487,
+  "comparison": "Every table, combo and ordered action against legacy round 1",
+  "max_abs_probability_error": 0.0,
+  "within_1e_8": true,
+  "river_test_tolerance": 0.0001,
+  "passed": true
+}

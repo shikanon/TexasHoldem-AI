@@ -50,8 +50,10 @@ clean:
 build/lbr_test: tests/lbr_test.cpp build/lbr.o build/game.o build/river.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
 
-build/controller_test: tests/controller_test.cpp $(CORE)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+build/decision_test.o: src/decision.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DHU_TEST_MEMORY -c $< -o $@
+build/controller_test: tests/controller_test.cpp $(filter-out build/decision.o,$(CORE)) build/decision_test.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DHU_TEST_MEMORY $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
 build/mine: tools/mine.cpp build/game.o build/common.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 
@@ -119,3 +121,31 @@ build/defense_offline: tools/defense_offline.cpp build/game.o build/river.o buil
 .PHONY: defense-offline-test
 defense-offline-test: build/defense_offline
 	python3 -B tests/defense_offline_test.py
+
+build/range_memory: tools/range_memory.cpp build/game.o build/river.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: memory-test
+memory-test: build/controller_test build/hu
+	build/controller_test $(TEST_MODEL)
+	python3 -B tests/memory_compare_test.py
+	python3 -B tests/defense_test.py
+
+# Separate objects and executables keep instrumented builds out of scorecards.
+SAN_FLAGS := -O1 -gline-tables-only -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
+SAN_CORE := $(patsubst build/%.o,build/san-%.o,$(filter-out build/decision.o,$(CORE)))
+build/san-%.o: src/%.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) -c $< -o $@
+build/san-decision_test.o: src/decision.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) -DHU_TEST_MEMORY -c $< -o $@
+build/controller_san: tests/controller_test.cpp $(SAN_CORE) build/san-decision_test.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) -DHU_TEST_MEMORY $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
+build/hu_san: $(SAN_CORE) build/san-decision.o build/san-main.o build/san-arena.o build/san-cfr.o
+	$(CXX) $(SAN_FLAGS) $^ $(LDLIBS) -o $@
+.PHONY: memory-sanitize
+# ASan holds freed allocations in each worker. Keep its quarantine small
+# enough to exercise the solver with the unmodified 512 MiB warning guard.
+memory-sanitize: export ASAN_OPTIONS := quarantine_size_mb=16:thread_local_quarantine_size_kb=256:malloc_context_size=12$(if $(ASAN_OPTIONS),:$(ASAN_OPTIONS))
+memory-sanitize: build/controller_san build/hu_san
+	build/controller_san $(TEST_MODEL)
+	HU_TEST_ENGINE=build/hu_san python3 -B tests/defense_test.py

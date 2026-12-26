@@ -1,0 +1,2131 @@
+{
+  "started": "2026-12-26T12:16:56+00:00",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.11.16",
+    "logical_cpus": 18,
+    "cpu": "Apple M5 Pro",
+    "memory_bytes": 51539607552
+  },
+  "order": [
+    "new",
+    "old"
+  ],
+  "sha256": {
+    "model": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "runtime": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+    "old_runtime": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+    "old": "1ddb9c54fd7633b8c00b1b636567579140727b93128a92b8412f826c2a621f36",
+    "new": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b"
+  },
+  "protocol": {
+    "schema": "hu100-memory-compare-v1",
+    "mode": "defense",
+    "seed": 32781,
+    "threads": 2,
+    "limit_ms": 2550,
+    "suite": "jams",
+    "n": 32,
+    "input_sha256": "be444cf0353efeeb087f949c19518052b49ac76884ceb0b387efd6a3de98f096",
+    "sample_interval_ms": 25.0,
+    "complex_lt_ms": 3000,
+    "deadline_ms": 10000,
+    "probability_tolerance": 1e-08,
+    "scripts": {
+      "tools/memory_compare.py": "b8208fce47d30a4cd7ac60856f6a87fd5ca8aa52ab03be1329aff48d260be66d",
+      "tools/performance_gate.py": "7dbefb0dc106009801b27e375f83801e3a554cff68a0e1e0330a9bf8505a1df7"
+    }
+  },
+  "protocol_sha256": "208386648c62e2dc9d8b757f9b641b806e1176a9c456eb00b8aba7cc7e29cce0",
+  "scope": "Serial independent jams after one cold request per engine. Tree peaks include startup, sampled at boundaries and while waiting. RSS includes shared mappings. Pressure is host-wide. No claim of peak coverage or strength.",
+  "new": {
+    "load_before": [
+      7.86181640625,
+      7.25927734375,
+      7.15673828125
+    ],
+    "load_after": [
+      8.4296875,
+      7.4453125,
+      7.2265625
+    ],
+    "summary": {
+      "n": 32,
+      "p50_ms": 998.3069580048323,
+      "p95_ms": 1616.6823748499155,
+      "p99_ms": 1761.1561249941587,
+      "max_ms": 1761.1561249941587,
+      "ge_3000": 0,
+      "gt_10000": 0,
+      "sampled_peak_mib": 207,
+      "sources": {
+        "river_v3": 25,
+        "experimental_dcfr": 7
+      },
+      "status": {
+        "risk_rejected": 13,
+        "ok": 7,
+        "prior_river_action": 6,
+        "approximate_history": 6
+      },
+      "scheduled": 32,
+      "eligible": 7,
+      "adopted": 7,
+      "coverage": 0.21875,
+      "fallbacks": 25,
+      "solved": 20,
+      "resource_fallbacks": 0,
+      "memory": {
+        "samples": 901,
+        "incomplete": 0,
+        "max_processes": 3,
+        "peak_tree_rss_mib": 279.234375,
+        "peak_tree_footprint_mib": 205.25199127197266,
+        "pressure_samples": {
+          "2": 901
+        }
+      },
+      "cold_ms": 63.521916046738625,
+      "pressure_at_request": {
+        "2": 32
+      }
+    },
+    "rows": [
+      {
+        "source": "river_v3",
+        "status": "not_requested",
+        "action": "r325",
+        "scheduled": false,
+        "eligible": false,
+        "footprint_mib": 67,
+        "label": "cold",
+        "street": 0,
+        "wall_ms": 63.521916046738625,
+        "memory": {
+          "samples": 3,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.765625,
+          "peak_tree_footprint_mib": 66.04783630371094,
+          "pressure_samples": {
+            "2": 3
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 190,
+        "p_call_base": 0.9999999999946496,
+        "p_call": 0.9999999999946496,
+        "base_ms": 1.2445001602172852,
+        "range_ms": 928.8317499160767,
+        "solve_ms": 4.304749965667725,
+        "elapsed_ms": 989.1145415306091,
+        "memory_level": "warning",
+        "search_peak_mib": 190,
+        "cache_tables": 11,
+        "hits": 0,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-614-1",
+        "street": 3,
+        "wall_ms": 989.3202921375632,
+        "memory": {
+          "samples": 31,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 230.828125,
+          "peak_tree_footprint_mib": 189.00160217285156,
+          "pressure_samples": {
+            "2": 31
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "c",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 197,
+        "p_call_base": 0.002055929967115121,
+        "p_call": 0.9519840338164427,
+        "base_ms": 1.309708595275879,
+        "range_ms": 1435.5874166488647,
+        "solve_ms": 7.753708362579346,
+        "elapsed_ms": 1445.8840832710266,
+        "memory_level": "warning",
+        "search_peak_mib": 197,
+        "cache_tables": 13,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-664-0",
+        "street": 3,
+        "wall_ms": 1446.0768327116966,
+        "memory": {
+          "samples": 46,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 237.28125,
+          "peak_tree_footprint_mib": 195.45472717285156,
+          "pressure_samples": {
+            "2": 46
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 200,
+        "p_call_base": 0.9999998200913716,
+        "p_call": 0.9999998200913716,
+        "base_ms": 1.8509583473205566,
+        "range_ms": 1162.7141246795654,
+        "solve_ms": 3.1483335494995117,
+        "elapsed_ms": 1168.0219163894653,
+        "memory_level": "warning",
+        "search_peak_mib": 200,
+        "cache_tables": 14,
+        "hits": 1,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-760-1",
+        "street": 3,
+        "wall_ms": 1168.2120002806187,
+        "memory": {
+          "samples": 37,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 240.296875,
+          "peak_tree_footprint_mib": 198.47035217285156,
+          "pressure_samples": {
+            "2": 37
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 199,
+        "p_call_base": 0.018339293110208578,
+        "p_call": 0.018339293110208578,
+        "base_ms": 1.167375087738037,
+        "range_ms": 1313.1881666183472,
+        "solve_ms": 6.9847917556762695,
+        "elapsed_ms": 1321.519875049591,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "cache_tables": 15,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-798-1",
+        "street": 3,
+        "wall_ms": 1321.6605000197887,
+        "memory": {
+          "samples": 41,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 246.265625,
+          "peak_tree_footprint_mib": 204.31412506103516,
+          "pressure_samples": {
+            "2": 41
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 197,
+        "p_call_base": 0.994805380904737,
+        "p_call": 0.994805380904737,
+        "base_ms": 1.2575416564941406,
+        "range_ms": 1061.120958328247,
+        "solve_ms": 6.832958221435547,
+        "elapsed_ms": 1069.3947916030884,
+        "memory_level": "warning",
+        "search_peak_mib": 200,
+        "cache_tables": 19,
+        "hits": 1,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-939-0",
+        "street": 3,
+        "wall_ms": 1069.524415768683,
+        "memory": {
+          "samples": 33,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 246.59375,
+          "peak_tree_footprint_mib": 198.47037506103516,
+          "pressure_samples": {
+            "2": 33
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 197,
+        "p_call_base": 0.999999999576421,
+        "p_call": 0.999999999576421,
+        "base_ms": 1.1729583740234375,
+        "elapsed_ms": 1.2922916412353516,
+        "memory_level": "warning",
+        "search_peak_mib": 197,
+        "label": "jam/river-1181-1",
+        "street": 3,
+        "wall_ms": 1.4069583266973495,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 246.625,
+          "peak_tree_footprint_mib": 196.23600006103516,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 198,
+        "p_call_base": 0.9999999999674338,
+        "p_call": 0.9999999999674338,
+        "base_ms": 1.0465002059936523,
+        "range_ms": 1488.0302085876465,
+        "solve_ms": 7.04658317565918,
+        "elapsed_ms": 1496.282458305359,
+        "memory_level": "warning",
+        "search_peak_mib": 198,
+        "cache_tables": 19,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1285-0",
+        "street": 3,
+        "wall_ms": 1496.4037090539932,
+        "memory": {
+          "samples": 47,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 247.328125,
+          "peak_tree_footprint_mib": 196.93912506103516,
+          "pressure_samples": {
+            "2": 47
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 194,
+        "p_call_base": 1.0,
+        "p_call": 1.0,
+        "base_ms": 1.1543750762939453,
+        "range_ms": 885.6428751945496,
+        "solve_ms": 7.792291641235352,
+        "elapsed_ms": 894.7435832023621,
+        "memory_level": "warning",
+        "search_peak_mib": 198,
+        "cache_tables": 22,
+        "hits": 1,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1371-0",
+        "street": 3,
+        "wall_ms": 894.8674169369042,
+        "memory": {
+          "samples": 30,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 247.71875,
+          "peak_tree_footprint_mib": 197.20475006103516,
+          "pressure_samples": {
+            "2": 30
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "f",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 198,
+        "p_call_base": 2.7158936434045253e-05,
+        "p_call": 0.4400151519239972,
+        "base_ms": 1.2248334884643555,
+        "range_ms": 1079.3560004234314,
+        "solve_ms": 4.709291458129883,
+        "elapsed_ms": 1086.4762496948242,
+        "memory_level": "warning",
+        "search_peak_mib": 198,
+        "cache_tables": 22,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1583-1",
+        "street": 3,
+        "wall_ms": 1086.6023749113083,
+        "memory": {
+          "samples": 35,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 260.625,
+          "peak_tree_footprint_mib": 196.64261627197266,
+          "pressure_samples": {
+            "2": 35
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 199,
+        "p_call_base": 0.9999999993865911,
+        "p_call": 0.9999999993865911,
+        "base_ms": 1.2076663970947266,
+        "range_ms": 1259.7119998931885,
+        "solve_ms": 4.675374984741211,
+        "elapsed_ms": 1265.9040412902832,
+        "memory_level": "warning",
+        "search_peak_mib": 199,
+        "cache_tables": 22,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1938-1",
+        "street": 3,
+        "wall_ms": 1266.0390408709645,
+        "memory": {
+          "samples": 40,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 262.3125,
+          "peak_tree_footprint_mib": 197.67386627197266,
+          "pressure_samples": {
+            "2": 40
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 194,
+        "p_call_base": 0.9999999336822138,
+        "p_call": 0.9999999336822138,
+        "base_ms": 1.3697500228881836,
+        "range_ms": 1500.4591670036316,
+        "solve_ms": 4.102624893188477,
+        "elapsed_ms": 1506.1124167442322,
+        "memory_level": "warning",
+        "search_peak_mib": 199,
+        "cache_tables": 22,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1990-1",
+        "street": 3,
+        "wall_ms": 1506.247874815017,
+        "memory": {
+          "samples": 49,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.703125,
+          "peak_tree_footprint_mib": 198.31449127197266,
+          "pressure_samples": {
+            "2": 49
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "f",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 192,
+        "p_call_base": 1.1126753263088848e-07,
+        "p_call": 0.7615758157873909,
+        "base_ms": 1.1885833740234375,
+        "range_ms": 799.2805829048157,
+        "solve_ms": 6.811000347137451,
+        "elapsed_ms": 808.3432502746582,
+        "memory_level": "warning",
+        "search_peak_mib": 194,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/river-1992-0",
+        "street": 3,
+        "wall_ms": 808.4629997611046,
+        "memory": {
+          "samples": 26,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 262.328125,
+          "peak_tree_footprint_mib": 192.92386627197266,
+          "pressure_samples": {
+            "2": 26
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 193,
+        "p_call_base": 0.999996606723522,
+        "p_call": 0.999996606723522,
+        "base_ms": 1.2840418815612793,
+        "range_ms": 1751.2088751792908,
+        "solve_ms": 8.233582973480225,
+        "elapsed_ms": 1761.0242915153503,
+        "memory_level": "warning",
+        "search_peak_mib": 193,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-106-0",
+        "street": 3,
+        "wall_ms": 1761.1561249941587,
+        "memory": {
+          "samples": 55,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.515625,
+          "peak_tree_footprint_mib": 191.68949127197266,
+          "pressure_samples": {
+            "2": 55
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 193,
+        "p_call_base": 0.9760433841790447,
+        "p_call": 0.9760433841790447,
+        "base_ms": 1.2156667709350586,
+        "elapsed_ms": 1.3240413665771484,
+        "memory_level": "warning",
+        "search_peak_mib": 193,
+        "label": "jam/cfr-413-1",
+        "street": 3,
+        "wall_ms": 1.4273328706622124,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.46875,
+          "peak_tree_footprint_mib": 191.64261627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 193,
+        "p_call_base": 0.9999999999914044,
+        "p_call": 0.9999999999914044,
+        "base_ms": 1.109666347503662,
+        "elapsed_ms": 3.3828749656677246,
+        "memory_level": "warning",
+        "search_peak_mib": 193,
+        "label": "jam/cfr-703-1",
+        "street": 3,
+        "wall_ms": 3.478666301816702,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.46875,
+          "peak_tree_footprint_mib": 191.64261627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "c",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 192,
+        "p_call_base": 0.9999999999722842,
+        "p_call": 1.0,
+        "base_ms": 1.0692081451416016,
+        "range_ms": 1183.3829998970032,
+        "solve_ms": 6.069833278656006,
+        "elapsed_ms": 1191.8462915420532,
+        "memory_level": "warning",
+        "search_peak_mib": 193,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-1035-0",
+        "street": 3,
+        "wall_ms": 1191.9667082838714,
+        "memory": {
+          "samples": 38,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.890625,
+          "peak_tree_footprint_mib": 191.84574127197266,
+          "pressure_samples": {
+            "2": 38
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 192,
+        "p_call_base": 1.4236187182371603e-10,
+        "p_call": 1.4236187182371603e-10,
+        "base_ms": 1.1802916526794434,
+        "elapsed_ms": 2.4756250381469727,
+        "memory_level": "warning",
+        "search_peak_mib": 192,
+        "label": "jam/cfr-1035-1",
+        "street": 3,
+        "wall_ms": 2.5652083568274975,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.734375,
+          "peak_tree_footprint_mib": 191.04886627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 192,
+        "p_call_base": 2.1270663564197496e-10,
+        "p_call": 2.1270663564197496e-10,
+        "base_ms": 1.0821247100830078,
+        "elapsed_ms": 1.2307920455932617,
+        "memory_level": "warning",
+        "search_peak_mib": 192,
+        "label": "jam/cfr-1130-1",
+        "street": 3,
+        "wall_ms": 1.3015423901379108,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.734375,
+          "peak_tree_footprint_mib": 191.04886627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 192,
+        "p_call_base": 1.0,
+        "p_call": 1.0,
+        "base_ms": 1.0765419006347656,
+        "elapsed_ms": 5.67758321762085,
+        "memory_level": "warning",
+        "search_peak_mib": 192,
+        "label": "jam/cfr-1181-0",
+        "street": 3,
+        "wall_ms": 5.77408354729414,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.734375,
+          "peak_tree_footprint_mib": 191.04886627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 192,
+        "p_call_base": 4.046025414623046e-18,
+        "p_call": 4.046025414623046e-18,
+        "base_ms": 1.150583267211914,
+        "elapsed_ms": 1.2648334503173828,
+        "memory_level": "warning",
+        "search_peak_mib": 192,
+        "label": "jam/cfr-1267-0",
+        "street": 3,
+        "wall_ms": 1.3502910733222961,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 263.734375,
+          "peak_tree_footprint_mib": 191.04886627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 196,
+        "p_call_base": 0.9999999999999243,
+        "p_call": 0.9999999999999243,
+        "base_ms": 1.126291275024414,
+        "range_ms": 893.9220833778381,
+        "elapsed_ms": 895.2019166946411,
+        "memory_level": "warning",
+        "search_peak_mib": 196,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-1371-0",
+        "street": 3,
+        "wall_ms": 895.3195419162512,
+        "memory": {
+          "samples": 30,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 267.609375,
+          "peak_tree_footprint_mib": 195.01761627197266,
+          "pressure_samples": {
+            "2": 30
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 206,
+        "p_call_base": 0.999999531892295,
+        "p_call": 0.999999531892295,
+        "base_ms": 1.1853747367858887,
+        "range_ms": 1366.8453330993652,
+        "solve_ms": 5.04520845413208,
+        "elapsed_ms": 1373.2747497558594,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "cache_tables": 24,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-1654-1",
+        "street": 3,
+        "wall_ms": 1373.3999580144882,
+        "memory": {
+          "samples": 43,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.328125,
+          "peak_tree_footprint_mib": 204.72074127197266,
+          "pressure_samples": {
+            "2": 43
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 206,
+        "p_call_base": 1.664980839100359e-09,
+        "p_call": 1.664980839100359e-09,
+        "base_ms": 1.1805834770202637,
+        "range_ms": 1226.9917917251587,
+        "solve_ms": 7.044958114624023,
+        "elapsed_ms": 1235.382333278656,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-1768-1",
+        "street": 3,
+        "wall_ms": 1235.4942504316568,
+        "memory": {
+          "samples": 40,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.265625,
+          "peak_tree_footprint_mib": 204.65824127197266,
+          "pressure_samples": {
+            "2": 40
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 206,
+        "p_call_base": 2.165411288095113e-09,
+        "p_call": 2.165411288095113e-09,
+        "base_ms": 1.2161250114440918,
+        "range_ms": 996.8135418891907,
+        "elapsed_ms": 998.1944169998169,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "cache_tables": 24,
+        "hits": 1,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/cfr-1781-1",
+        "street": 3,
+        "wall_ms": 998.3069580048323,
+        "memory": {
+          "samples": 32,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.25,
+          "peak_tree_footprint_mib": 204.64261627197266,
+          "pressure_samples": {
+            "2": 32
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "approximate_history",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 206,
+        "p_call_base": 0.9999999999371909,
+        "p_call": 0.9999999999371909,
+        "base_ms": 1.2046666145324707,
+        "elapsed_ms": 4.774708271026611,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "label": "jam/cfr-1860-0",
+        "street": 3,
+        "wall_ms": 4.886792041361332,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.078125,
+          "peak_tree_footprint_mib": 204.47074127197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 206,
+        "p_call_base": 0.9999999993208823,
+        "p_call": 0.9999999993208823,
+        "base_ms": 1.2652497291564941,
+        "elapsed_ms": 1.3837499618530273,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "label": "jam/cfr-1873-0",
+        "street": 3,
+        "wall_ms": 1.4766249805688858,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.09375,
+          "peak_tree_footprint_mib": 204.48636627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "f",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 205,
+        "p_call_base": 0.005444896234838633,
+        "p_call": 0.2423849190158534,
+        "base_ms": 1.07212495803833,
+        "range_ms": 1237.5374584197998,
+        "solve_ms": 34.30166673660278,
+        "elapsed_ms": 1274.083083152771,
+        "memory_level": "warning",
+        "search_peak_mib": 206,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/srp_dry",
+        "street": 3,
+        "wall_ms": 1274.2054159753025,
+        "memory": {
+          "samples": 41,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.3125,
+          "peak_tree_footprint_mib": 204.67386627197266,
+          "pressure_samples": {
+            "2": 41
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 205,
+        "p_call_base": 7.473409271454425e-09,
+        "p_call": 7.473409271454425e-09,
+        "base_ms": 1.2056665420532227,
+        "range_ms": 1303.971083164215,
+        "solve_ms": 12.09629201889038,
+        "elapsed_ms": 1317.5815830230713,
+        "memory_level": "warning",
+        "search_peak_mib": 205,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/limped_paired",
+        "street": 3,
+        "wall_ms": 1317.6999581046402,
+        "memory": {
+          "samples": 41,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.765625,
+          "peak_tree_footprint_mib": 203.54886627197266,
+          "pressure_samples": {
+            "2": 41
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "f",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 205,
+        "p_call_base": 8.526871177497327e-05,
+        "p_call": 0.7204489542071555,
+        "base_ms": 1.190999984741211,
+        "range_ms": 950.2396664619446,
+        "solve_ms": 3.9856667518615723,
+        "elapsed_ms": 956.8782916069031,
+        "memory_level": "warning",
+        "search_peak_mib": 205,
+        "cache_tables": 24,
+        "hits": 2,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/threebet_flush",
+        "street": 3,
+        "wall_ms": 957.0249589160085,
+        "memory": {
+          "samples": 34,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 277.515625,
+          "peak_tree_footprint_mib": 203.54886627197266,
+          "pressure_samples": {
+            "2": 34
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "experimental_dcfr",
+        "status": "ok",
+        "action": "c",
+        "scheduled": true,
+        "eligible": true,
+        "footprint_mib": 207,
+        "p_call_base": 0.9999999823667648,
+        "p_call": 1.0,
+        "base_ms": 1.2201666831970215,
+        "range_ms": 1442.188000202179,
+        "solve_ms": 6.753582954406738,
+        "elapsed_ms": 1451.3758330345154,
+        "memory_level": "warning",
+        "search_peak_mib": 207,
+        "cache_tables": 24,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/short_straight",
+        "street": 3,
+        "wall_ms": 1451.4885828830302,
+        "memory": {
+          "samples": 52,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 279.21875,
+          "peak_tree_footprint_mib": 205.25199127197266,
+          "pressure_samples": {
+            "2": 52
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "prior_river_action",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 207,
+        "p_call_base": 0.9089514293319949,
+        "p_call": 0.9089514293319949,
+        "base_ms": 1.5097498893737793,
+        "elapsed_ms": 1.7600417137145996,
+        "memory_level": "warning",
+        "search_peak_mib": 207,
+        "label": "jam/face_bet",
+        "street": 3,
+        "wall_ms": 1.8600407056510448,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 279.046875,
+          "peak_tree_footprint_mib": 205.01761627197266,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "risk_rejected",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 204,
+        "p_call_base": 8.278445660234372e-08,
+        "p_call": 8.278445660234372e-08,
+        "base_ms": 1.2797918319702148,
+        "range_ms": 1605.3085417747498,
+        "solve_ms": 9.825041770935059,
+        "elapsed_ms": 1616.5624165534973,
+        "memory_level": "warning",
+        "search_peak_mib": 207,
+        "cache_tables": 24,
+        "hits": 3,
+        "search_lanes": 5,
+        "batch_size": 16,
+        "label": "jam/face_jam",
+        "street": 3,
+        "wall_ms": 1616.6823748499155,
+        "memory": {
+          "samples": 57,
+          "incomplete": 0,
+          "max_processes": 3,
+          "peak_tree_rss_mib": 279.234375,
+          "peak_tree_footprint_mib": 205.20511627197266,
+          "pressure_samples": {
+            "2": 57
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      }
+    ]
+  },
+  "old": {
+    "load_before": [
+      8.4296875,
+      7.4453125,
+      7.2265625
+    ],
+    "load_after": [
+      8.4296875,
+      7.4453125,
+      7.2265625
+    ],
+    "summary": {
+      "n": 32,
+      "p50_ms": 1.1798329651355743,
+      "p95_ms": 1.2619169428944588,
+      "p99_ms": 1.2759999372065067,
+      "max_ms": 1.2759999372065067,
+      "ge_3000": 0,
+      "gt_10000": 0,
+      "sampled_peak_mib": 65,
+      "sources": {
+        "river_v3": 32
+      },
+      "status": {
+        "memory_pressure": 32
+      },
+      "scheduled": 32,
+      "eligible": 0,
+      "adopted": 0,
+      "coverage": 0.0,
+      "fallbacks": 32,
+      "solved": 0,
+      "resource_fallbacks": 32,
+      "memory": {
+        "samples": 70,
+        "incomplete": 0,
+        "max_processes": 2,
+        "peak_tree_rss_mib": 90.109375,
+        "peak_tree_footprint_mib": 66.37596130371094,
+        "pressure_samples": {
+          "2": 70
+        }
+      },
+      "cold_ms": 117.55979107692838,
+      "pressure_at_request": {
+        "2": 32
+      }
+    },
+    "rows": [
+      {
+        "source": "river_v3",
+        "status": "not_requested",
+        "action": "r325",
+        "scheduled": false,
+        "eligible": false,
+        "footprint_mib": 65,
+        "label": "cold",
+        "street": 0,
+        "wall_ms": 117.55979107692838,
+        "memory": {
+          "samples": 6,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.625,
+          "peak_tree_footprint_mib": 65.90721130371094,
+          "pressure_samples": {
+            "2": 6
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999946496,
+        "p_call": 0.9999999999946496,
+        "base_ms": 1.1322083473205566,
+        "elapsed_ms": 1.1731667518615723,
+        "label": "jam/river-614-1",
+        "street": 3,
+        "wall_ms": 1.2759999372065067,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.734375,
+          "peak_tree_footprint_mib": 66.00096130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.002055929967115121,
+        "p_call": 0.002055929967115121,
+        "base_ms": 1.1410832405090332,
+        "elapsed_ms": 1.174666404724121,
+        "label": "jam/river-664-0",
+        "street": 3,
+        "wall_ms": 1.2619169428944588,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.75,
+          "peak_tree_footprint_mib": 66.01658630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999998200913716,
+        "p_call": 0.9999998200913716,
+        "base_ms": 1.0975418090820312,
+        "elapsed_ms": 1.1304998397827148,
+        "label": "jam/river-760-1",
+        "street": 3,
+        "wall_ms": 1.195207703858614,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.765625,
+          "peak_tree_footprint_mib": 66.03221130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.018339293110208578,
+        "p_call": 0.018339293110208578,
+        "base_ms": 1.1469998359680176,
+        "elapsed_ms": 1.1792082786560059,
+        "label": "jam/river-798-1",
+        "street": 3,
+        "wall_ms": 1.2535001151263714,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.78125,
+          "peak_tree_footprint_mib": 66.04783630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.994805380904737,
+        "p_call": 0.994805380904737,
+        "base_ms": 1.0901250839233398,
+        "elapsed_ms": 1.1192498207092285,
+        "label": "jam/river-939-0",
+        "street": 3,
+        "wall_ms": 1.1782501824200153,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.796875,
+          "peak_tree_footprint_mib": 66.06346130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.999999999576421,
+        "p_call": 0.999999999576421,
+        "base_ms": 1.066166877746582,
+        "elapsed_ms": 1.0926666259765625,
+        "label": "jam/river-1181-1",
+        "street": 3,
+        "wall_ms": 1.1456659995019436,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.84375,
+          "peak_tree_footprint_mib": 66.11033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999674338,
+        "p_call": 0.9999999999674338,
+        "base_ms": 1.049999713897705,
+        "elapsed_ms": 1.0794587135314941,
+        "label": "jam/river-1285-0",
+        "street": 3,
+        "wall_ms": 1.131707802414894,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.859375,
+          "peak_tree_footprint_mib": 66.12596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 1.0,
+        "p_call": 1.0,
+        "base_ms": 1.083083152770996,
+        "elapsed_ms": 1.1064581871032715,
+        "label": "jam/river-1371-0",
+        "street": 3,
+        "wall_ms": 1.1886660940945148,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.890625,
+          "peak_tree_footprint_mib": 66.15721130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 2.7158936434045253e-05,
+        "p_call": 2.7158936434045253e-05,
+        "base_ms": 1.1092500686645508,
+        "elapsed_ms": 1.1430416107177734,
+        "label": "jam/river-1583-1",
+        "street": 3,
+        "wall_ms": 1.2239166535437107,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 89.921875,
+          "peak_tree_footprint_mib": 66.18846130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999993865911,
+        "p_call": 0.9999999993865911,
+        "base_ms": 1.1191668510437012,
+        "elapsed_ms": 1.154749870300293,
+        "label": "jam/river-1938-1",
+        "street": 3,
+        "wall_ms": 1.2278747744858265,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.03125,
+          "peak_tree_footprint_mib": 66.29783630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999336822138,
+        "p_call": 0.9999999336822138,
+        "base_ms": 1.093583106994629,
+        "elapsed_ms": 1.1174583435058594,
+        "label": "jam/river-1990-1",
+        "street": 3,
+        "wall_ms": 1.1804159730672836,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.03125,
+          "peak_tree_footprint_mib": 66.29783630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 1.1126753263088848e-07,
+        "p_call": 1.1126753263088848e-07,
+        "base_ms": 1.0579171180725098,
+        "elapsed_ms": 1.08245849609375,
+        "label": "jam/river-1992-0",
+        "street": 3,
+        "wall_ms": 1.151875127106905,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.03125,
+          "peak_tree_footprint_mib": 66.29783630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.999996606723522,
+        "p_call": 0.999996606723522,
+        "base_ms": 1.1522083282470703,
+        "elapsed_ms": 1.176041603088379,
+        "label": "jam/cfr-106-0",
+        "street": 3,
+        "wall_ms": 1.2355409562587738,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.0625,
+          "peak_tree_footprint_mib": 66.32908630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9760433841790447,
+        "p_call": 0.9760433841790447,
+        "base_ms": 1.1279168128967285,
+        "elapsed_ms": 1.162583351135254,
+        "label": "jam/cfr-413-1",
+        "street": 3,
+        "wall_ms": 1.2314170598983765,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.0625,
+          "peak_tree_footprint_mib": 66.32908630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999914044,
+        "p_call": 0.9999999999914044,
+        "base_ms": 1.1267499923706055,
+        "elapsed_ms": 1.153458595275879,
+        "label": "jam/cfr-703-1",
+        "street": 3,
+        "wall_ms": 1.2364997528493404,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.078125,
+          "peak_tree_footprint_mib": 66.34471130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999722842,
+        "p_call": 0.9999999999722842,
+        "base_ms": 1.0994162559509277,
+        "elapsed_ms": 1.1314582824707031,
+        "label": "jam/cfr-1035-0",
+        "street": 3,
+        "wall_ms": 1.197958830744028,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 1.4236187182371603e-10,
+        "p_call": 1.4236187182371603e-10,
+        "base_ms": 1.0911250114440918,
+        "elapsed_ms": 1.1201252937316895,
+        "label": "jam/cfr-1035-1",
+        "street": 3,
+        "wall_ms": 1.1798329651355743,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 2.1270663564197496e-10,
+        "p_call": 2.1270663564197496e-10,
+        "base_ms": 1.1025419235229492,
+        "elapsed_ms": 1.1306252479553223,
+        "label": "jam/cfr-1130-1",
+        "street": 3,
+        "wall_ms": 1.196207944303751,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 1.0,
+        "p_call": 1.0,
+        "base_ms": 1.0780415534973145,
+        "elapsed_ms": 1.1028332710266113,
+        "label": "jam/cfr-1181-0",
+        "street": 3,
+        "wall_ms": 1.1647501960396767,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 4.046025414623046e-18,
+        "p_call": 4.046025414623046e-18,
+        "base_ms": 1.0579581260681152,
+        "elapsed_ms": 1.0828332901000977,
+        "label": "jam/cfr-1267-0",
+        "street": 3,
+        "wall_ms": 1.1375406756997108,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999999243,
+        "p_call": 0.9999999999999243,
+        "base_ms": 1.0510001182556152,
+        "elapsed_ms": 1.0749163627624512,
+        "label": "jam/cfr-1371-0",
+        "street": 3,
+        "wall_ms": 1.1332081630825996,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.999999531892295,
+        "p_call": 0.999999531892295,
+        "base_ms": 1.1087918281555176,
+        "elapsed_ms": 1.1345000267028809,
+        "label": "jam/cfr-1654-1",
+        "street": 3,
+        "wall_ms": 1.1971667408943176,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 1.664980839100359e-09,
+        "p_call": 1.664980839100359e-09,
+        "base_ms": 1.074333667755127,
+        "elapsed_ms": 1.0989584922790527,
+        "label": "jam/cfr-1768-1",
+        "street": 3,
+        "wall_ms": 1.1554998345673084,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.09375,
+          "peak_tree_footprint_mib": 66.36033630371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 2.165411288095113e-09,
+        "p_call": 2.165411288095113e-09,
+        "base_ms": 1.1026248931884766,
+        "elapsed_ms": 1.1320834159851074,
+        "label": "jam/cfr-1781-1",
+        "street": 3,
+        "wall_ms": 1.2012082152068615,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999999371909,
+        "p_call": 0.9999999999371909,
+        "base_ms": 1.0580415725708008,
+        "elapsed_ms": 1.0824999809265137,
+        "label": "jam/cfr-1860-0",
+        "street": 3,
+        "wall_ms": 1.1431248858571053,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999993208823,
+        "p_call": 0.9999999993208823,
+        "base_ms": 1.1127915382385254,
+        "elapsed_ms": 1.140124797821045,
+        "label": "jam/cfr-1873-0",
+        "street": 3,
+        "wall_ms": 1.2187082320451736,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.005444896234838633,
+        "p_call": 0.005444896234838633,
+        "base_ms": 1.0200414657592773,
+        "elapsed_ms": 1.0448336601257324,
+        "label": "jam/srp_dry",
+        "street": 3,
+        "wall_ms": 1.1065839789807796,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 7.473409271454425e-09,
+        "p_call": 7.473409271454425e-09,
+        "base_ms": 1.0640830993652344,
+        "elapsed_ms": 1.0879168510437012,
+        "label": "jam/limped_paired",
+        "street": 3,
+        "wall_ms": 1.1431253515183926,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 8.526871177497327e-05,
+        "p_call": 8.526871177497327e-05,
+        "base_ms": 1.0601253509521484,
+        "elapsed_ms": 1.082958698272705,
+        "label": "jam/threebet_flush",
+        "street": 3,
+        "wall_ms": 1.1370843276381493,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9999999823667648,
+        "p_call": 0.9999999823667648,
+        "base_ms": 1.0674996376037598,
+        "elapsed_ms": 1.0927495956420898,
+        "label": "jam/short_straight",
+        "street": 3,
+        "wall_ms": 1.1517922393977642,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "c",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 0.9089514293319949,
+        "p_call": 0.9089514293319949,
+        "base_ms": 1.0506248474121094,
+        "elapsed_ms": 1.0742082595825195,
+        "label": "jam/face_bet",
+        "street": 3,
+        "wall_ms": 1.1269580572843552,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      },
+      {
+        "source": "river_v3",
+        "status": "memory_pressure",
+        "action": "f",
+        "scheduled": true,
+        "eligible": false,
+        "footprint_mib": 65,
+        "p_call_base": 8.278445660234372e-08,
+        "p_call": 8.278445660234372e-08,
+        "base_ms": 1.0600414276123047,
+        "elapsed_ms": 1.08341646194458,
+        "label": "jam/face_jam",
+        "street": 3,
+        "wall_ms": 1.138125080615282,
+        "memory": {
+          "samples": 2,
+          "incomplete": 0,
+          "max_processes": 2,
+          "peak_tree_rss_mib": 90.109375,
+          "peak_tree_footprint_mib": 66.37596130371094,
+          "pressure_samples": {
+            "2": 2
+          }
+        },
+        "pressure_before": 2,
+        "pressure_after": 2
+      }
+    ]
+  },
+  "comparison": {
+    "n": 32,
+    "max_base_probability_error": 0.0,
+    "both_adopted": 0,
+    "max_common_solve_error": null,
+    "gained": 7,
+    "lost": 0,
+    "changed_actions": 1,
+    "changed_policies": 6,
+    "max_final_probability_delta": 0.9499281038493276,
+    "base_matches": true,
+    "common_solves_match": null
+  },
+  "failures": [],
+  "completed": "2026-12-26T12:17:24+00:00"
+}

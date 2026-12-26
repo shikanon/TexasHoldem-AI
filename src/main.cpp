@@ -1,6 +1,8 @@
 #include "hu/decision.hpp"
 #include "hu/solver.hpp"
 
+#include <algorithm>
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -16,11 +18,20 @@ std::string file_hash(const std::string& path) {
 #ifdef __APPLE__
     std::ifstream in(path,std::ios::binary|std::ios::ate);
     if (!in || in.tellg()<=0 || in.tellg()>50*1024*1024) return {};
-    std::vector<char> bytes(size_t(in.tellg()));
+    // Verify weights using a bounded buffer, including before engine startup.
+    auto remaining=static_cast<std::streamsize>(in.tellg());
+    std::array<char,64*1024> bytes;
+    CC_SHA256_CTX ctx;
+    if (!CC_SHA256_Init(&ctx)) return {};
     in.seekg(0);
-    if (!in.read(bytes.data(),bytes.size())) return {};
+    while (remaining>0) {
+        const auto count=std::min(remaining,std::streamsize(bytes.size()));
+        if (!in.read(bytes.data(),count) || !CC_SHA256_Update(&ctx,bytes.data(),CC_LONG(count))) return {};
+        remaining-=count;
+    }
+    if (in.peek()!=std::char_traits<char>::eof() || in.bad()) return {};
     unsigned char digest[CC_SHA256_DIGEST_LENGTH];
-    CC_SHA256(bytes.data(),CC_LONG(bytes.size()),digest);
+    if (!CC_SHA256_Final(digest,&ctx)) return {};
     std::string out;
     for (auto c:digest) { out+="0123456789abcdef"[c>>4]; out+="0123456789abcdef"[c&15]; }
     return out;
