@@ -28,18 +28,22 @@ void near(double a,double b) {
     require(std::abs(a-b) <= eps, "analytic or consistency check failed");
 }
 
-// Independently reconstruct the narrow river action tree in src/solver.cpp.
+// Independently reconstruct the narrow or wide river action tree in src/solver.cpp.
 // A raise consumes one size. Jam remains available after two sized bets.
-std::vector<Action> menu(const State& s, int left) {
+std::vector<Action> menu(const State& s, int left, bool wide=false) {
     std::vector<Action> actions;
     if (s.call()) actions.push_back({Kind::Fold});
     actions.push_back({s.call()?Kind::Call:Kind::Check});
     Action jam{Kind::Raise, s.max_to()};
     if (s.legal(jam)) {
         if (left > 0) {
-            int amount = s.bet[1-s.actor] + int(std::lround((s.pot()+s.call())*(s.call()?.6:.75)));
-            amount = std::clamp(amount,s.min_to(),s.max_to());
-            if (amount != jam.to) actions.push_back({Kind::Raise,amount});
+            auto size=[&](double fraction) {
+                int amount=s.bet[1-s.actor]+int(std::lround((s.pot()+s.call())*fraction));
+                Action a{Kind::Raise,std::clamp(amount,s.min_to(),s.max_to())};
+                if (a!=jam && a!=actions.back()) actions.push_back(a);
+            };
+            if (wide && !s.call()) size(1./3);
+            size(s.call()?.6:.75);
         }
         actions.push_back(jam);
     }
@@ -119,7 +123,7 @@ struct Audit {
     }
 
     Tree build(State s, int left, River* net,
-               const std::map<std::string,PolicyTable>* prepared=nullptr) {
+               const std::map<std::string,PolicyTable>* prepared=nullptr,bool wide=false) {
         Tree n;
         if (s.terminal) {
             n.folded=s.folded;
@@ -128,7 +132,7 @@ struct Audit {
         }
         ++decisions;
         n.actor=s.actor;
-        auto actions=menu(s,left);
+        auto actions=menu(s,left,wide);
         if (net || prepared) {
             PolicyTable uncached;
             if (!prepared) uncached=net->predict_all(s,128);
@@ -147,7 +151,7 @@ struct Audit {
         for (auto a:actions) {
             State child=s;
             child.act(a);
-            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net,prepared));
+            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net,prepared,wide));
         }
         return n;
     }

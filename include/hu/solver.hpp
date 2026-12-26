@@ -1,5 +1,6 @@
 #pragma once
 #include "hu/policy.hpp"
+#include <map>
 
 namespace hu {
 struct SolveResult {
@@ -17,6 +18,18 @@ struct SolveResult {
 // an empty table and error_pct == -1. The caller enforces the hard deadline.
 SolveResult solve(const State&, const Ranges&, int budget_ms, int iterations = 300,
                   double target_pct = 0.3, bool wide = false);
+
+// At a fresh river, export both players' average policies from one solve.
+// Prefix keys begin at the river. Check = 0, raise = positive raise-to.
+// Calls (-1) and folds (-2) are terminal, so these keys are never stored.
+// The empty key repeats root.table. An iteration limit still yields a complete
+// experimental plan, while a timeout exposes no policies.
+struct RiverPlan {
+    SolveResult root;
+    std::map<std::vector<int>, PolicyTable> tables;
+};
+RiverPlan solve_river_plan(const State&, const Ranges&, int budget_ms, int iterations = 1600,
+                           double target_pct = .3, bool wide = false);
 
 // Attacker's net payoff from the start of the hand under the same pre-jam
 // public ranges. BR here is restricted to jam or the passive alternatives.

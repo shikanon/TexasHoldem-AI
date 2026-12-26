@@ -35,7 +35,7 @@ summarize_trainer_rules.py portable_release.py version_archive.py version_card.p
 slumbot_match.py slumbot_player.cpp slumbot_report.py slumbot_segments.py scenarios.py import_reference.py
 defense_holdout.py defense_validation.py defense_recheck.py river_sample.cpp river_sample.py river_sample_report.py
 defense_offline.cpp defense_offline.py cache_soak.py memory_compare.py range_memory.cpp range_memory.py
-strength_review.py mix_terminal.py mix_study.py mix_audit.cpp paired_cfr.py cfr_pool.py""".split()
+strength_review.py mix_terminal.py mix_study.py mix_audit.cpp paired_cfr.py cfr_pool.py plan_audit.cpp plan_study.py""".split()
 TESTS = """cfr_cache_test.py cfr_deals.cpp cfr_exact_test.py cfr_menu.cpp cfr_menu_probability.py
 cfr_menu_test.py controller_test.cpp evaluate_test.py game_test.cpp lbr_test.cpp mine_test.py
 performance_gate_test.py river_audit_ranges.cpp river_audit_ranges.json river_audit_verify.cpp
@@ -154,6 +154,8 @@ def inputs(snapshot, source):
                 'versions/hu100-v1.2.0/hu100-v1.2.0-portable.zip.sha256',
                 'versions/hu100-v1.3.0/release.json', 'versions/hu100-v1.3.0/archive.json',
                 'versions/hu100-v1.3.0/hu100-v1.3.0-portable.zip.sha256',
+                'versions/hu100-v1.3.1/release.json', 'versions/hu100-v1.3.1/archive.json',
+                'versions/hu100-v1.3.1/hu100-v1.3.1-portable.zip.sha256',
                 'reports/hu100-v1-manifest.json',
                 'versions/hu100-v1/archive.json', 'third_party/onnxruntime-1.30.0-ThirdPartyNotices.txt']
     sources.extend('tools/'+s for s in TOOLS)

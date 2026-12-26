@@ -13,7 +13,7 @@ python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
 
 每手 100 BB，盲注 50/100，无抽水、无前注。庄位逐手轮换。Mac 单桌完全在本地运行，使用已有的 River v3 权重，转牌和河牌可选局部 DCFR 求解。当前版本不使用玩家画像，不做跨手学习。
 
-[版本目录与离线恢复](versions/README.md) · [hu100-v1 版本说明](versions/hu100-v1/README.md) · [Slumbot 200 BB 扩样](reports/hu100-v1-slumbot-1024.md) · [河牌防守候选](reports/hu100-v1.1.0.md) · [低内存防守实测](reports/hu100-v1.2.0.md) · [三对手实战](reports/hu100-v1.2.0-strength.md) · [混合防守评测](reports/hu100-v1.3.0.md) · [首注全下修订与跨批实战](reports/hu100-v1.3.1.md)
+[版本目录与离线恢复](versions/README.md) · [hu100-v1 版本说明](versions/hu100-v1/README.md) · [Slumbot 200 BB 扩样](reports/hu100-v1-slumbot-1024.md) · [河牌防守候选](reports/hu100-v1.1.0.md) · [低内存防守实测](reports/hu100-v1.2.0.md) · [三对手实战](reports/hu100-v1.2.0-strength.md) · [混合防守评测](reports/hu100-v1.3.0.md) · [首注全下修订与跨批实战](reports/hu100-v1.3.1.md) · [完整河牌策略实验](reports/hu100-river-plan-01.md)
 
 **主入口是无界面的 C++ 引擎。** `make` 只构建对战与复盘程序。命令行、自动对打和验证都不启动浏览器或网页服务。单桌游戏、批处理和模拟使用同一套规则与策略代码。
 

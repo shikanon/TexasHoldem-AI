@@ -381,7 +381,7 @@ struct Solver {
         result.error_pct = 50 * std::max(0., gap) / state.pot();
     }
 
-    PolicyTable policy(const Node& node) const {
+    PolicyTable policy(const Node& node, bool continuation = false) const {
         PolicyTable table(1326);
         for (auto [i, x, y] : hands) {
             auto& d = table[combo(x, y)];
@@ -393,12 +393,38 @@ struct Solver {
             }
             // A hand absent from our input range has zero accumulated
             // reach. Its explicit completion is check, otherwise fold.
-            if (!std::isfinite(sum) || (sum == 0 && weights[node.seat][i] > 0))
+            if (!std::isfinite(sum) || sum < 0)
                 throw std::runtime_error("invalid average strategy mass");
-            if (!sum) d.front().prob = 1;
-            else for (auto& choice : d) choice.prob /= sum;
+            if (sum > 0) {
+                for (auto& choice : d) choice.prob /= sum;
+            } else if (weights[node.seat][i] == 0) {
+                d.front().prob = 1;
+            } else if (continuation) {
+                // A player's own previous action may have zero reach even
+                // for an in-range hand. Use the same completion as walk<true>.
+                for (auto& choice : d) choice.prob = 1. / d.size();
+            } else {
+                throw std::runtime_error("missing average strategy mass");
+            }
         }
         return table;
+    }
+
+    bool collect(const Node& node, RiverPlan& plan, std::vector<int>& prefix,
+                 Clock::time_point deadline) const {
+        for (std::size_t k = 0; k < node.children.size(); ++k) {
+            const auto& next = node.children[k];
+            if (next.type != Node::Decision) continue;
+            if (Clock::now() >= deadline) return false;
+            // Only checks and raises can lead to another river decision.
+            const auto a = node.actions[k];
+            prefix.push_back(a.kind == Kind::Check ? 0 : a.to);
+            if (!plan.tables.emplace(prefix, policy(next, true)).second)
+                throw std::logic_error("duplicate river prefix");
+            if (!collect(next, plan, prefix, deadline)) return false;
+            prefix.pop_back();
+        }
+        return true;
     }
 
     // Only the last jam response changes. Compare two strategies at that
@@ -560,7 +586,7 @@ struct Solver {
 };
 
 SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, int iterations,
-                       double target_pct, bool wide, DefenseResult* defense = nullptr,
+                       double target_pct, bool wide, RiverPlan* plan = nullptr, DefenseResult* defense = nullptr,
                        const PolicyTable& baseline = {}, const PolicyTable& after_check = {}, bool optimize_mix = true) {
     if (iterations < 1 || !std::isfinite(target_pct) || target_pct < 0)
         throw std::invalid_argument("invalid solver limits");
@@ -590,6 +616,18 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
     }
     result.table = solver.policy(solver.root);
     if (Clock::now() >= deadline) result.status = "timeout";
+    if (plan) {
+        std::vector<int> prefix;
+        if (result.status != "timeout") {
+            plan->tables.emplace(prefix, result.table);
+            if (!solver.collect(solver.root, *plan, prefix, deadline) || Clock::now() >= deadline)
+                result.status = "timeout";
+        }
+        if (result.status == "timeout") {
+            plan->tables.clear();
+            result.table.clear();
+        }
+    }
     if (defense && result.status == "ok")
         solver.defense(state, baseline, after_check, *defense, deadline, optimize_mix);
     return result;
@@ -599,6 +637,17 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
 SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int iterations,
                   double target_pct, bool wide) {
     return run_solver(state, ranges, budget_ms, iterations, target_pct, wide);
+}
+
+RiverPlan solve_river_plan(const State& state, const Ranges& ranges, int budget_ms,
+                           int iterations, double target_pct, bool wide) {
+    state.validate();
+    if (state.terminal || state.street != 3 ||
+        std::any_of(state.history.begin(), state.history.end(), [](const Event& e) { return e.street == 3; }))
+        throw std::invalid_argument("expected a live river before either player has acted");
+    RiverPlan plan;
+    plan.root = run_solver(state, ranges, budget_ms, iterations, target_pct, wide, &plan);
+    return plan;
 }
 
 DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
@@ -620,7 +669,7 @@ DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
     const bool optimize_mix = policy==JamPolicy::MixAll ||
         (policy==JamPolicy::OpenJam && parent.call()==0);
     result.parent = run_solver(parent, ranges, budget_ms, iterations, target_pct, wide,
-                               &result, baseline, after_check, optimize_mix);
+                               nullptr, &result, baseline, after_check, optimize_mix);
     if (result.parent.status != "ok") result.status = result.parent.status;
     return result;
 }

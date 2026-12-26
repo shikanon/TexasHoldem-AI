@@ -142,11 +142,14 @@ build/controller_san: tests/controller_test.cpp $(SAN_CORE) build/san-decision_t
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) -DHU_TEST_MEMORY $(filter %.cpp %.o,$^) $(LDLIBS) -o $@
 build/hu_san: $(SAN_CORE) build/san-decision.o build/san-main.o build/san-arena.o build/san-cfr.o
 	$(CXX) $(SAN_FLAGS) $^ $(LDLIBS) -o $@
+build/solver_san: tests/solver_test.cpp build/san-solver.o build/san-game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) $(filter %.cpp %.o,$^) -o $@
 .PHONY: memory-sanitize
 # ASan holds freed allocations in each worker. Keep its quarantine small
 # enough to exercise the solver with the unmodified 512 MiB warning guard.
 memory-sanitize: export ASAN_OPTIONS := quarantine_size_mb=16:thread_local_quarantine_size_kb=256:malloc_context_size=12$(if $(ASAN_OPTIONS),:$(ASAN_OPTIONS))
-memory-sanitize: build/controller_san build/hu_san
+memory-sanitize: build/controller_san build/hu_san build/solver_san
+	build/solver_san
 	build/controller_san $(TEST_MODEL)
 	HU_TEST_ENGINE=build/hu_san python3 -B tests/defense_test.py
 
@@ -162,3 +165,13 @@ strength-test: build/mix_audit build/solver_test build/controller_test build/hu
 	python3 -B tests/cfr_pool_test.py
 	python3 -B tests/mix_study_test.py
 	python3 -B tests/defense_test.py
+
+build/plan_audit: tools/plan_audit.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: plan-test
+plan-test: build/plan_audit build/solver_test build/mix_audit build/river_audit
+	build/solver_test
+	build/river_audit --self-test
+	build/mix_audit --self-test
+	build/plan_audit --self-test

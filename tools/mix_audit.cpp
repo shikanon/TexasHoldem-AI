@@ -25,18 +25,18 @@ struct PublicTables {
         age[key]=++tick;
         if (inserted) jobs.push_back({s,&it->second});
     }
-    void visit(const State& s,int left) {
+    void visit(const State& s,int left,bool wide) {
         if (s.terminal) return;
         schedule(s);
-        for (auto a:menu(s,left)) {
+        for (auto a:menu(s,left,wide)) {
             auto child=s;
             child.act(a);
-            visit(child,left-(a.kind==Kind::Raise));
+            visit(child,left-(a.kind==Kind::Raise),wide);
         }
     }
 
     // The LRU survives across fixtures. Only evict between complete trees.
-    void prepare(const State& root,int left) {
+    void prepare(const State& root,int left,bool wide=false) {
         while (age.size()>64) {
             auto oldest=std::min_element(age.begin(),age.end(),
                 [](const auto& a,const auto& b){return a.second<b.second;});
@@ -56,7 +56,7 @@ struct PublicTables {
             advance(p,root.history[i].action,root.board);
         }
         require(p==root,"root replay mismatch");
-        visit(root,left);
+        visit(root,left,wide);
 
         // No map mutation while workers are running. Only one writer per
         // table. All input buffers and outputs are local to predict_all.
@@ -113,14 +113,14 @@ struct Comparison {
     Json nodes=Json::array();
     int adopted=0, mixed=0;
 
-    void apply(Tree& old,Tree& trial,Tree& next,const State& s,int left) {
+    void apply(Tree& old,Tree& trial,Tree& next,const State& s,int left,bool wide=false) {
         if (s.terminal) return;
         if (s.stack[1-s.actor]) {
-            auto actions=menu(s,left);
+            auto actions=menu(s,left,wide);
             for (size_t k=0;k<actions.size();++k) {
                 auto child=s;
                 child.act(actions[k]);
-                apply(old.children.at(k),trial.children.at(k),next.children.at(k),child,left-(actions[k].kind==Kind::Raise));
+                apply(old.children.at(k),trial.children.at(k),next.children.at(k),child,left-(actions[k].kind==Kind::Raise),wide);
             }
             return;
         }
@@ -218,6 +218,7 @@ Json restricted(const Outcome& o,int pot) {
             {"exploitability_pct",exploitability(o.br,pot)}};
 }
 
+#ifndef HU_PLAN_AUDIT
 Json compare_root(const Json& fixture,PublicTables& tables) {
     const auto s=decode(fixture);
     require(s.street==3 && !s.terminal && s.button==0,"expected live river");
@@ -258,8 +259,10 @@ Json compare_root(const Json& fixture,PublicTables& tables) {
             {"new",restricted(revised,s.pot())},{"adopted",review.adopted},{"mixed",review.mixed},
             {"jam_responses",std::move(review.nodes)}};
 }
+#endif
 } // namespace
 
+#ifndef HU_PLAN_AUDIT
 int main(int argc,char** argv) try {
     std::string model;
     std::vector<std::string> inputs;
@@ -309,3 +312,4 @@ int main(int argc,char** argv) try {
     std::cerr<<e.what()<<'\n';
     return 1;
 }
+#endif

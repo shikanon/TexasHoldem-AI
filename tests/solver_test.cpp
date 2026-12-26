@@ -321,6 +321,75 @@ void jam_defense(int button) {
     invalid([&]{solve_jam_defense(river, ranges, calls, after, 5000);});
 }
 
+void river_plan_tests() {
+    const State s = start(true, 1, 250);
+    const Ranges ranges = inputs(s.actor);
+    for (bool wide : {false, true}) {
+        auto plan = solve_river_plan(s, ranges, 5000, 2, 0, wide);
+        auto direct = solve(s, ranges, 5000, 2, 0, wide);
+        validate(s, plan.root);
+        check(plan.root.status == "iteration_limit", "missing fixed-iteration plan");
+        for (int seat : {0, 1}) near(plan.root.br_ev[seat], direct.br_ev[seat]);
+        for (int i = 0; i < 1326; ++i)
+            for (auto q : direct.table[i])
+                near(prob(plan.tables.at({})[i], q.action), q.prob);
+
+        // Replay every branch, including actions with zero probability.
+        std::size_t visited = 0;
+        auto visit = [&](auto& self, const State& state, std::vector<int> path) -> void {
+            ++visited;
+            const auto& table = plan.tables.at(path);
+            check(table.size() == 1326, "missing river hands");
+            const auto& menu = table.at(combo(hole("AdKc")));
+            check(menu.size() >= 2, "missing actions");
+            for (int i = 0; i < 1326; ++i) {
+                if (blocked(hand_of(i), state.board)) {
+                    check(table[i].empty(), "river plan board collision");
+                    continue;
+                }
+                check(table[i].size() == menu.size(), "private action menu");
+                double sum = 0;
+                for (auto q : table[i]) {
+                    check(q.prob >= 0 && state.legal(q.action), "illegal river plan choice");
+                    sum += q.prob;
+                }
+                near(sum, 1., 1e-12);
+                if (!ranges[state.actor][i]) near(table[i].front().prob, 1.);
+            }
+            for (auto q : menu) {
+                auto child = state;
+                child.act(q.action);
+                if (child.terminal) continue;
+                path.push_back(q.action.kind == Kind::Check ? 0 : q.action.to);
+                self(self, child, path);
+                path.pop_back();
+            }
+        };
+        visit(visit, s, {});
+        check(visited == plan.tables.size() && visited == (wide ? 20u : 12u), "incomplete river tree");
+    }
+
+    // The weak second player never raises to 5850 after the first regret
+    // update. Its response to a subsequent jam still needs a defined policy.
+    auto deep = start(true, 0, 1300);
+    Ranges r{};
+    auto weak = combo(hole("7s6s"));
+    r[deep.actor][combo(hole("AdKc"))] = r[1-deep.actor][weak] = 1;
+    auto plan = solve_river_plan(deep, r, 5000, 1, 0);
+    near(prob(plan.tables.at({1950})[weak], {Kind::Raise, 5850}), 0);
+    near(prob(plan.tables.at({1950, 5850, 8700})[weak], {Kind::Call}), .5);
+
+    auto expired = solve_river_plan(s, ranges, 0);
+    check(expired.root.status == "timeout" && expired.tables.empty() && expired.root.table.empty(),
+          "timeout exposed a river plan");
+    invalid([&] { solve_river_plan(start(false), ranges, 5000); });
+    State acted = s;
+    acted.act({Kind::Check});
+    invalid([&] { solve_river_plan(acted, ranges, 5000); });
+    acted.act({Kind::Check});
+    invalid([&] { solve_river_plan(acted, ranges, 5000); });
+}
+
 void tree_and_limits() {
     State s = start(true, 1, 250);
     s.act({Kind::Check}); // IP acts first in the requested subtree
@@ -361,6 +430,7 @@ int main() {
         short_turn();
         near_conflicting_ranges();
         tree_and_limits();
+        river_plan_tests();
         mixture_tests();
         for (int button : {0, 1}) jam_defense(button);
         std::cout << "Solver: range BR, 44-card runouts, DCFR weights, legal roots and limits passed\n";
