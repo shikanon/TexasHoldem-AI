@@ -55,7 +55,7 @@ Json resolve(River& net,const State& s, Hand hero) {
         if(!checked.terminal) after_check=net.predict_all(checked);
     }
     // defense_offline.py reconstructs the pre-mixture 1.1.0 holdout only.
-    auto r=solve_jam_defense(p,ranges,net.predict_all(s),after_check,30000,1600,.3,false,false);
+    auto r=solve_jam_defense(p,ranges,net.predict_all(s),after_check,30000,1600,.3,false,JamPolicy::Full);
     result["status"]=r.status;
     if(r.status=="timeout") throw std::runtime_error("incomplete offline analysis");
     if(r.status=="ok") {

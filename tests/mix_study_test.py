@@ -17,7 +17,7 @@ def scores(pair):
 def case(index):
     a=dict(adopted=True,status='ok',mix=1.,bound_chips=2.,guard_br_attacker_bb_after=5.)
     b=dict(a,mix=.5,bound_chips=.7,guard_br_attacker_bb_after=4.)
-    return dict(id=str(index),pot_bb=10,model=scores([3,4]),old=scores([2,3]),new=scores([3,1]),
+    return dict(id=str(index),pot_bb=10,model=scores([3,4]),trial=scores([2,3]),old=scores([2,3]),new=scores([3,1]),
                 jam_responses=[dict(old=a,new=b)],mixed=1)
 
 
@@ -35,10 +35,14 @@ class TestStudy(unittest.TestCase):
     def test_seat_risk_and_overall(self):
         a,b=case(0),case(1)
         b['new']=scores([2,4])
+        b['old']=scores([3,4])
         result=ms.summarize([a,b])
         self.assertEqual(result['vs_parent']['delta_pp']['mean'],0)
         self.assertEqual(result['vs_parent']['regressions'],['1'])
         self.assertEqual(result['vs_parent']['any_seat_worse'],2)
+        self.assertEqual(result['vs_v12']['delta_pp']['mean'],-5)
+        self.assertEqual(result['vs_v12']['regressions'],[])
+        self.assertEqual(result['vs_v12']['any_seat_worse'],1)
         self.assertEqual(result['vs_model']['improved'],2)
 
     def test_reject_incomplete_or_unsafe(self):

@@ -603,7 +603,7 @@ SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int i
 
 DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
                                 const PolicyTable& baseline, const PolicyTable& after_check,
-                                int budget_ms, int iterations, double target_pct, bool wide, bool optimize_mix) {
+                                int budget_ms, int iterations, double target_pct, bool wide, JamPolicy policy) {
     parent.validate();
     if (parent.initial != 10000 || parent.street != 3 ||
         !parent.legal({Kind::Raise, parent.max_to()}))
@@ -614,6 +614,11 @@ DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
         result.status = "prior_river_action";
         return result;
     }
+    // When the attacker faces a bet, the defender's earlier bet-size
+    // likelihood matters. The native range may disagree with a projection
+    // that pools sizes. Keep v1.2's response to raises for every board.
+    const bool optimize_mix = policy==JamPolicy::MixAll ||
+        (policy==JamPolicy::OpenJam && parent.call()==0);
     result.parent = run_solver(parent, ranges, budget_ms, iterations, target_pct, wide,
                                &result, baseline, after_check, optimize_mix);
     if (result.parent.status != "ok") result.status = result.parent.status;

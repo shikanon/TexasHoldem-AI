@@ -7,7 +7,7 @@
 
 namespace {
 constexpr int lanes=5, batch=16, budget=30000;
-constexpr auto mix_suite="hu100-mix-audit-v1";
+constexpr auto mix_suite="hu100-mix-audit-v2";
 
 struct PublicTables {
     River net;
@@ -113,14 +113,14 @@ struct Comparison {
     Json nodes=Json::array();
     int adopted=0, mixed=0;
 
-    void apply(Tree& old,Tree& next,const State& s,int left) {
+    void apply(Tree& old,Tree& trial,Tree& next,const State& s,int left) {
         if (s.terminal) return;
         if (s.stack[1-s.actor]) {
             auto actions=menu(s,left);
             for (size_t k=0;k<actions.size();++k) {
                 auto child=s;
                 child.act(actions[k]);
-                apply(old.children.at(k),next.children.at(k),child,left-(actions[k].kind==Kind::Raise));
+                apply(old.children.at(k),trial.children.at(k),next.children.at(k),child,left-(actions[k].kind==Kind::Raise));
             }
             return;
         }
@@ -128,7 +128,8 @@ struct Comparison {
                 !s.history.empty() && s.history.back().street==3,"bad jam response");
         Json row={{"history",encode(s).at("actions")},{"defender",s.actor}};
         DefenseResult skipped;
-        auto finish=[&](const DefenseResult& before,const DefenseResult& after) {
+        auto finish=[&](const DefenseResult& before,const DefenseResult& experiment,const DefenseResult& after) {
+            row["trial"]=describe_result(experiment);
             row["old"]=describe_result(before);
             row["new"]=describe_result(after);
             nodes.push_back(std::move(row));
@@ -148,7 +149,7 @@ struct Comparison {
         if (!first_river_decision(p) || approximate || s.history.size()>32) {
             skipped.status=s.history.size()>32 ? "history_truncated" :
                            !first_river_decision(p) ? "prior_river_action" : "approximate_history";
-            finish(skipped,skipped);
+            finish(skipped,skipped,skipped);
             return;
         }
         for (auto& r:ranges) normalize(r,s.board);
@@ -157,11 +158,16 @@ struct Comparison {
         const PolicyTable empty;
         const auto& after_check=!p.call() && !checked.terminal ? tables.get(checked) : empty;
         const auto& baseline=tables.get(s);
-        auto solve_one=[&](bool optimize) {
-            return solve_jam_defense(p,ranges,baseline,after_check,budget,iterations,.3,false,optimize);
+        auto solve_one=[&](JamPolicy policy) {
+            return solve_jam_defense(p,ranges,baseline,after_check,budget,iterations,.3,false,policy);
         };
-        const auto before=solve_one(false);
-        const auto after=solve_one(true);
+        const auto before=solve_one(JamPolicy::Full);
+        const auto experiment=solve_one(JamPolicy::MixAll);
+        const auto after=solve_one(JamPolicy::OpenJam);
+        const auto& expected=p.call() ? before : experiment;
+        require(experiment.status==before.status && after.status==expected.status &&
+                experiment.parent.iterations==before.parent.iterations,"inconsistent trial");
+        near(after.mix,expected.mix);
         require(before.status!="timeout" && after.status!="timeout","incomplete offline defense");
         require(before.status==after.status && before.parent.iterations==after.parent.iterations,
                 "admission or iteration drift");
@@ -194,13 +200,16 @@ struct Comparison {
                 };
                 const double original=prob(baseline.at(i),{Kind::Fold});
                 install(old,before.table);
+                install(trial,experiment.table);
                 install(next,after.table);
+                near(next.policy[0][i],p.call()?old.policy[0][i]:trial.policy[0][i]);
                 near(next.policy[0][i],std::lerp(original,old.policy[0][i],after.mix));
             }
             near(forced.score(old,Policy::Model).fixed[p.actor],before.candidate.jam_chips);
+            near(forced.score(trial,Policy::Model).fixed[p.actor],experiment.candidate.jam_chips);
             near(forced.score(next,Policy::Model).fixed[p.actor],after.candidate.jam_chips);
         }
-        finish(before,after);
+        finish(before,experiment,after);
     }
 };
 
@@ -235,15 +244,17 @@ Json compare_root(const Json& fixture,PublicTables& tables) {
     Audit audit(s,ranges);
     auto old=audit.build(s,left,nullptr,&tables.tables);
     auto next=old;
+    auto trial=old;
     const auto base=audit.score(old,Policy::Model);
     Comparison review{tables};
-    review.apply(old,next,s,left);
+    review.apply(old,trial,next,s,left);
     const auto prev=review.adopted ? audit.score(old,Policy::Model) : base;
+    const auto experiment=review.adopted ? audit.score(trial,Policy::Model) : base;
     const auto revised=review.mixed ? audit.score(next,Policy::Model) : prev;
     return {{"id",fixture.at("id")},{"public",encode(s)},{"pot_bb",s.pot()/100.},
             {"public_decisions",audit.decisions},{"compatible_mass",audit.mass},
             {"compatible_hand_pairs",audit.compatible},{"mean_mapped_mass",audit.mapped/audit.queried},
-            {"model",restricted(base,s.pot())},{"old",restricted(prev,s.pot())},
+            {"trial",restricted(experiment,s.pot())},{"model",restricted(base,s.pot())},{"old",restricted(prev,s.pot())},
             {"new",restricted(revised,s.pot())},{"adopted",review.adopted},{"mixed",review.mixed},
             {"jam_responses",std::move(review.nodes)}};
 }
@@ -279,7 +290,7 @@ int main(int argc,char** argv) try {
             std::cerr<<"restricted BR "<<rows.size()<<" "<<id<<'\n';
         }
     }
-    for (auto label:{"model","old","new"}) {
+    for (auto label:{"model","old","trial","new"}) {
         double sum=0,worst=0;
         for (const auto& row:rows) {
             const double value=row.at(label).at("exploitability_pct");
@@ -291,7 +302,7 @@ int main(int argc,char** argv) try {
     Json report={{"suite",mix_suite},{"cases",std::move(rows)},{"summary",std::move(summary)},
                  {"self_test",true},{"scope","Equal public roots, BTN then BB. Completed offline defenses in a restricted tree only."},
                  {"projection","nearest raise-to chips, lower wins ties, checks calls folds unchanged"},
-                 {"versions",{{"model","hu100-v1"},{"old","hu100-v1.2.0"},{"new","hu100-v1.3.0"}}},
+                 {"versions",{{"model","hu100-v1"},{"old","hu100-v1.2.0"},{"trial","hu100-v1.3.0"},{"new","hu100-v1.3.1"}}},
                  {"inference_lanes",lanes},{"batch",batch},{"budget_ms",budget},{"iterations",iterations}};
     std::cout<<report.dump(2)<<'\n';
 } catch (const std::exception& e) {

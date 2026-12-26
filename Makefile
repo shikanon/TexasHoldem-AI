@@ -159,5 +159,6 @@ strength-test: build/mix_audit build/solver_test build/controller_test build/hu
 	build/mix_audit --self-test
 	build/controller_test $(TEST_MODEL)
 	python3 -B tests/strength_review_test.py
+	python3 -B tests/cfr_pool_test.py
 	python3 -B tests/mix_study_test.py
 	python3 -B tests/defense_test.py

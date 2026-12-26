@@ -64,6 +64,9 @@ class DefenseTest(unittest.TestCase):
         first = answers[0]
         self.assertEqual(first['parent_pot_chips'], 7875)
         self.assertAlmostEqual(first['defense_before']['fold_prob'], .97869022, places=6)
+        # A jam over a river lead must reproduce v1.2 exactly.
+        self.assertEqual(first['defense_mix'], 1.)
+        self.assertEqual(first['full_br_chips'], first['defense_after']['br_chips'])
         x = first['defense_mix']
         self.assertAlmostEqual(first['defense_after']['fold_prob'],
                                (1-x)*.97869022 + x*.22032451, places=5)

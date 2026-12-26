@@ -1,0 +1,125 @@
+{
+  "schema": "hu100-cfr-pooled-v1",
+  "version": "hu100-v1.2.0",
+  "rules": "HU100-50-100-0-0-v1",
+  "engine_sha256": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "cfr_release": "v0.5.3",
+  "cfr_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+  "cfr_cache": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+  "runs": [
+    {
+      "seed": "14308657389614866",
+      "side": "new",
+      "deals": 5000,
+      "statuses": {
+        "approximate_history": 35,
+        "risk_rejected": 8,
+        "prior_river_action": 12,
+        "ok": 3
+      },
+      "log_sha256": "9c8bbddc3068b4d4a46db25fc835b4527ad769b5e5dbdfb0a4070f8389f5926d",
+      "checksums_sha256": "3a5e9f467b85dafbb4a4e9e2be326f42c6ea106c649ebcb06bf330212c2190c3"
+    },
+    {
+      "seed": "1594875518320681279",
+      "side": "old",
+      "deals": 5000,
+      "statuses": {
+        "prior_river_action": 26,
+        "approximate_history": 30,
+        "ok": 4,
+        "risk_rejected": 10
+      },
+      "log_sha256": "e5a6c69656b4c7c39c2743825fce7b98ca75cd479899e38f7c8e8fe3d0c4ea87",
+      "checksums_sha256": "855fbecca08c29f0d1b8fb765819dacb48d7f96f1696ee24ca6b6e2d2e3d5bcc"
+    },
+    {
+      "seed": "88637816821952308",
+      "side": "old",
+      "deals": 5000,
+      "statuses": {
+        "prior_river_action": 34,
+        "approximate_history": 31,
+        "ok": 3,
+        "risk_rejected": 2
+      },
+      "log_sha256": "719815dcd370301f3963f00f65facacb4a13dad1d736533585f422189bacc2f9",
+      "checksums_sha256": "9d3fcd9df1b4123625dc5cc76c6b7e9d9c9853db3165fd18d6c7472a5f573a0a"
+    }
+  ],
+  "deals": 15000,
+  "overall": {
+    "hands": 30000,
+    "contributing_deals": 15000,
+    "net_chips": 1505638,
+    "bb100": 50.18793333333333,
+    "conditional_t95": [
+      35.32716869425548,
+      65.04869797241119
+    ],
+    "contribution_bb100": 50.18793333333333,
+    "live_river": 6898,
+    "faced_jam": 198,
+    "adopted": 10
+  },
+  "groups": {
+    "no_action": {
+      "hands": 164,
+      "contributing_deals": 164,
+      "net_chips": -8200,
+      "bb100": -50.0,
+      "conditional_t95": [
+        -50.0,
+        -50.0
+      ],
+      "contribution_bb100": -0.2733333333333333,
+      "live_river": 0,
+      "faced_jam": 0,
+      "adopted": 0
+    },
+    "exact_only": {
+      "hands": 28311,
+      "contributing_deals": 14928,
+      "net_chips": 111092,
+      "bb100": 3.923987142806683,
+      "conditional_t95": [
+        -8.007923678624989,
+        15.855897964238343
+      ],
+      "contribution_bb100": 3.7030666666666665,
+      "live_river": 6367,
+      "faced_jam": 110,
+      "adopted": 5
+    },
+    "translated_no_uniform": {
+      "hands": 1335,
+      "contributing_deals": 1286,
+      "net_chips": 983322,
+      "bb100": 736.5707865168539,
+      "conditional_t95": [
+        505.9867448015423,
+        967.1548282321658
+      ],
+      "contribution_bb100": 32.7774,
+      "live_river": 397,
+      "faced_jam": 69,
+      "adopted": 4
+    },
+    "any_uniform": {
+      "hands": 190,
+      "contributing_deals": 187,
+      "net_chips": 419424,
+      "bb100": 2207.4947368421053,
+      "conditional_t95": [
+        1420.32195830736,
+        2994.66751537685
+      ],
+      "contribution_bb100": 13.9808,
+      "live_river": 134,
+      "faced_jam": 19,
+      "adopted": 1
+    }
+  },
+  "scope": "Absolute bb/100. Pointwise t95 by whole deal with ratio linearization. Lookup groups are post-play selections. No evidence of version changes."
+}

@@ -20,7 +20,7 @@ FILES=['tools/mix_study.py','tools/mix_audit.cpp','tools/river_audit.cpp','tools
        'tools/evaluate.py','src/solver.cpp','src/decision.cpp','include/hu/jam_mix.hpp',
        'include/hu/solver.hpp','include/hu/range.hpp','src/river.cpp','build/river_sample',
        'build/mine','build/mix_audit',sc.ENGINE,sc.ORT]
-VERSIONS={'model':'hu100-v1','old':'hu100-v1.2.0','new':'hu100-v1.3.0'}
+VERSIONS={'model':'hu100-v1','old':'hu100-v1.2.0','trial':'hu100-v1.3.0','new':'hu100-v1.3.1'}
 
 
 def interval(data):
@@ -65,10 +65,12 @@ def summarize(rows):
                 roots_with_mix=sum(r['mixed']>0 for r in rows),
                 mean_mix_changed=statistics.fmean(n['new']['mix'] for n in mixed) if mixed else None,
                 means_pct={k:statistics.fmean(r[k]['exploitability_pct'] for r in rows) for k in VERSIONS},
-                vs_parent=compare(rows,'old'),vs_model=compare(rows,'model'))
+                vs_parent=compare(rows,'trial'),vs_v12=compare(rows,'old'),vs_model=compare(rows,'model'))
 
 
 def run(folder):
+    require(sc.version(VERSIONS['new'])['files'][sc.ENGINE]==sc.digest(sc.ROOT/sc.ENGINE),
+            'expected frozen open-jam candidate')
     base=sc.version(VERSIONS['model'])
     parent=sc.version(VERSIONS['old'])
     require(base['files'][sc.MODEL]==parent['files'][sc.MODEL]==sc.BASE and
@@ -76,11 +78,11 @@ def run(folder):
     root=sc.VERSIONS/base['name']
     model=root/sc.MODEL
     seed=str(secrets.randbits(62))
-    plan=dict(schema='hu100-mix-river-v1', created=sc.now(), seed=seed, rules=sc.RULES,
+    plan=dict(schema='hu100-mix-river-v2', created=sc.now(), seed=seed, rules=sc.RULES,
               versions=VERSIONS, source_engine=base['files'][sc.ENGINE], model_sha256=sc.BASE,
               sample=COUNT, deals=1024, assets=sc.hashed(sc.ROOT,FILES),
               selection='First 96 live river starts with stacks positive from base vs River, seat zero orientation only.',
-              endpoint='Paired difference in restricted BR sum / (2 x river pot), percentage points, new minus old.',
+              endpoint='Paired difference in restricted BR sum / (2 x river pot), percentage points, v1.3.1 minus v1.2.0. Also compare the unguarded v1.3.0 mixture.',
               secondary='Separate seats, unscaled BB, adverse cases and comparison to permanent base.',
               scope='Offline completed solves. Equal public roots. Pointwise paired t intervals. No promotion.')
     folder.mkdir(parents=True,exist_ok=False)

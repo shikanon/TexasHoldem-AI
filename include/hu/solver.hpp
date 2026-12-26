@@ -41,11 +41,15 @@ inline bool first_river_decision(const State& parent) {
     return true;
 }
 
+// Keep both earlier policies available for side-by-side offline audits.
+// Only OpenJam is used by the live controller.
+enum class JamPolicy { Full, MixAll, OpenJam };
+
 // HU100 river only. Supply the unmodified policy after jam. If the attacker
 // opens the river, also supply the unmodified policy after its nonterminal
 // check. Otherwise pass {}. The guard is not an unrestricted safety proof.
 DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
                                 const PolicyTable& baseline, const PolicyTable& after_check,
                                 int budget_ms, int iterations = 1600,
-                                double target_pct = .3, bool wide = false, bool optimize_mix = true);
+                                double target_pct = .3, bool wide = false, JamPolicy policy = JamPolicy::OpenJam);
 }

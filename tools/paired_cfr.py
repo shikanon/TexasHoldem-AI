@@ -16,7 +16,7 @@ import scorecard as sc
 from strength_review import cfr_group, cfr_summary, GROUPS, rates, latency
 
 DEALS=5000
-VERSIONS={'old':'hu100-v1.2.0','new':'hu100-v1.3.0'}
+VERSIONS={'old':'hu100-v1.2.0','new':'hu100-v1.3.1'}
 ASSETS=['tools/'+f+'.py' for f in ['paired_cfr','defense_validation','strength_review','scorecard',
                                    'evaluate','cfr_bridge','cfr_cache','cfr_download']]
 ASSETS += ['tests/slumbot_replay.py','build/mine',sc.ORT]
@@ -51,6 +51,7 @@ def paired(folder,plan):
     delays={k:[] for k in VERSIONS}
     stats={}
     transitions=Counter()
+    observed={side:Counter() for side in VERSIONS}
     changed=modified=0
     for side in VERSIONS:
         config,opponent,_,info=load(folder/side/'cfr.jsonl')
@@ -86,10 +87,13 @@ def paired(folder,plan):
                     if outcomes is not None:
                         fold,call=outcomes
                         projected=fold+dv.call_probability(hand)*(call-fold)
+                        observed[side][hand['decisions'][-1][2]]+=1
                         delays[side].append(hand['decisions'][-1][3])
                     columns['rb_'+side][i]+=projected/2
     for side in VERSIONS:
-        require(stats[side]['scheduled']==sum(transitions.values()),'missing response')
+        require(stats[side]['scheduled']==sum(transitions.values()) and
+                stats[side]['adopted']==observed[side]['ok'] and
+                stats[side]['statuses']==dict(observed[side]),'inconsistent response counts')
     return dict(rates=rates(columns),groups=cfr_summary(groups,columns),statuses=transitions,
                 changed_actions=changed,changed_policies=modified,runtime=stats,
                 jam_latency={k:latency(v) for k,v in delays.items()})
@@ -110,7 +114,7 @@ def run(folder):
               deals=DEALS,rules=sc.RULES,opponents=['cfr'],probes=[],budget_ms=sc.BUDGET,
               threads=sc.THREADS,cfr_release=CFR_RELEASE,cfr_sha256=sc.CFR_DIGEST,
               cfr_cache=sc.cfr_identity(),assets=sc.hashed(sc.ROOT,ASSETS),
-              endpoint='Unfiltered paired bb/100, v1.3 minus v1.2. Both seats averaged within each deal.',
+              endpoint='Unfiltered paired bb/100, v1.3.1 minus v1.2. Both seats averaged within each deal.',
               secondary='Conditional jam action expectation and post-play CFR lookup groups. No promotion.')
     validate(plan)
     folder.mkdir(parents=True,exist_ok=False)
@@ -127,7 +131,7 @@ def run(folder):
             scope='Absolute bb/100 and paired change. Terminal expectation leaves other decisions unchanged.'))
     with (folder/'report.md').open('x') as out:
         change=result['rates']['delta']['mean']
-        out.write(f'# HU100 CFR 配对实战\n\n每版 {DEALS*2:,} 手。1.3.0 相对 1.2.0 为 {change:+.4f} bb/100。见 report.json。\n')
+        out.write(f'# HU100 CFR 配对实战\n\n每版 {DEALS*2:,} 手。1.3.1 相对 1.2.0 为 {change:+.4f} bb/100。见 report.json。\n')
     sc.save(folder/'checksums.json',sc.hashed(folder,sorted(p.relative_to(folder)
             for p in folder.rglob('*') if p.is_file())))
     sc.verify(folder)

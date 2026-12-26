@@ -65,11 +65,13 @@ def run(folder,target):
            'tools/defense_validation.py','tools/performance_gate.py']
     assets=sc.hashed(sc.ROOT,files)
     require(assets[sc.OPPONENT]==sc.BASE and plan['profile']=='holdout','wrong cohort')
+    require(assets[sc.ENGINE]==sc.version('hu100-v1.3.1')['files'][sc.ENGINE],
+            'expected frozen v1.3.1 build')
     protocol=dict(schema='hu100-mix-terminal-v1',source=plan['id'],checksums_sha256=before,
-                  candidate='hu100-v1.3.0',parent='hu100-v1.2.0',base='hu100-v1',assets=assets,
+                  candidate='hu100-v1.3.1',parent='hu100-v1.2.0',base='hu100-v1',assets=assets,
                   opponents=plan['opponents'],deals=plan['deals'],seed=gate.SEED,created=sc.now(),
                   budget_ms=sc.BUDGET,threads=sc.THREADS,
-                  endpoint='Change in last call/fold expectation, v1.3 minus v1.2, all duplicate deals.',
+                  endpoint='Change in last call/fold expectation, v1.3.1 minus v1.2, all duplicate deals.',
                   eligibility='Re-evaluate every v1.2 adoption only. Other nodes fixed to v1.2. Resource misses use base.',
                   scope='Conditional projection, common parent admission set. No new hands or unconditional runtime claim.')
     target.mkdir(parents=True,exist_ok=False)
