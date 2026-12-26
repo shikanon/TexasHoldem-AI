@@ -1,0 +1,119 @@
+{
+  "mode": "hybrid",
+  "budget": 2850,
+  "seed": 32781,
+  "wide": false,
+  "repeat": 1,
+  "startup_including_warmup_ms": 235.283,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "binary_sha256": "e8daf14fedc863a61850424c8e9eca641c68a58beb26a6cb84f8deee4e7276ca",
+  "all": {
+    "n": 300,
+    "p50_ms": 2.52,
+    "p95_ms": 2335.535,
+    "p99_ms": 2686.506,
+    "max_ms": 2861.042,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 646,
+    "sources": {
+      "river_v3": 229,
+      "experimental_dcfr": 71
+    },
+    "status": {
+      "not_requested": 150,
+      "timeout": 19,
+      "ok": 109,
+      "search_failed": 22
+    },
+    "scheduled": 150,
+    "local_pass": 109,
+    "eligible": 71,
+    "approximate": 44
+  },
+  "preflop": {
+    "n": 75,
+    "p50_ms": 1.055,
+    "p95_ms": 1.524,
+    "p99_ms": 2.52,
+    "max_ms": 2.52,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 265,
+    "sources": {
+      "river_v3": 75
+    },
+    "status": {
+      "not_requested": 75
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "flop": {
+    "n": 75,
+    "p50_ms": 1.23,
+    "p95_ms": 1.797,
+    "p99_ms": 2.11,
+    "max_ms": 2.11,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 265,
+    "sources": {
+      "river_v3": 75
+    },
+    "status": {
+      "not_requested": 75
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "turn": {
+    "n": 75,
+    "p50_ms": 1523.962,
+    "p95_ms": 2339.41,
+    "p99_ms": 2342.177,
+    "max_ms": 2342.177,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 646,
+    "sources": {
+      "river_v3": 38,
+      "experimental_dcfr": 37
+    },
+    "status": {
+      "timeout": 17,
+      "ok": 58
+    },
+    "scheduled": 75,
+    "local_pass": 58,
+    "eligible": 37,
+    "approximate": 27
+  },
+  "river": {
+    "n": 75,
+    "p50_ms": 1201.233,
+    "p95_ms": 2686.506,
+    "p99_ms": 2861.042,
+    "max_ms": 2861.042,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 646,
+    "sources": {
+      "experimental_dcfr": 34,
+      "river_v3": 41
+    },
+    "status": {
+      "ok": 51,
+      "timeout": 2,
+      "search_failed": 22
+    },
+    "scheduled": 75,
+    "local_pass": 51,
+    "eligible": 34,
+    "approximate": 17
+  }
+}

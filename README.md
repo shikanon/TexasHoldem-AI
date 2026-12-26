@@ -1,2 +1,115 @@
-# TexasHoldem-AI
-德州扑克 AI，结合大语言模型与数学算法，进行牌局分析与策略决策。
+# HU100 · 本地单挑德州扑克 AI
+
+每手 100 BB，盲注 50/100，无抽水、无前注。庄位逐手轮换。Mac 单桌完全在本地运行，使用已有的 River v3 权重，转牌和河牌可选局部 DCFR 求解。当前版本不使用玩家画像，不做跨手学习。
+
+[版本目录与离线恢复](versions/README.md) · [hu100-v1 版本说明](versions/hu100-v1/README.md) · [Slumbot 200BB 在线测试](reports/hu100-v1-slumbot.md)
+
+**主入口是无界面的 C++ 引擎。** `make` 只构建对战与复盘程序。命令行、自动对打和验证都不启动浏览器或网页服务。单桌游戏、批处理和模拟使用同一套规则与策略代码。
+
+| 使用场景 | 入口 | 传输方式 |
+|---|---|---|
+| TexasHoldem-Trainer 对手 | `build/hu opponent` | 常驻进程，按手号维护本手状态，不发牌、不返回隐藏信息 |
+| 外部评测器、局面批量回归 | `build/hu batch` | 常驻进程，每行一条 JSON 请求，标准输出一行结果 |
+| AI 自对弈与对手池 | `build/hu arena` | C++ 在内存中推进牌局。策略进程使用二进制消息，按需写逐手 JSONL |
+| 带发牌和结算的交互 | `build/hu table` | 常驻 JSONL 牌桌，玩家座位 0，读写状态带版本号 |
+| 人工排查单手 | `build/hu analyze`、`build/hu solve` | 一次性文本输入输出 |
+| 手动试玩 | `build/hu play` | 纯终端，不依赖界面应用 |
+
+已有构建时，在项目目录直接运行。源码首次使用先按下文安装。
+
+```bash
+printf '%s\n' '{"hand":"AsKd"}' '{"hand":"JcJs","actions":["r250"]}' | build/hu batch --seed 7
+build/hu arena --mode base --opponent tag --deals 100 --seed 7
+```
+
+[纯文本协议与计时](docs/headless.md) · [本地验证记录](docs/validation.md) · [Trainer 接入](#trainer-接入)
+
+## 选择模式
+
+| 名称 | CLI | 行为 |
+|---|---|---|
+| 基础策略，默认 | `base` | 每次从 River v3 的合法动作分布抽样。 |
+| 旁路求解 | `shadow` | 额外计算转河牌候选并返回诊断，以基础策略出牌。 |
+| 河牌求解，实验 | `river` | 仅河牌允许采用通过局部检查的候选。 |
+| 转河牌求解，实验 | `hybrid` | 转牌也尝试遍历全部河牌。时间、资源或质量不足时保留模型结果。 |
+
+基础策略是可复测的速度和强度基线。有限下注树内的双边最佳响应不能证明整局 GTO。实验策略仍有可能增加整局漏洞，详情见 [本地验证报告](docs/validation.md)。
+
+## 从源代码运行
+
+验证环境为 Apple M5 Pro、48 GiB、Xcode 命令行工具、Apple Clang 和 Python 3。源码树不包含第三方大文件。首次安装从固定版本获取依赖并验证 SHA-256。已有文件通过校验后可离线复用。
+
+```bash
+make setup
+make -j4
+make test
+build/hu play
+```
+
+若要复现本机的低延迟构建，使用 Python 3.12 一次性生成优化图。它复用全部权重，删除批次中统一屏蔽的 token，精简最后一层，生成后与原模型逐项对照。无优化图时仍能用原图，范围计算更慢。
+
+```bash
+bash tools/compact.sh
+```
+
+## Trainer 接入
+
+人机练习统一使用 [TexasHoldem-Trainer](https://github.com/shikanon/TexasHoldem-Trainer) 的现有常规桌、发牌、结算和复盘。引擎不提供独立图形平台。在两个项目同级放置时，Trainer 的本地服务会自动发现 `../TexasHoldem-AI/build/hu`。如引擎在其他位置，启动 Trainer 前设置 `TEXASHOLDEM_AI_BIN` 为可执行文件的绝对路径。
+
+```bash
+cd ../TexasHoldem-Trainer
+npm run dev
+```
+
+进入实战常规桌，选择「HU100 本机 AI」。仅此模式使用两人 100BB、盲注 50/100 和 0.01 BB 动作精度。原有的多人桌、锦标赛和 Rust 翻后求解保持独立。平台与引擎之间通过 `build/hu opponent` 逐行交换 JSON。调用方每次只给当前行动者底牌和可见公共牌，C++ 重放并交叉检查底池、座位、后手与本街投入。详见[接入协议](docs/headless.md)。
+
+原牌谱保留每个对手动作的来源、状态和引擎用时。参阅 [Trainer 实测](docs/validation.md#trainer-本机接口) 和 [C++、Rust 与河牌解析解对照](reports/trainer-rust.json)。
+
+## 分析与复盘
+
+`c` 跟注，`x` 过牌，`f` 弃牌，`r250` 把本街累计投入加到 250。大小写按示例填写。牌面点数为 `23456789TJQKA`，花色为 `cdhs`。默认座位 0 是按钮。按历史重放推断行动者，输入的是该行动者的底牌，公共牌只给已发部分。
+
+```bash
+build/hu analyze --hand AsKd --seed 7
+build/hu analyze --hand QsJs --board Kh9h4c2sAd --actions r250,c,x,x,x,x --mode shadow
+build/hu solve --hand QsJs --board Kh9h4c2sAd --actions r250,c,x,x,x,x --wide
+printf '%s\n' '{"hand":"AsKd","board":"Kh9h4c","actions":["r250","c","x"]}' | build/hu batch
+```
+
+- `analyze` 和 `batch` 每次处理独立局面。任意历史中的较早动作按双方基础模型估算。实战牌桌和竞技场会把本手已采用的完整根策略带入后续决策。
+- `solve` 仅供离线参考。默认双方在未被公共牌阻断的组合上均匀分布。可用 `--range 文件` 指定按座位 0、1 排列的两个手牌权重对象，例如 `[{"AhAc":1,"QsJs":0.5},{"KsKc":1}]`。未列出的组合权重为零。该命令不按历史反推范围，也没有实时进程监护。
+- `policy` 是合法动作及概率，`action` 为一次抽样。`source` 记录实际来源。`gap_pct` 以起始底池百分比计，0.3 表示 0.3%。`approximate` 表示历史存在菜单外动作的概率插值，本版禁止采用这类候选。
+- `batch` 只接受 `hand` 及可选的 `board`、`button`、`actions`。每行一个 JSON，错误按行返回。实时请求最高允许 2,850 ms，可用 `--limit-ms` 缩短。固定 `--seed` 便于复算，负载变化仍可能改变搜索路径。
+
+## 对手池与版本评估
+
+**双人单挑 100 BB 的永久参考版为 [`hu100-v1`](https://github.com/shikanon/TexasHoldem-AI/releases/tag/hu100-v1)。** 固定标签、程序和权重摘要，不随新版本移动。不同人数、筹码深度或收费规则的策略需独立建档和评测。 见[首份基线和已发现的河牌风险](reports/hu100-v1.md)、[版本对照流程](docs/version-benchmark.md)及[同下注尺度实验](docs/cfr-menu.md)。版本比较会独立执行两个快照并按牌序配对。以下命令适用于已配置完整 CFR 环境的本机。
+
+```bash
+make -j4 eval-test
+.local/cfr-env/bin/python tools/scorecard.py history
+.local/cfr-env/bin/python tools/scorecard.py verify hu100-v1-aa
+```
+
+### 日常训练与复盘
+
+```bash
+build/hu arena --opponent list
+python3 tools/league.py .local/train-01 --deals 2000
+python3 tools/league.py .local/validation-01 --split validation --opponents river tag odd --mode river --old base --deals 100
+build/hu arena --opponent lbr --deals 32 --threads 4 --seed 2867233 --output .local/lbr-check.jsonl
+python3 tools/evaluate.py .local/lbr-check.jsonl
+```
+
+每次选择新目录。训练流程在运行前写出 `plan.json`，逐对手换座，重放筹码、随机牌序和动作，输出 `report.json` 与最多 50 个复盘局面。验证流程使用单独牌序，不产出训练牌例。用 `build/mine FILE.jsonl ...` 可重新筛选开发日志。分数按实际损失、低频分组和版本首次分歧排序，不能把一次损失当作策略错误。训练只做局面发现与回归，本版没有重新训练权重。
+
+默认对手包括同源模型、六种打法、六种下注压力脚本。LBR 与 [外部 CFR](docs/cfr-opponent.md) 按需单独运行。盲测资产不参与本轮开发或自动调参。不要将简单脚本、均匀动作菜单或独立抽样的单手胜率用作强度认证。
+
+## 工程与证据
+
+- [River v3 基础策略对 CFR-NLHE-6max v0.5.3 的 10 万手换座评测](reports/cfr-v053.md) · [复现与回放](docs/cfr-opponent.md)
+- [实现和测试记录](docs/validation.md) · [总体设计](docs/hu100-gto-plan.md) · [数学定义](docs/hu100-math.md)
+- [对手池与统计协议](docs/hu100-evaluation.md) · [来源审查](docs/hu100-reuse-audit.md) · [前期组件基准](docs/hu100-m5-benchmark.md)
+- [原始模型](https://huggingface.co/christianengel/river-hunl-rnad-v3/tree/ccbcf991fed64d8834e969f38b323660f5677890) · [River 观测约定](https://github.com/protortyp/river/blob/0d437f1091c087328f553349cbe6e2cf7a0d6eee/train/slumbot_eval.py) · [ONNX Runtime](https://github.com/microsoft/onnxruntime/tree/v1.30.0) · [JSON for Modern C++](https://github.com/nlohmann/json/tree/v3.12.0)
+
+C++20 承担规则、推理、求解、进程监护和竞技场。Python 用于安装、离线统计、数值验证与可选的外部对手桥接。第三方许可见 `.local/models/LICENSE`、`.local/onnx/LICENSE` 和 [JSON 许可](third_party/nlohmann-json-LICENSE.txt)。

@@ -1,0 +1,123 @@
+{
+  "mode": "hybrid",
+  "budget": 2850,
+  "seed": 211720,
+  "wide": false,
+  "repeat": 1,
+  "startup_including_warmup_ms": 526.599,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "all": {
+    "n": 300,
+    "p50_ms": 1.745,
+    "p95_ms": 2009.819,
+    "p99_ms": 2340.168,
+    "max_ms": 2342.14,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 673,
+    "sources": {
+      "river_v3": 216,
+      "experimental_dcfr": 84
+    },
+    "status": {
+      "not_requested": 150,
+      "timeout": 12,
+      "ok": 128,
+      "iteration_limit": 4,
+      "memory_pressure": 6
+    },
+    "scheduled": 150,
+    "local_pass": 128,
+    "eligible": 84,
+    "approximate": 48
+  },
+  "preflop": {
+    "n": 75,
+    "p50_ms": 0.798,
+    "p95_ms": 0.984,
+    "p99_ms": 1.745,
+    "max_ms": 1.745,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 264,
+    "sources": {
+      "river_v3": 75
+    },
+    "status": {
+      "not_requested": 75
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "flop": {
+    "n": 75,
+    "p50_ms": 0.915,
+    "p95_ms": 1.067,
+    "p99_ms": 1.163,
+    "max_ms": 1.163,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 264,
+    "sources": {
+      "river_v3": 75
+    },
+    "status": {
+      "not_requested": 75
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "turn": {
+    "n": 75,
+    "p50_ms": 1200.325,
+    "p95_ms": 2340.168,
+    "p99_ms": 2342.14,
+    "max_ms": 2342.14,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 663,
+    "sources": {
+      "river_v3": 36,
+      "experimental_dcfr": 39
+    },
+    "status": {
+      "timeout": 12,
+      "ok": 62,
+      "iteration_limit": 1
+    },
+    "scheduled": 75,
+    "local_pass": 62,
+    "eligible": 39,
+    "approximate": 27
+  },
+  "river": {
+    "n": 75,
+    "p50_ms": 1097.386,
+    "p95_ms": 1907.078,
+    "p99_ms": 2201.674,
+    "max_ms": 2201.674,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 673,
+    "sources": {
+      "river_v3": 30,
+      "experimental_dcfr": 45
+    },
+    "status": {
+      "iteration_limit": 3,
+      "ok": 66,
+      "memory_pressure": 6
+    },
+    "scheduled": 75,
+    "local_pass": 66,
+    "eligible": 45,
+    "approximate": 21
+  },
+  "binary_at_end_sha256": "babbf8a4e2994ca49c02985183fa624cf8bb29cb5501dd75b93d87ab448b42a5",
+  "resident_binary_sha256": "c44d7c367bd5030b16d02f9192c8d0b128c4f20282228cf6199e9b089380b14e",
+  "note": "Pilot with 400 iterations. During the run another build replaced the executable on disk. The original digest was read from disk while the first process was running."
+}

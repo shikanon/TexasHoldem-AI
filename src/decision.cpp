@@ -1,0 +1,496 @@
+#include "hu/decision.hpp"
+#include "hu/range.hpp"
+#include "hu/river.hpp"
+#include "hu/solver.hpp"
+
+#include <algorithm>
+#include <cerrno>
+#include <csignal>
+#include <cstring>
+#include <deque>
+#include <fcntl.h>
+#include <iostream>
+#include <future>
+#include <atomic>
+#include <map>
+#include <poll.h>
+#include <spawn.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#ifdef __APPLE__
+#include <libproc.h>
+#include <sys/sysctl.h>
+#endif
+
+extern char** environ;
+namespace hu {
+namespace {
+long footprint(pid_t pid) {
+#ifdef __APPLE__
+    rusage_info_v4 info{};
+    if (proc_pid_rusage(pid,RUSAGE_INFO_V4,reinterpret_cast<rusage_info_t*>(&info))==0)
+        return long(info.ri_phys_footprint>>20);
+#else
+    (void)pid;
+#endif
+    return 0;
+}
+bool pressure() {
+#ifdef __APPLE__
+    int level=0;
+    size_t len=sizeof(level);
+    if (!sysctlbyname("kern.memorystatus_vm_pressure_level",&level,&len,nullptr,0))
+        return level>1;
+#endif
+    return false;
+}
+
+// Bounded, length-prefixed messages. No descriptor is inherited by another
+// worker. Invalid, truncated or late messages invalidate the entire channel.
+constexpr uint32_t frame_limit=2<<20;
+void transfer(int fd,void *buf,size_t n,bool writing,double end) {
+    auto p=static_cast<char*>(buf);
+    while (n) {
+        if (end>0) {
+            const double left=end-now_ms();
+            if (left<=0) throw std::runtime_error("deadline");
+            pollfd f{fd,short(writing?POLLOUT:POLLIN),0};
+            int ready=poll(&f,1,int(std::ceil(left)));
+            if (ready<0 && errno==EINTR) continue;
+            if (ready<0) throw std::runtime_error("poll failed");
+            if (!ready) throw std::runtime_error("deadline");
+        }
+        ssize_t m=writing?write(fd,p,n):read(fd,p,n);
+        if (m<0 && (errno==EINTR || errno==EAGAIN)) continue;
+        if (m<=0) throw std::runtime_error("worker disconnected");
+        p+=m;
+        n-=m;
+    }
+}
+void send_frame(int fd,const Json& obj,double end) {
+    auto data=Json::to_msgpack(obj);
+    if (data.size()>frame_limit) throw std::runtime_error("oversized request");
+    auto n=uint32_t(data.size());
+    transfer(fd,&n,sizeof(n),true,end);
+    transfer(fd,data.data(),n,true,end);
+}
+Json receive(int fd,double end) {
+    uint32_t n;
+    transfer(fd,&n,sizeof(n),false,end);
+    if (!n || n>frame_limit) throw std::runtime_error("bad response size");
+    std::vector<uint8_t> data(n);
+    transfer(fd,data.data(),n,false,end);
+    return Json::from_msgpack(data);
+}
+
+struct Process {
+    Config cfg;
+    bool search;
+    bool group=false;
+    int fd=-1;
+    pid_t pid=-1,stopping=-1;
+    uint64_t sequence=0;
+    Process(const Config& c,bool is_search):cfg(c),search(is_search) {}
+    Process(const Process&)=delete;
+    ~Process() { stop(); }
+    void stop() {
+        if (fd>=0) close(fd);
+        fd=-1;
+        if (pid>0) {
+            kill(group?-pid:pid,SIGKILL);
+            stopping=pid;
+            pid=-1;
+        }
+        if (stopping>0 && waitpid(stopping,nullptr,WNOHANG)==stopping) stopping=-1;
+    }
+    void start(double end) {
+        if (fd>=0) return;
+        stop();
+        // The previous request already returned. On immediate replay, allow
+        // a bounded grace period for the OS to reap the previous process
+        // before opening a new tree. This time counts against this request.
+        const double until=std::min(end-30,now_ms()+75);
+        while (stopping>0 && now_ms()<until) {
+            usleep(1000);
+            stop();
+        }
+        if (stopping>0) throw std::runtime_error("worker stopping");
+        int pair[2];
+        if (socketpair(AF_UNIX,SOCK_STREAM,0,pair)<0)
+            throw std::runtime_error("cannot create worker channel");
+        posix_spawn_file_actions_t io;
+        posix_spawn_file_actions_init(&io);
+        posix_spawn_file_actions_adddup2(&io,pair[1],STDIN_FILENO);
+        posix_spawn_file_actions_adddup2(&io,pair[1],STDOUT_FILENO);
+        posix_spawn_file_actions_addclose(&io,pair[0]);
+        posix_spawn_file_actions_addclose(&io,pair[1]);
+        fcntl(pair[0],F_SETFD,FD_CLOEXEC);
+        fcntl(pair[0],F_SETFL,O_NONBLOCK);
+        std::string mode=group?"controller":(search?"search":"base");
+        auto threads=std::to_string(cfg.threads);
+        char* args[]={cfg.executable.data(),const_cast<char*>("--worker"),mode.data(),
+                      cfg.model.data(),threads.data(),nullptr};
+        pid_t child;
+        posix_spawnattr_t attr;
+        posix_spawnattr_init(&attr);
+        if (group) {
+            posix_spawnattr_setflags(&attr,POSIX_SPAWN_SETPGROUP);
+            posix_spawnattr_setpgroup(&attr,0);
+        }
+        int err=posix_spawn(&child,cfg.executable.c_str(),&io,&attr,args,environ);
+        posix_spawnattr_destroy(&attr);
+        posix_spawn_file_actions_destroy(&io);
+        close(pair[1]);
+        if (err) { close(pair[0]); throw std::runtime_error(std::strerror(err)); }
+        pid=child;
+        fd=pair[0];
+    }
+    Json request(Json j,double end) {
+        try {
+            start(end);
+            j["sequence"]=++sequence;
+            send_frame(fd,j,end);
+            auto r=receive(fd,end);
+            if (now_ms()>=end) throw std::runtime_error("deadline");
+            if (r.at("sequence")!=sequence) throw std::runtime_error("stale worker response");
+            if (r.contains("error")) throw std::runtime_error(r["error"].get<std::string>());
+            return r.at("result");
+        } catch (...) { stop(); throw; }
+    }
+};
+
+Json pack(const State& s,const PolicyTable& table) {
+    auto rows=Json::array();
+    if (table.size()!=1326) throw std::runtime_error("incomplete root table");
+    for (int i=0;i<1326;++i) {
+        if (!blocked(hand_of(i),s.board)) check_policy(s,table[i]);
+        rows.push_back(encode(table[i]));
+    }
+    return rows;
+}
+PolicyTable unpack(const State& s,const Json& rows) {
+    if (rows.size()!=1326) throw std::invalid_argument("bad root table dimensions");
+    PolicyTable t(1326);
+    for (int i=0;i<1326;++i) {
+        if (!blocked(hand_of(i),s.board)) t[i]=distribution(rows[i],s);
+        else if (!rows[i].empty()) throw std::invalid_argument("blocked hand in root policy");
+    }
+    return t;
+}
+struct Entry { State s; PolicyTable table; };
+struct Search {
+    River& model;
+    std::array<std::unique_ptr<River>,2> extra;
+    std::deque<Entry> cache;
+    Search(River& net,const Config& cfg):model(net) {
+        // Only independent PUBLIC prefixes may be evaluated concurrently.
+        // Separate sessions keep ORT's intra-op pools small and predictable.
+        for (auto& x:extra) x=std::make_unique<River>(cfg.model,std::min(cfg.threads,4));
+    }
+    Json search(const State& s,const Json& data) {
+        double start=now_ms(),end=data.at("deadline").get<double>();
+        State p=State::start(s.button);
+        Ranges ranges;
+        for (auto& r:ranges) r.fill(1);
+        const auto& committed=data.at("committed");
+        std::vector<Entry> work;
+        std::vector<size_t> missing;
+        int hits=0;
+        bool approx=false;
+        for (auto e:s.history) {
+            auto key=std::to_string(p.history.size());
+            work.push_back({p,{}});
+            auto& row=work.back().table;
+            if (committed.contains(key)) row=unpack(p,committed.at(key));
+            else {
+                for (const auto& entry:cache) if (entry.s==p) {
+                    ++hits;
+                    row=entry.table;
+                    break;
+                }
+                if (row.empty()) missing.push_back(work.size()-1);
+            }
+            advance(p,e.action,s.board);
+        }
+        // Longest prefixes first. Commit only complete tables, never partial
+        // ranges; a late reply is discarded by the parent process.
+        if (!missing.empty()) {
+            std::reverse(missing.begin(),missing.end());
+            std::atomic<size_t> cursor{0};
+            auto fill=[&](River& engine) {
+                for (;;) {
+                    size_t i=cursor++;
+                    if (i>=missing.size() || now_ms()>=end-100) return;
+                    auto& entry=work[missing[i]];
+                    entry.table=engine.predict_all(entry.s,64,[end]{ return now_ms()>=end-100; });
+                    if (entry.table.empty()) return;
+                }
+            };
+            std::vector<std::future<void>> jobs;
+            for (size_t i=0;i<extra.size() && i+1<missing.size();++i)
+                jobs.emplace_back(std::async(std::launch::async,fill,std::ref(*extra[i])));
+            fill(model);
+            for (auto& f:jobs) f.get();
+        }
+        for (auto& entry:work) {
+            if (entry.table.empty())
+                return {{"status","range_budget"},{"hits",hits},{"range_ms",now_ms()-start}};
+            const auto& q=entry.s;
+            approx |= condition(ranges[q.actor],q,entry.table,s.history[q.history.size()].action);
+        }
+        for (auto i:missing) {
+            if (cache.size()>=96) cache.pop_front();
+            cache.push_back(std::move(work[i]));
+        }
+        for (auto& r:ranges) normalize(r,s.board);
+        double t=now_ms();
+        auto result=solve(s,ranges,int(end-t),s.street==3 ? 1600 : 500,.3,data.value("wide",false));
+        Json response={{"status",result.status},{"hits",hits},{"approximate",approx},
+            {"range_ms",t-start},{"solve_ms",now_ms()-t},{"iterations",result.iterations},
+            {"gap_pct",result.error_pct},{"br_chips",result.br_ev},{"compatible_mass",result.compatible_mass}};
+        if (result.status=="ok" && result.error_pct>=0 && result.error_pct<=.3)
+            response["root"]=pack(s,result.table);
+        return response;
+    }
+};
+} // namespace
+
+int coordinator(const Config& cfg) {
+    std::unique_ptr<Controller> player;
+    std::string active;
+    uint64_t hand_id=0;
+    for (;;) {
+        Json q;
+        try { q=receive(STDIN_FILENO,0); } catch (...) { return 0; }
+        Json response={{"sequence",q.at("sequence")}};
+        try {
+            std::string mode=q.at("mode");
+            if (!player || mode!=active) {
+                auto opt=cfg;
+                opt.mode=active=mode;
+                opt.limit_ms=q.at("limit_ms");
+                opt.wide=q.at("wide");
+                player=std::make_unique<Controller>(opt);
+                if (q.value("warmup",false)) player->warmup();
+            }
+            if (q.value("warmup",false)) response["result"]=true;
+            else {
+                auto id=q.at("id").get<uint64_t>();
+                if (id!=hand_id) { player->new_hand(); hand_id=id; }
+                Rng random(q.at("action_seed").get<uint64_t>());
+                auto d=player->choose(decode(q),q.at("hand").get<Hand>(),random);
+                response["result"]=d.json();
+            }
+        } catch (const std::exception& e) { response["error"]=std::string(e.what()).substr(0,500); }
+        try { send_frame(STDOUT_FILENO,response,0); } catch (...) { return 0; }
+    }
+}
+
+struct TablePlayer::Impl {
+    Process proc;
+    uint64_t hand_id=0;
+    bool degraded=false;
+    explicit Impl(const Config& cfg):proc(cfg,false) {
+        signal(SIGPIPE,SIG_IGN);
+        proc.group=true;
+        if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
+            throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
+        if (cfg.mode!="base" && cfg.mode!="shadow" && cfg.mode!="river" && cfg.mode!="hybrid")
+            throw std::invalid_argument("unknown mode");
+        auto q=options();
+        q["warmup"]=true;
+        proc.request(q,now_ms()+8500);
+    }
+    Json options() const {
+        return {{"mode",degraded?"base":proc.cfg.mode},{"wide",proc.cfg.wide},
+                {"limit_ms",proc.cfg.limit_ms}};
+    }
+};
+TablePlayer::TablePlayer(const Config& cfg):impl(std::make_unique<Impl>(cfg)) {}
+TablePlayer::~TablePlayer()=default;
+void TablePlayer::new_hand(std::string mode) {
+    if (mode!="base" && mode!="shadow" && mode!="river" && mode!="hybrid")
+        throw std::invalid_argument("unknown mode");
+    impl->proc.cfg.mode=std::move(mode);
+    impl->degraded=false;
+    ++impl->hand_id;
+}
+Decision TablePlayer::choose(const State& s,Hand h,Rng& rng) {
+    double start=now_ms();
+    s.validate();
+    Action backup{s.call()?Kind::Fold:Kind::Check};
+    if (!s.legal(backup) || h[0]<0 || h[1]<0 || h[0]>=52 || h[1]>=52 ||
+        h[0]==h[1] || blocked(h,s.board)) throw std::invalid_argument("invalid table input");
+    auto packet=encode(s);
+    packet.update(impl->options());
+    packet["id"]=impl->hand_id;
+    packet["hand"]=h;
+    packet["action_seed"]=rng();
+    auto& proc=impl->proc;
+    try {
+        auto reply=proc.request(packet,start+proc.cfg.limit_ms);
+        auto d=distribution(reply.at("policy"),s);
+        auto a=parse_action(reply.at("action").get<std::string>());
+        if (!(prob(d,a)>0) || reply.at("event")!=s.history.size() || now_ms()-start>proc.cfg.limit_ms)
+            throw std::runtime_error("invalid or late table reply");
+        reply.erase("action");
+        reply.erase("policy");
+        reply["ms"]=now_ms()-start;
+        return {a,d,reply};
+    } catch (const std::exception&) {
+        proc.stop();
+        impl->degraded=true;
+        return {backup,{{backup,1}},{{"source","emergency"},{"status","controller_failed"},
+                                  {"ms",now_ms()-start}}};
+    }
+}
+
+int worker(const Config& cfg,bool searching) {
+    std::unique_ptr<River> net;
+    std::unique_ptr<Search> search;
+    for (;;) {
+        Json j;
+        try { j=receive(STDIN_FILENO,0); } catch (...) { return 0; }
+        Json response={{"sequence",j.at("sequence")}};
+        try {
+            if (!net) net=std::make_unique<River>(cfg.model,cfg.threads);
+            if (searching && !search) search=std::make_unique<Search>(*net,cfg);
+            auto s=decode(j);
+            if (j.value("warmup",false)) {
+                net->predict(s,{0,1});
+                response["result"]=true;
+            } else if (searching) {
+                response["result"]=search->search(s,j);
+            } else {
+                response["result"]=encode(net->predict(s,j.at("hand").get<Hand>()));
+            }
+        } catch (const std::exception& e) { response["error"]=std::string(e.what()).substr(0,500); }
+        try { send_frame(STDOUT_FILENO,response,0); } catch (...) { return 0; }
+    }
+}
+
+struct Controller::Impl {
+    Config cfg;
+    Process base,search;
+    struct Commit { State state; Hand hand; Decision decision; Json table; };
+    std::map<size_t,Commit> decisions;
+    double pause_until=0;
+    explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
+        if (cfg.mode!="base" && cfg.mode!="shadow" && cfg.mode!="river" && cfg.mode!="hybrid")
+            throw std::invalid_argument("expected base, shadow, river or hybrid");
+        if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
+            throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
+        signal(SIGPIPE,SIG_IGN);
+    }
+    long memory() const {
+        long n=footprint(getpid());
+        for (auto p:{&base,&search})
+            if (p->pid>0) n+=footprint(p->pid);
+        return n;
+    }
+    Decision choose(const State& s,Hand h,Rng& rng) {
+        const auto started=now_ms();
+        s.validate();
+        if (s.terminal || s.initial!=10000 || h[0]<0 || h[1]<0 || h[0]>=52 || h[1]>=52 ||
+            h[0]==h[1] || blocked(h,s.board))
+            throw std::invalid_argument("expected live 100BB decision with two unblocked cards");
+        if (h[0]>h[1]) std::swap(h[0],h[1]);
+        const auto index=s.history.size();
+        if (auto it=decisions.find(index); it!=decisions.end()) {
+            if (it->second.state!=s || it->second.hand!=h)
+                throw std::invalid_argument("decision conflicts with committed event");
+            return it->second.decision;
+        }
+        bool prior_emergency=false;
+        for (auto& [n,c]:decisions) {
+            const auto& p=c.state;
+            if (n>=index || p.actor!=s.actor || p.button!=s.button || c.hand!=h ||
+                p.board.size()>s.board.size() || !std::equal(p.board.begin(),p.board.end(),s.board.begin()) ||
+                !std::equal(p.history.begin(),p.history.end(),s.history.begin()) ||
+                c.decision.action!=s.history[n].action)
+                throw std::invalid_argument("history diverges from committed action");
+            prior_emergency |= c.decision.stats.at("source")=="emergency";
+        }
+        auto call=encode(s);
+        Dist fallback={{{s.call()?Kind::Fold:Kind::Check},1}};
+        Decision d{{},fallback,{{"source","emergency"},{"status","not_requested"}}};
+        auto& info=d.stats;
+        const auto hard=started+cfg.limit_ms;
+        const auto reserve=std::min(180.,cfg.limit_ms*.12);
+        const bool scheduled=cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river"));
+        info["scheduled"]=scheduled;
+        Json root;
+        try {
+            auto input=call;
+            input["hand"]=h;
+            d.policy=distribution(base.request(input,std::min(started+600,hard-reserve)),s);
+            info["source"]="river_v3";
+        } catch (const std::exception& e) {
+            info["status"]="base_failed";
+            info["error"]=e.what();
+        }
+        info["base_ms"]=now_ms()-started;
+        if (pressure() || memory()>=5500) { search.stop(); pause_until=now_ms()+30000; }
+        if (scheduled && info["source"]!="emergency") {
+            if (prior_emergency) info["status"]="unreliable_history";
+            else if (s.history.size()>32) info["status"]="history_truncated";
+            else if (now_ms()<pause_until) info["status"]="memory_pressure";
+            else if (hard-now_ms()<reserve+100) info["status"]="no_budget";
+            else try {
+                call["committed"]=Json::object();
+                for (auto& [n,c]:decisions) if (!c.table.is_null())
+                    call["committed"][std::to_string(n)]=c.table;
+                call["deadline"]=hard-std::min(500.,cfg.limit_ms*.23);
+                call["wide"]=cfg.wide;
+                auto result=search.request(call,hard-reserve);
+                if (result.contains("root")) {
+                    const double gap=result.at("gap_pct").get<double>();
+                    if (!std::isfinite(gap) || gap<0 || gap>.3 || result.at("status")!="ok")
+                        throw std::runtime_error("unverified solver output");
+                    auto table=unpack(s,result.at("root"));
+                    const bool approve=cfg.mode!="shadow" && !result.at("approximate").get<bool>() &&
+                        result.at("status")=="ok" && result.at("gap_pct").get<double>()<=.3 &&
+                        now_ms()<hard-25;
+                    info["candidate"]=encode(table[combo(h)]);
+                    if (approve) {
+                        info["source"]="experimental_dcfr";
+                        info["baseline"]=encode(d.policy);
+                        d.policy=table[combo(h)];
+                        root=std::move(result.at("root"));
+                    }
+                    result.erase("root");
+                }
+                info.update(result);
+            } catch (const std::exception& e) {
+                info["status"]="search_failed";
+                info["error"]=e.what();
+            }
+        }
+        info["footprint_mib"]=memory();
+        if (!root.is_null() && now_ms()>hard-10) {
+            d.policy=distribution(info.at("baseline"),s);
+            info["source"]="river_v3";
+            info["status"]="stale";
+            root=nullptr;
+        }
+        check_policy(s,d.policy);
+        d.action=sample(d.policy,rng);
+        info["event"]=index;
+        info["ms"]=now_ms()-started;
+        decisions.emplace(index,Commit{s,h,d,std::move(root)});
+        return d;
+    }
+};
+
+Controller::Controller(const Config& c):impl(std::make_unique<Impl>(c)) {}
+Controller::~Controller()=default;
+void Controller::new_hand() { impl->decisions.clear(); }
+Decision Controller::choose(const State& s,Hand h,Rng& rng) { return impl->choose(s,h,rng); }
+long Controller::footprint_mb() const { return impl->memory(); }
+void Controller::warmup() {
+    const Json msg={{"warmup",true}};
+    impl->base.request(msg,now_ms()+5000);
+    if (impl->cfg.mode!="base" && !pressure()) impl->search.request(msg,now_ms()+5000);
+}
+} // namespace hu

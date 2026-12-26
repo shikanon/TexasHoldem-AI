@@ -1,0 +1,1401 @@
+{
+  "plan": {
+    "schema": "hu100-scorecard-v1",
+    "id": "river-v3-pilot",
+    "started": "2026-12-26T08:52:48+00:00",
+    "profile": "pilot",
+    "rules": "HU100-50-100-0-0-v1",
+    "versions": {
+      "new": {
+        "schema": "hu100-scorecard-v1",
+        "name": "river-v3-base",
+        "mode": "base",
+        "files": {
+          "build/hu": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d"
+        },
+        "created": "2026-12-26T08:52:21+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      }
+    },
+    "opponents": [
+      "river",
+      "tag",
+      "lag",
+      "nit",
+      "station",
+      "maniac",
+      "delay",
+      "min",
+      "overbet",
+      "nearjam",
+      "odd",
+      "limpraise",
+      "long",
+      "cfr"
+    ],
+    "family": {
+      "river": "T1",
+      "tag": "T3",
+      "lag": "T3",
+      "nit": "T3",
+      "station": "T3",
+      "maniac": "T3",
+      "delay": "T3",
+      "min": "T4",
+      "overbet": "T4",
+      "nearjam": "T4",
+      "odd": "T4",
+      "limpraise": "T4",
+      "long": "T4",
+      "cfr": "T2"
+    },
+    "seed": "6110936",
+    "deals": 2000,
+    "probe_seed": "7110936",
+    "probes": [
+      "lbr",
+      "lbr-wide"
+    ],
+    "probe_deals": 32,
+    "jobs": 4,
+    "budget_ms": 2550,
+    "threads": 2,
+    "bench": {
+      "tools/scorecard.py": "79d696c57b82b335a209079127b45f05e15ae6e4e9a4ff38865ee48c0ea3412b",
+      "tools/benchmark.py": "79c399d29b4d40670a9f53f68664b37149314b9a67cd1fde8e752d154bd1c3d6",
+      "tools/performance_gate.py": "7668c754d1f63911958fcac2e91645515126ee12b9486779a84fcf993930b00e",
+      "tools/evaluate.py": "75874f1a59ea35a7c4b452c03abffd68ddc787898e0a980e06d99b7d69eadc80",
+      "tools/league.py": "5d6d2da66f2d0d28b5ef69da470fbd75bff80a452ef47cfeddd51cca1ecaab7b",
+      "tools/cfr_cache.py": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6",
+      "tools/cfr_bridge.py": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10",
+      "tools/cfr_download.py": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82",
+      "build/mine": "e4d6fd6f76da308edd0e3c75cc7740185ab8424b61d6d3b103b44f871eb3f9f5",
+      "build/river_audit": "06940017a3c659b3230a12b467ff28c90c25ed55a1f6425cf0a1fb7980e3fa19",
+      "build/river_audit_verify": "e89ed14bd7e01a6205e4b61df4247b028e1d78066ab0783626191397af7ae2c4",
+      "tests/river_audit_ranges.json": "39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c",
+      ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    "cfr_cache": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+    "looks": null,
+    "alpha": 0.05,
+    "bootstrap": 2000,
+    "endpoint": "worst attacker gain clipped at zero, full fixed pool",
+    "risk_improve_lt": 0,
+    "risk_regression_gt": 1,
+    "minimum_family_delta": -2,
+    "policy": "fixed n, no exclusions, no early success, no automatic promotion"
+  },
+  "checks": {
+    "new": {
+      "performance": {
+        "schema": "hu100-performance-v1",
+        "suite_sha256": "497dba2abc2bb91628a609e12558d75eff05f3a187d7731febac5fba87b823da",
+        "seed": 32781,
+        "threads": 2,
+        "limit_ms": 2550,
+        "repeat": 1,
+        "script_sha256": "7668c754d1f63911958fcac2e91645515126ee12b9486779a84fcf993930b00e",
+        "deadline_ms": 10000,
+        "complex_lt_ms": 3000,
+        "max_sampled_mib": 8192,
+        "protocol_sha256": "693b6ef444e552320753508819c55e69ea245fd00717dbb3c49e803d5f1f0264",
+        "host": {
+          "machine": "arm64",
+          "platform": "macOS-27.2.1-arm64-arm-64bit",
+          "python": "3.11.16",
+          "logical_cpus": 18,
+          "cpu": "Apple M5 Pro",
+          "memory_bytes": 51539607552
+        },
+        "mode": "base",
+        "engine_sha256": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+        "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "load_before": [
+          14.96533203125,
+          10.693359375,
+          6.896484375
+        ],
+        "model_check": "Explicit --model path hashed before/after. No in-process weight attestation.",
+        "scope": "Serial batch wall time through JSON parsing. Complex = all turn/river inputs. First response includes process launch and warmup. Footprint sampled per decision.",
+        "passed": true,
+        "failures": [],
+        "load_after": [
+          14.96533203125,
+          10.693359375,
+          6.896484375
+        ],
+        "cold_ms": 64.25245897844434,
+        "warm": {
+          "n": 300,
+          "p50_ms": 0.9456668049097061,
+          "p95_ms": 1.0771248489618301,
+          "p99_ms": 1.1435411870479584,
+          "max_ms": 1.872749999165535,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 300
+          },
+          "status": {
+            "not_requested": 300
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "by_street": {
+          "preflop": {
+            "n": 75,
+            "p50_ms": 0.7842918857932091,
+            "p95_ms": 0.917583703994751,
+            "p99_ms": 1.872749999165535,
+            "max_ms": 1.872749999165535,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "flop": {
+            "n": 75,
+            "p50_ms": 0.9181252680718899,
+            "p95_ms": 1.0354593396186829,
+            "p99_ms": 1.318624708801508,
+            "max_ms": 1.318624708801508,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "turn": {
+            "n": 75,
+            "p50_ms": 0.9570843540132046,
+            "p95_ms": 1.0407078079879284,
+            "p99_ms": 1.087790820747614,
+            "max_ms": 1.087790820747614,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          },
+          "river": {
+            "n": 75,
+            "p50_ms": 1.0287496261298656,
+            "p95_ms": 1.101082656532526,
+            "p99_ms": 1.1459579691290855,
+            "max_ms": 1.1459579691290855,
+            "ge_3000": 0,
+            "gt_10000": 0,
+            "sampled_peak_mib": 65,
+            "sources": {
+              "river_v3": 75
+            },
+            "status": {
+              "not_requested": 75
+            },
+            "scheduled": 0,
+            "eligible": 0,
+            "adopted": 0,
+            "coverage": null
+          }
+        },
+        "complex": {
+          "n": 150,
+          "p50_ms": 1.0030828416347504,
+          "p95_ms": 1.0813749395310879,
+          "p99_ms": 1.1435411870479584,
+          "max_ms": 1.1459579691290855,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 150
+          },
+          "status": {
+            "not_requested": 150
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "normal": {
+          "n": 150,
+          "p50_ms": 0.8779158815741539,
+          "p95_ms": 0.9919581934809685,
+          "p99_ms": 1.318624708801508,
+          "max_ms": 1.872749999165535,
+          "ge_3000": 0,
+          "gt_10000": 0,
+          "sampled_peak_mib": 65,
+          "sources": {
+            "river_v3": 150
+          },
+          "status": {
+            "not_requested": 150
+          },
+          "scheduled": 0,
+          "eligible": 0,
+          "adopted": 0,
+          "coverage": null
+        },
+        "sampled_peak_mib": 65,
+        "search_coverage_target_met": null
+      },
+      "river": {
+        "control": {
+          "exploitability_pct": 40.70118575943293,
+          "worst_pct": 50.000000000031285
+        },
+        "model": {
+          "exploitability_pct": 25.269539591199006,
+          "worst_pct": 60.74884056980849
+        },
+        "reference": {
+          "exploitability_pct": 0.0014946211228998002,
+          "worst_pct": 0.006474349723330874
+        }
+      }
+    }
+  },
+  "panel": {
+    "config": {
+      "deals": 2000,
+      "limit_ms": 2550,
+      "mode": "base",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "6110936",
+      "threads": 2,
+      "wide": false
+    },
+    "reference_config": null,
+    "units": "bb/100 unless marked",
+    "independent_deals": 2000,
+    "hands": 56000,
+    "opponents": {
+      "river": {
+        "family": "T1",
+        "by_seat": {
+          "new": {
+            "BTN": 29.7905,
+            "BB": -29.6185
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11590,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 110.25529146194458,
+            "sampled_peak_mib": 175,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 38.88677816677094,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "new": {
+          "mean": 0.086,
+          "sample_sd_bb": 5.670840742585166,
+          "t95": [
+            -24.782155815900563,
+            24.95415581590056
+          ],
+          "bootstrap95": [
+            -25.55279375,
+            26.49379374999995
+          ],
+          "simultaneous95": [
+            -38.10186998037826,
+            38.27386998037826
+          ],
+          "attacker": {
+            "mean": -0.086,
+            "simultaneous95": [
+              -38.27386998037826,
+              38.10186998037826
+            ]
+          }
+        }
+      },
+      "tag": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 99.6225,
+            "BB": 35.273
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9571,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 64.36100006103516,
+            "sampled_peak_mib": 110,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 14.349602875232696,
+        "new": {
+          "mean": 67.44775,
+          "sample_sd_bb": 7.957109574832226,
+          "t95": [
+            32.553692886889266,
+            102.34180711311073
+          ],
+          "bootstrap95": [
+            33.50875,
+            104.58623124999997
+          ],
+          "simultaneous95": [
+            13.863972980581707,
+            121.03152701941829
+          ],
+          "attacker": {
+            "mean": -67.44775,
+            "simultaneous95": [
+              -121.03152701941829,
+              -13.863972980581707
+            ]
+          }
+        }
+      },
+      "lag": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 65.008,
+            "BB": -10.49
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11974,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 117.31570816040039,
+            "sampled_peak_mib": 111,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 18.444814875125886,
+        "new": {
+          "mean": 27.259,
+          "sample_sd_bb": 11.538783113906547,
+          "t95": [
+            -23.34165507530004,
+            77.85965507530004
+          ],
+          "bootstrap95": [
+            -21.21014375,
+            77.55318749999999
+          ],
+          "simultaneous95": [
+            -50.444037219269916,
+            104.96203721926992
+          ],
+          "attacker": {
+            "mean": -27.259,
+            "simultaneous95": [
+              -104.96203721926992,
+              50.444037219269916
+            ]
+          }
+        }
+      },
+      "nit": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 90.3165,
+            "BB": 58.6785
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 6437,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 9.077125072479248,
+            "sampled_peak_mib": 110,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 10.4800562915802,
+        "new": {
+          "mean": 74.4975,
+          "sample_sd_bb": 5.358818124383408,
+          "t95": [
+            50.997646952550895,
+            97.99735304744911
+          ],
+          "bootstrap95": [
+            51.59165625,
+            100.37140624999996
+          ],
+          "simultaneous95": [
+            38.41081390322945,
+            110.58418609677055
+          ],
+          "attacker": {
+            "mean": -74.4975,
+            "simultaneous95": [
+              -110.58418609677055,
+              -38.41081390322945
+            ]
+          }
+        }
+      },
+      "station": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 237.9435,
+            "BB": 131.843
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 15418,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 9.224708557128906,
+            "sampled_peak_mib": 115,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 24.08494395828247,
+        "new": {
+          "mean": 184.89325,
+          "sample_sd_bb": 9.92900564379339,
+          "t95": [
+            141.35190037390407,
+            228.43459962609592
+          ],
+          "bootstrap95": [
+            143.70285625,
+            230.42593125
+          ],
+          "simultaneous95": [
+            118.03057587969437,
+            251.75592412030562
+          ],
+          "attacker": {
+            "mean": -184.89325,
+            "simultaneous95": [
+              -251.75592412030562,
+              -118.03057587969437
+            ]
+          }
+        }
+      },
+      "maniac": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 73.3555,
+            "BB": 83.594
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 10648,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 5.518458366394043,
+            "sampled_peak_mib": 116,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 14.031381458282471,
+        "new": {
+          "mean": 78.47475,
+          "sample_sd_bb": 19.24062247369693,
+          "t95": [
+            -5.900533911198195,
+            162.85003391119818
+          ],
+          "bootstrap95": [
+            -7.6058875,
+            162.47624374999984
+          ],
+          "simultaneous95": [
+            -51.09305532548126,
+            208.04255532548126
+          ],
+          "attacker": {
+            "mean": -78.47475,
+            "simultaneous95": [
+              -208.04255532548126,
+              51.09305532548126
+            ]
+          }
+        }
+      },
+      "delay": {
+        "family": "T3",
+        "by_seat": {
+          "new": {
+            "BTN": 184.618,
+            "BB": 109.128
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 16375,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 69.57829141616821,
+            "sampled_peak_mib": 110,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 28.906393041610716,
+        "new": {
+          "mean": 146.873,
+          "sample_sd_bb": 10.879341875863906,
+          "t95": [
+            99.16417141101368,
+            194.5818285889863
+          ],
+          "bootstrap95": [
+            99.5079625,
+            194.38612499999996
+          ],
+          "simultaneous95": [
+            73.61068989707509,
+            220.1353101029249
+          ],
+          "attacker": {
+            "mean": -146.873,
+            "simultaneous95": [
+              -220.1353101029249,
+              -73.61068989707509
+            ]
+          }
+        }
+      },
+      "min": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 44.684,
+            "BB": 28.201
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 14031,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 40.60112476348877,
+            "sampled_peak_mib": 112,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 26.526118041992188,
+        "new": {
+          "mean": 36.4425,
+          "sample_sd_bb": 11.704297269877667,
+          "t95": [
+            -14.883978988766295,
+            87.76897898876629
+          ],
+          "bootstrap95": [
+            -15.130731249999998,
+            85.47503124999996
+          ],
+          "simultaneous95": [
+            -42.3751220498176,
+            115.2601220498176
+          ],
+          "attacker": {
+            "mean": -36.4425,
+            "simultaneous95": [
+              -115.2601220498176,
+              42.3751220498176
+            ]
+          }
+        }
+      },
+      "overbet": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 7.476,
+            "BB": 94.484
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9307,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.880916595458984,
+            "sampled_peak_mib": 114,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 17.339912958145142,
+        "new": {
+          "mean": 50.98,
+          "sample_sd_bb": 13.911326205951905,
+          "t95": [
+            -10.024892113708873,
+            111.98489211370887
+          ],
+          "bootstrap95": [
+            -12.250174999999999,
+            108.42734374999996
+          ],
+          "simultaneous95": [
+            -42.69992164162628,
+            144.65992164162628
+          ],
+          "attacker": {
+            "mean": -50.98,
+            "simultaneous95": [
+              -144.65992164162628,
+              42.69992164162628
+            ]
+          }
+        }
+      },
+      "nearjam": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 338.8095,
+            "BB": 273.573
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 7644,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 45.966708183288574,
+            "sampled_peak_mib": 114,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 11.15605708360672,
+        "new": {
+          "mean": 306.19125,
+          "sample_sd_bb": 22.163812006538368,
+          "t95": [
+            208.99699689500795,
+            403.3855031049921
+          ],
+          "bootstrap95": [
+            205.8372375,
+            409.34752499999996
+          ],
+          "simultaneous95": [
+            156.93846551968846,
+            455.4440344803116
+          ],
+          "attacker": {
+            "mean": -306.19125,
+            "simultaneous95": [
+              -455.4440344803116,
+              -156.93846551968846
+            ]
+          }
+        }
+      },
+      "odd": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 66.865,
+            "BB": -59.9885
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 11703,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 57.5569167137146,
+            "sampled_peak_mib": 110,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 19.250493416786195,
+        "new": {
+          "mean": 3.43825,
+          "sample_sd_bb": 12.078153829586679,
+          "t95": [
+            -49.527690155401345,
+            56.40419015540134
+          ],
+          "bootstrap95": [
+            -49.184581249999994,
+            53.00915624999998
+          ],
+          "simultaneous95": [
+            -77.89695036695632,
+            84.77345036695631
+          ],
+          "attacker": {
+            "mean": -3.43825,
+            "simultaneous95": [
+              -84.77345036695631,
+              77.89695036695632
+            ]
+          }
+        }
+      },
+      "limpraise": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 62.3425,
+            "BB": -5.2325
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 13386,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 56.01049995422363,
+            "sampled_peak_mib": 110,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 21.814134999752046,
+        "new": {
+          "mean": 28.555,
+          "sample_sd_bb": 11.776184989798562,
+          "t95": [
+            -23.08672589859711,
+            80.19672589859711
+          ],
+          "bootstrap95": [
+            -23.614393749999998,
+            76.27599999999997
+          ],
+          "simultaneous95": [
+            -50.746719386727385,
+            107.85671938672738
+          ],
+          "attacker": {
+            "mean": -28.555,
+            "simultaneous95": [
+              -107.85671938672738,
+              50.746719386727385
+            ]
+          }
+        }
+      },
+      "long": {
+        "family": "T4",
+        "by_seat": {
+          "new": {
+            "BTN": 267.618,
+            "BB": 251.978
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 18636,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 55.051124572753906,
+            "sampled_peak_mib": 112,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 24.41035762500763,
+        "new": {
+          "mean": 259.798,
+          "sample_sd_bb": 22.620920716709033,
+          "t95": [
+            160.59920274620728,
+            358.9967972537927
+          ],
+          "bootstrap95": [
+            161.47244375,
+            360.5110625
+          ],
+          "simultaneous95": [
+            107.4670109318202,
+            412.1289890681798
+          ],
+          "attacker": {
+            "mean": -259.798,
+            "simultaneous95": [
+              -412.1289890681798,
+              -107.4670109318202
+            ]
+          }
+        }
+      },
+      "cfr": {
+        "family": "T2",
+        "by_seat": {
+          "new": {
+            "BTN": 73.61,
+            "BB": -15.165
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 9773,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 2.750500202178955,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {},
+            "cfr": {
+              "exact": 9209,
+              "translated": 278,
+              "uniform": 30,
+              "total": 9517,
+              "fallback_rate": 0.0031522538615109804,
+              "by_street": {
+                "preflop": {
+                  "exact": 4350,
+                  "translated": 106,
+                  "uniform": 2,
+                  "total": 4458,
+                  "fallback_rate": 0.00044863167339614175
+                },
+                "flop": {
+                  "exact": 2353,
+                  "translated": 58,
+                  "uniform": 1,
+                  "total": 2412,
+                  "fallback_rate": 0.00041459369817578774
+                },
+                "turn": {
+                  "exact": 1534,
+                  "translated": 52,
+                  "uniform": 4,
+                  "total": 1590,
+                  "fallback_rate": 0.0025157232704402514
+                },
+                "river": {
+                  "exact": 972,
+                  "translated": 62,
+                  "uniform": 23,
+                  "total": 1057,
+                  "fallback_rate": 0.021759697256385997
+                }
+              },
+              "reasons": {
+                "positive-mass": 9209,
+                "positive-mass-witness": 278,
+                "missing-key": 30
+              },
+              "bound_reached": 0,
+              "descriptive_hand_groups": {
+                "with_fallback": {
+                  "hands": 30,
+                  "net_chips": 26525,
+                  "bb100": 884.1666666666666
+                },
+                "without_fallback": {
+                  "hands": 3970,
+                  "net_chips": 90365,
+                  "bb100": 22.761964735516372
+                }
+              }
+            }
+          },
+          "external_actions": {
+            "exact": 9209,
+            "fallback": 30,
+            "translated": 278,
+            "uniform": 30
+          }
+        },
+        "elapsed_s": 10.053091458320617,
+        "opponent_release": "v0.5.3",
+        "opponent_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+        "new": {
+          "mean": 29.2225,
+          "sample_sd_bb": 9.572624918134348,
+          "t95": [
+            -12.756024673365427,
+            71.20102467336542
+          ],
+          "bootstrap95": [
+            -11.75748125,
+            70.95897499999997
+          ],
+          "simultaneous95": [
+            -35.24027938992104,
+            93.68527938992104
+          ],
+          "attacker": {
+            "mean": -29.2225,
+            "simultaneous95": [
+              -93.68527938992104,
+              35.24027938992104
+            ]
+          }
+        }
+      }
+    },
+    "risk": {
+      "new": {
+        "estimate": 0.0,
+        "simultaneous95": [
+          0.0,
+          77.89695036695632
+        ],
+        "bootstrap95": [
+          0.0,
+          49.85710625
+        ]
+      }
+    },
+    "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+    "secondary_metric": "new",
+    "families": {
+      "T2": {
+        "members": [
+          "cfr"
+        ],
+        "mean": 29.2225,
+        "sample_sd_bb": 9.572624918134348,
+        "t95": [
+          -12.756024673365427,
+          71.20102467336542
+        ],
+        "bootstrap95": [
+          -11.75748125,
+          70.95897499999997
+        ],
+        "simultaneous95": [
+          -35.24027938992104,
+          93.68527938992104
+        ]
+      },
+      "T3": {
+        "members": [
+          "delay",
+          "lag",
+          "maniac",
+          "nit",
+          "station",
+          "tag"
+        ],
+        "mean": 96.57420833333333,
+        "sample_sd_bb": 6.68572324606811,
+        "t95": [
+          67.25552086311941,
+          125.89289580354725
+        ],
+        "bootstrap95": [
+          67.49080729166667,
+          125.33910833333333
+        ],
+        "simultaneous95": [
+          51.552042902312664,
+          141.59637376435398
+        ]
+      },
+      "T4": {
+        "members": [
+          "limpraise",
+          "long",
+          "min",
+          "nearjam",
+          "odd",
+          "overbet"
+        ],
+        "mean": 114.23416666666667,
+        "sample_sd_bb": 10.211127697669323,
+        "t95": [
+          69.4556362567404,
+          159.01269707659293
+        ],
+        "bootstrap95": [
+          67.18748854166667,
+          158.00274791666666
+        ],
+        "simultaneous95": [
+          45.471661321846696,
+          182.99667201148662
+        ]
+      },
+      "T1": {
+        "members": [
+          "river"
+        ],
+        "mean": 0.086,
+        "sample_sd_bb": 5.670840742585166,
+        "t95": [
+          -24.782155815900563,
+          24.95415581590056
+        ],
+        "bootstrap95": [
+          -25.55279375,
+          26.49379374999995
+        ],
+        "simultaneous95": [
+          -38.10186998037826,
+          38.27386998037826
+        ]
+      }
+    },
+    "worst_family": {
+      "estimate": 0.086,
+      "simultaneous95": [
+        -38.10186998037826,
+        38.27386998037826
+      ],
+      "bootstrap95": [
+        -26.71075,
+        23.842218749999997
+      ]
+    },
+    "equal_family_mean": {
+      "mean": 60.02921875,
+      "sample_sd_bb": 5.236966343865544,
+      "t95": [
+        37.063718402955196,
+        82.9947190970448
+      ],
+      "bootstrap95": [
+        36.29210104166667,
+        82.15515104166666
+      ],
+      "simultaneous95": [
+        24.76309174887644,
+        95.29534575112356
+      ]
+    },
+    "bonferroni": {
+      "comparisons": 19,
+      "familywise_alpha": 0.05
+    },
+    "bootstrap": {
+      "method": "paired_deal_percentile",
+      "draws": 2000,
+      "seed": 20261226
+    },
+    "margin_screen": "baseline_only",
+    "runtime_failures_new": [],
+    "decision": "baseline_only",
+    "warnings": [
+      "Development pool only. No blind evaluation or release certification.",
+      "Requires independent deals. Correlated load would require block resampling.",
+      "Fallback hand groups are descriptive. Their difference is not a causal effect."
+    ]
+  },
+  "probe": {
+    "config": {
+      "deals": 32,
+      "limit_ms": 2550,
+      "mode": "base",
+      "model": "river-compact.onnx",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "offset": 0,
+      "old": "",
+      "old_model": "same",
+      "rules": "HU100-50-100-0-0-v1",
+      "seed": "7110936",
+      "threads": 2,
+      "wide": false
+    },
+    "reference_config": null,
+    "units": "bb/100 unless marked",
+    "independent_deals": 32,
+    "hands": 128,
+    "opponents": {
+      "lbr": {
+        "family": "T5",
+        "by_seat": {
+          "new": {
+            "BTN": -256.6875,
+            "BB": 112.84375
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 165,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 3.326791763305664,
+            "sampled_peak_mib": 169,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 66.0273877916336,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "new": {
+          "mean": -71.921875,
+          "sample_sd_bb": 4.449904150721096,
+          "t95": [
+            -232.35802820980317,
+            88.51427820980317
+          ],
+          "bootstrap95": [
+            -254.49921874999998,
+            33.59726562499989
+          ],
+          "simultaneous95": [
+            -280.5317624357076,
+            136.68801243570758
+          ],
+          "attacker": {
+            "mean": 71.921875,
+            "simultaneous95": [
+              -136.68801243570758,
+              280.5317624357076
+            ]
+          }
+        }
+      },
+      "lbr-wide": {
+        "family": "T5",
+        "by_seat": {
+          "new": {
+            "BTN": -255.125,
+            "BB": 23.0
+          }
+        },
+        "runtime": {
+          "new": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 169,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 3.1046667098999023,
+            "sampled_peak_mib": 167,
+            "scheduled": 0,
+            "statuses": {}
+          }
+        },
+        "elapsed_s": 109.0218185415268,
+        "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+        "new": {
+          "mean": -116.0625,
+          "sample_sd_bb": 4.891570720423372,
+          "t95": [
+            -292.42243112599044,
+            60.297431125990414
+          ],
+          "bootstrap95": [
+            -312.594140625,
+            20.275390624999947
+          ],
+          "simultaneous95": [
+            -345.3775555177609,
+            113.2525555177609
+          ],
+          "attacker": {
+            "mean": 116.0625,
+            "simultaneous95": [
+              -113.2525555177609,
+              345.3775555177609
+            ]
+          }
+        }
+      }
+    },
+    "risk": {
+      "new": {
+        "estimate": 116.0625,
+        "simultaneous95": [
+          0.0,
+          345.3775555177609
+        ],
+        "bootstrap95": [
+          0.0,
+          312.594140625
+        ]
+      }
+    },
+    "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+    "secondary_metric": "new",
+    "families": {
+      "T5": {
+        "members": [
+          "lbr",
+          "lbr-wide"
+        ],
+        "mean": -93.9921875,
+        "sample_sd_bb": 4.565814968255367,
+        "t95": [
+          -258.60737132501055,
+          70.62299632501055
+        ],
+        "bootstrap95": [
+          -284.187890625,
+          22.234765624999998
+        ],
+        "simultaneous95": [
+          -308.0359318861964,
+          120.05155688619644
+        ]
+      }
+    },
+    "worst_family": {
+      "estimate": -93.9921875,
+      "simultaneous95": [
+        -308.0359318861964,
+        120.05155688619644
+      ],
+      "bootstrap95": [
+        -284.187890625,
+        22.234765624999998
+      ]
+    },
+    "equal_family_mean": {
+      "mean": -93.9921875,
+      "sample_sd_bb": 4.565814968255367,
+      "t95": [
+        -258.60737132501055,
+        70.62299632501055
+      ],
+      "bootstrap95": [
+        -284.187890625,
+        22.234765624999998
+      ],
+      "simultaneous95": [
+        -308.0359318861964,
+        120.05155688619644
+      ]
+    },
+    "bonferroni": {
+      "comparisons": 4,
+      "familywise_alpha": 0.05
+    },
+    "bootstrap": {
+      "method": "paired_deal_percentile",
+      "draws": 2000,
+      "seed": 20261226
+    },
+    "margin_screen": "baseline_only",
+    "runtime_failures_new": [],
+    "decision": "baseline_only",
+    "warnings": [
+      "Development pool only. No blind evaluation or release certification.",
+      "Requires independent deals. Correlated load would require block resampling.",
+      "Below the suggested 2000-deal pilot. Interpret intervals as descriptive."
+    ]
+  },
+  "verdict": "baseline",
+  "reasons": [
+    "no reference version"
+  ],
+  "completed": "2026-12-26T08:55:21+00:00"
+}

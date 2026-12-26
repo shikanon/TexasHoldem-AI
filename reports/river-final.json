@@ -1,0 +1,52 @@
+{
+  "mode": "hybrid",
+  "budget": 2850,
+  "seed": 32781,
+  "wide": false,
+  "repeat": 1,
+  "startup_including_warmup_ms": 561.768,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "binary_sha256": "1fa9a64e8e65d91f8556ff23bfee602d8eb03e46cab7663130fc31f1a60541ff",
+  "all": {
+    "n": 75,
+    "p50_ms": 1058.74,
+    "p95_ms": 1628.448,
+    "p99_ms": 1642.139,
+    "max_ms": 1642.139,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 492,
+    "sources": {
+      "experimental_dcfr": 48,
+      "river_v3": 27
+    },
+    "status": {
+      "ok": 75
+    },
+    "scheduled": 75,
+    "local_pass": 75,
+    "eligible": 48,
+    "approximate": 27
+  },
+  "river": {
+    "n": 75,
+    "p50_ms": 1058.74,
+    "p95_ms": 1628.448,
+    "p99_ms": 1642.139,
+    "max_ms": 1642.139,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 492,
+    "sources": {
+      "experimental_dcfr": 48,
+      "river_v3": 27
+    },
+    "status": {
+      "ok": 75
+    },
+    "scheduled": 75,
+    "local_pass": 75,
+    "eligible": 48,
+    "approximate": 27
+  }
+}

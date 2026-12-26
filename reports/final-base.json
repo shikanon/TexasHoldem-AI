@@ -1,0 +1,110 @@
+{
+  "mode": "base",
+  "budget": 2850,
+  "seed": 32781,
+  "wide": false,
+  "repeat": 14,
+  "startup_including_warmup_ms": 157.046,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "binary_sha256": "df9d9a16c9f194e5766a7dc2b5d33edf0a707a0da3cd19dc4563f96069edaab5",
+  "all": {
+    "n": 4200,
+    "p50_ms": 1.549,
+    "p95_ms": 2.3,
+    "p99_ms": 3.555,
+    "max_ms": 83.922,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 108,
+    "sources": {
+      "river_v3": 4200
+    },
+    "status": {
+      "not_requested": 4200
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "preflop": {
+    "n": 1050,
+    "p50_ms": 1.303,
+    "p95_ms": 2.249,
+    "p99_ms": 3.712,
+    "max_ms": 25.897,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 108,
+    "sources": {
+      "river_v3": 1050
+    },
+    "status": {
+      "not_requested": 1050
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "flop": {
+    "n": 1050,
+    "p50_ms": 1.51,
+    "p95_ms": 2.04,
+    "p99_ms": 2.439,
+    "max_ms": 4.045,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 108,
+    "sources": {
+      "river_v3": 1050
+    },
+    "status": {
+      "not_requested": 1050
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "turn": {
+    "n": 1050,
+    "p50_ms": 1.589,
+    "p95_ms": 2.344,
+    "p99_ms": 3.387,
+    "max_ms": 22.24,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 108,
+    "sources": {
+      "river_v3": 1050
+    },
+    "status": {
+      "not_requested": 1050
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  },
+  "river": {
+    "n": 1050,
+    "p50_ms": 1.724,
+    "p95_ms": 2.605,
+    "p99_ms": 4.584,
+    "max_ms": 83.922,
+    "ge_3000": 0,
+    "gt_10000": 0,
+    "sampled_peak_mib": 108,
+    "sources": {
+      "river_v3": 1050
+    },
+    "status": {
+      "not_requested": 1050
+    },
+    "scheduled": 0,
+    "local_pass": 0,
+    "eligible": 0,
+    "approximate": 0
+  }
+}

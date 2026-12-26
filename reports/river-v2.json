@@ -1,0 +1,226 @@
+{
+  "bonferroni": {
+    "comparisons": 4,
+    "familywise_alpha": 0.05
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "method": "paired_deal_percentile",
+    "seed": 20261226
+  },
+  "config": {
+    "deals": 160,
+    "limit_ms": 2850,
+    "mode": "river",
+    "model": "river-compact.onnx",
+    "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "offset": 0,
+    "old": "base",
+    "old_model": "same",
+    "old_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "opponent_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "rules": "HU100-50-100-0-0-v1",
+    "seed": "6506714",
+    "threads": 4,
+    "wide": false
+  },
+  "decision": "inconclusive",
+  "equal_family_mean": {
+    "bootstrap95": [
+      11.7540625,
+      187.90843749999988
+    ],
+    "mean": 83.990625,
+    "sample_sd_bb": 5.855769408755278,
+    "simultaneous95": [
+      -32.968252736461864,
+      200.94950273646185
+    ],
+    "t95": [
+      -7.439695547148844,
+      175.42094554714885
+    ]
+  },
+  "families": {
+    "T1": {
+      "bootstrap95": [
+        11.7540625,
+        187.90843749999988
+      ],
+      "mean": 83.990625,
+      "members": [
+        "river"
+      ],
+      "sample_sd_bb": 5.855769408755278,
+      "simultaneous95": [
+        -32.968252736461864,
+        200.94950273646185
+      ],
+      "t95": [
+        -7.439695547148844,
+        175.42094554714885
+      ]
+    }
+  },
+  "hands": 640,
+  "independent_deals": 160,
+  "margin_screen": "inconclusive",
+  "opponents": {
+    "river": {
+      "by_seat": {
+        "new": {
+          "BB": 49.50625,
+          "BTN": 48.4125
+        },
+        "old": {
+          "BB": -3.025,
+          "BTN": -67.0375
+        }
+      },
+      "delta": {
+        "bootstrap95": [
+          11.7540625,
+          187.90843749999988
+        ],
+        "mean": 83.990625,
+        "sample_sd_bb": 5.855769408755278,
+        "t95": [
+          -7.439695547148844,
+          175.42094554714885
+        ]
+      },
+      "elapsed_s": 112.61601183366776,
+      "family": "T1",
+      "new": {
+        "attacker": {
+          "mean": -48.959375,
+          "simultaneous95": [
+            -143.11560081002,
+            45.19685081002
+          ]
+        },
+        "bootstrap95": [
+          -17.948671875000002,
+          129.58226562499996
+        ],
+        "mean": 48.959375,
+        "sample_sd_bb": 4.714111125318058,
+        "simultaneous95": [
+          -45.19685081002,
+          143.11560081002
+        ],
+        "t95": [
+          -24.645417333229524,
+          122.56416733322953
+        ]
+      },
+      "old": {
+        "attacker": {
+          "mean": 35.03125,
+          "simultaneous95": [
+            -28.01610894750145,
+            98.07860894750145
+          ]
+        },
+        "bootstrap95": [
+          -85.266015625,
+          12.838124999999996
+        ],
+        "mean": -35.03125,
+        "sample_sd_bb": 3.156586340196195,
+        "simultaneous95": [
+          -98.07860894750145,
+          28.01610894750145
+        ],
+        "t95": [
+          -84.31729266543974,
+          14.254792665439744
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 148,
+          "certified_local": 148,
+          "decisions": 933,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 1548.7744998931885,
+          "sampled_peak_mib": 540,
+          "scheduled": 149,
+          "statuses": {
+            "ok": 148,
+            "search_failed": 1
+          }
+        },
+        "old": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 933,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 5.292083263397217,
+          "sampled_peak_mib": 178,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    }
+  },
+  "risk": {
+    "delta": {
+      "bootstrap95": [
+        -85.24117187499999,
+        0.0
+      ],
+      "estimate": -35.03125,
+      "simultaneous95": [
+        -98.07860894750145,
+        45.19685081002
+      ]
+    },
+    "new": {
+      "bootstrap95": [
+        0.0,
+        17.948671874999974
+      ],
+      "estimate": 0.0,
+      "simultaneous95": [
+        0.0,
+        45.19685081002
+      ]
+    },
+    "old": {
+      "bootstrap95": [
+        0.0,
+        85.266015625
+      ],
+      "estimate": 35.03125,
+      "simultaneous95": [
+        0.0,
+        98.07860894750145
+      ]
+    }
+  },
+  "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+  "runtime_failures_new": [],
+  "secondary_metric": "new_minus_old",
+  "units": "bb/100 unless marked",
+  "warnings": [
+    "Development pool only. No blind evaluation or release certification.",
+    "Requires independent deals. Correlated load would require block resampling.",
+    "Below the suggested 2000-deal pilot. Interpret intervals as descriptive."
+  ],
+  "worst_family": {
+    "bootstrap95": [
+      11.7540625,
+      187.90843749999988
+    ],
+    "estimate": 83.990625,
+    "simultaneous95": [
+      -32.968252736461864,
+      200.94950273646185
+    ]
+  }
+}

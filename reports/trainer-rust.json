@@ -1,0 +1,75 @@
+{
+  "board": [
+    "2s",
+    "3d",
+    "4c",
+    "Jd",
+    "8s"
+  ],
+  "oop": {
+    "AsAh": 1,
+    "7h5h": 1
+  },
+  "ip": {
+    "KcKd": 1
+  },
+  "iterations_max": 2000,
+  "rows": [
+    {
+      "hand": "AsAh",
+      "pot_bb": 125.0,
+      "stack_bb": 37.5,
+      "exact_jam": 1,
+      "trainer_jam": 1.0,
+      "hu100_jam": 0.9999999897056931,
+      "hu100_gap_pct": 0.0009639880672839354
+    },
+    {
+      "hand": "7h5h",
+      "pot_bb": 125.0,
+      "stack_bb": 37.5,
+      "exact_jam": 0.23076923076923078,
+      "trainer_jam": 0.23067433,
+      "hu100_jam": 0.23085064155316712,
+      "hu100_gap_pct": 0.0009639880672839354
+    },
+    {
+      "hand": "AsAh",
+      "pot_bb": 100.0,
+      "stack_bb": 50.0,
+      "exact_jam": 1,
+      "trainer_jam": 1.0,
+      "hu100_jam": 0.9999999981264068,
+      "hu100_gap_pct": 0.0046271536054211995
+    },
+    {
+      "hand": "7h5h",
+      "pot_bb": 100.0,
+      "stack_bb": 50.0,
+      "exact_jam": 0.3333333333333333,
+      "trainer_jam": 0.33406475,
+      "hu100_jam": 0.33357115503935164,
+      "hu100_gap_pct": 0.0046271536054211995
+    },
+    {
+      "hand": "AsAh",
+      "pot_bb": 80.0,
+      "stack_bb": 60.0,
+      "exact_jam": 1,
+      "trainer_jam": 1.0,
+      "hu100_jam": 0.9999999965716319,
+      "hu100_gap_pct": 0.013709126557765216
+    },
+    {
+      "hand": "7h5h",
+      "pot_bb": 80.0,
+      "stack_bb": 60.0,
+      "exact_jam": 0.42857142857142855,
+      "trainer_jam": 0.42748547,
+      "hu100_jam": 0.42903090346734407,
+      "hu100_gap_pct": 0.013709126557765216
+    }
+  ],
+  "hu100_sha256": "5276c4f187c17776f7a5776342917acc05a2057715d7a73c73ba46a96f699c11",
+  "trainer_sha256": "c516eaa1321233b2c7922ed75e033b81b8b6177618a027eecaa92c52faf242bf"
+}

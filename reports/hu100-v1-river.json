@@ -1,0 +1,505 @@
+{
+  "cases": [
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.881594509497859,
+      "control": {
+        "br_bb": [
+          5.000000000002232,
+          5.00000000000223
+        ],
+        "exploitability_pct": 50.00000000002231,
+        "security_loss_bb_bounds": [
+          [
+            6.299029312174208,
+            6.3003241821188745
+          ],
+          [
+            3.6996758178855877,
+            3.700970687830254
+          ]
+        ],
+        "self_play_bb": [
+          1.4147407432941812,
+          -1.4147407432941839
+        ]
+      },
+      "id": "srp_dry",
+      "mean_mapped_mass": 0.09080324233670144,
+      "model": {
+        "br_bb": [
+          6.873883981049612,
+          5.275884132912085
+        ],
+        "exploitability_pct": 60.74884056980849,
+        "security_loss_bb_bounds": [
+          [
+            6.574913445084063,
+            6.57620831502873
+          ],
+          [
+            5.573559798932967,
+            5.574854668877634
+          ]
+        ],
+        "self_play_bb": [
+          1.8459164684988496,
+          -1.8459164684988538
+        ]
+      },
+      "pot_bb": 10.0,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x",
+          "x"
+        ],
+        "board": "Kd7c2s5h9d",
+        "button": 0
+      },
+      "public_decisions": 12,
+      "reference": {
+        "br_bb": [
+          1.3003241821166438,
+          -1.2990293121719776
+        ],
+        "btn_game_value_bb_bounds": [
+          1.2990293121719776,
+          1.3003241821166438
+        ],
+        "exploitability_pct": 0.006474349723330874
+      },
+      "root_actions": [
+        "x",
+        "r750",
+        "r9500"
+      ]
+    },
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8482370075236828,
+      "control": {
+        "br_bb": [
+          5.000000000002816,
+          -0.8587392893884068
+        ],
+        "exploitability_pct": 20.706303553072047,
+        "security_loss_bb_bounds": [
+          [
+            1.3207043854278675,
+            1.3208233706680506
+          ],
+          [
+            2.8204373399463587,
+            2.820556325186542
+          ]
+        ],
+        "self_play_bb": [
+          0.8587392893884058,
+          -0.8587392893884068
+        ]
+      },
+      "id": "limped_paired",
+      "mean_mapped_mass": 0.026307308655954296,
+      "model": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "security_loss_bb_bounds": [
+          [
+            0.769996009762979,
+            0.770114995003162
+          ],
+          [
+            2.5734784788417526,
+            2.573597464081936
+          ]
+        ],
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "pot_bb": 10.0,
+      "public": {
+        "actions": [
+          "c",
+          "x",
+          "r150",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x"
+        ],
+        "board": "9h9d6c3cTs",
+        "button": 0
+      },
+      "public_decisions": 6,
+      "reference": {
+        "br_bb": [
+          2.1795626600564573,
+          -2.1794436748162744
+        ],
+        "btn_game_value_bb_bounds": [
+          2.1794436748162744,
+          2.1795626600564573
+        ],
+        "exploitability_pct": 0.0005949262009153245
+      },
+      "root_actions": [
+        "x",
+        "r750",
+        "r9500"
+      ]
+    },
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.833634777103443,
+      "control": {
+        "br_bb": [
+          56.25000000001583,
+          22.500000000006377
+        ],
+        "exploitability_pct": 50.000000000014104,
+        "security_loss_bb_bounds": [
+          [
+            1.5497785044449393,
+            1.5498647754578725
+          ],
+          [
+            77.20013522456433,
+            77.20022149557727
+          ]
+        ],
+        "self_play_bb": [
+          -22.5000000000063,
+          22.500000000006377
+        ]
+      },
+      "id": "threebet_flush",
+      "mean_mapped_mass": 4.149660901893706e-06,
+      "model": {
+        "br_bb": [
+          52.92323668396866,
+          25.829291749938307
+        ],
+        "exploitability_pct": 50.00160535486157,
+        "security_loss_bb_bounds": [
+          [
+            4.87907025437687,
+            4.879156525389804
+          ],
+          [
+            73.87337190851717,
+            73.8734581795301
+          ]
+        ],
+        "self_play_bb": [
+          -21.707249200645357,
+          21.70724920064538
+        ]
+      },
+      "pot_bb": 78.75,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "public_decisions": 2,
+      "reference": {
+        "br_bb": [
+          -20.950135224548504,
+          20.950221495561436
+        ],
+        "btn_game_value_bb_bounds": [
+          -20.950221495561436,
+          -20.950135224548504
+        ],
+        "exploitability_pct": 5.4775246306754916e-05
+      },
+      "root_actions": [
+        "f",
+        "c",
+        "r7750"
+      ]
+    },
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9033123820277233,
+      "control": {
+        "br_bb": [
+          56.260000000006066,
+          56.26000000000607
+        ],
+        "exploitability_pct": 50.0000000000054,
+        "security_loss_bb_bounds": [
+          [
+            56.269927448418564,
+            56.26995984871542
+          ],
+          [
+            56.250040151296716,
+            56.250072551593576
+          ]
+        ],
+        "self_play_bb": [
+          0.7241938794447148,
+          -0.7241938794446893
+        ]
+      },
+      "id": "short_straight",
+      "mean_mapped_mass": 2.4215879924061694e-07,
+      "model": {
+        "br_bb": [
+          5.906021151260039,
+          2.004355845603394
+        ],
+        "exploitability_pct": 3.5150982033698153,
+        "security_loss_bb_bounds": [
+          [
+            2.014283294015884,
+            2.014315694312744
+          ],
+          [
+            5.896061302550689,
+            5.8960937028475495
+          ]
+        ],
+        "self_play_bb": [
+          1.5371318665967382,
+          -1.5371318665967377
+        ]
+      },
+      "pot_bb": 112.52,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1688",
+          "c",
+          "r2813",
+          "c"
+        ],
+        "board": "8d7s4h9c6d",
+        "button": 0
+      },
+      "public_decisions": 4,
+      "reference": {
+        "br_bb": [
+          0.009959848709350306,
+          -0.009927448412490006
+        ],
+        "btn_game_value_bb_bounds": [
+          0.009927448412490006,
+          0.009959848709350306
+        ],
+        "exploitability_pct": 1.4397572369489816e-05
+      },
+      "root_actions": [
+        "x",
+        "r4374"
+      ]
+    },
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9324404510999824,
+      "control": {
+        "br_bb": [
+          10.00000000000626,
+          25.000000000015643
+        ],
+        "exploitability_pct": 50.000000000031285,
+        "security_loss_bb_bounds": [
+          [
+            16.47167256988459,
+            16.472953055901677
+          ],
+          [
+            18.52704694412023,
+            18.528327430137313
+          ]
+        ],
+        "self_play_bb": [
+          10.00000000000626,
+          -10.000000000006267
+        ]
+      },
+      "id": "face_bet",
+      "mean_mapped_mass": 0.010028079902107481,
+      "model": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "security_loss_bb_bounds": [
+          [
+            8.555963563451696,
+            8.55724404946878
+          ],
+          [
+            5.305281717065234,
+            5.306562203082317
+          ]
+        ],
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "pot_bb": 35.0,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "x",
+          "r750",
+          "c",
+          "x",
+          "r1500"
+        ],
+        "board": "QhTc8cKs3c",
+        "button": 0
+      },
+      "public_decisions": 4,
+      "reference": {
+        "br_bb": [
+          -8.52704694411397,
+          8.528327430131053
+        ],
+        "btn_game_value_bb_bounds": [
+          -8.528327430131053,
+          -8.52704694411397
+        ],
+        "exploitability_pct": 0.001829265738691837
+      },
+      "root_actions": [
+        "f",
+        "c",
+        "r4500",
+        "r9000"
+      ]
+    },
+    {
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8644026039501291,
+      "control": {
+        "br_bb": [
+          23.152351910005127,
+          45.00000000000692
+        ],
+        "exploitability_pct": 23.500811003452434,
+        "security_loss_bb_bounds": [
+          [
+            68.15235187446677,
+            68.15235191000855
+          ],
+          [
+            3.5061020753346383e-12,
+            3.5545281207305377e-08
+          ]
+        ],
+        "self_play_bb": [
+          -45.000000000006814,
+          45.00000000000692
+        ]
+      },
+      "id": "face_jam",
+      "mean_mapped_mass": 0.0,
+      "model": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "security_loss_bb_bounds": [
+          [
+            2.4073416193239745,
+            2.40734165486575
+          ],
+          [
+            3.5061020753346383e-12,
+            3.5545281207305377e-08
+          ]
+        ],
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "pot_bb": 145.0,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1125",
+          "c",
+          "x",
+          "r2250",
+          "c",
+          "r5500"
+        ],
+        "board": "AdAs4h4c7d",
+        "button": 0
+      },
+      "public_decisions": 1,
+      "reference": {
+        "br_bb": [
+          23.15235191000162,
+          -23.152351874459846
+        ],
+        "btn_game_value_bb_bounds": [
+          23.152351874459846,
+          23.15235191000162
+        ],
+        "exploitability_pct": 1.2255784519044842e-08
+      },
+      "root_actions": [
+        "f",
+        "c"
+      ]
+    }
+  ],
+  "control_policy": "check or fold",
+  "dcfr_iterations": 1600,
+  "projection": "nearest raise-to chips, lower wins ties, checks calls folds unchanged",
+  "reference_ranges_source_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "scope": "six restricted river games, equal case weights, BTN then BB, no full-game claim",
+  "self_test": true,
+  "suite": "hu100-river-6-v1",
+  "summary": {
+    "control": {
+      "exploitability_pct": 40.70118575943293,
+      "worst_pct": 50.000000000031285
+    },
+    "model": {
+      "exploitability_pct": 25.269539591199006,
+      "worst_pct": 60.74884056980849
+    },
+    "reference": {
+      "exploitability_pct": 0.0014946211228998002,
+      "worst_pct": 0.006474349723330874
+    }
+  }
+}

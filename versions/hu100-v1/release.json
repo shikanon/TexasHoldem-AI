@@ -1,0 +1,19 @@
+{
+  "id": "hu100-v1",
+  "version": "1.0.0",
+  "title": "River v3 基础策略",
+  "parent": null,
+  "created": "2026-12-26T08:56:17+00:00",
+  "mode": "base",
+  "rules": "HU100-50-100-0-0-v1",
+  "engine_sha256": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "archive_sha256": "21361dde455814063fffe4395ecb2c069eea93599f49a6279d55adcff0088438",
+  "inventory_sha256": "cb782e786ff6227aa02b8cee2fee5aedc8b75f181884ea412e2ea5a5340e1fc2",
+  "upstream_before_compaction": {
+    "repo_id": "christianengel/river-hunl-rnad-v3",
+    "revision": "ccbcf991fed64d8834e969f38b323660f5677890",
+    "path": "onnx/rnad_v3_45b.onnx",
+    "sha256": "6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5"
+  }
+}

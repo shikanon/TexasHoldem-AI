@@ -1,0 +1,87 @@
+{
+  "open_spiel_version": "2.0.2",
+  "tolerance": 1e-08,
+  "games": {
+    "kuhn_poker": {
+      "terminal_histories": 30,
+      "information_sets": 12,
+      "max_abs_payoff_error": 0.0,
+      "uniform": {
+        "ev": [
+          0.125,
+          -0.125
+        ],
+        "best_response": [
+          0.5,
+          0.4166666666666666
+        ],
+        "nash_conv": 0.9166666666666665,
+        "abs_errors": {
+          "ev": 0.0,
+          "best_response": 5.551115123125783e-17,
+          "nash_conv": 1.1102230246251565e-16,
+          "exploitability": 5.551115123125783e-17
+        }
+      },
+      "cfr": {
+        "ev": [
+          -0.055546395829271664,
+          0.055546395829271664
+        ],
+        "best_response": [
+          -0.05434510701682364,
+          0.05898067964677301
+        ],
+        "nash_conv": 0.004635572629949368,
+        "abs_errors": {
+          "ev": 1.3877787807814457e-17,
+          "best_response": 6.938893903907228e-17,
+          "nash_conv": 2.0816681711721685e-17,
+          "exploitability": 1.0408340855860843e-17
+        }
+      },
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "leduc_poker": {
+      "terminal_histories": 5520,
+      "information_sets": 936,
+      "max_abs_payoff_error": 0.0,
+      "uniform": {
+        "ev": [
+          -0.07812500000000012,
+          0.07812500000000012
+        ],
+        "best_response": [
+          2.0875,
+          2.6597222222222223
+        ],
+        "nash_conv": 4.747222222222222,
+        "abs_errors": {
+          "ev": 3.469446951953614e-16,
+          "best_response": 5.773159728050814e-15,
+          "nash_conv": 7.105427357601002e-15,
+          "exploitability": 3.552713678800501e-15
+        }
+      },
+      "cfr": {
+        "ev": [
+          -0.0894698921918106,
+          0.0894698921918106
+        ],
+        "best_response": [
+          -0.06383726126037842,
+          0.11940905413723756
+        ],
+        "nash_conv": 0.055571792876859136,
+        "abs_errors": {
+          "ev": 1.3877787807814457e-17,
+          "best_response": 3.3306690738754696e-16,
+          "nash_conv": 2.220446049250313e-16,
+          "exploitability": 1.1102230246251565e-16
+        }
+      },
+      "max_abs_error": 7.105427357601002e-15
+    }
+  },
+  "passed": true
+}

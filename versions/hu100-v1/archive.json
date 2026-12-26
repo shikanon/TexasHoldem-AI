@@ -1,0 +1,340 @@
+{
+  "bytes": 50630085,
+  "filename": "hu100-v1.zip",
+  "files": {
+    ".local/include/nlohmann/json.hpp": {
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    ".local/models/LICENSE": {
+      "bytes": 1072,
+      "sha256": "7c4afc00e5b6cb8a52589a1624b0a3551078db817d276bd8966e10530084d275"
+    },
+    ".local/models/river-compact.onnx": {
+      "bytes": 43525451,
+      "copy": "candidate/river-compact.onnx",
+      "sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"
+    },
+    ".local/onnx/LICENSE": {
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    ".local/onnx/include/onnxruntime_c_api.h": {
+      "bytes": 401136,
+      "sha256": "e035e30c27e74c8c00e0f483e576e12b4067d17f12e9237fd6eff8b346c9b381"
+    },
+    ".local/onnx/include/onnxruntime_cxx_api.h": {
+      "bytes": 169936,
+      "sha256": "a738d39d35473e6986f7f4e444c49e5c17add5cc4e62a7f20c1200d7688a7db0"
+    },
+    ".local/onnx/include/onnxruntime_cxx_inline.h": {
+      "bytes": 158088,
+      "sha256": "05f5c93a6b10f9e364b694749ff708c3e2a4dd3300af2a7ce20e57fc7b14cda4"
+    },
+    ".local/onnx/include/onnxruntime_ep_c_api.h": {
+      "bytes": 156950,
+      "sha256": "e6c986c9e98583f8113b2c6bc3864814883b806d501cf24da4d239c45753e235"
+    },
+    ".local/onnx/include/onnxruntime_error_code.h": {
+      "bytes": 2775,
+      "sha256": "5ce3b054e798eced8d14f5b86e98692fd33470463f96194ce0700a2d53dd8721"
+    },
+    ".local/onnx/include/onnxruntime_float16.h": {
+      "bytes": 17991,
+      "sha256": "88b242845d25981633a0bbd1c148e273cf8bfb016ea3f57c4af41a06530f72b0"
+    },
+    ".local/onnx/lib/libonnxruntime.1.dylib": {
+      "bytes": 33209560,
+      "sha256": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    ".local/onnx/lib/libonnxruntime.dylib": {
+      "bytes": 33209560,
+      "copy": ".local/onnx/lib/libonnxruntime.1.dylib",
+      "sha256": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    "Makefile": {
+      "bytes": 3476,
+      "sha256": "dc5953288b2f267f1da749fc7dda471cda4675f48fe87515bc08779169d15cc8"
+    },
+    "build/hu": {
+      "bytes": 916160,
+      "sha256": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2"
+    },
+    "candidate/river-compact.onnx": {
+      "bytes": 43525451,
+      "sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf"
+    },
+    "include/hu/cfr.hpp": {
+      "bytes": 1760,
+      "sha256": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d"
+    },
+    "include/hu/decision.hpp": {
+      "bytes": 2021,
+      "sha256": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886"
+    },
+    "include/hu/game.hpp": {
+      "bytes": 2707,
+      "sha256": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3"
+    },
+    "include/hu/lbr.hpp": {
+      "bytes": 616,
+      "sha256": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119"
+    },
+    "include/hu/policy.hpp": {
+      "bytes": 911,
+      "sha256": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100"
+    },
+    "include/hu/range.hpp": {
+      "bytes": 1671,
+      "sha256": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05"
+    },
+    "include/hu/river.hpp": {
+      "bytes": 825,
+      "sha256": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517"
+    },
+    "include/hu/solver.hpp": {
+      "bytes": 991,
+      "sha256": "6e80fcf73d21f6993ed9a80ee1c8d3227646ddefa0777dc16048ed2712a97d55"
+    },
+    "src/arena.cpp": {
+      "bytes": 12241,
+      "sha256": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1"
+    },
+    "src/cfr.cpp": {
+      "bytes": 5593,
+      "sha256": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005"
+    },
+    "src/common.cpp": {
+      "bytes": 4253,
+      "sha256": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa"
+    },
+    "src/decision.cpp": {
+      "bytes": 20431,
+      "sha256": "2ebfff7c81a0c9efa4163b771cc5a5abe97fb67fab8b92d59b12d2da0baf2d8a"
+    },
+    "src/game.cpp": {
+      "bytes": 9139,
+      "sha256": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e"
+    },
+    "src/lbr.cpp": {
+      "bytes": 5541,
+      "sha256": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d"
+    },
+    "src/main.cpp": {
+      "bytes": 15413,
+      "sha256": "b7e96dbad52f2c39b11e88714285e14aa88dd26485be17338186e76727f34acf"
+    },
+    "src/river.cpp": {
+      "bytes": 11253,
+      "sha256": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea"
+    },
+    "src/solver.cpp": {
+      "bytes": 18313,
+      "sha256": "c8aac09dabd6b8f2f9c7a9dd8a969bffef61529eec5b0c330b9d651d2953fdcc"
+    },
+    "tests/cfr_cache_test.py": {
+      "bytes": 2591,
+      "sha256": "1d145231f040d67bba699752b53cb1c331c2fbe44ebfca7fe7badb9cc484dec9"
+    },
+    "tests/cfr_deals.cpp": {
+      "bytes": 1339,
+      "sha256": "9041bb5e506ae68df55996f0cff6372a6f49f7bdb7b7f79e4ed0daf4d4fb96a1"
+    },
+    "tests/cfr_exact_test.py": {
+      "bytes": 1466,
+      "sha256": "cf3d5af9728cc0411cd9f6327963aa91e6685a95715016b45f11c0da64a344ee"
+    },
+    "tests/cfr_menu.cpp": {
+      "bytes": 716,
+      "sha256": "2d501a97c5f292c6598d03d23108576ce3565f727d8c775da7280792f5788762"
+    },
+    "tests/cfr_menu_probability.py": {
+      "bytes": 5483,
+      "sha256": "f6176a95a8d8b570def5b5295b851d9089ed347f79f516a2f0dd01c8b6da504c"
+    },
+    "tests/cfr_menu_test.py": {
+      "bytes": 4756,
+      "sha256": "9da3a606907dc2dee47fad7bc4a4cad07e57f94de253a4a5972ac45e41e68fd6"
+    },
+    "tests/controller_test.cpp": {
+      "bytes": 10988,
+      "sha256": "ddfc015411d2325b6298ceebf35d5693e08959100a072ea1321778ab13daf5b2"
+    },
+    "tests/evaluate_test.py": {
+      "bytes": 10592,
+      "sha256": "56674b31bbc3274ddcc0468c5653a2b3a3e539dfb68a29398c1c7ad5a8449d57"
+    },
+    "tests/game_test.cpp": {
+      "bytes": 13646,
+      "sha256": "13e22fed4a01e98c1fef33d8c3afa6f90ddb1be6b2b931c30badce0903d356f7"
+    },
+    "tests/lbr_test.cpp": {
+      "bytes": 5454,
+      "sha256": "d29c22dabd007280fc08de1328c910f9d21c3408a3c2ea96124e86be4947c191"
+    },
+    "tests/mine_test.py": {
+      "bytes": 5897,
+      "sha256": "29b4ad75687e959252a592410ee28c35593b456947e63344d9b59ef1b8f0d769"
+    },
+    "tests/performance_gate_test.py": {
+      "bytes": 4012,
+      "sha256": "9bc4a1f27207f2595d77686963a1bf119a49fed0ee86318d6a7d6a0113cc7bc4"
+    },
+    "tests/river_audit_ranges.cpp": {
+      "bytes": 2325,
+      "sha256": "dde6d984c0edecf0bd5c5fe2d5ee42682eeb6e49d8819ed939b801232d2d1564"
+    },
+    "tests/river_audit_ranges.json": {
+      "bytes": 301269,
+      "sha256": "39f3676f5f3c13fc3aa83a66dad779efe8cf37f4811ddd88767da38dfd8bb80c"
+    },
+    "tests/river_audit_verify.cpp": {
+      "bytes": 3840,
+      "sha256": "b282e8f0de66fac98eaa4d5fe85d3398cd3c356c1db0e427bc76449aaaf8d5d5"
+    },
+    "tests/river_test.cpp": {
+      "bytes": 8041,
+      "sha256": "0eaf21786d924d6b6d3bf80ef6880e8d4eabad6bd63746150ce17232b720a0cd"
+    },
+    "tests/scorecard_test.py": {
+      "bytes": 6624,
+      "sha256": "e76495af44a1f6b9fbac53d83c61b72c46c3e0143d46359973430efc8e50ae47"
+    },
+    "tests/small_games.cpp": {
+      "bytes": 10864,
+      "sha256": "8defc71b7fcb1f181f5bfdc1f5b7d7ddf32930691ab123c70f5907d6bbd82820"
+    },
+    "tests/solver_test.cpp": {
+      "bytes": 9470,
+      "sha256": "7a2f29622773429369e2618c7391781fd73585491241fcdffe996e0f50ba293c"
+    },
+    "tests/system_test.py": {
+      "bytes": 6617,
+      "sha256": "e9b0b89411241275173c18279d59a26cac55d21e4160751ad1de0c5105ed894d"
+    },
+    "tests/verify_cfr_match.py": {
+      "bytes": 10941,
+      "sha256": "0b30cdf6536953216eb459a3b51645538db856071af4d645d0b2ac65fb504fbe"
+    },
+    "tests/verify_onnx.py": {
+      "bytes": 5910,
+      "sha256": "e0cbc783df58694151c7887b9bd07f1c89e7e35a98be080aa457383c6ecf0ad0"
+    },
+    "tests/verify_open_spiel.py": {
+      "bytes": 4572,
+      "sha256": "079046004d1c1b0674acd7fdbc36a5189a0bf52b6c22a567a57360d5e0d3e3a9"
+    },
+    "tests/verify_trainer.py": {
+      "bytes": 3610,
+      "sha256": "c652e3450d8162396cea391a683874098b405d6b237c4fb41e15ec688a882786"
+    },
+    "third_party/nlohmann-json-LICENSE.txt": {
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    "tools/benchmark.py": {
+      "bytes": 6714,
+      "sha256": "79c399d29b4d40670a9f53f68664b37149314b9a67cd1fde8e752d154bd1c3d6"
+    },
+    "tools/benchmark_trainer.py": {
+      "bytes": 4054,
+      "sha256": "34b48e60772893ed62640749a068aa56b1d2ba58a1eeb108a2a7cc1987a541fc"
+    },
+    "tools/benchmark_trainer_rules.mjs": {
+      "bytes": 4698,
+      "sha256": "44097895a09feea5e06950bfec7414c26bc8e3305369c3b6b00fe56219989cd6"
+    },
+    "tools/cfr_breakdown.py": {
+      "bytes": 3362,
+      "sha256": "ca741d265ab4f0c7f40845497a5dd4c909af56d8bf1921ef137bb751335389d4"
+    },
+    "tools/cfr_bridge.py": {
+      "bytes": 10373,
+      "sha256": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10"
+    },
+    "tools/cfr_cache.py": {
+      "bytes": 8323,
+      "sha256": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6"
+    },
+    "tools/cfr_compare.py": {
+      "bytes": 2318,
+      "sha256": "9c7ff4fecc13f1e610fee72e59be9f0ce157516cbb0d8396d154b38bfa0f4e07"
+    },
+    "tools/cfr_download.py": {
+      "bytes": 10030,
+      "sha256": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82"
+    },
+    "tools/cfr_exact.py": {
+      "bytes": 4614,
+      "sha256": "940242c520860e09127d75aacc8edcd43e1b9f8b7084010e76bd3c76d09a9a59"
+    },
+    "tools/cfr_match.py": {
+      "bytes": 7535,
+      "sha256": "5732829a838f745477a4213b5bbfbd0326a775d1704b248e346fecf2e8138027"
+    },
+    "tools/compact.sh": {
+      "bytes": 1724,
+      "sha256": "816b7c90d63140f015eef21b713c12c98a2ed89fb7c4f5b735cade3fabd356f1"
+    },
+    "tools/compact_onnx.py": {
+      "bytes": 3352,
+      "sha256": "6f8fef26c6e565c1aed3c629434aec6e80290a35f249f2062b2d8483ba33089d"
+    },
+    "tools/evaluate.py": {
+      "bytes": 23900,
+      "sha256": "75874f1a59ea35a7c4b452c03abffd68ddc787898e0a980e06d99b7d69eadc80"
+    },
+    "tools/league.py": {
+      "bytes": 3567,
+      "sha256": "f3c03f14d357d7d05e3385e4f8fa7e28094750ff4e752070c9d8848126638ff5"
+    },
+    "tools/measure_core.cpp": {
+      "bytes": 2089,
+      "sha256": "ab2222cd2fcb9e3fc13a8972b51dcadc0d649603cf23a9d0813825e9e323f74e"
+    },
+    "tools/measure_io.py": {
+      "bytes": 2953,
+      "sha256": "3047a3e15af7fa62e84cd894522d9a14871407ef0f8c20f18f0945265debddbb"
+    },
+    "tools/mine.cpp": {
+      "bytes": 18623,
+      "sha256": "5b3e6f2f4878faeeac0efbf7c92046d7b5fb765d3b847bf66234e87f3e7cfd6a"
+    },
+    "tools/performance_gate.py": {
+      "bytes": 13696,
+      "sha256": "7668c754d1f63911958fcac2e91645515126ee12b9486779a84fcf993930b00e"
+    },
+    "tools/river_audit.cpp": {
+      "bytes": 13878,
+      "sha256": "713a013356414664c5f0c5ec83d90011e9752b2b7a97a729771e871af27bce8d"
+    },
+    "tools/scorecard.py": {
+      "bytes": 20678,
+      "sha256": "2a97c87bb06e777aa42525178a9ae7e452b51a477fd88dfb256583db86de88b7"
+    },
+    "tools/setup_json.sh": {
+      "bytes": 507,
+      "sha256": "473e1fb6442643fe3663a81f5127b5443e422d115cd30a5e9cff9742a7c3325c"
+    },
+    "tools/setup_model.py": {
+      "bytes": 5579,
+      "sha256": "7c6c0e07c656031d0ce34510fe2003bd7a326c18dae05e2076ddc7859282f493"
+    },
+    "tools/summarize_trainer_rules.py": {
+      "bytes": 2467,
+      "sha256": "54e05ce577b43ae58a0fd920371b47646710f4efd85c28f684058baa00065b1a"
+    },
+    "version.json": {
+      "bytes": 2381,
+      "sha256": "f5c0329b4223df65ab531f7d101272fa758b481ac6a88544934021d0da1e3adc"
+    }
+  },
+  "machine": "arm64",
+  "mode": "base",
+  "name": "hu100-v1",
+  "rebuild_verified": true,
+  "rules": "HU100-50-100-0-0-v1",
+  "schema": "hu100-offline-zip-v1",
+  "sha256": "21361dde455814063fffe4395ecb2c069eea93599f49a6279d55adcff0088438",
+  "system": "Darwin"
+}

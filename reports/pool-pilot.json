@@ -1,0 +1,758 @@
+{
+  "bonferroni": {
+    "comparisons": 17,
+    "familywise_alpha": 0.05
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "method": "paired_deal_percentile",
+    "seed": 20261226
+  },
+  "config": {
+    "deals": 2000,
+    "limit_ms": 2850,
+    "mode": "base",
+    "model": "river-compact.onnx",
+    "offset": 0,
+    "old": "",
+    "old_model": "same",
+    "rules": "HU100-50-100-0-0-v1",
+    "seed": "1258007",
+    "threads": 2,
+    "wide": false
+  },
+  "decision": "baseline_only",
+  "equal_family_mean": {
+    "bootstrap95": [
+      57.424248263888884,
+      105.35434270833332
+    ],
+    "mean": 81.45930555555555,
+    "sample_sd_bb": 5.512957546796883,
+    "simultaneous95": [
+      44.75481198432177,
+      118.16379912678931
+    ],
+    "t95": [
+      57.28350984846408,
+      105.63510126264701
+    ]
+  },
+  "families": {
+    "T1": {
+      "bootstrap95": [
+        -25.47860625,
+        16.051018749999994
+      ],
+      "mean": -4.4805,
+      "members": [
+        "river"
+      ],
+      "sample_sd_bb": 4.722077267351142,
+      "simultaneous95": [
+        -35.919424249119544,
+        26.958424249119545
+      ],
+      "t95": [
+        -25.188073813063493,
+        16.227073813063495
+      ]
+    },
+    "T3": {
+      "bootstrap95": [
+        66.73630625,
+        122.3277364583333
+      ],
+      "mean": 94.88145833333333,
+      "members": [
+        "delay",
+        "lag",
+        "maniac",
+        "nit",
+        "station",
+        "tag"
+      ],
+      "sample_sd_bb": 6.5939180663114305,
+      "simultaneous95": [
+        50.98008212651102,
+        138.78283454015565
+      ],
+      "t95": [
+        65.96536117001192,
+        123.79755549665474
+      ]
+    },
+    "T4": {
+      "bootstrap95": [
+        107.725846875,
+        198.8898614583333
+      ],
+      "mean": 153.97695833333336,
+      "members": [
+        "limpraise",
+        "long",
+        "min",
+        "nearjam",
+        "odd",
+        "overbet"
+      ],
+      "sample_sd_bb": 10.37597528469834,
+      "simultaneous95": [
+        84.89517874412397,
+        223.05873792254275
+      ],
+      "t95": [
+        108.47552709331889,
+        199.47838957334784
+      ]
+    }
+  },
+  "hands": 52000,
+  "independent_deals": 2000,
+  "margin_screen": "baseline_only",
+  "opponents": {
+    "delay": {
+      "by_seat": {
+        "new": {
+          "BB": 68.8905,
+          "BTN": 191.736
+        }
+      },
+      "elapsed_s": 14.315964666366577,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -130.31325,
+          "simultaneous95": [
+            -203.7991626539265,
+            -56.82733734607355
+          ]
+        },
+        "bootstrap95": [
+          84.93518125,
+          178.60016249999995
+        ],
+        "mean": 130.31325,
+        "sample_sd_bb": 11.037469185141592,
+        "simultaneous95": [
+          56.82733734607355,
+          203.7991626539265
+        ],
+        "t95": [
+          81.91099079915809,
+          178.71550920084195
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 16312,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 4.955791473388672,
+          "sampled_peak_mib": 109,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "lag": {
+      "by_seat": {
+        "new": {
+          "BB": 23.768,
+          "BTN": 104.1105
+        }
+      },
+      "elapsed_s": 12.665809041976928,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -63.93925,
+          "simultaneous95": [
+            -138.52813828788604,
+            10.649638287886035
+          ]
+        },
+        "bootstrap95": [
+          16.52364375,
+          110.13838750000001
+        ],
+        "mean": 63.93925,
+        "sample_sd_bb": 11.203134400856108,
+        "simultaneous95": [
+          -10.649638287886035,
+          138.52813828788604
+        ],
+        "t95": [
+          14.81050444824968,
+          113.06799555175033
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 11849,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 4.126375198364258,
+          "sampled_peak_mib": 110,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "limpraise": {
+      "by_seat": {
+        "new": {
+          "BB": 53.6585,
+          "BTN": 123.7895
+        }
+      },
+      "elapsed_s": 13.073470875263213,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -88.724,
+          "simultaneous95": [
+            -168.5231948767161,
+            -8.924805123283889
+          ]
+        },
+        "bootstrap95": [
+          37.9175875,
+          141.47924374999994
+        ],
+        "mean": 88.724,
+        "sample_sd_bb": 11.985714304166045,
+        "simultaneous95": [
+          8.924805123283889,
+          168.5231948767161
+        ],
+        "t95": [
+          36.16343192716226,
+          141.28456807283774
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 13388,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 4.945499897003174,
+          "sampled_peak_mib": 110,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "long": {
+      "by_seat": {
+        "new": {
+          "BB": 242.199,
+          "BTN": 295.712
+        }
+      },
+      "elapsed_s": 17.3492437915802,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -268.9555,
+          "simultaneous95": [
+            -420.28151346114987,
+            -117.62948653885005
+          ]
+        },
+        "bootstrap95": [
+          168.679625,
+          364.218775
+        ],
+        "mean": 268.9555,
+        "sample_sd_bb": 22.72893062312018,
+        "simultaneous95": [
+          117.62948653885005,
+          420.28151346114987
+        ],
+        "t95": [
+          169.283050371856,
+          368.62794962814394
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 18694,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 43.653249740600586,
+          "sampled_peak_mib": 110,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "maniac": {
+      "by_seat": {
+        "new": {
+          "BB": 23.9885,
+          "BTN": 168.737
+        }
+      },
+      "elapsed_s": 9.2259077501297,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -96.36275,
+          "simultaneous95": [
+            -226.43200397405855,
+            33.706503974058535
+          ]
+        },
+        "bootstrap95": [
+          8.8745625,
+          179.8143249999999
+        ],
+        "mean": 96.36275,
+        "sample_sd_bb": 19.536198583175906,
+        "simultaneous95": [
+          -33.706503974058535,
+          226.43200397405855
+        ],
+        "t95": [
+          10.691285666949568,
+          182.03421433305044
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 10687,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 1.7582917213439941,
+          "sampled_peak_mib": 109,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "min": {
+      "by_seat": {
+        "new": {
+          "BB": 57.724,
+          "BTN": 124.195
+        }
+      },
+      "elapsed_s": 12.308037666797638,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -90.9595,
+          "simultaneous95": [
+            -166.30183090305349,
+            -15.61716909694654
+          ]
+        },
+        "bootstrap95": [
+          40.9286625,
+          139.79613749999996
+        ],
+        "mean": 90.9595,
+        "sample_sd_bb": 11.316300303644125,
+        "simultaneous95": [
+          15.61716909694654,
+          166.30183090305349
+        ],
+        "t95": [
+          41.33449164854768,
+          140.5845083514523
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 13897,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 3.6793336868286133,
+          "sampled_peak_mib": 110,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "nearjam": {
+      "by_seat": {
+        "new": {
+          "BB": 354.282,
+          "BTN": 336.2955
+        }
+      },
+      "elapsed_s": 7.814603041648865,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -345.28875,
+          "simultaneous95": [
+            -491.24187620987783,
+            -199.33562379012216
+          ]
+        },
+        "bootstrap95": [
+          251.665425,
+          440.20579375
+        ],
+        "mean": 345.28875,
+        "sample_sd_bb": 21.921931358506882,
+        "simultaneous95": [
+          199.33562379012216,
+          491.24187620987783
+        ],
+        "t95": [
+          249.15520833395337,
+          441.4222916660466
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 7585,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 2.5347084999084473,
+          "sampled_peak_mib": 108,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "nit": {
+      "by_seat": {
+        "new": {
+          "BB": 26.454,
+          "BTN": 56.5885
+        }
+      },
+      "elapsed_s": 6.782639541625977,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -41.52125,
+          "simultaneous95": [
+            -70.3859976543219,
+            -12.656502345678103
+          ]
+        },
+        "bootstrap95": [
+          21.670637499999998,
+          60.641581249999994
+        ],
+        "mean": 41.52125,
+        "sample_sd_bb": 4.335439967546529,
+        "simultaneous95": [
+          12.656502345678103,
+          70.3859976543219
+        ],
+        "t95": [
+          22.509184322719033,
+          60.53331567728097
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 6343,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 6.572333335876465,
+          "sampled_peak_mib": 108,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "odd": {
+      "by_seat": {
+        "new": {
+          "BB": -0.1585,
+          "BTN": 157.4315
+        }
+      },
+      "elapsed_s": 9.600377041339874,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -78.6365,
+          "simultaneous95": [
+            -160.91915967358477,
+            3.6461596735847905
+          ]
+        },
+        "bootstrap95": [
+          24.607818750000003,
+          134.0057875
+        ],
+        "mean": 78.6365,
+        "sample_sd_bb": 12.358726833749934,
+        "simultaneous95": [
+          -3.6461596735847905,
+          160.91915967358477
+        ],
+        "t95": [
+          24.44017205873282,
+          132.83282794126717
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 11635,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 1.933666706085205,
+          "sampled_peak_mib": 109,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "overbet": {
+      "by_seat": {
+        "new": {
+          "BB": -43.907,
+          "BTN": 146.502
+        }
+      },
+      "elapsed_s": 7.698266458511353,
+      "family": "T4",
+      "new": {
+        "attacker": {
+          "mean": -51.2975,
+          "simultaneous95": [
+            -144.9961256825163,
+            42.401125682516295
+          ]
+        },
+        "bootstrap95": [
+          -11.997874999999999,
+          110.75027499999997
+        ],
+        "mean": 51.2975,
+        "sample_sd_bb": 14.073387079389175,
+        "simultaneous95": [
+          -42.401125682516295,
+          144.9961256825163
+        ],
+        "t95": [
+          -10.418072458165476,
+          113.01307245816548
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 9265,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 2.401625156402588,
+          "sampled_peak_mib": 108,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "river": {
+      "by_seat": {
+        "new": {
+          "BB": -53.5425,
+          "BTN": 44.5815
+        }
+      },
+      "elapsed_s": 20.776557000160217,
+      "family": "T1",
+      "new": {
+        "attacker": {
+          "mean": 4.4805,
+          "simultaneous95": [
+            -26.958424249119545,
+            35.919424249119544
+          ]
+        },
+        "bootstrap95": [
+          -25.47860625,
+          16.051018749999994
+        ],
+        "mean": -4.4805,
+        "sample_sd_bb": 4.722077267351142,
+        "simultaneous95": [
+          -35.919424249119544,
+          26.958424249119545
+        ],
+        "t95": [
+          -25.188073813063493,
+          16.227073813063495
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 11634,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 5.916708469390869,
+          "sampled_peak_mib": 173,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "station": {
+      "by_seat": {
+        "new": {
+          "BB": 129.143,
+          "BTN": 206.7905
+        }
+      },
+      "elapsed_s": 15.924754624843597,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -167.96675,
+          "simultaneous95": [
+            -231.09308025381415,
+            -104.84041974618583
+          ]
+        },
+        "bootstrap95": [
+          128.22148750000002,
+          211.25583749999984
+        ],
+        "mean": 167.96675,
+        "sample_sd_bb": 9.481476105887575,
+        "simultaneous95": [
+          104.84041974618583,
+          231.09308025381415
+        ],
+        "t95": [
+          126.38793728616204,
+          209.54556271383794
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 15337,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 2.236999988555908,
+          "sampled_peak_mib": 109,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    },
+    "tag": {
+      "by_seat": {
+        "new": {
+          "BB": 25.3985,
+          "BTN": 112.9725
+        }
+      },
+      "elapsed_s": 7.661704416751862,
+      "family": "T3",
+      "new": {
+        "attacker": {
+          "mean": -69.1855,
+          "simultaneous95": [
+            -123.03106250779155,
+            -15.33993749220847
+          ]
+        },
+        "bootstrap95": [
+          32.92705625000001,
+          103.87136874999999
+        ],
+        "mean": 69.1855,
+        "sample_sd_bb": 8.087519300947392,
+        "simultaneous95": [
+          15.33993749220847,
+          123.03106250779155
+        ],
+        "t95": [
+          33.71956130245555,
+          104.65143869754445
+        ]
+      },
+      "runtime": {
+        "new": {
+          "adopted": 0,
+          "certified_local": 0,
+          "decisions": 9179,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 2.215208053588867,
+          "sampled_peak_mib": 107,
+          "scheduled": 0,
+          "statuses": {}
+        }
+      }
+    }
+  },
+  "risk": {
+    "new": {
+      "bootstrap95": [
+        0.0,
+        27.789656249999986
+      ],
+      "estimate": 4.4805,
+      "simultaneous95": [
+        0.0,
+        42.401125682516295
+      ]
+    }
+  },
+  "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+  "runtime_failures_new": [],
+  "secondary_metric": "new",
+  "units": "bb/100 unless marked",
+  "warnings": [
+    "Development pool only. No blind evaluation or release certification.",
+    "Requires independent deals. Correlated load would require block resampling."
+  ],
+  "worst_family": {
+    "bootstrap95": [
+      -25.47860625,
+      16.051018749999994
+    ],
+    "estimate": -4.4805,
+    "simultaneous95": [
+      -35.919424249119544,
+      26.958424249119545
+    ]
+  }
+}

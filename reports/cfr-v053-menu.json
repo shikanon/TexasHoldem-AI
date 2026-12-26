@@ -1,0 +1,306 @@
+{
+  "config": {
+    "deals": 50000,
+    "limit_ms": 2550,
+    "mode": "base",
+    "model": "river-compact.onnx",
+    "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "offset": 0,
+    "old": "",
+    "old_model": "same",
+    "rules": "HU100-50-100-0-0-v1",
+    "seed": "202612261617",
+    "threads": 2,
+    "wide": false
+  },
+  "reference_config": null,
+  "units": "bb/100 unless marked",
+  "independent_deals": 50000,
+  "hands": 100000,
+  "opponents": {
+    "cfr-menu": {
+      "family": "T2",
+      "by_seat": {
+        "new": {
+          "BTN": 56.193,
+          "BB": 21.153
+        }
+      },
+      "runtime": {
+        "new": {
+          "decisions": 244015,
+          "scheduled": 0,
+          "certified_local": 0,
+          "adopted": 0,
+          "emergencies": 0,
+          "ge_3s": 0,
+          "gt_10s": 0,
+          "max_ms": 56.79520845413208,
+          "sampled_peak_mib": 120,
+          "statuses": {},
+          "cfr": {
+            "exact": 237923,
+            "translated": 0,
+            "uniform": 961,
+            "total": 238884,
+            "fallback_rate": 0.004022873026238677,
+            "projection": {
+              "decisions": 244015,
+              "mean_moved": 0.16746125348258373,
+              "mean_clipped": 0.009627450337160219
+            },
+            "by_street": {
+              "preflop": {
+                "exact": 111781,
+                "translated": 0,
+                "uniform": 4,
+                "total": 111785,
+                "fallback_rate": 3.578297624904951e-05
+              },
+              "flop": {
+                "exact": 60369,
+                "translated": 0,
+                "uniform": 8,
+                "total": 60377,
+                "fallback_rate": 0.00013250078672342116
+              },
+              "turn": {
+                "exact": 39229,
+                "translated": 0,
+                "uniform": 86,
+                "total": 39315,
+                "fallback_rate": 0.0021874602568994024
+              },
+              "river": {
+                "exact": 26544,
+                "translated": 0,
+                "uniform": 863,
+                "total": 27407,
+                "fallback_rate": 0.03148830590724997
+              }
+            },
+            "reasons": {
+              "positive-mass": 237923,
+              "missing-key": 959,
+              "zero-mass": 2
+            },
+            "bound_reached": 0,
+            "descriptive_hand_groups": {
+              "with_fallback": {
+                "hands": 833,
+                "net_chips": 1625500,
+                "bb100": 1951.3805522208884
+              },
+              "without_fallback": {
+                "hands": 99167,
+                "net_chips": 2241800,
+                "bb100": 22.606310567023304
+              }
+            }
+          }
+        },
+        "external_actions": {
+          "exact": 237923,
+          "fallback": 961,
+          "uniform": 961
+        }
+      },
+      "elapsed_s": 803.959811249733,
+      "opponent_release": "v0.5.3",
+      "opponent_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+      "menu_projection": "cfr-v2-linear-v1",
+      "new": {
+        "mean": 38.673,
+        "sample_sd_bb": 9.275597858974528,
+        "t95": [
+          30.54253257875015,
+          46.80346742124985
+        ],
+        "bootstrap95": [
+          30.572300000000002,
+          46.9617375
+        ],
+        "simultaneous95": [
+          28.74202226908136,
+          48.60397773091864
+        ],
+        "attacker": {
+          "mean": -38.673,
+          "simultaneous95": [
+            -48.60397773091864,
+            -28.74202226908136
+          ]
+        }
+      }
+    }
+  },
+  "risk": {
+    "new": {
+      "estimate": 0.0,
+      "simultaneous95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "risk_scope": "maximum attacker gain over supplied opponents, clipped below at zero",
+  "secondary_metric": "new",
+  "families": {
+    "T2": {
+      "members": [
+        "cfr-menu"
+      ],
+      "mean": 38.673,
+      "sample_sd_bb": 9.275597858974528,
+      "t95": [
+        30.54253257875015,
+        46.80346742124985
+      ],
+      "bootstrap95": [
+        30.572300000000002,
+        46.9617375
+      ],
+      "simultaneous95": [
+        28.74202226908136,
+        48.60397773091864
+      ]
+    }
+  },
+  "worst_family": {
+    "estimate": 38.673,
+    "simultaneous95": [
+      28.74202226908136,
+      48.60397773091864
+    ],
+    "bootstrap95": [
+      30.572300000000002,
+      46.9617375
+    ]
+  },
+  "equal_family_mean": {
+    "mean": 38.673,
+    "sample_sd_bb": 9.275597858974528,
+    "t95": [
+      30.54253257875015,
+      46.80346742124985
+    ],
+    "bootstrap95": [
+      30.572300000000002,
+      46.9617375
+    ],
+    "simultaneous95": [
+      28.74202226908136,
+      48.60397773091864
+    ]
+  },
+  "bonferroni": {
+    "comparisons": 3,
+    "familywise_alpha": 0.05
+  },
+  "bootstrap": {
+    "method": "paired_deal_percentile",
+    "draws": 2000,
+    "seed": 20261226
+  },
+  "margin_screen": "baseline_only",
+  "runtime_failures_new": [],
+  "decision": "baseline_only",
+  "warnings": [
+    "Development pool only. No blind evaluation or release certification.",
+    "Requires independent deals. Correlated load would require block resampling.",
+    "Fallback hand groups are descriptive. Their difference is not a causal effect."
+  ],
+  "totals": {
+    "hands": {
+      "loss": 46369,
+      "win": 52819,
+      "tie": 812
+    },
+    "net_chips": 3867300,
+    "net_bb": 38673.0
+  },
+  "plan": {
+    "deals": 50000,
+    "seed": 202612261617,
+    "rules": "HU100-50-100-0-0-v1",
+    "mode": "base",
+    "limit_ms": 2550,
+    "opponent": "cfr-menu",
+    "release": "v0.5.3",
+    "source": "74f1be71c1b0f4851dac5e701862e22a1290da23",
+    "endpoint": "mean paired net bb/100, 95% two-sided t interval, all deals",
+    "stop": "fixed sample size, no optional stopping, no excluded fallbacks",
+    "is_blind": false,
+    "digests": {
+      "build/hu": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+      "build/mine": "e4d6fd6f76da308edd0e3c75cc7740185ab8424b61d6d3b103b44f871eb3f9f5",
+      ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "tools/cfr_match.py": "5732829a838f745477a4213b5bbfbd0326a775d1704b248e346fecf2e8138027",
+      "tools/cfr_bridge.py": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10",
+      "tools/cfr_download.py": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82",
+      "tools/cfr_cache.py": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6",
+      "tools/evaluate.py": "75874f1a59ea35a7c4b452c03abffd68ddc787898e0a980e06d99b7d69eadc80"
+    },
+    "cache": {
+      "entries": 97290578,
+      "probabilities": 310766372,
+      "slices": 40,
+      "menus": 13,
+      "model_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+      "cache_manifest_sha256": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+      "elapsed_s": 78.923
+    },
+    "ranges": [
+      [
+        0,
+        6250
+      ],
+      [
+        6250,
+        6250
+      ],
+      [
+        12500,
+        6250
+      ],
+      [
+        18750,
+        6250
+      ],
+      [
+        25000,
+        6250
+      ],
+      [
+        31250,
+        6250
+      ],
+      [
+        37500,
+        6250
+      ],
+      [
+        43750,
+        6250
+      ]
+    ]
+  },
+  "wall_s_including_startup": 116.181,
+  "log_sha256": "514855dffffbd2a851fa5c5be2bba23207af9b03c8cd08218337567e3336be34",
+  "shard_sha256": {
+    "deals-000000.jsonl": "9eee435b4f76d7b5448e2b742c4e45d3ea588b60afb440f171f03be4863dbe66",
+    "deals-006250.jsonl": "cbe6fb58a7f272c14844363c8fcf2b1bc02896e39dafa2e6e64a74db0d61a70f",
+    "deals-012500.jsonl": "1bcc5ff4728ee9a5201325781d63efb64c3bf283d5739a1cc957d0e890d6824b",
+    "deals-018750.jsonl": "a31967c371681c4a7a37c6f3e2e4e4613e105e81d422a778bca556efba82d6a7",
+    "deals-025000.jsonl": "e765e5070e848e3c1ac807c0d240ba5402f140354dd6ec71866a7242a40b4d0e",
+    "deals-031250.jsonl": "9f86d70da207108af4c2666b97152de4d03ba423d638dbdacb570b3b9e5e2d4e",
+    "deals-037500.jsonl": "bffba603c690a7e7644477e764b40614fe4eb0b2a2e65842ea1d6fc16b1158ba",
+    "deals-043750.jsonl": "aa7fc93c8b31549787fd4719e6c99d212535703a51c9e55ca2ae956de722c4a0"
+  },
+  "arena_seconds_scope": "sum across workers",
+  "payoffs_replayed": true
+}

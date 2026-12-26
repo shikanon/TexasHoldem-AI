@@ -1,0 +1,142 @@
+{
+  "action": "f",
+  "approximate": false,
+  "base_ms": 2.6293749809265137,
+  "baseline": [
+    [
+      "f",
+      0.999538208484828
+    ],
+    [
+      "c",
+      0.00041569904593630175
+    ],
+    [
+      "r6250",
+      4.609246923564788e-05
+    ]
+  ],
+  "br_chips": [
+    -3682.433209859382,
+    3684.581241908272
+  ],
+  "candidate": [
+    [
+      "f",
+      0.9995543672108669
+    ],
+    [
+      "c",
+      0.00022281639456657272
+    ],
+    [
+      "r6250",
+      0.00022281639456657272
+    ]
+  ],
+  "compatible_mass": 0.8309155787063733,
+  "elapsed_ms": 2094.3962502479553,
+  "event": 8,
+  "footprint_mib": 385,
+  "gap_pct": 0.00818297923386819,
+  "hits": 0,
+  "iterations": 16,
+  "ms": 2094.292791366577,
+  "policy": [
+    [
+      "f",
+      0.9995543672108669
+    ],
+    [
+      "c",
+      0.00022281639456657272
+    ],
+    [
+      "r6250",
+      0.00022281639456657272
+    ]
+  ],
+  "range_ms": 2084.0102500915527,
+  "scheduled": true,
+  "solve_ms": 3.3737082481384277,
+  "source": "experimental_dcfr",
+  "state": {
+    "actions": [
+      "c",
+      "r600",
+      "c",
+      "r900",
+      "c",
+      "r2250",
+      "c",
+      "r5625"
+    ],
+    "actor": 0,
+    "bet": [
+      0,
+      5625
+    ],
+    "board": "Kd8s3sQc6d",
+    "button": 0,
+    "call": 5625,
+    "event": 8,
+    "folded": -1,
+    "history": [
+      {
+        "action": "c",
+        "seat": 0,
+        "street": 0
+      },
+      {
+        "action": "r600",
+        "seat": 1,
+        "street": 0
+      },
+      {
+        "action": "c",
+        "seat": 0,
+        "street": 0
+      },
+      {
+        "action": "r900",
+        "seat": 1,
+        "street": 1
+      },
+      {
+        "action": "c",
+        "seat": 0,
+        "street": 1
+      },
+      {
+        "action": "r2250",
+        "seat": 1,
+        "street": 2
+      },
+      {
+        "action": "c",
+        "seat": 0,
+        "street": 2
+      },
+      {
+        "action": "r5625",
+        "seat": 1,
+        "street": 3
+      }
+    ],
+    "legal": [
+      "f",
+      "c",
+      "r"
+    ],
+    "max_to": 6250,
+    "min_to": 6250,
+    "pot": 13125,
+    "stack": [
+      6250,
+      625
+    ],
+    "street": 3,
+    "terminal": false
+  },
+  "status": "ok"
+}

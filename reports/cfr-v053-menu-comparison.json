@@ -1,0 +1,170 @@
+{
+  "config": {
+    "deals": 50000,
+    "limit_ms": 2550,
+    "mode": "base",
+    "model": "river-compact.onnx",
+    "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+    "offset": 0,
+    "old": "",
+    "old_model": "same",
+    "rules": "HU100-50-100-0-0-v1",
+    "seed": "202612261617",
+    "threads": 2,
+    "wide": false
+  },
+  "independent_deals": 50000,
+  "full": {
+    "log_sha256": "6ad0bccdcb22f90afd978ed8a876b6276b4c70a3dc45da0cc60c335b696d9f54",
+    "mean": 36.95959,
+    "sample_sd_bb": 9.245164407272677,
+    "t95": [
+      28.855798830927107,
+      45.06338116907289
+    ],
+    "bootstrap95": null,
+    "lookup": {
+      "exact": 230775,
+      "translated": 6350,
+      "uniform": 815,
+      "total": 237940,
+      "fallback_rate": 0.0034252332520803563,
+      "by_street": {
+        "preflop": {
+          "exact": 109190,
+          "translated": 2392,
+          "uniform": 27,
+          "total": 111609,
+          "fallback_rate": 0.00024191597451818402
+        },
+        "flop": {
+          "exact": 58952,
+          "translated": 1351,
+          "uniform": 62,
+          "total": 60365,
+          "fallback_rate": 0.0010270852315083243
+        },
+        "turn": {
+          "exact": 37496,
+          "translated": 1262,
+          "uniform": 137,
+          "total": 38895,
+          "fallback_rate": 0.003522303637999743
+        },
+        "river": {
+          "exact": 25137,
+          "translated": 1345,
+          "uniform": 589,
+          "total": 27071,
+          "fallback_rate": 0.021757600384174947
+        }
+      },
+      "reasons": {
+        "positive-mass": 230775,
+        "positive-mass-witness": 6350,
+        "missing-key": 806,
+        "zero-mass": 9
+      },
+      "bound_reached": 0,
+      "descriptive_hand_groups": {
+        "with_fallback": {
+          "hands": 744,
+          "net_chips": 1063827,
+          "bb100": 1429.875
+        },
+        "without_fallback": {
+          "hands": 99256,
+          "net_chips": 2632132,
+          "bb100": 26.518618521802207
+        }
+      }
+    }
+  },
+  "menu": {
+    "log_sha256": "514855dffffbd2a851fa5c5be2bba23207af9b03c8cd08218337567e3336be34",
+    "mean": 38.673,
+    "sample_sd_bb": 9.275597858974528,
+    "t95": [
+      30.54253257875015,
+      46.80346742124985
+    ],
+    "bootstrap95": null,
+    "lookup": {
+      "exact": 237923,
+      "translated": 0,
+      "uniform": 961,
+      "total": 238884,
+      "fallback_rate": 0.004022873026238677,
+      "projection": {
+        "decisions": 244015,
+        "mean_moved": 0.16746125348258373,
+        "mean_clipped": 0.009627450337160219
+      },
+      "by_street": {
+        "preflop": {
+          "exact": 111781,
+          "translated": 0,
+          "uniform": 4,
+          "total": 111785,
+          "fallback_rate": 3.578297624904951e-05
+        },
+        "flop": {
+          "exact": 60369,
+          "translated": 0,
+          "uniform": 8,
+          "total": 60377,
+          "fallback_rate": 0.00013250078672342116
+        },
+        "turn": {
+          "exact": 39229,
+          "translated": 0,
+          "uniform": 86,
+          "total": 39315,
+          "fallback_rate": 0.0021874602568994024
+        },
+        "river": {
+          "exact": 26544,
+          "translated": 0,
+          "uniform": 863,
+          "total": 27407,
+          "fallback_rate": 0.03148830590724997
+        }
+      },
+      "reasons": {
+        "positive-mass": 237923,
+        "missing-key": 959,
+        "zero-mass": 2
+      },
+      "bound_reached": 0,
+      "descriptive_hand_groups": {
+        "with_fallback": {
+          "hands": 833,
+          "net_chips": 1625500,
+          "bb100": 1951.3805522208884
+        },
+        "without_fallback": {
+          "hands": 99167,
+          "net_chips": 2241800,
+          "bb100": 22.606310567023304
+        }
+      }
+    }
+  },
+  "menu_minus_full_bb100": {
+    "mean": 1.71341,
+    "sample_sd_bb": 6.817167548445972,
+    "t95": [
+      -4.262135673771743,
+      7.688955673771744
+    ],
+    "bootstrap95": [
+      -4.19843,
+      7.657868249999993
+    ]
+  },
+  "bootstrap": {
+    "seed": 202612261650,
+    "draws": 2000
+  },
+  "scope": "paired exploratory contrast of two complete policies, no dropped hands"
+}

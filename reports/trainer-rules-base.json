@@ -1,0 +1,124 @@
+{
+  "scope": "HU100 base vs original Trainer ruleAction on HU100 chip grid, not a blind rating",
+  "total_hands": 30000,
+  "independent_deals": 5000,
+  "simultaneous95": "Bonferroni t intervals over 4 descriptive summaries",
+  "styles": {
+    "tight": {
+      "hands": 10000,
+      "decisions": 18525,
+      "outcomes": {
+        "win": 6957,
+        "loss": 2957,
+        "tie": 86
+      },
+      "by_seat_bb100": {
+        "BTN": 39.26,
+        "BB": 5.8372
+      },
+      "paired_bb100": {
+        "mean": 22.5486,
+        "sample_sd_bb": 5.168541605546932,
+        "t95": [
+          8.21892733954874,
+          36.87827266045126
+        ],
+        "simultaneous95": [
+          4.285206362864251,
+          40.81199363713575
+        ]
+      }
+    },
+    "loose": {
+      "hands": 10000,
+      "decisions": 25140,
+      "outcomes": {
+        "win": 6287,
+        "loss": 3570,
+        "tie": 143
+      },
+      "by_seat_bb100": {
+        "BTN": 72.4298,
+        "BB": 4.6536
+      },
+      "paired_bb100": {
+        "mean": 38.5417,
+        "sample_sd_bb": 5.816431688469171,
+        "t95": [
+          22.415765740674395,
+          54.6676342593256
+        ],
+        "simultaneous95": [
+          17.988942646548914,
+          59.094457353451084
+        ]
+      }
+    },
+    "aggressive": {
+      "hands": 10000,
+      "decisions": 24572,
+      "outcomes": {
+        "win": 5760,
+        "loss": 4136,
+        "tie": 104
+      },
+      "by_seat_bb100": {
+        "BTN": 80.5132,
+        "BB": -25.683
+      },
+      "paired_bb100": {
+        "mean": 27.4151,
+        "sample_sd_bb": 7.216050911152823,
+        "t95": [
+          7.4087509465267445,
+          47.42144905347325
+        ],
+        "simultaneous95": [
+          1.9166928372215963,
+          52.9135071627784
+        ]
+      }
+    }
+  },
+  "equal_style_bb100": {
+    "mean": 29.5018,
+    "sample_sd_bb": 4.340494047104102,
+    "t95": [
+      17.46787174200016,
+      41.535728257999835
+    ],
+    "simultaneous95": [
+      14.164368784039397,
+      44.8392312159606
+    ]
+  },
+  "log_sha256": {
+    "tight.jsonl": "b4c90c727ab7721eaa3b29f56fd3495ebf71bb76333a73974b286dec1ff1e182",
+    "loose.jsonl": "ced558c23a95b4fa6ac5d823d2579a4e069dcd9511e69e8591c1b2a0317aed32",
+    "aggressive.jsonl": "ccffafed4b0d98928f133a1d0d8f1bab98cfa268e57155b22ae23e8052cfccc1"
+  },
+  "plan": {
+    "n_deals": 5000,
+    "seed": 261226161,
+    "styles": [
+      "tight",
+      "loose",
+      "aggressive"
+    ],
+    "mode": "base",
+    "blind": 100,
+    "depth": 100,
+    "table": "HU100",
+    "digests": {
+      "build/hu": "5276c4f187c17776f7a5776342917acc05a2057715d7a73c73ba46a96f699c11",
+      ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "tools/benchmark_trainer_rules.mjs": "44097895a09feea5e06950bfec7414c26bc8e3305369c3b6b00fe56219989cd6",
+      "../TexasHoldem-Trainer/src/poker.ts": "2ecda8e66faf7f2fcfa7c0f5102e9c8b977f931a3c933a29a9db417d44faae2e",
+      "../TexasHoldem-Trainer/src/play/engine.ts": "14fcbb01dcd00758a7f4f84e00f55329f0c493cd771db575f31daa35d5c621bf",
+      "../TexasHoldem-Trainer/src/play/rules.ts": "6663a966004fcd140bd506d599711ec1072884762ea4584bafef65db0ce286af",
+      "../TexasHoldem-Trainer/src/play/decision.ts": "e596c9dd5af38b19cd9e6483ed571e511086fdbc585710d743d4f8a0b68004ca",
+      "../TexasHoldem-Trainer/src/play/hu100.ts": "a074be753eb71bdf471c3ded8a06793da1c31a1ef459e657cc3931612469166c",
+      "../TexasHoldem-Trainer/src/play/tournament.ts": "3ebd989f7c54249cee4aa73c62e00a87379403fc97c2e59f961cb3bf00c2722c"
+    }
+  }
+}

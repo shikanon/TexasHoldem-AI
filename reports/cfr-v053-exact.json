@@ -1,0 +1,73 @@
+{
+  "log_sha256": "6ad0bccdcb22f90afd978ed8a876b6276b4c70a3dc45da0cc60c335b696d9f54",
+  "full_match": {
+    "deals": 50000,
+    "bb100": 36.95959,
+    "sd_bb": 9.245164407272675,
+    "one_sided_95_bernstein_lower_bb100": 22.286253842399113
+  },
+  "exact_only": {
+    "hands": 94504,
+    "net_bb": -257.31,
+    "bb100": -0.2722741894522983,
+    "cluster_se_bb100": 3.47008855056874,
+    "wald95": [
+      -7.073522771731825,
+      6.5289743928272275
+    ],
+    "wald90": [
+      -5.980061927698065,
+      5.435513548793468
+    ],
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 202612261641,
+      "unit": "whole deal, recompute ratio",
+      "ci95": [
+        -7.09608668428786,
+        6.419352825471104
+      ],
+      "ci90": [
+        -6.136767083406139,
+        5.260337922985727
+      ]
+    },
+    "illustrative_margins_bb100": {
+      "2": {
+        "noninferior": false,
+        "equivalent": false
+      },
+      "5": {
+        "noninferior": false,
+        "equivalent": false
+      }
+    }
+  },
+  "split": {
+    "neither_deals": 224,
+    "both_deals": 44728,
+    "both": {
+      "hands": 89456,
+      "net_bb": 6581.48,
+      "bb100": 7.357225898765874
+    },
+    "single_deals": 5048,
+    "single_kept": {
+      "hands": 5048,
+      "net_bb": -6838.79,
+      "bb100": -135.47523771790807
+    },
+    "single_excluded": {
+      "hands": 5048,
+      "net_bb": 36920.68,
+      "bb100": 731.392234548336
+    },
+    "zero_net_single_deals": 733,
+    "zero_net_single_kept": {
+      "hands": 733,
+      "net_bb": -367.5,
+      "bb100": -50.13642564802183
+    }
+  },
+  "scope": "Post-hoc exact subgroup. Fixed strategies, iid deals, no causal interpretation."
+}

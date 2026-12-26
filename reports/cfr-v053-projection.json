@@ -1,0 +1,10 @@
+{
+  "log_sha256": "514855dffffbd2a851fa5c5be2bba23207af9b03c8cd08218337567e3336be34",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "arm": "new",
+  "every": 100,
+  "deals": 500,
+  "decisions": 2480,
+  "max_abs_error": 2.220446049250313e-16,
+  "verified": true
+}

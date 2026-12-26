@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "always_jam_ev_bb": -3.068017616734353,
+      "attacker": 1,
+      "defender_fold_pct": 91.92321271813466,
+      "id": "srp_dry",
+      "optimal_attack_ev_bb": 5.275884132912085
+    },
+    {
+      "always_jam_ev_bb": -7.416870771067384,
+      "attacker": 0,
+      "defender_fold_pct": 79.55416479738942,
+      "id": "limped_paired",
+      "optimal_attack_ev_bb": 4.75304113889821
+    },
+    {
+      "always_jam_ev_bb": 52.92323518513233,
+      "attacker": 0,
+      "defender_fold_pct": 97.8690220051433,
+      "id": "threebet_flush",
+      "optimal_attack_ev_bb": 52.92323668396866
+    },
+    {
+      "always_jam_ev_bb": 0.5281630977570395,
+      "attacker": 1,
+      "defender_fold_pct": 35.81565533178705,
+      "id": "short_straight",
+      "optimal_attack_ev_bb": 2.004355845603394
+    },
+    {
+      "always_jam_ev_bb": 15.20997888052308,
+      "attacker": 1,
+      "defender_fold_pct": 90.11899171455977,
+      "id": "face_bet",
+      "optimal_attack_ev_bb": 17.084290993582748
+    },
+    {
+      "call_fold_checked": true,
+      "id": "face_jam",
+      "loss_bb": 2.4073416548689375
+    }
+  ],
+  "verified": true
+}

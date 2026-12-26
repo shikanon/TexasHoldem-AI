@@ -1,0 +1,49 @@
+{
+  "log_sha256": "6ad0bccdcb22f90afd978ed8a876b6276b4c70a3dc45da0cc60c335b696d9f54",
+  "hands": 100000,
+  "groups": {
+    "no_action": {
+      "hands": 489,
+      "net_chips": -24450,
+      "abs_chips": 24450,
+      "net_bb": -244.5,
+      "contribution_bb100": -0.2445,
+      "mean_abs_net_bb": 0.5
+    },
+    "exact_only": {
+      "hands": 94504,
+      "net_chips": -25731,
+      "abs_chips": 40425879,
+      "net_bb": -257.31,
+      "contribution_bb100": -0.25731,
+      "mean_abs_net_bb": 4.277689727418945
+    },
+    "translated_no_uniform": {
+      "hands": 4263,
+      "net_chips": 2682313,
+      "abs_chips": 11495513,
+      "net_bb": 26823.13,
+      "contribution_bb100": 26.82313,
+      "mean_abs_net_bb": 26.96578231292517
+    },
+    "any_uniform": {
+      "hands": 744,
+      "net_chips": 1063827,
+      "abs_chips": 3508535,
+      "net_bb": 10638.27,
+      "contribution_bb100": 10.63827,
+      "mean_abs_net_bb": 47.157728494623655
+    }
+  },
+  "decision_sources": {
+    "river_v3": 243009
+  },
+  "latency_ms": {
+    "p50": 2.5354580879211426,
+    "p95": 3.398208427429199,
+    "p99": 3.757611751556394,
+    "p100": 26.64316701889038
+  },
+  "denominator": "all hands",
+  "scope": "post-play description only, no causal or counterfactual interpretation"
+}
