@@ -36,6 +36,19 @@ int main(int argc,char** argv) try {
         if(++eligible<=96) selected.emplace_back(i,s);
     }
     if(selected.size()!=96) throw std::runtime_error("insufficient live river starts");
+    if (std::string_view(argv[2])=="--public-only") {
+        // The paired auditor can reuse the same prefix tables to compute
+        // these ranges and both continuations, without another inference pass.
+        Json rows=Json::array();
+        for (const auto& [index,root]:selected) {
+            auto row=encode(root);
+            row["id"]="deal-"+std::to_string(index);
+            row["native_reach"]=true;
+            rows.push_back(std::move(row));
+        }
+        std::cout<<Json{{"eligible",eligible},{"selected",rows}}.dump()<<'\n';
+        return 0;
+    }
     River net(argv[2],2);
     std::map<std::string,PolicyTable> preflop;
     Json rows=Json::array();

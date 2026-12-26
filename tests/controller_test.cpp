@@ -107,6 +107,10 @@ int fixture_worker(const std::string& fault, bool search) {
                                   {"gap_pct",gap}, {"root",std::move(rows)}};
             if (q.value("defense",false) && !injected("missing_guard")) {
                 auto& result = response["result"];
+                result["defense_mix"] = injected("mix") ? 1.1 : .9;
+                result["full_br_chips"] = injected("regression") ? 940 : 960;
+                result["bound_vs_base_chips"] = injected("bound") ? 110 : 60;
+                result["full_bound_vs_base_chips"] = 100;
                 result["gap_scope"] = injected("scope") ? "post_jam" : "pre_jam_parent";
                 result["defense_before"] = {{"br_chips",1000},{"jam_chips",900}};
                 result["defense_after"] = {{"br_chips",injected("risk") ? 1100 : 950},
@@ -264,7 +268,7 @@ void defense_paths() {
     check(d.stats["scheduled"] == true && d.stats["source"] == "experimental_dcfr" &&
           d.stats["gap_scope"] == "pre_jam_parent", "missing guarded defense");
     check(choose(ctrl, all_in, rng).json() == d.json(), "defense was not committed");
-    for (auto kind : {"scope", "risk", "jam_risk", "missing_guard", "approximate", "hang"}) {
+    for (auto kind : {"mix", "regression", "bound", "scope", "risk", "jam_risk", "missing_guard", "approximate", "hang"}) {
         Controller broken(config("search_" + std::string(kind), "defense"));
         auto fallback = choose(broken, all_in, rng);
         check(fallback.stats["source"] == "river_v3" && fallback.action.kind == Kind::Call,

@@ -118,7 +118,8 @@ struct Audit {
         require(mass>=1e-6 && std::isfinite(mass),"insufficient compatible private mass");
     }
 
-    Tree build(State s, int left, River* net) {
+    Tree build(State s, int left, River* net,
+               const std::map<std::string,PolicyTable>* prepared=nullptr) {
         Tree n;
         if (s.terminal) {
             n.folded=s.folded;
@@ -128,8 +129,10 @@ struct Audit {
         ++decisions;
         n.actor=s.actor;
         auto actions=menu(s,left);
-        if (net) {
-            auto values=net->predict_all(s,128);
+        if (net || prepared) {
+            PolicyTable uncached;
+            if (!prepared) uncached=net->predict_all(s,128);
+            const auto& values=prepared ? prepared->at(encode(s).dump()) : uncached;
             n.policy.resize(actions.size(),Range{});
             for (int i:ids) {
                 check_policy(s,values.at(i));
@@ -144,7 +147,7 @@ struct Audit {
         for (auto a:actions) {
             State child=s;
             child.act(a);
-            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net));
+            n.children.push_back(build(child,left-(a.kind==Kind::Raise),net,prepared));
         }
         return n;
     }
@@ -299,7 +302,7 @@ struct DefenseAudit {
     }
 };
 
-Json run_case(const Json& fixture, River& net, bool defense) {
+[[maybe_unused]] Json run_case(const Json& fixture, River& net, bool defense) {
     auto state=decode(fixture);
     const auto& ranges=fixture.at("ranges");
     require(ranges.size()==2 && ranges[0].size()==1326 && ranges[1].size()==1326,
@@ -375,6 +378,7 @@ void self_test() {
 }
 } // namespace
 
+#ifndef HU_MIX_AUDIT
 int main(int argc,char** argv) try {
     bool defense=false;
     std::string model, ranges="tests/river_audit_ranges.json";
@@ -424,3 +428,4 @@ int main(int argc,char** argv) try {
     std::cerr << e.what() << '\n';
     return 1;
 }
+#endif

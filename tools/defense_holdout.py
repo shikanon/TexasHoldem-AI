@@ -14,7 +14,7 @@ from league import save
 PROTOCOL = "hu100-defense-holdout-v1"
 POOL = ["river", "cfr", "maniac"]
 DEALS = 5000
-CANDIDATE = "hu100-v1.1.0"
+DEFAULT_CANDIDATE = "hu100-v1.1.0"
 REFERENCE = "hu100-v1"
 FILES = [*sc.BENCH, "tools/defense_holdout.py"]
 
@@ -24,7 +24,12 @@ def checks(plan):
             plan["deals"] == DEALS and plan["probes"] == [] and plan["jobs"] == 1,
             "protocol mismatch")
     require(plan["bench"] == sc.hashed(sc.ROOT, FILES), "evaluation dependencies changed")
-    for side, name, mode in [("new", CANDIDATE, "defense"), ("old", REFERENCE, "base")]:
+    name = plan["versions"]["new"]["name"]
+    card = sc.read(sc.ROOT/"versions"/sc.label(name)/"release.json")
+    require(card["id"] == name and card["rules"] == sc.RULES and card["mode"] == "defense" and
+            card["engine_sha256"] == plan["versions"]["new"]["files"][sc.ENGINE] and
+            card["model_sha256"] == sc.BASE, "wrong release identity")
+    for side, name, mode in [("new", name, "defense"), ("old", REFERENCE, "base")]:
         v = sc.version(name)
         require(v == plan["versions"][side] and v["mode"] == mode and
                 v["files"][sc.MODEL] == sc.BASE and sc.hashed(sc.ROOT, sc.SOURCES) == v["opponent_sources"],
@@ -32,9 +37,9 @@ def checks(plan):
     require(plan["cfr_cache"] == sc.cfr_identity(), "CFR cache changed")
 
 
-def prepare(folder):
+def prepare(folder, candidate=DEFAULT_CANDIDATE):
     plan = dict(id=folder.name, schema=PROTOCOL, profile="holdout", rules=sc.RULES,
-                versions={"new": sc.version(CANDIDATE), "old": sc.version(REFERENCE)},
+                versions={"new": sc.version(candidate), "old": sc.version(REFERENCE)},
                 opponents=POOL, family={k: sc.FAMILY[k] for k in POOL}, probes=[], probe_deals=0,
                 seed=str(secrets.randbits(62)), probe_seed=None, deals=DEALS, jobs=1, planned=sc.now(),
                 budget_ms=sc.BUDGET, threads=sc.THREADS, bench=sc.hashed(sc.ROOT, FILES),
@@ -79,6 +84,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["prepare", "run"])
     parser.add_argument("name")
+    parser.add_argument("--candidate", help="frozen HU100 defense release, set at prepare time")
     args = parser.parse_args()
     folder = sc.STORE/"holdout"/sc.label(args.name)
-    (prepare if args.action=="prepare" else run)(folder)
+    if args.action == "prepare":
+        prepare(folder, args.candidate or DEFAULT_CANDIDATE)
+    else:
+        require(args.candidate is None, "run uses the locked version")
+        run(folder)

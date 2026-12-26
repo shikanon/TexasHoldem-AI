@@ -57,10 +57,16 @@ class DefenseTest(unittest.TestCase):
             before, after = answer['defense_before'], answer['defense_after']
             self.assertLess(after['br_chips'], before['br_chips'] - 1e-5)
             self.assertLessEqual(after['jam_chips'], before['jam_chips'])
+            self.assertTrue(0 < answer['defense_mix'] <= 1)
+            self.assertLessEqual(after['br_chips'], answer['full_br_chips'])
+            self.assertLessEqual(answer['bound_vs_base_chips'],
+                                 answer['defense_mix']*answer['full_bound_vs_base_chips'] + 1e-6)
         first = answers[0]
         self.assertEqual(first['parent_pot_chips'], 7875)
         self.assertAlmostEqual(first['defense_before']['fold_prob'], .97869022, places=6)
-        self.assertAlmostEqual(first['defense_after']['fold_prob'], .22032451, places=5)
+        x = first['defense_mix']
+        self.assertAlmostEqual(first['defense_after']['fold_prob'],
+                               (1-x)*.97869022 + x*.22032451, places=5)
         self.assertGreater(first['worst_br_increase_chips'], 0)
         self.assertEqual(first['policy'], answers[1]['policy'])
         self.assertEqual(first['defense_after'], answers[2]['defense_after'])

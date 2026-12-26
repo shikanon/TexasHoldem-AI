@@ -370,6 +370,13 @@ struct Search {
                 response["defense_before"]=risk_metrics(result.baseline);
                 response["defense_after"]=risk_metrics(result.candidate);
                 response["worst_br_increase_chips"]=result.worst_br_increase_chips;
+                if (result.status=="ok") {
+                    response["defense_mix"]=result.mix;
+                    response["full_br_chips"]=result.raw_br_chips;
+                    response["bound_vs_base_chips"]=result.bound_chips;
+                    response["full_bound_vs_base_chips"]=result.raw_bound_chips;
+                    response["bound_vs_full_chips"]=result.from_full_bound_chips;
+                }
             }
             if (result.status=="ok" && now_ms()<end) response["root"]=pack(s,result.table);
             else if (result.status=="ok") response["status"]="timeout";
@@ -617,7 +624,13 @@ struct Controller::Impl {
                                 throw std::runtime_error("invalid defense risk");
                             return x;
                         };
-                        if (result.at("gap_scope")!="pre_jam_parent" ||
+                        const double mix=payoff(result,"defense_mix");
+                        const double full=payoff(result,"full_br_chips");
+                        const double bound=payoff(result,"bound_vs_base_chips");
+                        const double old_bound=payoff(result,"full_bound_vs_base_chips");
+                        if (mix<=0 || mix>1 || bound<0 || bound>old_bound ||
+                            payoff(after,"br_chips")>full || full>=payoff(before,"br_chips")-1e-5 ||
+                            result.at("gap_scope")!="pre_jam_parent" ||
                             payoff(after,"br_chips")>=payoff(before,"br_chips")-1e-5 ||
                             payoff(after,"jam_chips")>payoff(before,"jam_chips"))
                             throw std::runtime_error("failed defense risk check");

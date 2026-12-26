@@ -1,4 +1,6 @@
 #include "hu/solver.hpp"
+#include "hu/jam_mix.hpp"
+#include <random>
 
 #include <algorithm>
 #include <iostream>
@@ -212,6 +214,45 @@ PolicyTable constant_response(const Board& board, Action a) {
     return table;
 }
 
+void mixture_tests() {
+    using namespace hu::jam;
+    // The active jam alternative changes at 1/4 and 3/4.
+    std::vector<Line> rows{{0,6,-2,1./3},{0,-1,3,1./3},{0,2,1,1./3}};
+    const double x=optimum(rows);
+    near(x,.75);
+    near(evaluate(rows,0).br,8./3);
+    near(evaluate(rows,1).br,4./3);
+    near(evaluate(rows,x).br,13./12);
+    near(evaluate(rows,x).from_base,2./3);
+    near(evaluate(rows,x).from_full,1./12);
+    // Extra attack options can reverse the result. The upper bound is tight.
+    rows[1].passive=3;
+    near(evaluate(rows,x).br-evaluate(rows,1).br,1./12);
+    near(optimum(std::array{Line{1,2,0,1}}),1.); // flat tie interval
+    near(optimum(std::array{Line{0,0,2,1}}),0.);
+    near(optimum(std::array{Line{0,1,1,1}}),1.);
+    invalid([]{ optimum(std::array{Line{0,1,2,-1}}); });
+    std::mt19937 rng(41522);
+    std::uniform_real_distribution<double> draw(-8.,8.);
+    for (int trial=0;trial<1000;++trial) {
+        rows.resize(3+rng()%31);
+        std::vector<double> points{0,1};
+        for (auto& r:rows) {
+            r={draw(rng),draw(rng),draw(rng),std::abs(draw(rng))};
+            if (r.full!=r.base) points.push_back(std::clamp((r.passive-r.base)/(r.full-r.base),0.,1.));
+        }
+        const auto t=optimum(rows);
+        const auto a=evaluate(rows,t);
+        check(t>=0 && t<=1,"invalid mixture");
+        for (auto z:points) check(a.br<=evaluate(rows,z).br+1e-9,"not a minimizer");
+        check(a.from_base<=t*evaluate(rows,1).from_base+1e-9,"positive-part bound");
+        for (auto& r:rows) r.passive=std::max(r.passive,draw(rng));
+        const auto b=evaluate(rows,t);
+        check(b.br-evaluate(rows,0).br<=a.from_base+1e-9 &&
+              b.br-evaluate(rows,1).br<=a.from_full+1e-9,"missed alternative");
+    }
+}
+
 void jam_defense(int button) {
     const auto river = start(true, button);
     auto folds = constant_response(river.board, {Kind::Fold});
@@ -320,6 +361,7 @@ int main() {
         short_turn();
         near_conflicting_ranges();
         tree_and_limits();
+        mixture_tests();
         for (int button : {0, 1}) jam_defense(button);
         std::cout << "Solver: range BR, 44-card runouts, DCFR weights, legal roots and limits passed\n";
     } catch (const std::exception& e) {

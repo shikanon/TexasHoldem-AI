@@ -1,0 +1,967 @@
+{
+  "batch": 16,
+  "budget_ms": 30000,
+  "cases": [
+    {
+      "adopted": 3,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.881594509497859,
+      "id": "srp_dry",
+      "jam_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "r9500"
+          ],
+          "new": {
+            "adopted": true,
+            "bound_chips": 11.15145858784725,
+            "fold_after": 0.9507253232571296,
+            "fold_before": 0.9763528177009743,
+            "forced_jam_attacker_bb_after": 0.8404199458869742,
+            "forced_jam_attacker_bb_before": 2.6277176101983337,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.23024999627349702,
+            "guard_br_attacker_bb_after": 2.655596663552757,
+            "guard_br_attacker_bb_before": 3.206172537669582,
+            "iterations": 80,
+            "mix": 1.0,
+            "raw_bound_chips": 11.15145858784725,
+            "raw_br_chips": 265.5596663552757,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 3.018585875944477
+          },
+          "old": {
+            "adopted": true,
+            "bound_chips": 11.15145858784725,
+            "fold_after": 0.9507253232571296,
+            "fold_before": 0.9763528177009743,
+            "forced_jam_attacker_bb_after": 0.8404199458869742,
+            "forced_jam_attacker_bb_before": 2.6277176101983337,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.23024999627349702,
+            "guard_br_attacker_bb_after": 2.655596663552757,
+            "guard_br_attacker_bb_before": 3.206172537669582,
+            "iterations": 80,
+            "mix": 1.0,
+            "raw_bound_chips": 11.15145858784725,
+            "raw_br_chips": 265.5596663552757,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 3.018585875944477
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "new": {
+            "adopted": true,
+            "bound_chips": 72.35861260345769,
+            "fold_after": 0.8388496756031664,
+            "fold_before": 0.9951728373146917,
+            "forced_jam_attacker_bb_after": -3.76973274863516,
+            "forced_jam_attacker_bb_before": 11.98928709844734,
+            "from_full_bound_chips": 0.4013615882200958,
+            "gap_pct_pre_jam": 0.22081915795382168,
+            "guard_br_attacker_bb_after": -3.1707369358432818,
+            "guard_br_attacker_bb_before": 11.98928709844734,
+            "iterations": 96,
+            "mix": 0.9907511249053037,
+            "raw_bound_chips": 73.03409583347563,
+            "raw_br_chips": -316.7995719425305,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 15.24674710629186
+          },
+          "old": {
+            "adopted": true,
+            "bound_chips": 73.03409583347563,
+            "fold_after": 0.8373903652266921,
+            "fold_before": 0.9951728373146917,
+            "forced_jam_attacker_bb_after": -3.916846592381174,
+            "forced_jam_attacker_bb_before": 11.98928709844734,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.22081915795382168,
+            "guard_br_attacker_bb_after": -3.167995719425305,
+            "guard_br_attacker_bb_before": 11.98928709844734,
+            "iterations": 96,
+            "mix": 1.0,
+            "raw_bound_chips": 73.03409583347563,
+            "raw_br_chips": -316.7995719425305,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 15.389078773692178
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r9500"
+          ],
+          "new": {
+            "adopted": true,
+            "bound_chips": 1.9222514659041527,
+            "fold_after": 0.9037577934826928,
+            "fold_before": 0.9192321271813456,
+            "forced_jam_attacker_bb_after": -3.6872308833392093,
+            "forced_jam_attacker_bb_before": -3.0680176167343585,
+            "from_full_bound_chips": 0.18042681949373188,
+            "gap_pct_pre_jam": 0.2649006591691034,
+            "guard_br_attacker_bb_after": -1.5733626073260527,
+            "guard_br_attacker_bb_before": -1.0844119952119395,
+            "iterations": 144,
+            "mix": 0.6869764517925232,
+            "raw_bound_chips": 3.2883924732639085,
+            "raw_br_chips": -156.1505465447392,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 1.7298154023163486
+          },
+          "old": {
+            "adopted": true,
+            "bound_chips": 3.2883924732639085,
+            "fold_after": 0.8967068518851171,
+            "fold_before": 0.9192321271813456,
+            "forced_jam_attacker_bb_after": -3.9693778671317945,
+            "forced_jam_attacker_bb_before": -3.0680176167343585,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.2649006591691034,
+            "guard_br_attacker_bb_after": -1.561505465447392,
+            "guard_br_attacker_bb_before": -1.0844119952119395,
+            "iterations": 144,
+            "mix": 1.0,
+            "raw_bound_chips": 3.2883924732639085,
+            "raw_br_chips": -156.1505465447392,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 2.51801265938993
+          }
+        }
+      ],
+      "mean_mapped_mass": 0.09080324233670144,
+      "mixed": 2,
+      "model": {
+        "br_bb": [
+          6.873883981049612,
+          5.275884132912085
+        ],
+        "exploitability_pct": 60.74884056980849,
+        "self_play_bb": [
+          1.8459164684988496,
+          -1.8459164684988538
+        ]
+      },
+      "new": {
+        "br_bb": [
+          4.728721358735802,
+          5.275884132912085
+        ],
+        "exploitability_pct": 50.02302745823943,
+        "self_play_bb": [
+          1.8459185500091768,
+          -1.8459185500091815
+        ]
+      },
+      "old": {
+        "br_bb": [
+          4.730117752764667,
+          5.275884132912085
+        ],
+        "exploitability_pct": 50.03000942838377,
+        "self_play_bb": [
+          1.8459185786069705,
+          -1.8459185786069758
+        ]
+      },
+      "pot_bb": 10.0,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x",
+          "x"
+        ],
+        "board": "Kd7c2s5h9d",
+        "button": 0
+      },
+      "public_decisions": 12
+    },
+    {
+      "adopted": 0,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8482370075236828,
+      "id": "limped_paired",
+      "jam_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r750",
+            "r2250",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r750",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 1,
+          "history": [
+            "c",
+            "x",
+            "r150",
+            "c",
+            "x",
+            "r250",
+            "c",
+            "x",
+            "r9500"
+          ],
+          "new": {
+            "adopted": false,
+            "bound_chips": 48.623187304415225,
+            "fold_before": 0.7955416479738948,
+            "forced_jam_attacker_bb_before": -7.416870771067369,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.24642609209742689,
+            "guard_br_attacker_bb_before": 4.591604642564953,
+            "iterations": 96,
+            "mix": 0.0,
+            "raw_bound_chips": 48.623187304415225,
+            "raw_br_chips": 214.10860926378194,
+            "status": "risk_rejected"
+          },
+          "old": {
+            "adopted": false,
+            "bound_chips": 48.623187304415225,
+            "fold_before": 0.7955416479738948,
+            "forced_jam_attacker_bb_before": -7.416870771067369,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.24642609209742689,
+            "guard_br_attacker_bb_before": 4.591604642564953,
+            "iterations": 96,
+            "mix": 0.0,
+            "raw_bound_chips": 48.623187304415225,
+            "raw_br_chips": 214.10860926378194,
+            "status": "risk_rejected"
+          }
+        }
+      ],
+      "mean_mapped_mass": 0.026307308655954296,
+      "mixed": 0,
+      "model": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "new": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "old": {
+        "br_bb": [
+          4.75304113889821,
+          -1.4094476650532954
+        ],
+        "exploitability_pct": 16.717967369224574,
+        "self_play_bb": [
+          2.1114782273156085,
+          -2.1114782273156147
+        ]
+      },
+      "pot_bb": 10.0,
+      "public": {
+        "actions": [
+          "c",
+          "x",
+          "r150",
+          "c",
+          "x",
+          "r250",
+          "c",
+          "x"
+        ],
+        "board": "9h9d6c3cTs",
+        "button": 0
+      },
+      "public_decisions": 6
+    },
+    {
+      "adopted": 1,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.833634777103443,
+      "id": "threebet_flush",
+      "jam_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "r1125",
+            "c",
+            "x",
+            "x",
+            "r3375",
+            "r7750"
+          ],
+          "new": {
+            "adopted": true,
+            "bound_chips": 0.011215210070174836,
+            "fold_after": 0.22561309777599753,
+            "fold_before": 0.9786902200514356,
+            "forced_jam_attacker_bb_after": -60.59420717681516,
+            "forced_jam_attacker_bb_before": 52.92323518513246,
+            "from_full_bound_chips": 3.195183625181973e-09,
+            "gap_pct_pre_jam": 0.02295541057971157,
+            "guard_br_attacker_bb_after": -20.95012829439397,
+            "guard_br_attacker_bb_before": 52.92323668395385,
+            "iterations": 16,
+            "mix": 0.9930263420082452,
+            "raw_bound_chips": 0.011295022923836972,
+            "raw_br_chips": -2095.012749629739,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 36.68095529351697
+          },
+          "old": {
+            "adopted": true,
+            "bound_chips": 0.011295022923836972,
+            "fold_after": 0.22032451471430048,
+            "fold_before": 0.9786902200514356,
+            "forced_jam_attacker_bb_after": -61.3913983344334,
+            "forced_jam_attacker_bb_before": 52.92323518513246,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.02295541057971157,
+            "guard_br_attacker_bb_after": -20.95012749629739,
+            "guard_br_attacker_bb_before": 52.92323668395385,
+            "iterations": 16,
+            "mix": 1.0,
+            "raw_bound_chips": 0.011295022923836972,
+            "raw_br_chips": -2095.012749629739,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 36.943318105461756
+          }
+        }
+      ],
+      "mean_mapped_mass": 4.149660901893706e-06,
+      "mixed": 1,
+      "model": {
+        "br_bb": [
+          52.92323668396866,
+          25.829291749938307
+        ],
+        "exploitability_pct": 50.00160535486157,
+        "self_play_bb": [
+          -21.707249200645357,
+          21.70724920064538
+        ]
+      },
+      "new": {
+        "br_bb": [
+          -20.95012829439983,
+          25.829291749938307
+        ],
+        "exploitability_pct": 3.0978815590720497,
+        "self_play_bb": [
+          -25.680308196805736,
+          25.680308196805775
+        ]
+      },
+      "old": {
+        "br_bb": [
+          -20.950127496303253,
+          25.829291749938307
+        ],
+        "exploitability_pct": 3.097882065800034,
+        "self_play_bb": [
+          -25.708209525751602,
+          25.708209525751645
+        ]
+      },
+      "pot_bb": 78.75,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "r1125",
+          "c",
+          "x",
+          "x",
+          "r3375"
+        ],
+        "board": "AhJh4sTh2c",
+        "button": 0
+      },
+      "public_decisions": 2
+    },
+    {
+      "adopted": 1,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9033123820277233,
+      "id": "short_straight",
+      "jam_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1688",
+            "c",
+            "r2813",
+            "c",
+            "x",
+            "r4374"
+          ],
+          "new": {
+            "adopted": false,
+            "bound_chips": 135.12346539593491,
+            "fold_before": 0.17050563287436205,
+            "forced_jam_attacker_bb_before": 13.773649401934982,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.014129173795394082,
+            "guard_br_attacker_bb_before": 25.025493894258748,
+            "iterations": 16,
+            "mix": 0.0,
+            "raw_bound_chips": 135.12346539593491,
+            "raw_br_chips": 2006.1499953158361,
+            "status": "risk_rejected"
+          },
+          "old": {
+            "adopted": false,
+            "bound_chips": 135.12346539593491,
+            "fold_before": 0.17050563287436205,
+            "forced_jam_attacker_bb_before": 13.773649401934982,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.014129173795394082,
+            "guard_br_attacker_bb_before": 25.025493894258748,
+            "iterations": 16,
+            "mix": 0.0,
+            "raw_bound_chips": 135.12346539593491,
+            "raw_br_chips": 2006.1499953158361,
+            "status": "risk_rejected"
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1688",
+            "c",
+            "r2813",
+            "c",
+            "r4374"
+          ],
+          "new": {
+            "adopted": true,
+            "bound_chips": 100.36853047453246,
+            "fold_after": 0.3082948005693791,
+            "fold_before": 0.35815655331787105,
+            "forced_jam_attacker_bb_after": -0.24038979177647676,
+            "forced_jam_attacker_bb_before": 0.5281630977570271,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.2045656165563109,
+            "guard_br_attacker_bb_after": 0.8923867963718638,
+            "guard_br_attacker_bb_before": 2.0043558520437488,
+            "iterations": 16,
+            "mix": 1.0,
+            "raw_bound_chips": 100.36853047453246,
+            "raw_br_chips": 89.23867963718638,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 4.715468162678886
+          },
+          "old": {
+            "adopted": true,
+            "bound_chips": 100.36853047453246,
+            "fold_after": 0.3082948005693791,
+            "fold_before": 0.35815655331787105,
+            "forced_jam_attacker_bb_after": -0.24038979177647676,
+            "forced_jam_attacker_bb_before": 0.5281630977570271,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.2045656165563109,
+            "guard_br_attacker_bb_after": 0.8923867963718638,
+            "guard_br_attacker_bb_before": 2.0043558520437488,
+            "iterations": 16,
+            "mix": 1.0,
+            "raw_bound_chips": 100.36853047453246,
+            "raw_br_chips": 89.23867963718638,
+            "status": "ok",
+            "worst_combo_br_increase_bb": 4.715468162678886
+          }
+        }
+      ],
+      "mean_mapped_mass": 2.4215879924061694e-07,
+      "mixed": 0,
+      "model": {
+        "br_bb": [
+          5.906021151260039,
+          2.004355845603394
+        ],
+        "exploitability_pct": 3.5150982033698153,
+        "self_play_bb": [
+          1.5371318665967382,
+          -1.5371318665967377
+        ]
+      },
+      "new": {
+        "br_bb": [
+          5.906021151260039,
+          0.8923867892492484
+        ],
+        "exploitability_pct": 3.020977577545897,
+        "self_play_bb": [
+          1.7040483659958807,
+          -1.7040483659958854
+        ]
+      },
+      "old": {
+        "br_bb": [
+          5.906021151260039,
+          0.8923867892492484
+        ],
+        "exploitability_pct": 3.020977577545897,
+        "self_play_bb": [
+          1.7040483659958807,
+          -1.7040483659958854
+        ]
+      },
+      "pot_bb": 112.52,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1688",
+          "c",
+          "r2813",
+          "c"
+        ],
+        "board": "8d7s4h9c6d",
+        "button": 0
+      },
+      "public_decisions": 4
+    },
+    {
+      "adopted": 0,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.9324404510999824,
+      "id": "face_bet",
+      "jam_responses": [
+        {
+          "defender": 1,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "c",
+            "x",
+            "r1500",
+            "r4500",
+            "r9000"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        },
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "c",
+            "x",
+            "x",
+            "r750",
+            "c",
+            "x",
+            "r1500",
+            "r9000"
+          ],
+          "new": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          },
+          "old": {
+            "adopted": false,
+            "gap_pct_pre_jam": -1.0,
+            "iterations": 0,
+            "mix": 0.0,
+            "status": "prior_river_action"
+          }
+        }
+      ],
+      "mean_mapped_mass": 0.010028079902107481,
+      "mixed": 0,
+      "model": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "new": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "old": {
+        "br_bb": [
+          -3.2217652270487354,
+          17.084290993582748
+        ],
+        "exploitability_pct": 19.80360823790573,
+        "self_play_bb": [
+          -4.4459852856423705,
+          4.445985285642383
+        ]
+      },
+      "pot_bb": 35.0,
+      "public": {
+        "actions": [
+          "r250",
+          "c",
+          "x",
+          "x",
+          "r750",
+          "c",
+          "x",
+          "r1500"
+        ],
+        "board": "QhTc8cKs3c",
+        "button": 0
+      },
+      "public_decisions": 4
+    },
+    {
+      "adopted": 0,
+      "compatible_hand_pairs": 1070190,
+      "compatible_mass": 0.8644026039501291,
+      "id": "face_jam",
+      "jam_responses": [
+        {
+          "defender": 0,
+          "history": [
+            "r250",
+            "r1125",
+            "c",
+            "x",
+            "r1125",
+            "c",
+            "x",
+            "r2250",
+            "c",
+            "r5500"
+          ],
+          "new": {
+            "adopted": false,
+            "bound_chips": 0.0022263406329613576,
+            "fold_before": 0.4095934676525358,
+            "forced_jam_attacker_bb_before": -40.43021171554222,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.20544769516983352,
+            "guard_br_attacker_bb_before": -12.7839290585,
+            "iterations": 48,
+            "mix": 0.0,
+            "raw_bound_chips": 0.0022263406329613576,
+            "raw_br_chips": -1278.4111089584037,
+            "status": "risk_rejected"
+          },
+          "old": {
+            "adopted": false,
+            "bound_chips": 0.0022263406329613576,
+            "fold_before": 0.4095934676525358,
+            "forced_jam_attacker_bb_before": -40.43021171554222,
+            "from_full_bound_chips": 0.0,
+            "gap_pct_pre_jam": 0.20544769516983352,
+            "guard_br_attacker_bb_before": -12.7839290585,
+            "iterations": 48,
+            "mix": 0.0,
+            "raw_bound_chips": 0.0022263406329613576,
+            "raw_br_chips": -1278.4111089584037,
+            "status": "risk_rejected"
+          }
+        }
+      ],
+      "mean_mapped_mass": 0.0,
+      "mixed": 0,
+      "model": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "new": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "old": {
+        "br_bb": [
+          23.152351910005127,
+          -20.74501025513587
+        ],
+        "exploitability_pct": 0.8301178120238812,
+        "self_play_bb": [
+          20.745010255135835,
+          -20.74501025513587
+        ]
+      },
+      "pot_bb": 145.0,
+      "public": {
+        "actions": [
+          "r250",
+          "r1125",
+          "c",
+          "x",
+          "r1125",
+          "c",
+          "x",
+          "r2250",
+          "c",
+          "r5500"
+        ],
+        "board": "AdAs4h4c7d",
+        "button": 0
+      },
+      "public_decisions": 1
+    }
+  ],
+  "inference_lanes": 5,
+  "iterations": 1600,
+  "projection": "nearest raise-to chips, lower wins ties, checks calls folds unchanged",
+  "scope": "Equal public roots, BTN then BB. Completed offline defenses in a restricted tree only.",
+  "self_test": true,
+  "suite": "hu100-mix-audit-v1",
+  "summary": {
+    "model": {
+      "exploitability_pct": 25.269539591199006,
+      "worst_pct": 60.74884056980849
+    },
+    "new": {
+      "exploitability_pct": 15.582263335668594,
+      "worst_pct": 50.02302745823943
+    },
+    "old": {
+      "exploitability_pct": 15.583427081813982,
+      "worst_pct": 50.03000942838377
+    }
+  },
+  "versions": {
+    "model": "hu100-v1",
+    "new": "hu100-v1.3.0",
+    "old": "hu100-v1.2.0"
+  }
+}

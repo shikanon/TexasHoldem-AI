@@ -1,0 +1,631 @@
+{
+  "schema": "hu100-strength-review-v1",
+  "verified": true,
+  "run_id": "hu100-v1.2.0-strength-01",
+  "candidate": "hu100-v1.2.0",
+  "reference": "hu100-v1",
+  "releases": {
+    "new": {
+      "id": "hu100-v1.2.0",
+      "engine_sha256": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "inventory_sha256": "0afa46b7d0309e27a1b84034e2307b369c7c9ac1acdeb2d3739a664811e8191d"
+    },
+    "old": {
+      "id": "hu100-v1",
+      "engine_sha256": "a2502d1718952b675219aec935cb940ac5afef5e50dec46aae5d7ecb0303e9c2",
+      "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "inventory_sha256": "cb782e786ff6227aa02b8cee2fee5aedc8b75f181884ea412e2ea5a5340e1fc2"
+    }
+  },
+  "rules": "HU100-50-100-0-0-v1",
+  "checksums_sha256": "3a5e9f467b85dafbb4a4e9e2be326f42c6ea106c649ebcb06bf330212c2190c3",
+  "planned": "2026-12-26T13:03:02+00:00",
+  "completed": "2026-12-26T13:12:46+00:00",
+  "panel": {
+    "deals": 5000,
+    "seed": "14308657389614866",
+    "deck_sha256": "d53a660f4287f5d0fab4af332fa6c3a0f8014039d2c153b9887f5dc3f33f969a",
+    "opponents": {
+      "river": {
+        "paired_hands": 10000,
+        "scheduled": 25,
+        "adopted": 8,
+        "adoption_reasons": {
+          "ok": 8
+        },
+        "fallbacks": 17,
+        "fallback_reasons": {
+          "risk_rejected": 11,
+          "prior_river_action": 6
+        },
+        "changed_hands": 4,
+        "changed_deals": 4,
+        "changes": {
+          "f_to_c": 3,
+          "c_to_f": 1
+        },
+        "delta": {
+          "mean": -0.8131,
+          "sample_sd_bb": 0.5562808566877917,
+          "t95": [
+            -2.3553769500503874,
+            0.7291769500503874
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": -0.5428524158399919,
+          "sample_sd_bb": 0.5959578345635356,
+          "t95": [
+            -2.195132950751763,
+            1.1094281190717794
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": -8131,
+        "total_rb_delta_chips": -5428.524158399919,
+        "runtime": {
+          "new": {
+            "adopted": 8,
+            "certified_local": 8,
+            "decisions": 29112,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 1842.458791732788,
+            "sampled_peak_mib": 266,
+            "scheduled": 25,
+            "statuses": {
+              "ok": 8,
+              "prior_river_action": 6,
+              "risk_rejected": 11
+            },
+            "elapsed_s": 80.83404087495803
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 29112,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 12.971416473388672,
+            "sampled_peak_mib": 173,
+            "scheduled": 0,
+            "statuses": {},
+            "elapsed_s": 54.30925954151154
+          }
+        },
+        "new": {
+          "mean": -3.4866,
+          "sample_sd_bb": 4.612654851492771,
+          "t95": [
+            -16.27508835164584,
+            9.30188835164584
+          ],
+          "bootstrap95": null
+        },
+        "old": {
+          "mean": -2.6735,
+          "sample_sd_bb": 4.512529122187548,
+          "t95": [
+            -15.184391877566384,
+            9.837391877566382
+          ],
+          "bootstrap95": null
+        },
+        "rb_new": {
+          "mean": -3.186016015255457,
+          "sample_sd_bb": 4.604236996465293,
+          "t95": [
+            -15.951166041266568,
+            9.579134010755656
+          ],
+          "bootstrap95": null
+        },
+        "rb_old": {
+          "mean": -2.6431635994154647,
+          "sample_sd_bb": 4.510024831333514,
+          "t95": [
+            -15.14711238337371,
+            9.860785184542781
+          ],
+          "bootstrap95": null
+        },
+        "jam_latency": {
+          "n": 25,
+          "p95_ms": 1616.8026251792908,
+          "max_ms": 1842.458791732788
+        }
+      },
+      "cfr": {
+        "paired_hands": 10000,
+        "scheduled": 58,
+        "adopted": 3,
+        "adoption_reasons": {
+          "ok": 3
+        },
+        "fallbacks": 55,
+        "fallback_reasons": {
+          "approximate_history": 35,
+          "risk_rejected": 8,
+          "prior_river_action": 12
+        },
+        "changed_hands": 1,
+        "changed_deals": 1,
+        "changes": {
+          "f_to_c": 1
+        },
+        "delta": {
+          "mean": 1.275,
+          "sample_sd_bb": 0.9015611460128481,
+          "t95": [
+            -1.224559274492544,
+            3.774559274492544
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": 0.8061550925597205,
+          "sample_sd_bb": 0.9395155023055689,
+          "t95": [
+            -1.7986318347641628,
+            3.4109420198836036
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 12750,
+        "total_rb_delta_chips": 8061.550925597205,
+        "runtime": {
+          "new": {
+            "adopted": 3,
+            "certified_local": 3,
+            "decisions": 24103,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 1669.8582081794739,
+            "sampled_peak_mib": 209,
+            "scheduled": 58,
+            "statuses": {
+              "approximate_history": 35,
+              "ok": 3,
+              "prior_river_action": 12,
+              "risk_rejected": 8
+            },
+            "elapsed_s": 56.32260408353805
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 24103,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 25.182416915893555,
+            "sampled_peak_mib": 112,
+            "scheduled": 0,
+            "statuses": {},
+            "elapsed_s": 30.018591125011444
+          }
+        },
+        "new": {
+          "mean": 46.1456,
+          "sample_sd_bb": 9.159689300499245,
+          "t95": [
+            20.750554479474953,
+            71.54064552052505
+          ],
+          "bootstrap95": null
+        },
+        "old": {
+          "mean": 44.8706,
+          "sample_sd_bb": 9.140637582611363,
+          "t95": [
+            19.528374965752867,
+            70.21282503424715
+          ],
+          "bootstrap95": null
+        },
+        "rb_new": {
+          "mean": 44.62309807730116,
+          "sample_sd_bb": 9.145511038774652,
+          "t95": [
+            19.267361488562514,
+            69.9788346660398
+          ],
+          "bootstrap95": null
+        },
+        "rb_old": {
+          "mean": 43.81694298474144,
+          "sample_sd_bb": 9.111303874462825,
+          "t95": [
+            18.55604503804926,
+            69.07784093143361
+          ],
+          "bootstrap95": null
+        },
+        "cfr": {
+          "release": "v0.5.3",
+          "sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+          "lookups": {
+            "exact": 22913,
+            "translated": 681,
+            "uniform": 95
+          },
+          "groups": {
+            "no_action": {
+              "new": {
+                "hands": 49,
+                "contributing_deals": 49,
+                "net_chips": -2450,
+                "bb100": -50.0,
+                "conditional_t95": [
+                  -50.0,
+                  -50.0
+                ],
+                "contribution_bb100": -0.245
+              },
+              "old": {
+                "hands": 49,
+                "contributing_deals": 49,
+                "net_chips": -2450,
+                "bb100": -50.0,
+                "conditional_t95": [
+                  -50.0,
+                  -50.0
+                ],
+                "contribution_bb100": -0.245
+              },
+              "delta": {
+                "hands": 49,
+                "contributing_deals": 49,
+                "net_chips": 0,
+                "bb100": 0.0,
+                "conditional_t95": [
+                  0.0,
+                  0.0
+                ],
+                "contribution_bb100": 0.0
+              }
+            },
+            "exact_only": {
+              "new": {
+                "hands": 9405,
+                "contributing_deals": 4976,
+                "net_chips": -19868,
+                "bb100": -2.1124933545986178,
+                "conditional_t95": [
+                  -22.339580387010216,
+                  18.114593677812984
+                ],
+                "contribution_bb100": -1.9868
+              },
+              "old": {
+                "hands": 9405,
+                "contributing_deals": 4976,
+                "net_chips": -19868,
+                "bb100": -2.1124933545986178,
+                "conditional_t95": [
+                  -22.339580387010216,
+                  18.114593677812984
+                ],
+                "contribution_bb100": -1.9868
+              },
+              "delta": {
+                "hands": 9405,
+                "contributing_deals": 4976,
+                "net_chips": 0,
+                "bb100": 0.0,
+                "conditional_t95": [
+                  0.0,
+                  0.0
+                ],
+                "contribution_bb100": 0.0
+              }
+            },
+            "translated_no_uniform": {
+              "new": {
+                "hands": 464,
+                "contributing_deals": 451,
+                "net_chips": 263092,
+                "bb100": 567.0086206896551,
+                "conditional_t95": [
+                  191.35895582276743,
+                  942.6582855565428
+                ],
+                "contribution_bb100": 26.3092
+              },
+              "old": {
+                "hands": 464,
+                "contributing_deals": 451,
+                "net_chips": 250342,
+                "bb100": 539.5301724137931,
+                "conditional_t95": [
+                  165.75381534165075,
+                  913.3065294859355
+                ],
+                "contribution_bb100": 25.0342
+              },
+              "delta": {
+                "hands": 464,
+                "contributing_deals": 451,
+                "net_chips": 12750,
+                "bb100": 27.478448275862068,
+                "conditional_t95": [
+                  -26.341921482351946,
+                  81.29881803407608
+                ],
+                "contribution_bb100": 1.275
+              }
+            },
+            "any_uniform": {
+              "new": {
+                "hands": 82,
+                "contributing_deals": 80,
+                "net_chips": 220682,
+                "bb100": 2691.243902439024,
+                "conditional_t95": [
+                  1542.9949987243092,
+                  3839.4928061537394
+                ],
+                "contribution_bb100": 22.0682
+              },
+              "old": {
+                "hands": 82,
+                "contributing_deals": 80,
+                "net_chips": 220682,
+                "bb100": 2691.243902439024,
+                "conditional_t95": [
+                  1542.9949987243092,
+                  3839.4928061537394
+                ],
+                "contribution_bb100": 22.0682
+              },
+              "delta": {
+                "hands": 82,
+                "contributing_deals": 80,
+                "net_chips": 0,
+                "bb100": 0.0,
+                "conditional_t95": [
+                  0.0,
+                  0.0
+                ],
+                "contribution_bb100": 0.0
+              }
+            }
+          }
+        },
+        "jam_latency": {
+          "n": 58,
+          "p95_ms": 1537.8843750953674,
+          "max_ms": 1669.8582081794739
+        }
+      },
+      "maniac": {
+        "paired_hands": 10000,
+        "scheduled": 319,
+        "adopted": 41,
+        "adoption_reasons": {
+          "ok": 41
+        },
+        "fallbacks": 278,
+        "fallback_reasons": {
+          "risk_rejected": 123,
+          "approximate_history": 138,
+          "prior_river_action": 17
+        },
+        "changed_hands": 11,
+        "changed_deals": 11,
+        "changes": {
+          "f_to_c": 7,
+          "c_to_f": 4
+        },
+        "delta": {
+          "mean": 1.3558,
+          "sample_sd_bb": 2.80101459781834,
+          "t95": [
+            -6.409953933528609,
+            9.121553933528608
+          ],
+          "bootstrap95": null
+        },
+        "rb_delta": {
+          "mean": -0.048379260526381335,
+          "sample_sd_bb": 2.4722864032321024,
+          "t95": [
+            -6.9027412033962525,
+            6.8059826823434895
+          ],
+          "bootstrap95": null
+        },
+        "total_delta_chips": 13558,
+        "total_rb_delta_chips": -483.79260526381336,
+        "runtime": {
+          "new": {
+            "adopted": 41,
+            "certified_local": 41,
+            "decisions": 26605,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 1676.4273748397827,
+            "sampled_peak_mib": 215,
+            "scheduled": 319,
+            "statuses": {
+              "approximate_history": 138,
+              "ok": 41,
+              "prior_river_action": 17,
+              "risk_rejected": 123
+            },
+            "elapsed_s": 309.1797104167938
+          },
+          "old": {
+            "adopted": 0,
+            "certified_local": 0,
+            "decisions": 26605,
+            "emergencies": 0,
+            "ge_3s": 0,
+            "gt_10s": 0,
+            "max_ms": 6.910916328430176,
+            "sampled_peak_mib": 109,
+            "scheduled": 0,
+            "statuses": {},
+            "elapsed_s": 22.387217708587645
+          }
+        },
+        "new": {
+          "mean": 134.3825,
+          "sample_sd_bb": 19.41398177453671,
+          "t95": [
+            80.55764473202365,
+            188.20735526797634
+          ],
+          "bootstrap95": null
+        },
+        "old": {
+          "mean": 133.0267,
+          "sample_sd_bb": 19.41168689324344,
+          "t95": [
+            79.20820724203844,
+            186.84519275796157
+          ],
+          "bootstrap95": null
+        },
+        "rb_new": {
+          "mean": 136.10256558042312,
+          "sample_sd_bb": 19.29670740476497,
+          "t95": [
+            82.60285103076588,
+            189.60228013008037
+          ],
+          "bootstrap95": null
+        },
+        "rb_old": {
+          "mean": 136.1509448409495,
+          "sample_sd_bb": 19.331163193242034,
+          "t95": [
+            82.55570234398812,
+            189.7461873379109
+          ],
+          "bootstrap95": null
+        },
+        "jam_latency": {
+          "n": 319,
+          "p95_ms": 1502.4977498054504,
+          "max_ms": 1676.4273748397827
+        }
+      }
+    },
+    "overall": {
+      "paired_hands": 30000,
+      "scheduled": 402,
+      "adopted": 52,
+      "adoption_reasons": {
+        "ok": 52
+      },
+      "fallbacks": 350,
+      "fallback_reasons": {
+        "risk_rejected": 142,
+        "prior_river_action": 35,
+        "approximate_history": 173
+      },
+      "changed_hands": 16,
+      "changed_deals": 16,
+      "changes": {
+        "f_to_c": 11,
+        "c_to_f": 5
+      },
+      "delta": {
+        "mean": 0.6059,
+        "sample_sd_bb": 0.9982220737572692,
+        "t95": [
+          -2.161649659274696,
+          3.373449659274696
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.07164113873111559,
+        "sample_sd_bb": 0.9037050446541481,
+        "t95": [
+          -2.433862049555997,
+          2.577144327018228
+        ],
+        "bootstrap95": null
+      },
+      "total_delta_chips": 18177,
+      "total_rb_delta_chips": 2149.234161933468,
+      "new": {
+        "mean": 59.01383333333334,
+        "sample_sd_bb": 7.6812576320304355,
+        "t95": [
+          37.71770845171084,
+          80.30995821495583
+        ],
+        "bootstrap95": null
+      },
+      "old": {
+        "mean": 58.40793333333334,
+        "sample_sd_bb": 7.675664050497266,
+        "t95": [
+          37.127316538611765,
+          79.68855012805491
+        ],
+        "bootstrap95": null
+      },
+      "rb_new": {
+        "mean": 59.17988254748961,
+        "sample_sd_bb": 7.651335177298987,
+        "t95": [
+          37.96671704091377,
+          80.39304805406545
+        ],
+        "bootstrap95": null
+      },
+      "rb_old": {
+        "mean": 59.108241408758495,
+        "sample_sd_bb": 7.651342683789044,
+        "t95": [
+          37.8950550905972,
+          80.3214277269198
+        ],
+        "bootstrap95": null
+      },
+      "jam_latency": {
+        "n": 402,
+        "p95_ms": 1522.2359580993652,
+        "max_ms": 1842.458791732788
+      }
+    },
+    "equal_family": {
+      "delta": {
+        "mean": 0.6059,
+        "sample_sd_bb": 0.9982220737572692,
+        "t95": [
+          -2.161649659274696,
+          3.373449659274696
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.07164113873111559,
+        "sample_sd_bb": 0.9037050446541481,
+        "t95": [
+          -2.433862049555997,
+          2.577144327018228
+        ],
+        "bootstrap95": null
+      }
+    }
+  },
+  "hands_both_versions": 60000,
+  "verdict": "exploratory",
+  "units": "bb/100 for means and intervals, BB per paired deal for SD, chips for totals",
+  "pairing": "new minus old, average seats within deal, then equal opponents at common deal index",
+  "rb_scope": "Only hero terminal river jam call/fold is integrated, conditional on realized cards, history and runtime",
+  "cfr_scope": "Post-play lookup groups. Conditional t95 uses a deal-cluster ratio approximation. Contributions use all hands.",
+  "intervals": "Pointwise descriptive paired t95. Few changed deals, correlated load or sparse groups limit interpretation.",
+  "scope": "Replays legal actions, traces and settlement. Does not recompute policy inference or certify promotion."
+}

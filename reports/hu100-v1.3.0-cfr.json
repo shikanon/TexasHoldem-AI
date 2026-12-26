@@ -1,0 +1,479 @@
+{
+  "plan": {
+    "schema": "hu100-cfr-paired-defense-v1",
+    "id": "paired",
+    "planned": "2026-12-26T13:20:10+00:00",
+    "versions": {
+      "old": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1.2.0",
+        "mode": "defense",
+        "files": {
+          "build/hu": "3f49033d9f46e1087b478112aea053907c891224356c563cea06c96e7286ee2b",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T12:26:18+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      },
+      "new": {
+        "schema": "hu100-scorecard-v1",
+        "name": "hu100-v1.3.0",
+        "mode": "defense",
+        "files": {
+          "build/hu": "2e7274f11503f353b22268395be6133db0f733ac4da9d03ae81041cf2b8b3767",
+          "candidate/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+          ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+        },
+        "opponent_sources": {
+          "src/game.cpp": "d19d9fd3b0c88e1ef471dbf2a19b742beba6e11ddef00905ad1a5087df9c700e",
+          "src/common.cpp": "1498b72e97a063171394b30a05eea9f300b9d5b90cd83edcbcf8466be1ba40aa",
+          "src/river.cpp": "13c635d800e72e0aab18b902d3960af8517883a2d911f3bd48afd9ce9814f4ea",
+          "src/lbr.cpp": "121929bff90b8b56b12c73f9b789e9abb23e1dcb35b01f9cd982ed9728db668d",
+          "src/cfr.cpp": "d68f57088d821ed590988ec38ceb25e009d0a1759a883b2d0d1055818d82e005",
+          "src/arena.cpp": "f5c882b02f96943ca3adf28d90ee43ea6c3c9ff837da8ef6a2a12adf63a4b5a1",
+          "include/hu/game.hpp": "408381d1b40e381521c9148902d2f03af21bd1952776f16796dfa2678bd67cc3",
+          "include/hu/river.hpp": "908672001794c1771fd3d8731cbaa8d7b8e98b080b7337b0ddedc59eb4288517",
+          "include/hu/policy.hpp": "4f17d7cdd4ee0ff493e25aef317d5343508444b5f97082f38db259ab68192100",
+          "include/hu/lbr.hpp": "00a4464ff42bfe91810dc5f0f8b783aaa431e69dcfa42b6dc578e3f144f31119",
+          "include/hu/cfr.hpp": "aa31ca060820c51fb1a26a4e57dcdc22a9b046d184555d78ca6d6600122e7a1d",
+          "include/hu/range.hpp": "4c40b000a1053ce01b25b15f51c75f8bb7fb2b20f0ecb2f2b812a948fa05cb05",
+          "include/hu/decision.hpp": "7c28e99c12c3f851db21a0a5727addf28a146493146eec2e9311ff858137b886",
+          "build/game.o": "a452acd4b5e1dd2472f11b43051257e66235cdfc3001a317176be6c20d4737a8",
+          "build/common.o": "ef545e16593c3d140695e227c7acf329b5cb7832a6ededf7df1dfa4ec7e2ceee",
+          "build/river.o": "866924cf042f0cf492bfb9c62d122934697de33f11fdaa101f1d7bafe7f5dbe9",
+          "build/lbr.o": "c2e3980277461a60453c0a19818ce818ee2d3920ab52d61d1c231aea74a84a14",
+          "build/cfr.o": "8b4585417e4743858e95950365067f48c5e16b75d96a7f18e16fa7ddbf4b0f6b",
+          "build/arena.o": "572853c0439c4debdab51782a83d786962fb0b5ab0b5ba4f9429b9caa8787f40"
+        },
+        "created": "2026-12-26T13:15:52+00:00",
+        "original_model": "river-compact.onnx",
+        "rules": "HU100-50-100-0-0-v1"
+      }
+    },
+    "seed": "1594875518320681279",
+    "deals": 5000,
+    "rules": "HU100-50-100-0-0-v1",
+    "opponents": [
+      "cfr"
+    ],
+    "probes": [],
+    "budget_ms": 2550,
+    "threads": 2,
+    "cfr_release": "v0.5.3",
+    "cfr_sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+    "cfr_cache": "71361d53315817ce4cbd4262986fa802a0e6cee3c6f0d6a90628e310d747aac1",
+    "assets": {
+      "tools/paired_cfr.py": "3bc38a106f127e770d4950bf1d0909c4f319991032f74f9bd26236e692e6c0c0",
+      "tools/defense_validation.py": "6e799ebfaddc6a9f14a43d9d02b5bdf1976682c9777689309b2f66b003b7f121",
+      "tools/strength_review.py": "1dceb0c8f8f7f20109149b3c3ac24ca1a80beeab7c18c70e794a3b27f916f330",
+      "tools/scorecard.py": "ce180c742694e0cb2a9d0d39c4e2d591380cffbcfed6267b29bc11cc5eec6cdf",
+      "tools/evaluate.py": "5aa40bac2282b27121586977e6b256503456768efe758b754f930ba2cbdc1db6",
+      "tools/cfr_bridge.py": "ddd162bf47818c27816fc8f71174e08e21016570088ae756b3a351d8f8fe2f10",
+      "tools/cfr_cache.py": "3b96e992f630a78eab47d98e74c53f069cd515d80d2641779f567fb064aed3c6",
+      "tools/cfr_download.py": "3dc148a6bb315a00333fd8473f346c8aa0c4c441f5ddc67c6e9364135295ff82",
+      "tests/slumbot_replay.py": "db376a391190e64974be019d783b69f5c94722c87846e8dfd9e3c26d05b98653",
+      "build/mine": "c48bd9c43e97504adfc0b7b7a4837b67c416184d08edf955d0a3d70115b80a8c",
+      ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3"
+    },
+    "endpoint": "Unfiltered paired bb/100, v1.3 minus v1.2. Both seats averaged within each deal.",
+    "secondary": "Conditional jam action expectation and post-play CFR lookup groups. No promotion."
+  },
+  "verified": true,
+  "completed": "2026-12-26T13:22:32+00:00",
+  "result": {
+    "rates": {
+      "old": {
+        "mean": 64.1769,
+        "sample_sd_bb": 9.427165386535021,
+        "t95": [
+          38.0402826687193,
+          90.3135173312807
+        ],
+        "bootstrap95": null
+      },
+      "new": {
+        "mean": 64.1769,
+        "sample_sd_bb": 9.427165386535021,
+        "t95": [
+          38.0402826687193,
+          90.3135173312807
+        ],
+        "bootstrap95": null
+      },
+      "rb_old": {
+        "mean": 61.076606729360364,
+        "sample_sd_bb": 9.290303879484686,
+        "t95": [
+          35.319435041652035,
+          86.83377841706869
+        ],
+        "bootstrap95": null
+      },
+      "rb_new": {
+        "mean": 61.08275582003794,
+        "sample_sd_bb": 9.29017711079047,
+        "t95": [
+          35.32593559586233,
+          86.83957604421354
+        ],
+        "bootstrap95": null
+      },
+      "delta": {
+        "mean": 0.0,
+        "sample_sd_bb": 0.0,
+        "t95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap95": null
+      },
+      "rb_delta": {
+        "mean": 0.006149090677565527,
+        "sample_sd_bb": 0.0043480637315225865,
+        "t95": [
+          -0.005905824370933087,
+          0.01820400572606414
+        ],
+        "bootstrap95": null
+      }
+    },
+    "groups": {
+      "no_action": {
+        "new": {
+          "hands": 49,
+          "contributing_deals": 49,
+          "net_chips": -2450,
+          "bb100": -50.0,
+          "conditional_t95": [
+            -50.0,
+            -50.0
+          ],
+          "contribution_bb100": -0.245
+        },
+        "old": {
+          "hands": 49,
+          "contributing_deals": 49,
+          "net_chips": -2450,
+          "bb100": -50.0,
+          "conditional_t95": [
+            -50.0,
+            -50.0
+          ],
+          "contribution_bb100": -0.245
+        },
+        "delta": {
+          "hands": 49,
+          "contributing_deals": 49,
+          "net_chips": 0,
+          "bb100": 0.0,
+          "conditional_t95": [
+            0.0,
+            0.0
+          ],
+          "contribution_bb100": 0.0
+        }
+      },
+      "exact_only": {
+        "new": {
+          "hands": 9438,
+          "contributing_deals": 4971,
+          "net_chips": 150842,
+          "bb100": 15.982411527866073,
+          "conditional_t95": [
+            -5.179145566428613,
+            37.143968622160756
+          ],
+          "contribution_bb100": 15.0842
+        },
+        "old": {
+          "hands": 9438,
+          "contributing_deals": 4971,
+          "net_chips": 150842,
+          "bb100": 15.982411527866073,
+          "conditional_t95": [
+            -5.179145566428613,
+            37.143968622160756
+          ],
+          "contribution_bb100": 15.0842
+        },
+        "delta": {
+          "hands": 9438,
+          "contributing_deals": 4971,
+          "net_chips": 0,
+          "bb100": 0.0,
+          "conditional_t95": [
+            0.0,
+            0.0
+          ],
+          "contribution_bb100": 0.0
+        }
+      },
+      "translated_no_uniform": {
+        "new": {
+          "hands": 456,
+          "contributing_deals": 435,
+          "net_chips": 331102,
+          "bb100": 726.1008771929825,
+          "conditional_t95": [
+            357.3297590019567,
+            1094.8719953840082
+          ],
+          "contribution_bb100": 33.1102
+        },
+        "old": {
+          "hands": 456,
+          "contributing_deals": 435,
+          "net_chips": 331102,
+          "bb100": 726.1008771929825,
+          "conditional_t95": [
+            357.3297590019567,
+            1094.8719953840082
+          ],
+          "contribution_bb100": 33.1102
+        },
+        "delta": {
+          "hands": 456,
+          "contributing_deals": 435,
+          "net_chips": 0,
+          "bb100": 0.0,
+          "conditional_t95": [
+            0.0,
+            0.0
+          ],
+          "contribution_bb100": 0.0
+        }
+      },
+      "any_uniform": {
+        "new": {
+          "hands": 57,
+          "contributing_deals": 56,
+          "net_chips": 162275,
+          "bb100": 2846.9298245614036,
+          "conditional_t95": [
+            1360.7984989355452,
+            4333.061150187262
+          ],
+          "contribution_bb100": 16.2275
+        },
+        "old": {
+          "hands": 57,
+          "contributing_deals": 56,
+          "net_chips": 162275,
+          "bb100": 2846.9298245614036,
+          "conditional_t95": [
+            1360.7984989355452,
+            4333.061150187262
+          ],
+          "contribution_bb100": 16.2275
+        },
+        "delta": {
+          "hands": 57,
+          "contributing_deals": 56,
+          "net_chips": 0,
+          "bb100": 0.0,
+          "conditional_t95": [
+            0.0,
+            0.0
+          ],
+          "contribution_bb100": 0.0
+        }
+      }
+    },
+    "statuses": {
+      "prior_river_action -> prior_river_action": 26,
+      "approximate_history -> approximate_history": 30,
+      "ok -> ok": 4,
+      "risk_rejected -> risk_rejected": 10
+    },
+    "changed_actions": 0,
+    "changed_policies": 1,
+    "runtime": {
+      "old": {
+        "adopted": 4,
+        "certified_local": 4,
+        "decisions": 24324,
+        "emergencies": 0,
+        "ge_3s": 0,
+        "gt_10s": 0,
+        "max_ms": 1675.303708076477,
+        "sampled_peak_mib": 203,
+        "scheduled": 70,
+        "statuses": {
+          "approximate_history": 30,
+          "ok": 4,
+          "prior_river_action": 26,
+          "risk_rejected": 10
+        },
+        "cfr": {
+          "exact": 23050,
+          "translated": 710,
+          "uniform": 66,
+          "total": 23826,
+          "fallback_rate": 0.002770083102493075,
+          "by_street": {
+            "preflop": {
+              "exact": 10884,
+              "translated": 267,
+              "uniform": 1,
+              "total": 11152,
+              "fallback_rate": 8.96700143472023e-05
+            },
+            "flop": {
+              "exact": 5861,
+              "translated": 155,
+              "uniform": 1,
+              "total": 6017,
+              "fallback_rate": 0.00016619577862722287
+            },
+            "turn": {
+              "exact": 3771,
+              "translated": 153,
+              "uniform": 24,
+              "total": 3948,
+              "fallback_rate": 0.0060790273556231
+            },
+            "river": {
+              "exact": 2534,
+              "translated": 135,
+              "uniform": 40,
+              "total": 2709,
+              "fallback_rate": 0.014765596160944998
+            }
+          },
+          "reasons": {
+            "positive-mass": 23050,
+            "positive-mass-witness": 710,
+            "missing-key": 65,
+            "zero-mass": 1
+          },
+          "bound_reached": 0,
+          "descriptive_hand_groups": {
+            "with_fallback": {
+              "hands": 57,
+              "net_chips": 162275,
+              "bb100": 2846.9298245614036
+            },
+            "without_fallback": {
+              "hands": 9943,
+              "net_chips": 479494,
+              "bb100": 48.224278386804784
+            }
+          }
+        }
+      },
+      "new": {
+        "adopted": 4,
+        "certified_local": 4,
+        "decisions": 24324,
+        "emergencies": 0,
+        "ge_3s": 0,
+        "gt_10s": 0,
+        "max_ms": 1618.7485418319702,
+        "sampled_peak_mib": 207,
+        "scheduled": 70,
+        "statuses": {
+          "approximate_history": 30,
+          "ok": 4,
+          "prior_river_action": 26,
+          "risk_rejected": 10
+        },
+        "cfr": {
+          "exact": 23050,
+          "translated": 710,
+          "uniform": 66,
+          "total": 23826,
+          "fallback_rate": 0.002770083102493075,
+          "by_street": {
+            "preflop": {
+              "exact": 10884,
+              "translated": 267,
+              "uniform": 1,
+              "total": 11152,
+              "fallback_rate": 8.96700143472023e-05
+            },
+            "flop": {
+              "exact": 5861,
+              "translated": 155,
+              "uniform": 1,
+              "total": 6017,
+              "fallback_rate": 0.00016619577862722287
+            },
+            "turn": {
+              "exact": 3771,
+              "translated": 153,
+              "uniform": 24,
+              "total": 3948,
+              "fallback_rate": 0.0060790273556231
+            },
+            "river": {
+              "exact": 2534,
+              "translated": 135,
+              "uniform": 40,
+              "total": 2709,
+              "fallback_rate": 0.014765596160944998
+            }
+          },
+          "reasons": {
+            "positive-mass": 23050,
+            "positive-mass-witness": 710,
+            "missing-key": 65,
+            "zero-mass": 1
+          },
+          "bound_reached": 0,
+          "descriptive_hand_groups": {
+            "with_fallback": {
+              "hands": 57,
+              "net_chips": 162275,
+              "bb100": 2846.9298245614036
+            },
+            "without_fallback": {
+              "hands": 9943,
+              "net_chips": 479494,
+              "bb100": 48.224278386804784
+            }
+          }
+        }
+      }
+    },
+    "jam_latency": {
+      "old": {
+        "n": 70,
+        "p95_ms": 1490.3957500457764,
+        "max_ms": 1675.303708076477
+      },
+      "new": {
+        "n": 70,
+        "p95_ms": 1475.121916770935,
+        "max_ms": 1618.7485418319702
+      }
+    }
+  },
+  "hands": 20000,
+  "intervals": "Descriptive pointwise t95 by deal. Conditional groups use ratio linearization.",
+  "scope": "Absolute bb/100 and paired change. Terminal expectation leaves other decisions unchanged."
+}

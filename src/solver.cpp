@@ -1,4 +1,5 @@
 #include "hu/solver.hpp"
+#include "hu/jam_mix.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -404,7 +405,7 @@ struct Solver {
     // information set while keeping earlier reaches and all other play fixed.
     // Direct compatible-pair sums avoid depending on the solver's BR sweeps.
     void defense(const State& parent, const PolicyTable& baseline, const PolicyTable& after_check,
-                 DefenseResult& result, Clock::time_point deadline) const {
+                 DefenseResult& result, Clock::time_point deadline, bool optimize_mix) const {
         State jam = parent;
         jam.act({Kind::Raise, parent.max_to()});
         const Node& response = root.children.back();
@@ -459,6 +460,10 @@ struct Solver {
         }
         struct Reply { double reach = 0, net_wins = 0; };
         std::vector<Reply> sums(amounts.size());
+        std::vector<jam::Line> lines;
+        std::vector<double> compatible_mass;
+        lines.reserve(count);
+        compatible_mass.reserve(count);
         for (auto a : hands) {
             if (Clock::now() >= deadline) return;
             const int j = a.index;
@@ -501,6 +506,8 @@ struct Solver {
                 risk.fold_prob += factor * folds;
                 return br;
             };
+            lines.push_back({passive, old_jam, new_jam, factor});
+            compatible_mass.push_back(compatible);
             const double old_br = record(result.baseline, old_jam, old_folds);
             const double new_br = record(result.candidate, new_jam, new_folds);
             result.worst_br_increase_chips = std::max(result.worst_br_increase_chips,
@@ -510,10 +517,42 @@ struct Solver {
         // A purely diagnostic, zero-equity bluff at the range-average fold
         // rate. The risk is the full remaining stack, including any call.
         // Blockers can give individual bluffs very different fold equity.
+        result.raw_br_chips=result.candidate.br_chips;
+        result.bound_chips=result.raw_bound_chips=jam::evaluate(lines,1).from_base;
         const double risk = parent.stack[attacker];
         const bool overfold = result.baseline.fold_prob * (parent.pot() + risk) > risk;
         if (overfold && result.candidate.br_chips < result.baseline.br_chips - 1e-5 &&
             result.candidate.jam_chips <= result.baseline.jam_chips) {
+            // Preserve the v1.2 acceptance gate. Never expand coverage by
+            // tuning on an observed hand. A single x governs the entire table.
+            const double x = optimize_mix ? jam::optimum(lines) : 1.;
+            if (x>0 && x<1) {
+                const auto value=jam::evaluate(lines,x);
+                const auto mixed_jam=std::lerp(result.baseline.jam_chips,result.candidate.jam_chips,x);
+                if (value.br < result.raw_br_chips-1e-7 && value.from_base <= result.raw_bound_chips &&
+                    mixed_jam <= result.baseline.jam_chips) {
+                    result.mix=x;
+                    result.candidate.br_chips=value.br;
+                    result.candidate.jam_chips=mixed_jam;
+                    result.candidate.fold_prob=std::lerp(result.baseline.fold_prob,result.candidate.fold_prob,x);
+                    result.bound_chips=value.from_base;
+                    result.from_full_bound_chips=value.from_full;
+                    result.worst_br_increase_chips=0;
+                    for (std::size_t k=0;k<lines.size();++k) {
+                        const auto& row=lines[k];
+                        result.worst_br_increase_chips=std::max(result.worst_br_increase_chips,
+                            (row.value(x)-row.value(0))/compatible_mass[k]);
+                    }
+                    for (const auto& hand:hands) {
+                        const int i=hand.index, id=combo(hand.a,hand.b);
+                        if (!weights[defender][i] || !available[defender][i]) continue;
+                        const double f=std::lerp(old_fold[i],new_fold[i],x);
+                        candidate[id]={{{Kind::Fold},f},{{Kind::Call},1-f}};
+                        validate(jam,candidate[id]);
+                    }
+                }
+            }
+            if (Clock::now() >= deadline) return;
             result.status = "ok";
             result.table = std::move(candidate);
         } else result.status = "risk_rejected";
@@ -522,7 +561,7 @@ struct Solver {
 
 SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, int iterations,
                        double target_pct, bool wide, DefenseResult* defense = nullptr,
-                       const PolicyTable& baseline = {}, const PolicyTable& after_check = {}) {
+                       const PolicyTable& baseline = {}, const PolicyTable& after_check = {}, bool optimize_mix = true) {
     if (iterations < 1 || !std::isfinite(target_pct) || target_pct < 0)
         throw std::invalid_argument("invalid solver limits");
     SolveResult result;
@@ -552,7 +591,7 @@ SolveResult run_solver(const State& state, const Ranges& ranges, int budget_ms, 
     result.table = solver.policy(solver.root);
     if (Clock::now() >= deadline) result.status = "timeout";
     if (defense && result.status == "ok")
-        solver.defense(state, baseline, after_check, *defense, deadline);
+        solver.defense(state, baseline, after_check, *defense, deadline, optimize_mix);
     return result;
 }
 } // namespace
@@ -564,7 +603,7 @@ SolveResult solve(const State& state, const Ranges& ranges, int budget_ms, int i
 
 DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
                                 const PolicyTable& baseline, const PolicyTable& after_check,
-                                int budget_ms, int iterations, double target_pct, bool wide) {
+                                int budget_ms, int iterations, double target_pct, bool wide, bool optimize_mix) {
     parent.validate();
     if (parent.initial != 10000 || parent.street != 3 ||
         !parent.legal({Kind::Raise, parent.max_to()}))
@@ -576,7 +615,7 @@ DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
         return result;
     }
     result.parent = run_solver(parent, ranges, budget_ms, iterations, target_pct, wide,
-                               &result, baseline, after_check);
+                               &result, baseline, after_check, optimize_mix);
     if (result.parent.status != "ok") result.status = result.parent.status;
     return result;
 }

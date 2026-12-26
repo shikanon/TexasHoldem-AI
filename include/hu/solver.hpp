@@ -28,6 +28,9 @@ struct DefenseResult {
     PolicyTable table;  // Response to the jam, populated only on acceptance.
     DefenseRisk baseline, candidate;
     double worst_br_increase_chips = 0;
+    // mix=1 is the complete v1.2 proposal. Bounds apply at this parent only.
+    double mix = 1, raw_br_chips = 0, raw_bound_chips = 0, bound_chips = 0;
+    double from_full_bound_chips = 0;
     std::string status; // ok, risk_rejected, prior_river_action, timeout, iteration_limit
 };
 
@@ -44,5 +47,5 @@ inline bool first_river_decision(const State& parent) {
 DefenseResult solve_jam_defense(const State& parent, const Ranges& ranges,
                                 const PolicyTable& baseline, const PolicyTable& after_check,
                                 int budget_ms, int iterations = 1600,
-                                double target_pct = .3, bool wide = false);
+                                double target_pct = .3, bool wide = false, bool optimize_mix = true);
 }

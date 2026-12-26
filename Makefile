@@ -149,3 +149,15 @@ memory-sanitize: export ASAN_OPTIONS := quarantine_size_mb=16:thread_local_quara
 memory-sanitize: build/controller_san build/hu_san
 	build/controller_san $(TEST_MODEL)
 	HU_TEST_ENGINE=build/hu_san python3 -B tests/defense_test.py
+
+build/mix_audit: tools/mix_audit.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) -o $@
+
+.PHONY: strength-test
+strength-test: build/mix_audit build/solver_test build/controller_test build/hu
+	build/solver_test
+	build/mix_audit --self-test
+	build/controller_test $(TEST_MODEL)
+	python3 -B tests/strength_review_test.py
+	python3 -B tests/mix_study_test.py
+	python3 -B tests/defense_test.py
