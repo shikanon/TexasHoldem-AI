@@ -312,7 +312,7 @@ int main(int argc,char** argv) try {
   hu opponent                 Persistent JSONL opponent for TexasHoldem-Trainer
   hu table                    Local game JSONL with dealer and settlement
   hu batch                    Independent decision JSONL, one public state per line
-Options: --mode base|shadow|river|hybrid|defense|plan --seed INTEGER --limit-ms 2850 --threads 2 --wide
+Options: --mode base|shadow|river|hybrid|defense|plan|robust --seed INTEGER --limit-ms 2850 --threads 2 --wide
 Only base is enabled by default. Search modes are research candidates.
 Defense considers only river all-in responses. Its gap refers to the pre-jam parent tree.
 )";

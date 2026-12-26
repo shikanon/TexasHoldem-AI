@@ -47,6 +47,7 @@ void check_visibility(const Json& request, bool search) {
     if (search && request.value("plan",false)) {
         check(decode(request).street==3, "plan searched before river");
         fields.insert("plan");
+        if (request.value("robust",false)) fields.insert("robust");
     }
     if (search && request.value("defense",false)) {
         const auto s = decode(request);
@@ -114,6 +115,14 @@ int fixture_worker(const std::string& fault, bool search) {
                 result["locked"]=injected("lock")?1:0;
                 result["extended"]=false;
                 result["gap_scope"]=injected("scope")?"subtree":"river_root";
+                if (q.value("robust",false) && !injected("missing_guard")) {
+                    const bool direct=s.call() && !s.stack[1-s.actor] &&
+                        s.history.at(s.history.size()-2).street<3;
+                    result["opening_guard"]=injected("wrong_parent")?!direct:direct;
+                    result["guard_mix"]=injected("mix")?1.01:direct?.9:0.;
+                    result["guard_bound_pct"]=injected("high")?.011:direct?.006:0.;
+                    result["guard_stress_pct"]=injected("stress")?.11:direct?.09:0.;
+                }
             }
             if (q.value("defense",false) && !injected("missing_guard")) {
                 auto& result = response["result"];
@@ -369,6 +378,45 @@ void plan_paths(const std::string& model) {
     }
 }
 
+void robust_paths(const std::string& model) {
+    auto direct=river();
+    direct.act({Kind::Raise,direct.max_to()});
+    Rng rng(199);
+    for (const auto* kind:{"mix","wrong_parent","high","stress","missing_guard","scope"}) {
+        Controller broken(config("search_"+std::string(kind),"robust"));
+        const auto d=choose(broken,direct,rng);
+        check(d.stats.at("source")=="river_v3" && d.stats.at("status")=="search_failed",
+              "unverified opening response adopted");
+    }
+    Controller mock(config("normal","robust"));
+    check(choose(mock,direct,rng).stats.at("source")=="experimental_dcfr",
+          "private hand leaked or valid robust IPC rejected");
+    Controller broken(config("search_missing_guard","robust"));
+    auto start=river();
+    auto d=choose(broken,start,rng);
+    check(d.stats.at("source")=="river_v3","incomplete robust response adopted");
+    start.act(d.action);
+    start.act({Kind::Raise,start.max_to()});
+    check(choose(broken,start,rng).stats.at("status")=="plan_abandoned",
+          "resumed guarded plan after prior fallback");
+    Controller after_check(config("normal","robust"));
+    check(choose(after_check,start,rng).stats.at("opening_guard")==false,
+          "after-check jam misclassified as opening shove");
+    auto cfg=config(model,"robust");
+    cfg.limit_ms=2550;
+    Controller real(cfg);
+    real.warmup();
+    const auto s=decode({{"board","AdAs4h4c7d"},
+        {"actions",{"r250","r1125","c","x","r1125","c","x","r2250","c","r5500"}}});
+    const auto jam=real.choose(s,hole,rng);
+    const auto& info=jam.stats;
+    check(info.at("status")=="ok" && info.at("source")=="experimental_dcfr" &&
+          info.at("opening_guard")==true && info.at("guard_mix")>0 &&
+          info.at("guard_bound_pct")<=.01 && info.at("guard_stress_pct")<=.1 &&
+          info.at("gap_pct")<=.11 && info.at("locked")==0,"missing bounded real opening solve");
+    check(real.choose(s,hole,rng).json()==jam.json(),"robust replay changed the committed response");
+}
+
 void privacy(const std::string& model) {
     auto cfg = config(model);
     cfg.limit_ms = 2000;
@@ -413,6 +461,7 @@ int main(int argc, char** argv) try {
     defense_paths();
     memory_paths();
     plan_paths(argc > 1 ? argv[1] : ".local/models/river.onnx");
+    robust_paths(argc > 1 ? argv[1] : ".local/models/river.onnx");
     privacy(argc > 1 ? argv[1] : ".local/models/river.onnx");
     std::cout << "Controller: idempotency, public history, IPC faults, recovery and privacy passed\n";
     return 0;

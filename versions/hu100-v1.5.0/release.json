@@ -1,0 +1,21 @@
+{
+  "id": "hu100-v1.5.0",
+  "version": "1.5.0",
+  "title": "河牌求解精度与有风险上限的首注全下防守",
+  "parent": "hu100-v1.4.0",
+  "scenario": "hu100",
+  "players": 2,
+  "created": "2026-12-26T16:53:37+00:00",
+  "mode": "robust",
+  "rules": "HU100-50-100-0-0-v1",
+  "engine_sha256": "b04d5e0f1c4e7b07bc717f9e00c571ab5aee7a03526d1eef5143c7313188b9fb",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "archive_sha256": "b7785f29f8559fc6e45c114273a073fb0d01512ffb8600af9860e185110f77a7",
+  "inventory_sha256": "d66265021823419809d02d8fb0dfa366bf9dc4e188a0e02dc0e4b75b35f18622",
+  "upstream_before_compaction": {
+    "repo_id": "christianengel/river-hunl-rnad-v3",
+    "revision": "ccbcf991fed64d8834e969f38b323660f5677890",
+    "path": "onnx/rnad_v3_45b.onnx",
+    "sha256": "6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5"
+  }
+}

@@ -37,7 +37,7 @@ namespace memory { Level test_pressure(Level actual); }
 #endif
 namespace {
 bool valid_mode(const std::string& mode) {
-    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense" || mode=="plan";
+    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense" || mode=="plan" || mode=="robust";
 }
 bool facing_river_jam(const State& s) {
     return s.initial==10000 && s.street==3 && !s.terminal && s.call()>0 &&
@@ -251,6 +251,8 @@ struct Search {
         double start=now_ms(),end=data.at("deadline").get<double>();
         const bool defense=data.value("defense",false);
         const bool plan=data.value("plan",false);
+        const bool robust=data.value("robust",false);
+        if (robust && !plan) throw std::invalid_argument("expected robust public plan");
         if (plan && (defense || s.street!=3))
             throw std::invalid_argument("plan requires a live river");
         if (defense && !facing_river_jam(s))
@@ -294,7 +296,7 @@ struct Search {
         // an opponent's river bet is not used to narrow their starting range.
         if (plan) {
             while (prefix && s.history[prefix-1].street==3) --prefix;
-            if (committed.empty()) session=PlanSession{};
+            if (committed.empty() || session.robust()!=robust) session=PlanSession(robust);
         }
         for (std::size_t i=0;i<prefix;++i) {
             enqueue(p,true);
@@ -316,6 +318,8 @@ struct Search {
                 if (off) return {{"status","approximate_history"},{"approximate",true}};
             }
         }
+        const bool direct_jam=robust && s.history.size()==prefix+1 && facing_river_jam(s);
+        if (direct_jam) enqueue(p,false);
         if (defense) {
             enqueue(s,false); // unmodified response, for the comparison
             if (!p.call()) {
@@ -369,7 +373,13 @@ struct Search {
                 response["status"]="approximate_history";
                 return response;
             }
+            if (direct_jam) session.set_opening(*work.at(prefix).table);
             const auto* policy=session.choose(p,ranges,s,int(end-t));
+            if (robust) {
+                const auto g=session.guard();
+                response.update({{"opening_guard",direct_jam},{"guard_mix",g.mix},
+                    {"guard_bound_pct",g.bound_pct},{"guard_stress_pct",g.stress_pct}});
+            }
             response.update({{"status",session.status},{"solve_ms",now_ms()-t},
                 {"iterations",session.iterations},{"gap_pct",session.gap_pct},
                 {"gap_scope",session.locked?"locked_river_root":"river_root"},
@@ -561,7 +571,7 @@ struct Controller::Impl {
     memory::Guard guard;
     explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
         if (!valid_mode(cfg.mode))
-            throw std::invalid_argument("expected base, shadow, river, hybrid, defense or plan");
+            throw std::invalid_argument("expected base, shadow, river, hybrid, defense, plan or robust");
         if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
             throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
         signal(SIGPIPE,SIG_IGN);
@@ -607,7 +617,8 @@ struct Controller::Impl {
         const auto hard=started+cfg.limit_ms;
         const auto reserve=std::min(180.,cfg.limit_ms*.12);
         const bool defense=cfg.mode=="defense";
-        const bool plan=cfg.mode=="plan";
+        const bool robust=cfg.mode=="robust";
+        const bool plan=cfg.mode=="plan" || robust;
         const bool scheduled=defense ? facing_river_jam(s) :
             cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river" && !plan));
         info["scheduled"]=scheduled;
@@ -643,6 +654,7 @@ struct Controller::Impl {
                 call["wide"]=cfg.wide;
                 if (defense) call["defense"]=true;
                 if (plan) call["plan"]=true;
+                if (robust) call["robust"]=true;
                 long peak=0;
                 const auto watch=[&] {
                     auto current=memory();
@@ -686,6 +698,17 @@ struct Controller::Impl {
                             throw std::runtime_error("failed defense risk check");
                     }
                     if (plan) {
+                        if (robust) {
+                            const bool direct=facing_river_jam(s) && s.history.size()>1 &&
+                                s.history[s.history.size()-2].street!=3;
+                            const double mix=result.at("guard_mix"), bound=result.at("guard_bound_pct");
+                            const double stress=result.at("guard_stress_pct");
+                            if (result.at("opening_guard")!=direct ||
+                                !(mix>=0 && mix<=1 && bound>=0 && bound<=.01 &&
+                                  stress>=0 && stress<=.1 && bound<=gap) ||
+                                (!direct && (mix || bound || stress)))
+                                throw std::runtime_error("invalid opening guard");
+                        }
                         const int locks=result.at("locked");
                         if (locks<0 || locks>2 ||
                             result.at("gap_scope")!=(locks?"locked_river_root":"river_root") ||

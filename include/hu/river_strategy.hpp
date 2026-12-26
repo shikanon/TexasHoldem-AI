@@ -1,5 +1,6 @@
 #pragma once
 #include "hu/solver.hpp"
+#include "hu/opening_guard.hpp"
 #include <algorithm>
 #include <chrono>
 #include <memory>
@@ -13,6 +14,10 @@ class PlanSession {
     State root_, last_;
     Ranges weights_{};
     int seat_ = -1;
+    bool robust_ = false;
+    std::shared_ptr<const PolicyTable> opening_;
+    OpeningGuard guard_;
+
 
     bool follows(const State& current) const {
         return last_.history.size() <= current.history.size() &&
@@ -25,6 +30,17 @@ class PlanSession {
         return amount==root.max_to() || amount==target(1./3) || amount==target(.75);
     }
 public:
+    PlanSession() = default;
+    explicit PlanSession(bool robust):robust_(robust) {}
+    // A single opening distribution for the unacted river. A direct jam
+    // has no later decisions. Never reuse its adjustment in an extension.
+    void set_opening(const PolicyTable& policy) {
+        if (!robust_ || policy.size()!=1326)
+            throw std::invalid_argument("invalid opening prior");
+        opening_=std::make_shared<const PolicyTable>(policy);
+    }
+    OpeningGuard guard() const { return guard_; }
+    bool robust() const { return robust_; }
     std::string status;
     double gap_pct = -1;
     bool extended = false, reused = false;
@@ -51,6 +67,7 @@ public:
         const bool continuing=active_ && seat_==current.actor && root_==root &&
                               weights_==ranges && follows(current);
         if (!continuing) {
+            guard_={};
             active_.reset();
             root_=root;
             weights_=ranges;
@@ -81,18 +98,29 @@ public:
                     if (remaining()<=0) return fail("timeout");
                     const bool outside=active_ || (at.call() && !opening_size(root,path.back()));
                     RiverPlan fresh;
+                    const double target=robust_ ? .10 : .30;
+                    const int limit=robust_ ? 3200 : 1600;
                     if (outside) {
                         if (path.empty() || path.back()<=0 || at.history.back().seat==seat_)
                             return fail("unsupported_prefix");
                         const RiverPlan empty;
-                        fresh=extend_river_plan(root,ranges,at,active_?*active_:empty,remaining());
+                        fresh=extend_river_plan(root,ranges,at,active_?*active_:empty,remaining(),limit,target);
                     } else {
-                        fresh=solve_river_plan(root,ranges,remaining(),1600,.3,true);
+                        fresh=solve_river_plan(root,ranges,remaining(),limit,target,true);
                     }
                     ++solves;
                     if (fresh.root.status!="ok") return fail(fresh.root.status);
                     if (!(fresh.root.error_pct>=0 && fresh.root.error_pct<=.3))
                         return fail("invalid_plan");
+                    guard_={};
+                    if (robust_ && !outside && path.size()==1 && path[0]==root.max_to()) {
+                        if (!opening_) return fail("missing_opening_prior");
+                        guard_=guard_opening(root,ranges,*opening_,fresh);
+                        if (!(guard_.bound_pct>=0 && guard_.bound_pct<=.01 &&
+                              guard_.stress_pct>=0 && guard_.stress_pct<=.1 &&
+                              fresh.root.error_pct+guard_.bound_pct<=.3))
+                            return fail("invalid_guard");
+                    }
                     extended=outside;
                     locked=outside ? prior : 0;
                     active_=std::make_shared<const RiverPlan>(std::move(fresh));
@@ -102,7 +130,7 @@ public:
                 if (i==current.history.size()) {
                     if (at!=current) throw std::invalid_argument("river replay mismatch");
                     if (Clock::now()>=end) return fail("timeout");
-                    gap_pct=active_->root.error_pct;
+                    gap_pct=active_->root.error_pct+guard_.bound_pct;
                     iterations=active_->root.iterations;
                     last_=current;
                     reused=continuing && solves==previous_solves;

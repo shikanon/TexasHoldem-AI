@@ -144,12 +144,15 @@ build/hu_san: $(SAN_CORE) build/san-decision.o build/san-main.o build/san-arena.
 	$(CXX) $(SAN_FLAGS) $^ $(LDLIBS) -o $@
 build/solver_san: tests/solver_test.cpp build/san-solver.o build/san-game.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) $(filter %.cpp %.o,$^) -o $@
+build/opening_guard_san: tests/opening_guard_test.cpp build/san-solver.o build/san-game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SAN_FLAGS) $< $(filter %.o,$^) -o $@
 .PHONY: memory-sanitize
 # ASan holds freed allocations in each worker. Keep its quarantine small
 # enough to exercise the solver with the unmodified 512 MiB warning guard.
 memory-sanitize: export ASAN_OPTIONS := quarantine_size_mb=16:thread_local_quarantine_size_kb=256:malloc_context_size=12$(if $(ASAN_OPTIONS),:$(ASAN_OPTIONS))
-memory-sanitize: build/controller_san build/hu_san build/solver_san
+memory-sanitize: build/controller_san build/hu_san build/solver_san build/opening_guard_san
 	build/solver_san
+	build/opening_guard_san
 	build/controller_san $(TEST_MODEL)
 	HU_TEST_ENGINE=build/hu_san python3 -B tests/defense_test.py
 
@@ -189,3 +192,22 @@ live-plan-test: plan-test build/controller_test build/expanded_audit build/plan_
 	build/controller_test $(TEST_MODEL)
 	python3 -B tests/plan_match_test.py
 	python3 -B tests/expanded_study_test.py
+
+build/opening_guard_test: tests/opening_guard_test.cpp build/game.o build/solver.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) -o $@
+
+# The offline evaluator includes the frozen arena scripts directly. Discard
+# the live arena and its worker dependencies, keeping the opponent unchanged.
+ifeq ($(shell uname),Darwin)
+STRESS_LD := -Wl,-dead_strip
+else
+STRESS_LD := -ffunction-sections -Wl,--gc-sections
+endif
+build/river_stress: tools/river_stress.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) $(STRESS_LD) -o $@
+
+.PHONY: robust-test
+robust-test: live-plan-test build/opening_guard_test build/river_stress
+	build/opening_guard_test
+	build/river_stress --self-test
+	python3 -B tests/river_stress_test.py

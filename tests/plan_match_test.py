@@ -68,6 +68,28 @@ class PlanMatch(unittest.TestCase):
     def prepare(self):
         pm.prepare(self.folder,'candidate','reference',2,['cfr'])
 
+    def test_robust_vs_plan(self):
+        def version(name):
+            return dict(name=name,mode=name,files={sc.MODEL:sc.BASE,sc.OPPONENT:sc.BASE},
+                        opponent_sources={})
+        folder=self.folder.parent/'robust_panel'
+        with patch.object(sc,'version',version):
+            pm.prepare(folder,'robust','plan',2,['cfr'])
+            for side,mode in [('new','robust'),('old','plan')]:
+                path=make_log(folder,side)
+                rows=[json.loads(r) for r in path.read_text().splitlines()]
+                rows[0]['mode']=rows[-1]['mode']=mode
+                if side=='old':
+                    # The old arm also schedules all live river decisions.
+                    rows[1]['new'][0]['decisions'][-1][2]='approximate_history'
+                    rows[-1]['new_stats'].update(scheduled=1,statuses={'approximate_history':1})
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            pm.finish(folder)
+            pm.finish(folder,verify_only=True)
+            actual=sc.verify(folder)['panel']['opponents']['cfr']
+            self.assertEqual(actual['runtime']['new']['adopted'],1)
+            self.assertEqual(actual['runtime']['old']['adopted'],0)
+
     def test_divergent_paths_separate_lookup_groups_and_replay(self):
         make_log(self.folder,'new')
         make_log(self.folder,'old')

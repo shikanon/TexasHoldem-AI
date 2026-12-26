@@ -9,6 +9,10 @@ python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
 python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
 ```
 
+## HU100 研究版 1.5.0
+
+用 `--mode robust` 启用。河牌求解目标收紧到 0.10%。面对对手河牌第一次行动直接全下时，限制策略修正给对手增加的最佳响应收益。旧模式和默认基准保留。[版本卡](versions/hu100-v1.5.0/README.md) · [实现与数学边界](docs/robust-river.md) · [评测报告](reports/hu100-v1.5.0.md)
+
 ## HU100 研究版 1.4.0
 
 [双人河牌求解](docs/river-plan.md)使用已有的 River v3 compact 模型。新策略在河牌开始时规划双方后续决策，遇到额外金额时锁定我方此前行动的分布再求解。用 `--mode plan` 启用。[版本卡](versions/hu100-v1.4.0/README.md) · [评测及已知退步](reports/hu100-v1.4.0.md)

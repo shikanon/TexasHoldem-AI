@@ -24,6 +24,8 @@ struct Installation {
     std::map<std::string,int> statuses{};
     double root_tv=0;
     Json exceptions=Json::array();
+    OpeningGuard guard{};
+    double jam_gap_pct=-1;
 
     // Compare all earlier distributions of the acting player at once, not
     // simply the probability assigned to the particular observed action.
@@ -76,6 +78,10 @@ struct Installation {
                 require(session.status=="ok" && session.gap_pct>=0 && session.gap_pct<=.3 &&
                         table->size()==1326,"uncertified plan");
                 ++adopted;
+                if (s.history.size()==audit.root.history.size()+1 && !s.stack[1-s.actor]) {
+                    guard=session.guard();
+                    jam_gap_pct=session.gap_pct;
+                }
                 reused+=session.reused;
                 extended+=session.extended;
                 if (session.extended && !session.reused) {
@@ -131,7 +137,34 @@ struct Installation {
     }
 };
 
-Json evaluate_expanded(const Json& fixture,PublicTables& tables) {
+// Independent conditional regret against River opening all-in. Integrate
+// the attacker's hidden hand before maximizing for each defender combo.
+// Use the native jam probability, never a projected nearby raise.
+Json opening_loss(const Audit& audit,const PolicyTable& network,const Tree& old,const Tree& live) {
+    const auto& s=audit.root;
+    const Action jam{Kind::Raise,s.max_to()};
+    const auto& a=old.children.back().policy;
+    const auto& b=live.children.back().policy;
+    require(a.size()==2 && b.size()==2,"invalid jam response");
+    double weight=0,before=0,after=0;
+    Range shove{};
+    for (int j:audit.ids) shove[j]=audit.weights[s.actor][j]*prob(network[j],jam);
+    for (int i:audit.ids) {
+        double gain=0,mass=0;
+        for (auto [j,sign]:audit.pairs[i]) {
+            gain+=shove[j]*(s.pot()*.5+s.initial*sign);
+            mass+=shove[j];
+        }
+        const double w=audit.weights[1-s.actor][i];
+        weight+=w*mass;
+        before+=w*(std::max(0.,gain)-gain*a[1][i]);
+        after+=w*(std::max(0.,gain)-gain*b[1][i]);
+    }
+    return {{"frequency",weight/audit.mass},
+            {"old_bb_per_root",before/(100*audit.mass)},{"new_bb_per_root",after/(100*audit.mass)}};
+}
+
+Json evaluate_expanded(const Json& fixture,PublicTables& tables,bool robust) {
     const State s=decode(fixture);
     require(fixture.value("native_reach",false) && !fixture.contains("ranges") &&
             s.initial==10000 && s.street==3 && !s.terminal && !s.button &&
@@ -151,16 +184,29 @@ Json evaluate_expanded(const Json& fixture,PublicTables& tables) {
     const auto model=audit.build(s,2,nullptr,&tables.tables,true,true);
     const auto base=audit.score(model,Policy::Model);
     auto old=model;
-    DefenseAudit previous{tables.net,{},Json::array(),&tables.tables};
-    previous.apply(old,s,2,true);
     int old_adopted=0;
-    for (const auto& row:previous.nodes) {
-        require(row.at("status")!="timeout","incomplete old reference");
-        old_adopted+=row.at("status")=="ok";
+    if (robust) {
+        auto unused=model;
+        Reach prior;
+        Installation reference{audit};
+        reference.install(old,unused,s,2,prior);
+        require(!reference.fallback,"incomplete 1.4.0 reference");
+        old_adopted=reference.adopted;
+    } else {
+        DefenseAudit previous{tables.net,{},Json::array(),&tables.tables};
+        previous.apply(old,s,2,true);
+        for (const auto& row:previous.nodes) {
+            require(row.at("status")!="timeout","incomplete old reference");
+            old_adopted+=row.at("status")=="ok";
+        }
     }
     const auto before=old_adopted ? audit.score(old,Policy::Model) : base;
     auto fixed=model,live=model;
     Reach reach;
+    if (robust) for (auto& session:reach.sessions) {
+        session=PlanSession(true);
+        session.set_opening(tables.get(s));
+    }
     Installation options{audit};
     options.install(live,fixed,s,2,reach);
     require(options.scheduled+options.unreachable==audit.decisions &&
@@ -174,7 +220,10 @@ Json evaluate_expanded(const Json& fixture,PublicTables& tables) {
                  {"extended",options.extended},{"extension_solves",options.extensions},
                  {"locked",options.locked},{"reused",options.reused},{"challenged",options.challenged},
                  {"old_adopted",old_adopted},{"statuses",options.statuses}};
-    return {{"id",fixture.at("id")},{"public",encode(s)},{"pot_bb",s.pot()/100.},
+    auto jam=opening_loss(audit,tables.get(s),old,live);
+    jam.update({{"mix",options.guard.mix},{"bound_pct",options.guard.bound_pct},
+                {"stress_pct",options.guard.stress_pct},{"gap_pct",options.jam_gap_pct}});
+    return {{"opening",jam},{"id",fixture.at("id")},{"public",encode(s)},{"pot_bb",s.pot()/100.},
             {"public_decisions",audit.decisions},{"compatible_mass",audit.mass},
             {"compatible_hand_pairs",audit.compatible},{"mean_mapped_mass",audit.mapped/audit.queried},
             {"model",restricted(base,s.pot())},{"old",restricted(before,s.pot())},
@@ -234,15 +283,19 @@ int main(int argc,char** argv) try {
         std::cout<<Json{{"suite",expanded_suite},{"self_test",true}}.dump()<<'\n';
         return 0;
     }
-    std::string model,ranges;
+    std::string model,ranges,mode;
     for (int i=1;i<argc;i+=2) {
         require(i+1<argc,"missing argument");
         std::string key=argv[i];
         if (key=="--ranges" && ranges.empty()) ranges=argv[i+1];
         else if (key=="--model" && model.empty()) model=argv[i+1];
+        else if (key=="--mode" && mode.empty()) mode=argv[i+1];
         else throw std::invalid_argument("unknown option "+key);
     }
     require(!model.empty() && !ranges.empty(),"--model FILE --ranges FILE required");
+    if (mode.empty()) mode="plan";
+    require(mode=="plan" || mode=="robust","unknown mode");
+    const bool robust=mode=="robust";
     PublicTables tables(model);
     std::ifstream in(ranges);
     const auto fixtures=Json::parse(in);
@@ -252,15 +305,16 @@ int main(int argc,char** argv) try {
     for (const auto& fixture:fixtures) {
         auto id=fixture.at("id").get<std::string>();
         require(!id.empty() && ids.insert(id).second,"empty or duplicate ID");
-        rows.push_back(evaluate_expanded(fixture,tables));
+        rows.push_back(evaluate_expanded(fixture,tables,robust));
         std::cerr<<"expanded BR "<<rows.size()<<" "<<id<<'\n';
     }
-    Json report={{"suite",expanded_suite},{"self_test",true},{"cases",std::move(rows)},
+    Json report={{"mode",mode},{"suite",expanded_suite},{"self_test",true},{"cases",std::move(rows)},
                  {"scope","Offline complete public prefixes. Independent restricted BTN and BB best responses."},
                  {"attack","Add 125% pot opening and 30% raise to 1/3, 75%, 60% raise and jam. Two nonjam sizes."},
-                 {"projection","Native plans, nearest-amount River v3 with lower ties. Old = v1.3.1 open jam."},
+                 {"projection","Native plans, nearest-amount River v3 with lower ties."},
+                 {"old",robust?"hu100-v1.4.0":"hu100-v1.3.1"},
                  {"static","Revert to River v3 from the first extra size."},
-                 {"inference_lanes",lanes},{"batch",batch},{"budget_ms",budget},{"iterations",iterations}};
+                 {"inference_lanes",lanes},{"batch",batch},{"budget_ms",budget},{"iterations",robust?3200:iterations}};
     std::cout<<report.dump(2)<<'\n';
 } catch (const std::exception& e) {
     std::cerr<<e.what()<<'\n';

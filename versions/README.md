@@ -8,6 +8,7 @@
 | [hu100-v1.3.0](hu100-v1.3.0/README.md) | 河牌混合防守 | defense | 使用公共范围选择混合比例，研究候选，需显式选择 |
 | [hu100-v1.3.1](hu100-v1.3.1/README.md) | 河牌首注全下混合防守 | defense | 限制混合的应用条件，面对加注全下沿用 1.2.0，需显式选择 |
 | [hu100-v1.4.0](hu100-v1.4.0/README.md) | 完整河牌策略 | plan | 研究版，支持新的下注尺度与先前策略锁定 |
+| [hu100-v1.5.0](hu100-v1.5.0/README.md) | 河牌精度与直接全下防守 | robust | 研究版，对直接全下的策略修正设置双重风险上限 |
 
 [初次防守实验](hu100-defense-prototype-01/README.md)在两处受限局面退步，仅保留实验记录。
 
@@ -47,7 +48,7 @@ python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
 先准备 Markdown 正文，以下为新版本命令示例。脚本本地构建、冻结、打包、独立重编译、验证摘要并创建说明页，不执行远程发布。正式创建以后把新说明页加到本目录索引。权重不变时可略去 model 参数。已有快照可先用 version_archive.py pack，再给 version_card.py 传 --existing，仅登记归档。
 
 ```bash
-python3 -B tools/version_card.py hu100-v1.5.0 --parent hu100-v1.4.0 --mode base \
+python3 -B tools/version_card.py hu100-v1.6.0 --parent hu100-v1.5.0 --mode base \
   --scenario hu100 --players 2 --rules HU100-50-100-0-0-v1 \
   --title '基础模型更新' --notes path/to/notes.md --model path/to/model.onnx
 ```

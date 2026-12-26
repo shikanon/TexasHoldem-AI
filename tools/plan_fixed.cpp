@@ -99,7 +99,7 @@ struct FixedPlan {
     }
 };
 
-Json evaluate_fixed(const Json& fixture,PublicTables& tables) {
+Json evaluate_fixed(const Json& fixture,PublicTables& tables,bool robust) {
     const auto s=decode(fixture);
     const auto& w=fixture.at("ranges");
     require(s.initial==10000 && w.is_array() && w.size()==2 && w[0].is_array() &&
@@ -122,6 +122,10 @@ Json evaluate_fixed(const Json& fixture,PublicTables& tables) {
     const auto previous=audit.score(old,Policy::Model);
     FixedPlan plan{audit,prior};
     Branch branch;
+    if (robust) for (auto& session:branch.players) {
+        session=PlanSession(true);
+        session.set_opening(tables.get(prior.root));
+    }
     plan.install(candidate,s,left,branch);
     require(plan.nodes==audit.decisions && plan.adopted+plan.fallback==plan.nodes,
             "incomplete plan coverage");
@@ -197,15 +201,18 @@ int main(int argc,char** argv) try {
         std::cout<<Json{{"suite",fixed_suite},{"self_test",true}}.dump()<<'\n';
         return 0;
     }
-    std::string model,path;
+    std::string model,path,mode;
     for (int i=1;i<argc;i+=2) {
         require(i+1<argc,"missing argument");
         const std::string key=argv[i];
         if (key=="--model" && model.empty()) model=argv[i+1];
         else if (key=="--ranges" && path.empty()) path=argv[i+1];
+        else if (key=="--mode" && mode.empty()) mode=argv[i+1];
         else throw std::invalid_argument("unknown or duplicate argument "+key);
     }
     require(!model.empty(),"--model FILE [--ranges FILE] required");
+    if (mode.empty()) mode="plan";
+    require(mode=="plan" || mode=="robust","unknown mode");
     if (path.empty()) path="tests/river_audit_ranges.json";
     std::ifstream input(path);
     const auto fixtures=Json::parse(input);
@@ -218,16 +225,16 @@ int main(int argc,char** argv) try {
     for (const auto& fixture:fixtures) {
         const auto id=fixture.at("id").get<std::string>();
         require(expected.contains(id) && ids.insert(id).second,"invalid fixture ID");
-        rows.push_back(evaluate_fixed(fixture,tables));
+        rows.push_back(evaluate_fixed(fixture,tables,mode=="robust"));
         std::cerr<<"fixed BR "<<rows.size()<<" "<<id<<'\n';
     }
     const auto summary=summarize_fixed(rows);
-    Json report={{"suite",fixed_suite},{"self_test",true},{"cases",std::move(rows)},
-                 {"summary",summary},{"versions",{{"model","hu100-v1"},{"old","hu100-v1.3.1"},{"new","plan"}}},
+    Json report={{"mode",mode},{"suite",fixed_suite},{"self_test",true},{"cases",std::move(rows)},
+                 {"summary",summary},{"versions",{{"model","hu100-v1"},{"old","hu100-v1.3.1"},{"new",mode}}},
                  {"scope","Fixed conditional river roots, equal weights, completed offline solves. BR in BB, BTN then BB."},
                  {"ranges","Fixed fixture weights for BR. Independent native pre-river reach for plan decisions."},
                  {"projection","Original narrow menu, nearest raise-to chips, lower amount wins ties."},
-                 {"inference_lanes",lanes},{"batch",batch},{"budget_ms",budget},{"iterations",iterations}};
+                 {"inference_lanes",lanes},{"batch",batch},{"budget_ms",budget},{"iterations",mode=="robust"?3200:iterations}};
     std::cout<<report.dump(2)<<'\n';
 } catch (const std::exception& e) {
     std::cerr<<e.what()<<'\n';

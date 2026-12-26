@@ -35,6 +35,18 @@ class Panel(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.summary(rows[:-1]+rows[:1])
 
+    def test_opening_risk(self):
+        r=row(0)
+        fixture=dict(r['public'],id=r['id'],native_reach=True)
+        r['opening']=dict(frequency=.1,old_bb_per_root=1,new_bb_per_root=.9,
+                          bound_pct=.009,stress_pct=.095,mix=.8,gap_pct=.105)
+        study.validate(r,fixture)
+        for field,value in [('frequency',-1),('mix',1.1),('bound_pct',.011),
+                            ('stress_pct',.101),('stress_pct',.004),('new_bb_per_root',21)]:
+            invalid=dict(r,opening=dict(r['opening'],**{field:value}))
+            with self.assertRaises(ValueError):
+                study.validate(invalid,fixture)
+
     def test_resume(self):
         selected=[dict(row(i)['public'],id=row(i)['id'],native_reach=True)
                   for i in range(study.COUNT)]

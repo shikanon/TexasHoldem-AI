@@ -48,8 +48,8 @@ def validate(plan):
             type(plan['deals']) is int and 2<=plan['deals']<=1_000_000 and
             pool and len(set(pool))==len(pool) and set(pool)<=set(FAMILY)-{'cfr-menu'} and
             plan['probes']==[], 'invalid plan')
-    require(tuple(versions)==SIDES and versions['new']['mode']=='plan' and
-            versions['old']['mode'] in ('defense','base') and
+    require(tuple(versions)==SIDES and (versions['new']['mode'],versions['old']['mode']) in
+            {('plan','defense'),('plan','base'),('robust','plan')} and
             versions['new']['name']!=versions['old']['name'], 'wrong comparison')
     require(plan['assets']==sc.hashed(sc.ROOT,ASSETS) and
             plan['cfr_cache']==(sc.cfr_identity() if 'cfr' in pool else None), 'evaluator or cache drift')
@@ -141,7 +141,7 @@ class Arm:
         used = False
         for event,source,status,ms,_ in hand['decisions']:
             river = phases[event]==3
-            scheduled = ((self.mode=='plan' and river) or
+            scheduled = ((self.mode in ('plan','robust') and river) or
                          (self.mode=='defense' and jam and event==len(phases)-1))
             require(source in ('river_v3','experimental_dcfr','emergency') and
                     (source!='experimental_dcfr' or (scheduled and status=='ok')) and
