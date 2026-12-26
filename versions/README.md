@@ -4,9 +4,31 @@
 | --- | --- | --- | --- |
 | [hu100-v1](hu100-v1/README.md) | River v3 基础策略 | base | 1.0.0，双人单挑 100 BB 永久基准 |
 
+## 按场景选择策略
+
+[场景目录](scenarios.json)按每手开始时实际发到手牌的人数和完整规则编号匹配策略。六人开局后四人弃牌，剩两人争夺底池时仍属于六人场景。初始人数会影响位置、行动历史和范围估计。
+
+| 系列 | 起手人数 | 规则 | 状态 |
+| --- | ---: | --- | --- |
+| `hu100` | 2 | 无限注现金局，盲注 50/100，每手重置 100 BB，无前注、无抽水 | 已启用，固定基准 `hu100-v1` |
+| `6max` | 6 | 待定 | 仅预留命名 |
+| `3max`、`9max` | 3、9 | 待定 | 其他人数的命名示例 |
+
+在仓库根目录查询。返回值为 JSON。缺少人数或规则、规则不符、版本不存在、多人场景尚未启用时，查询会返回非零退出码。调用方应停止自动选取策略。
+
+```bash
+python3 -B tools/scenarios.py list
+python3 -B tools/scenarios.py check
+python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
+```
+
+默认返回本场景的永久基准，指定 `--version 版本ID` 才会选择其他已登记版本。`check` 离线核对基准说明数据的 SHA-256、版本号、父版本链、规则和文件清单，实际运行包另用下方的 `verify` 命令校验。
+
+未来每种起手人数、筹码深度、盲注、抽水、前注和筹码重置方式的组合需独立确定规则编号、引擎支持、权重、对手池和永久基准。多人系列正式命名时加入规则标识，例如 `6max-<规则标识>-v1.0.0`。目前尚无多人策略。仅编辑目录状态无法启用单挑引擎处理多人牌局。不同系列不互设父版本，不合并收益统计。
+
 ## 版本号和父子关系
 
-- 首版保留已有 ID `hu100-v1`，对应 1.0.0，不再创建重复的 `hu100-v1.0.0`。后续使用 `hu100-v主.次.修订`。规则或关键接口不兼容时升主版本，模型、策略、搜索功能变更升次版本，兼容修复升修订版本。若改为其他筹码深度的正式产品，另开系列。
+- 首版保留已有 ID `hu100-v1`，对应 1.0.0，不再创建重复的 `hu100-v1.0.0`。同一场景后续使用 `hu100-v主.次.修订`。关键接口不兼容时升主版本，模型、策略、搜索功能变更升次版本，兼容修复升修订版本。改变牌局规则时另开系列。
 - 标题用自然语言说明这版的变化。快照 ID、说明目录名、建议 Git 标签名保持一致。对同一策略进行新的测量只增加报告。像 Slumbot 的 200BB 适配，用独立评测名记录，无需给 HU100 策略升版。
 - 模型、代码或运行配置一旦发生影响决策的改动，分配新 ID。父版本标明从哪一版演进，评测报告另行记录对照的是哪个版本。“编号更新”和“实力进步”分别判断。
 - 每版 README.md 是可编辑的版本说明，需记录目标、变更、数据和权重来源、许可、回归表现、局限和恢复方式。release.json 固定身份，archive.json 固定归档摘要和每个文件的清单。不要覆盖历史压缩包。敏感信息、会话凭据和训练原始数据禁止写入说明。
@@ -16,9 +38,12 @@
 先准备 Markdown 正文，以下为新版本命令示例。脚本本地构建、冻结、打包、独立重编译、验证摘要并创建说明页，不执行远程发布。正式创建以后把新说明页加到本目录索引。权重不变时可略去 model 参数。已有快照可先用 version_archive.py pack，再给 version_card.py 传 --existing，仅登记归档。
 
 ```bash
-python3 -B tools/version_card.py hu100-v1.1.0 --parent hu100-v1 --mode base \
-  --title '河牌防守调整' --notes path/to/notes.md --model path/to/model.onnx
+python3 -B tools/version_card.py hu100-v1.2.0 --parent hu100-v1 --mode base \
+  --scenario hu100 --players 2 --rules HU100-50-100-0-0-v1 \
+  --title '基础模型更新' --notes path/to/notes.md --model path/to/model.onnx
 ```
+
+此处版本号仅作命令示例。既有脚本只传完整的 `hu100` 版本号时，名称本身已指定场景。若指定 `--players` 或 `--rules`，需同时传入两项，并与版本号的场景一致。
 
 如果模型是独立训练或取得的权重，发布前在说明里补齐上游仓库、完整 revision、文件路径、文件 SHA-256、授权、训练或转换过程。自定义模型的许可和第三方再分发权需单独检查。首次快照使用 [上游固定版本](https://huggingface.co/christianengel/river-hunl-rnad-v3/tree/ccbcf991fed64d8834e969f38b323660f5677890) 转化后的 ONNX，保留了原始许可。
 
@@ -29,7 +54,19 @@ python3 -B tools/version_card.py hu100-v1.1.0 --parent hu100-v1 --mode base \
 3. 开始训练自有模型、共享多个权重或需要独立下载时，建议把实际运行版权重和模型卡另外存入 Hugging Face。GitHub 记录 repo_id、完整 commit、文件路径、SHA-256 和对应策略版本，不依赖可移动的 main。可先用私有仓库。只有上游原版、尚未上传转换版时，应区分上游引用和本地运行版摘要。[指定修订下载](https://huggingface.co/docs/huggingface_hub/guides/download) · [模型卡](https://huggingface.co/docs/hub/model-cards)
 4. 本地 `.local/` 已被 Git 忽略。Git 提交或打标签不会自动备份归档。应把恢复包另存到独立介质或获授权的远程存储。从 GitHub 恢复时要下载对应 Release 的便携包，用标签中的校验值验证。
 
-## 验证与恢复
+## 在新仓库恢复永久基准
+
+新版仓库可直接从 [GitHub Release](https://github.com/shikanon/TexasHoldem-AI/releases/tag/hu100-v1) 的便携包离线导入。请保留下载的压缩包。冻结二进制的部署目标为 macOS 27.2、Apple Silicon。
+
+```bash
+python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
+python3 -B tools/scenarios.py check
+.local/bench/versions/hu100-v1/build/hu analyze --hand AhKd --mode base --seed 111
+```
+
+导入时以仓库登记的摘要为准，校验内外两层包，并创建 `.local/bench/versions/hu100-v1`。不执行包内代码，不覆盖既有快照或不一致的运行库。该快照指向当前仓库的评测工具。首次编译新候选和配置外部对手仍需按源码安装说明准备依赖。直接运行离线引擎也可按压缩包中的 RESTORE.md 操作。
+
+## 验证与恢复本地内包
 
 ```bash
 python3 -B tools/version_archive.py verify hu100-v1

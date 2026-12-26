@@ -1,0 +1,36 @@
+{
+  "schema": "holdem-scenarios-v1",
+  "scenarios": {
+    "hu100": {
+      "status": "active",
+      "players": 2,
+      "game": "nlhe-cash",
+      "rules": "HU100-50-100-0-0-v1",
+      "stack_bb": 100,
+      "blinds": [50, 100],
+      "reset_each_hand": true,
+      "rake_bps": 0,
+      "ante": 0,
+      "permanent_baseline": "hu100-v1",
+      "baseline_release_sha256": "4127bad2a81a7c12e5b2b515d59011d08731e2a86b97b9608c153f57ce799d3b"
+    },
+    "6max": {
+      "status": "planned",
+      "players": 6,
+      "rules": null,
+      "permanent_baseline": null
+    },
+    "3max": {
+      "status": "planned",
+      "players": 3,
+      "rules": null,
+      "permanent_baseline": null
+    },
+    "9max": {
+      "status": "planned",
+      "players": 9,
+      "rules": null,
+      "permanent_baseline": null
+    }
+  }
+}

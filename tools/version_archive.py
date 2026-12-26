@@ -32,12 +32,13 @@ cfr_bridge.py cfr_cache.py cfr_compare.py cfr_download.py cfr_exact.py cfr_match
 compact.sh compact_onnx.py evaluate.py league.py measure_core.cpp measure_io.py
 mine.cpp performance_gate.py river_audit.cpp scorecard.py setup_json.sh setup_model.py
 summarize_trainer_rules.py portable_release.py version_archive.py version_card.py
-slumbot_match.py slumbot_player.cpp slumbot_report.py""".split()
+slumbot_match.py slumbot_player.cpp slumbot_report.py scenarios.py import_reference.py""".split()
 TESTS = """cfr_cache_test.py cfr_deals.cpp cfr_exact_test.py cfr_menu.cpp cfr_menu_probability.py
 cfr_menu_test.py controller_test.cpp evaluate_test.py game_test.cpp lbr_test.cpp mine_test.py
 performance_gate_test.py river_audit_ranges.cpp river_audit_ranges.json river_audit_verify.cpp
 river_test.cpp scorecard_test.py small_games.cpp solver_test.cpp system_test.py verify_cfr_match.py
 verify_onnx.py verify_open_spiel.py verify_trainer.py version_archive_test.py version_card_test.py
+import_reference_test.py scenarios_test.py
 slumbot_player_test.py slumbot_policy_replay.py slumbot_replay.py slumbot_report_test.py""".split()
 
 
@@ -141,6 +142,9 @@ def read_bundle(archive, meta, output=None):
 
 def inputs(snapshot, source):
     sources = ['Makefile', '.local/include/nlohmann/json.hpp', *LICENSES]
+    sources += ['versions/scenarios.json', 'versions/hu100-v1/release.json',
+                'versions/hu100-v1/hu100-v1-portable.zip.sha256',
+                'versions/hu100-v1/archive.json', 'third_party/onnxruntime-1.30.0-ThirdPartyNotices.txt']
     sources.extend('tools/'+s for s in TOOLS)
     sources.extend('tests/'+s for s in TESTS)
     for pattern in ('src/*.cpp','include/hu/*.hpp','.local/onnx/include/*.h'):

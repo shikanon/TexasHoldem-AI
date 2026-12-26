@@ -3,38 +3,35 @@
 import argparse
 from pathlib import Path
 import json
-import re
 from zipfile import ZipFile
 
 import scorecard as bench
+import scenarios
+from scenarios import FIRST, number
 import version_archive as archive
-from evaluate import require
+from evaluate import require, unique_object
 from league import save
 
 ROOT=bench.ROOT
-FIRST='hu100-v1'
 UPSTREAM=dict(repo_id='christianengel/river-hunl-rnad-v3',
               revision='ccbcf991fed64d8834e969f38b323660f5677890',
               path='onnx/rnad_v3_45b.onnx',
               sha256='6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5')
 
 
-def number(tag):
-    if tag==FIRST:
-        return (1,0,0)
-    m=re.fullmatch(r'hu100-v([1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)',tag)
-    require(m and tag!='hu100-v1.0.0','use hu100-vMAJOR.MINOR.PATCH; 1.0.0 already exists as hu100-v1')
-    return tuple(map(int,m.groups()))
-
-
-def check_lineage(tag,parent):
+def check_lineage(tag,parent,scenario=None,players=None,rules=None):
     number(tag)
+    # A fully qualified hu100 ID already fixes the protocol. Any added
+    # constraints must agree before a local build or snapshot can be created.
+    require(scenario is None or scenario=='hu100','only hu100 can be frozen')
+    require((players is None)==(rules is None),'supply --players and --rules together')
+    if players is None:
+        players,rules=scenarios.HU100['players'],bench.RULES
     if tag==FIRST:
-        require(not parent,'the first release has no parent')
-        return
-    require(parent and number(parent)<number(tag),'specify a lower parent release')
-    p=ROOT/'versions'/parent/'release.json'
-    require(p.is_file() and bench.read(p)['id']==parent,'parent is missing from the catalogue')
+        require(parent is None,'the first release has no parent')
+    else:
+        require(parent and number(parent)<number(tag),'specify a lower parent release')
+    scenarios.resolve(players,rules,parent,ROOT/'versions')
 
 
 def catalogue(tag, title, parent, notes):
@@ -43,13 +40,17 @@ def catalogue(tag, title, parent, notes):
     folder=inventory.parent
     require(not (folder/'README.md').exists() and not (folder/'release.json').exists(),
             'existing release, edit README.md for documentation only')
-    meta=bench.read(inventory)
-    require(meta['name']==tag and meta['rebuild_verified'],'unverified source')
+    meta=scenarios.read(inventory)
+    scenarios.check_rules(meta)
+    require(meta['name']==tag and meta['rebuild_verified'] is True,'unverified source')
     archive.read_bundle(path,meta)
     with ZipFile(path) as z:
-        v=json.loads(z.read('version.json'))
+        v=json.loads(z.read('version.json'),object_pairs_hook=unique_object)
+    scenarios.check_rules(v)
+    require(v['schema']==bench.SCHEMA and v['mode'] in bench.MODES,'wrong snapshot protocol or mode')
     weights=v['files'][bench.MODEL]
     spec=dict(id=tag,version='.'.join(map(str,number(tag))),title=title,parent=parent,
+              scenario='hu100',players=2,
               created=v['created'],mode=v['mode'],rules=v['rules'],
               engine_sha256=v['files'][bench.ENGINE],model_sha256=weights,
               archive_sha256=meta['sha256'],inventory_sha256=bench.digest(inventory),
@@ -59,6 +60,7 @@ def catalogue(tag, title, parent, notes):
 | 属性 | 固定值 |
 | --- | --- |
 | 版本 | {spec['version']} |
+| 场景 | 双人单挑 100 BB（hu100） |
 | 父版本 | {parent or '首版'} |
 | 策略模式 | {v['mode']} |
 | 牌局协议 | {v['rules']} |
@@ -79,6 +81,9 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('id')
     cli.add_argument('--parent')
+    cli.add_argument('--scenario', help='expected strategy series')
+    cli.add_argument('--players',type=int,help='number dealt in, requires --rules')
+    cli.add_argument('--rules',help='exact protocol ID, requires --players')
     cli.add_argument('--title',required=True)
     cli.add_argument('--notes',required=True,type=Path,
                      help='Markdown body with purpose, changes, weights, evidence and limits')
@@ -86,7 +91,7 @@ def main():
     cli.add_argument('--model',type=Path)
     cli.add_argument('--existing',action='store_true',help='catalogue an already verified archive')
     a=cli.parse_args()
-    check_lineage(a.id,a.parent)
+    check_lineage(a.id,a.parent,a.scenario,a.players,a.rules)
     require(a.title.strip() and '\n' not in a.title and '\r' not in a.title, 'invalid title')
     notes=a.notes.read_text()
     require(notes.strip(),'empty release notes')

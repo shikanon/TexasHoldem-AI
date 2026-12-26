@@ -1,4 +1,15 @@
-# HU100 · 本地单挑德州扑克 AI
+# TexasHoldem AI · 按牌局规则管理策略
+
+当前支持双人单挑 100 BB。六人桌及其他多人桌预留独立系列，尚未提供可运行策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。
+
+**永久基准 [hu100-v1](https://github.com/shikanon/TexasHoldem-AI/releases/tag/hu100-v1)** 已冻结。下载 [Apple Silicon 离线包](https://github.com/shikanon/TexasHoldem-AI/releases/download/hu100-v1/hu100-v1-portable.zip) 后，可在新仓库导入为本地对照版本。冻结程序的最低部署目标为 macOS 27.2。源码重新构建需另做兼容性验证。
+
+```bash
+python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
+python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
+```
+
+## HU100 引擎
 
 每手 100 BB，盲注 50/100，无抽水、无前注。庄位逐手轮换。Mac 单桌完全在本地运行，使用已有的 River v3 权重，转牌和河牌可选局部 DCFR 求解。当前版本不使用玩家画像，不做跨手学习。
 

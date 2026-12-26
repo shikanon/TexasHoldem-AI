@@ -69,6 +69,8 @@ build/slumbot_player: tools/slumbot_player.cpp build/game.o build/river.o build/
 release-test:
 	python3 -B tests/version_archive_test.py
 	python3 -B tests/version_card_test.py
+	python3 -B tests/scenarios_test.py
+	python3 -B tests/import_reference_test.py
 slumbot-test: build/slumbot_player
 	python3 -B tests/slumbot_replay.py --self-test
 	python3 -B tests/slumbot_report_test.py
