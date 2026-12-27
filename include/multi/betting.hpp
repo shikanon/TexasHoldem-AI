@@ -30,6 +30,8 @@ public:
     Chips stack, bet{}, paid{}, returned{};
     int actor = -1, street = 0, pot = 0;
     explicit Betting(const Start&);
+    int button() const { return button_; }
+    int big_blind() const { return big_; }
     bool done() const { return actor == -1; }
     int call() const;
     int max_to() const;
