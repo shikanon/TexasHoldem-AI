@@ -238,6 +238,47 @@ void coverage() {
     }
 }
 
+void conditioned() {
+    const hu::Hand own{hu::card("Qc"),hu::card("Qd")};
+    const auto board=hu::parse_cards("2s4c7d9hJs");
+    const Seats live(7u);
+    hu::Rng rng(23);
+    auto hand=[](const char* a,const char* b) {
+        hu::Hand h{hu::card(a),hu::card(b)};
+        std::sort(h.begin(),h.end());
+        return h;
+    };
+    const auto a=hand("Ac","Ad"), b=hand("Tc","5c"), c=hand("Ac","Ah"), d=hand("3c","8c");
+    // Seat zero has A/B equally often. Seat one has C/D in a 5:1 ratio,
+    // but A and C share Ac. The compatible joint law is AD:BC:BD = 1:5:1.
+    int trial=-1;
+    auto exact=[&](int seat,std::uint64_t blocked,hu::Rng&) {
+        if (seat==0) {
+            check(std::popcount(blocked)==7,"incorrect board mask");
+            return std::pair{++trial<6?a:b,1.};
+        }
+        check(seat==1 && std::popcount(blocked)==9,"missing opponent blockers");
+        if (blocked&(1ULL<<hu::card("Ac"))) return std::pair{d,1./6};
+        return std::pair{trial<11?c:d,1.};
+    };
+    const auto v=continuation_view(own,board,2,live,rng,exact);
+    std::array<double,4> p{};
+    for (const auto& row:v.draws) p.at(row.ahead)+=row.mass;
+    near(p[0],1./7); near(p[1],1./7); near(p[2],5./7); near(p[3],0.);
+    near(v.ess,49./(6+1./6));
+    check(!v.tempered && !v.fallback,"overcorrected proposal");
+    invalid([&]{continuation_view(own,board,2,live,rng,
+        [&](int,std::uint64_t,hu::Rng&){return std::pair{a,1.};});});
+    invalid([&]{continuation_view(own,board,2,live,rng,
+        [&](int,std::uint64_t,hu::Rng&){return std::pair{a,0.};});});
+    auto any=[](int,std::uint64_t mask,hu::Rng&) {
+        check(std::popcount(mask)==7 || std::popcount(mask)==9,"future board not excluded");
+        const int x=std::countr_one(mask),y=std::countr_one(mask|(1ULL<<x));
+        return std::pair{hu::Hand{x,y},1.};
+    };
+    near(continuation_view(own,hu::parse_cards("2s4c7d"),2,live,rng,any).ess,12.);
+}
+
 void pressure_features() {
     using continuation_detail::BoardFeatures;
     const auto hand=[](const char* x,const char* y){return hu::Hand{hu::card(x),hu::card(y)};};
@@ -254,6 +295,7 @@ void pressure_features() {
 
 int main() {
     samples();
+    conditioned();
     weighting();
     coverage();
     pressure_features();

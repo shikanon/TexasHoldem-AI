@@ -2,7 +2,7 @@
 
 **当前设计见[完整技术方案](../../docs/wepoker9-technical-design.md)、[第三版策略方案](plan-v3.md)和[规则清单](plan-v3.json)。** 满九人优先，区分 ABA、ABB 和三种计费条件。固抽桌底池不足 100 免抽，达到 100 全手收一次 100。保险按 outs 购买。[v0.2.0 离线研究版](../../docs/wepoker9-research.md)已支持按手净结算、保险回放、SQLite 对手统计和受限求解。[v0.3.0](../../docs/wepoker9-v0.3.0.md)进一步提供翻前策略表、多人翻后估值、提前计算和多风格训练联盟。[上一轮验证](../../reports/wepoker9-v0.3.0.md)未建立整局收益优势。
 
-[v0.4.0](../../docs/wepoker9-v0.4.0.md)新增六套九人自博弈参数、七类翻前建库、多席范围估值、五类模拟选手与历史对照。[天梯看板](../../reports/wepoker9-v0.4.0-arena.html)与[净收益报告](../../reports/wepoker9-v0.4.0.md)分列轻量策略和完整搜索，不自动晋级。
+[v0.4.0](../../docs/wepoker9-v0.4.0.md)新增六套九人自博弈参数、七类翻前建库、多席范围估值、五类模拟选手与历史对照。[天梯看板](../../reports/wepoker9-v0.4.0-arena.html)与[净收益报告](../../reports/wepoker9-v0.4.0.md)分列轻量策略和完整搜索，不自动晋级。[v0.4.1](../../reports/wepoker9-v0.4.1.md)改用对手范围条件抽样并对六档房规重新建库。
 
 原生好友桌可直接设置两档前注。第三版新增[门槛收益图](../../docs/wepoker9-fee-lab.html)和[好友桌对照](../../tests/wepoker9_design.mjs)，以 21 手牌核对 332 个公开状态。下面保留第二版常规桌对照的方法与适用范围。
 

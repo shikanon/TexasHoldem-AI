@@ -171,7 +171,7 @@ class Ranges {
     std::array<std::array<double,169>,2> bucket_avg{};
     std::array<std::array<double,16>,8> pre_response{};
     std::array<std::array<double,169>,2> post_avg{};
-    bool stratified=false;
+    bool stratified=false, condition_views=false;
     Seats root_live;
     std::array<std::array<double,52>,9> marginals{};
     std::array<std::array<double,52*52>,9> mass{};
@@ -188,6 +188,26 @@ class Ranges {
         }
         return z;
     }
+    // A bounded number of CDF attempts, then an exact conditional CDF
+    // scan. A blocked top combo can never stall the foreground search.
+    std::pair<Hand,double> compatible(int seat,std::uint64_t blocked,Rng& rng) const {
+        const auto& w=cumulative[seat];
+        const double z=available(seat,blocked&~board_mask);
+        for (int trial=0;trial<12;++trial) {
+            const auto k=std::upper_bound(w.begin(),w.end(),unit(rng))-w.begin();
+            const auto& c=combos[k];
+            if (!(c.mask&blocked)) return {c.hand,z};
+        }
+        double threshold=unit(rng)*z;
+        const Combo* last=nullptr;
+        for (const auto& c:combos) if (!(c.mask&blocked)) {
+            last=&c;
+            threshold-=mass[seat][52*c.hand[0]+c.hand[1]];
+            if (threshold<=0) break;
+        }
+        if (!last) throw std::logic_error("no compatible hand");
+        return {last->hand,z};
+    }
 public:
     const bool v4;
     mutable int views=0, shrunk=0, tempered=0, fallback=0;
@@ -197,9 +217,15 @@ public:
         if (!v.cached) {
             Rng local(v.seed);
             Board visible(v.visible.begin(),v.visible.begin()+2+s.street);
-            v.cached=continuation_view(v.own,visible,s.actor,root_live,local,[&](int seat,Hand h) {
-                return mass[seat][52*h[0]+h[1]]*combos.size();
-            });
+            if (condition_views) {
+                v.cached=continuation_view(v.own,visible,s.actor,root_live,local,
+                    [&](int seat,std::uint64_t blocked,Rng& rng) {
+                        return compatible(seat,blocked,rng);
+                    });
+            } else {
+                v.cached=continuation_view(v.own,visible,s.actor,root_live,local,
+                    [](int,Hand) {return 1.;});
+            }
             ++views;
             ess_total+=v.cached->ess;
             shrunk+=v.cached->ess<4.;
@@ -218,6 +244,7 @@ public:
     Ranges(const Betting& root, const std::vector<PublicAction>& events, const Board& known,
            double stop, bool enhanced, bool research) :
         board(known), multiway(enhanced), root_live(root.live), v4(research) {
+        condition_views=v4 && !events.empty();
         stratified=multiway && !root.street && (events.empty() || v4);
         for (int card : known) board_mask |= 1ULL << card;
         std::array<std::array<double,52*52>,4> tables{};
@@ -968,6 +995,8 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
     }
     if (params.research) {
         out["method"]="wpk9_research_v4";
+        out["continuation_proposal"]=root.street==3 ? "terminal" :
+            history.empty() ? "uniform" : "conditional_sis";
         out["panel"]=params.panel;
         out["spot"]=bp::situation(root,path);
         out["sampling"]=root.street ? "joint" : "stratified_sis_169";

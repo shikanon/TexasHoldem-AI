@@ -1,6 +1,6 @@
 # TexasHoldem AI · 按牌局规则管理策略
 
-正式版本支持双人单挑 100 BB。[微扑克九人桌 v0.4.0](docs/wepoker9-v0.4.0.md)可在独立研究分支进行满桌求解、提前计算、五类陪练和历史回归，提供[本地天梯看板](reports/wepoker9-v0.4.0-arena.html)与[验证报告](reports/wepoker9-v0.4.0.md)，尚未启用为正式策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。
+正式版本支持双人单挑 100 BB。[微扑克九人桌 v0.4.1](docs/wepoker9-v0.4.0.md)可在独立研究分支进行满桌求解、提前计算、五类陪练和历史回归，提供[本地天梯看板](reports/wepoker9-v0.4.0-arena.html)、[人群对照](reports/wepoker9-v0.4.0.md)与[最新求解诊断](reports/wepoker9-v0.4.1.md)，尚未启用为正式策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。
 
 **永久基准 [hu100-v1](https://github.com/shikanon/TexasHoldem-AI/releases/tag/hu100-v1)** 已冻结。下载 [Apple Silicon 离线包](https://github.com/shikanon/TexasHoldem-AI/releases/download/hu100-v1/hu100-v1-portable.zip) 后，可在新仓库导入为本地对照版本。冻结程序的最低部署目标为 macOS 27.2。源码重新构建需另做兼容性验证。
 

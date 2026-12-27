@@ -39,6 +39,7 @@ class Research(unittest.TestCase):
             q = public(research(actions=actions, mode='flop_only', iterations=169))
             r, = batch(q)
             self.assertEqual(r['method'], 'wpk9_research_v4')
+            self.assertEqual(r['continuation_proposal'], 'conditional_sis' if actions else 'uniform')
             self.assertEqual((r['sampling'], r['spot']), ('stratified_sis_169', spot))
             self.assertFalse(r['limited'])
             self.assertEqual(len(r['rows']), 169)
@@ -64,6 +65,9 @@ class Research(unittest.TestCase):
         for r in [a,b,c]:
             self.assertEqual((r['leaf'], r['field']), ('range_weighted',4))
             self.assertGreater(r['continuation_views'],0)
+            self.assertEqual(r['continuation_proposal'],'conditional_sis')
+            self.assertGreater(r['continuation_mean_ess'],8)
+            self.assertLess(r['continuation_low_ess'],.05*r['continuation_views'])
             self.assertLessEqual(r['continuation_low_ess'],r['continuation_views'])
             self.assertGreaterEqual(r['continuation_adjusted_ess']+1e-7,r['continuation_mean_ess'])
             self.assertLessEqual(r['continuation_adjusted_ess'],12.0000001)

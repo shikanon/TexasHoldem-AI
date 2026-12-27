@@ -2,6 +2,8 @@
 
 [实测摘要](../reports/wepoker9-v0.4.0.md) · [本地天梯看板](../reports/wepoker9-v0.4.0-arena.html) · [技术方案](wepoker9-technical-design.md) · [上一版](wepoker9-v0.3.0.md)
 
+v0.4.0 复现基准为本地提交 `beaa211`。[v0.4.1](../reports/wepoker9-v0.4.1.md)改进了续局抽样，以下版本的数据分开保存。
+
 使用已有的 C++ 无界面引擎和 TexasHoldem-Trainer 牌局，单桌串行运行。仅支持满九人发牌。多人局打到两人仍使用这一手九人开局的范围和账本。所有实验离线合成，无真实平台接入。旧版本、正式策略注册表及 HU100 权重保持原样。
 
 ## 满九人翻前

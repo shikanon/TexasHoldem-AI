@@ -3,6 +3,8 @@
 #include "multi/equity.hpp"
 #include <bit>
 #include <cmath>
+#include <type_traits>
+#include <utility>
 
 namespace multi {
 
@@ -56,10 +58,11 @@ struct BoardFeatures {
 };
 } // namespace continuation_detail
 
-// relative(seat, sorted_hand) is the opponent's public-history combo mass
-// divided by uniform mass. Sample entire joint deals uniformly without
-// replacement. Product weights condition those compatible proposals on the
-// public ranges, with no seat-by-seat rejection or unbounded retry loop.
+// Uniform proposal: relative(seat, sorted_hand) gives the target/uniform ratio.
+// Conditional proposal: relative(seat, blocked_mask, rng) samples a compatible
+// pair from the public range and returns the range mass that was available.
+// Multiplying these normalizers corrects seat order and runout selection.
+// Uniform board and deck combinatorics are constant across the trials.
 template<class Relative>
 Continuation continuation_view(hu::Hand own, hu::Board visible, int actor, Seats live,
                                hu::Rng& rng, Relative&& relative) {
@@ -93,15 +96,32 @@ Continuation continuation_view(hu::Hand own, hu::Board visible, int actor, Seats
             std::swap(deck[k],deck[--left]);
             return deck[left];
         };
-        for (auto j=n;j<5;++j) visible[j]=take();
+        std::uint64_t blocked=known;
+        for (auto j=n;j<5;++j) {
+            visible[j]=take();
+            blocked|=1ULL<<visible[j];
+        }
         const int value=hu::rank7(own,visible);
         row.mass=1;
         for (unsigned m=opponents;m;m&=m-1) {
             const int seat=std::countr_zero(m);
             const unsigned bit=1u<<seat;
-            hu::Hand hand{take(),take()};
-            if (hand[0]>hand[1]) std::swap(hand[0],hand[1]);
-            const double weight=relative(seat,hand);
+            hu::Hand hand;
+            double weight;
+            if constexpr (std::is_invocable_v<Relative,int,std::uint64_t,hu::Rng&>) {
+                auto [pair,z]=relative(seat,blocked,rng);
+                if (pair[0]<0 || pair[0]>=pair[1] || pair[1]>=52 || !(z>0. && z<=1.00000001))
+                    throw std::invalid_argument("invalid conditional draw");
+                const auto mask=(1ULL<<pair[0])|(1ULL<<pair[1]);
+                if (mask&blocked) throw std::invalid_argument("blocked conditional draw");
+                blocked|=mask;
+                hand=pair;
+                weight=z;
+            } else {
+                hand={take(),take()};
+                if (hand[0]>hand[1]) std::swap(hand[0],hand[1]);
+                weight=relative(seat,hand);
+            }
             if (!(weight>=0 && weight<=1326.000001))
                 throw std::invalid_argument("invalid continuation range");
             row.mass*=weight;
