@@ -1,0 +1,658 @@
+{
+  "schema": "wpk9-six-config-smoke-v0.2.0",
+  "status": "engineering only",
+  "trainer_sha": "c463d9b896cedb887ca80d8d8e549414901137f9",
+  "trainer_file_sha256": {
+    "server/friends/hand.ts": "7bfac9d680d26661d10e5ce37516747b6a5dce453100913ff22f16d5eb8570a3",
+    "src/play/engine.ts": "a06c9d4c3633de879393c938f048293f44992835fe9800d9680dead9f0b077f3",
+    "src/play/rules.ts": "4fc1d89dfc2906d761cfda16d3c3cf6a88667c450d7ea8a0a61dc75b0de489a3",
+    "src/friends/model.ts": "50ebf276f9f5453b03c3eb1e22534c9ec9178cdebc88c7d473d6dd6589261c25",
+    "src/poker.ts": "2ecda8e66faf7f2fcfa7c0f5102e9c8b977f931a3c933a29a9db417d44faae2e"
+  },
+  "engine_sha256": "2fffa24a2c3a1aa80887d45a6e5bf9d63bea543285a8ae0c76a8855933c29869",
+  "node": "v24.23.0",
+  "arms": [
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 3,
+        "mode": "flop_only",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -12,
+        "table_fee_chips": 36,
+        "topups": 1,
+        "topup_chips": 600,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -54,
+        "table_fee_chips": 18,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 42,
+      "delta_bb_per_100": 350,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 5.822,
+          "p95": 15.733,
+          "p99": 15.733,
+          "max": 15.733,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -12,
+            "table_fee_chips": 36,
+            "topups": 1,
+            "topup_chips": 600,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 5.822,
+                "p95": 15.733,
+                "p99": 15.733,
+                "max": 15.733,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 25.762
+          },
+          "rule": {
+            "hero_net_chips": -54,
+            "table_fee_chips": 18,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.339
+          },
+          "delta_chips": 42
+        }
+      ],
+      "elapsed_ms": 27.562
+    },
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 3,
+        "mode": "every_hand",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -12,
+        "table_fee_chips": 36,
+        "topups": 1,
+        "topup_chips": 600,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -54,
+        "table_fee_chips": 36,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 42,
+      "delta_bb_per_100": 350,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 6.134,
+          "p95": 16.526,
+          "p99": 16.526,
+          "max": 16.526,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -12,
+            "table_fee_chips": 36,
+            "topups": 1,
+            "topup_chips": 600,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 6.134,
+                "p95": 16.526,
+                "p99": 16.526,
+                "max": 16.526,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 27.872
+          },
+          "rule": {
+            "hero_net_chips": -54,
+            "table_fee_chips": 36,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.41
+          },
+          "delta_chips": 42
+        }
+      ],
+      "elapsed_ms": 29.77
+    },
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 3,
+        "mode": "fixed100",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -12,
+        "table_fee_chips": 200,
+        "topups": 1,
+        "topup_chips": 600,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -54,
+        "table_fee_chips": 200,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 42,
+      "delta_bb_per_100": 350,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 5.858,
+          "p95": 21.217,
+          "p99": 21.217,
+          "max": 21.217,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -12,
+            "table_fee_chips": 200,
+            "topups": 1,
+            "topup_chips": 600,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 5.858,
+                "p95": 21.217,
+                "p99": 21.217,
+                "max": 21.217,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 31.327
+          },
+          "rule": {
+            "hero_net_chips": -54,
+            "table_fee_chips": 200,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.256
+          },
+          "delta_chips": 42
+        }
+      ],
+      "elapsed_ms": 33.071
+    },
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 6,
+        "mode": "flop_only",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -18,
+        "table_fee_chips": 0,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -87,
+        "table_fee_chips": 0,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 69,
+      "delta_bb_per_100": 575,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 3.65,
+          "p95": 16.453,
+          "p99": 16.453,
+          "max": 16.453,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -18,
+            "table_fee_chips": 0,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 3.65,
+                "p95": 16.453,
+                "p99": 16.453,
+                "max": 16.453,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 23.738
+          },
+          "rule": {
+            "hero_net_chips": -87,
+            "table_fee_chips": 0,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.228
+          },
+          "delta_chips": 69
+        }
+      ],
+      "elapsed_ms": 25.455
+    },
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 6,
+        "mode": "every_hand",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -18,
+        "table_fee_chips": 24,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -87,
+        "table_fee_chips": 22,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 69,
+      "delta_bb_per_100": 575,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 3.771,
+          "p95": 16.73,
+          "p99": 16.73,
+          "max": 16.73,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -18,
+            "table_fee_chips": 24,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 3.771,
+                "p95": 16.73,
+                "p99": 16.73,
+                "max": 16.73,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 24.115
+          },
+          "rule": {
+            "hero_net_chips": -87,
+            "table_fee_chips": 22,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.257
+          },
+          "delta_chips": 69
+        }
+      ],
+      "elapsed_ms": 25.839
+    },
+    {
+      "schema": "wpk9-paired-smoke-v1",
+      "config": {
+        "seed": 17,
+        "hands": 2,
+        "rotations": 1,
+        "ante": 6,
+        "mode": "fixed100",
+        "iterations": 128,
+        "budget_ms": 350,
+        "depth_bb": 100,
+        "continuation": "rollout"
+      },
+      "blinds": [
+        3,
+        6
+      ],
+      "fees": {
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional"
+      },
+      "insurance": "excluded",
+      "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+      "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+      "hands_per_arm": 2,
+      "ai": {
+        "hero_net_chips": -18,
+        "table_fee_chips": 200,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "rule": {
+        "hero_net_chips": -87,
+        "table_fee_chips": 200,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0
+      },
+      "delta_chips": 69,
+      "delta_bb_per_100": 575,
+      "search": {
+        "decisions": 2,
+        "adopted": 0,
+        "adoption_rate": 0,
+        "river_enumerations": 0,
+        "limited": 0,
+        "fallbacks": 2,
+        "reasons": {
+          "paired_rollout": 2
+        },
+        "timeouts": 0,
+        "decision_ms": {
+          "p50": 3.683,
+          "p95": 20.458,
+          "p99": 20.458,
+          "max": 20.458,
+          "at_least_3000": 0,
+          "over_10000": 0
+        }
+      },
+      "pairs": [
+        {
+          "rotation": 0,
+          "hero_seat": 2,
+          "ai": {
+            "hero_net_chips": -18,
+            "table_fee_chips": 200,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "search": {
+              "decisions": 2,
+              "adopted": 0,
+              "adoption_rate": 0,
+              "river_enumerations": 0,
+              "limited": 0,
+              "fallbacks": 2,
+              "reasons": {
+                "paired_rollout": 2
+              },
+              "timeouts": 0,
+              "decision_ms": {
+                "p50": 3.683,
+                "p95": 20.458,
+                "p99": 20.458,
+                "max": 20.458,
+                "at_least_3000": 0,
+                "over_10000": 0
+              }
+            },
+            "elapsed_ms": 28.278
+          },
+          "rule": {
+            "hero_net_chips": -87,
+            "table_fee_chips": 200,
+            "topups": 0,
+            "topup_chips": 0,
+            "hero_topup_chips": 0,
+            "elapsed_ms": 1.406
+          },
+          "delta_chips": 69
+        }
+      ],
+      "elapsed_ms": 30.199
+    }
+  ]
+}

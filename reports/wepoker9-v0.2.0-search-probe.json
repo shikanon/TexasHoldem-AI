@@ -1,0 +1,107 @@
+{
+  "schema": "wpk9-paired-smoke-v1",
+  "config": {
+    "seed": 17,
+    "hands": 2,
+    "rotations": 1,
+    "ante": 3,
+    "mode": "fixed100",
+    "iterations": 6000,
+    "budget_ms": 1350,
+    "depth_bb": 100,
+    "continuation": "rollout"
+  },
+  "blinds": [
+    3,
+    6
+  ],
+  "fees": {
+    "mode": "fixed100",
+    "rounding": "floor",
+    "allocation": "proportional"
+  },
+  "insurance": "excluded",
+  "protocol": "One engine vs eight rule bots, paired against all rule bots. Same cards and rule streams. Top up only below required posts.",
+  "scope": "合成小样本流程检查。轮换复用同一牌序，耗时上限可能截断搜索，结果不能证明棋力或长期盈利。",
+  "hands_per_arm": 2,
+  "ai": {
+    "hero_net_chips": 328,
+    "table_fee_chips": 200,
+    "topups": 0,
+    "topup_chips": 0,
+    "hero_topup_chips": 0
+  },
+  "rule": {
+    "hero_net_chips": -54,
+    "table_fee_chips": 200,
+    "topups": 0,
+    "topup_chips": 0,
+    "hero_topup_chips": 0
+  },
+  "delta_chips": 382,
+  "delta_bb_per_100": 3183.333,
+  "search": {
+    "decisions": 3,
+    "adopted": 2,
+    "adoption_rate": 0.6666666666666666,
+    "river_enumerations": 0,
+    "limited": 1,
+    "fallbacks": 1,
+    "reasons": {
+      "paired_rollout": 1
+    },
+    "timeouts": 0,
+    "decision_ms": {
+      "p50": 158.222,
+      "p95": 642.344,
+      "p99": 642.344,
+      "max": 642.344,
+      "at_least_3000": 0,
+      "over_10000": 0
+    }
+  },
+  "pairs": [
+    {
+      "rotation": 0,
+      "hero_seat": 2,
+      "ai": {
+        "hero_net_chips": 328,
+        "table_fee_chips": 200,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0,
+        "search": {
+          "decisions": 3,
+          "adopted": 2,
+          "adoption_rate": 0.6666666666666666,
+          "river_enumerations": 0,
+          "limited": 1,
+          "fallbacks": 1,
+          "reasons": {
+            "paired_rollout": 1
+          },
+          "timeouts": 0,
+          "decision_ms": {
+            "p50": 158.222,
+            "p95": 642.344,
+            "p99": 642.344,
+            "max": 642.344,
+            "at_least_3000": 0,
+            "over_10000": 0
+          }
+        },
+        "elapsed_ms": 915.324
+      },
+      "rule": {
+        "hero_net_chips": -54,
+        "table_fee_chips": 200,
+        "topups": 0,
+        "topup_chips": 0,
+        "hero_topup_chips": 0,
+        "elapsed_ms": 1.421
+      },
+      "delta_chips": 382
+    }
+  ],
+  "elapsed_ms": 917.211
+}

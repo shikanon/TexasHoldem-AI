@@ -1,0 +1,3441 @@
+{
+  "schema": "wpk9-probe-v4",
+  "seed": 17,
+  "budget_ms": 2300,
+  "engine_sha256": "bbbb3c026e8ee3b37bc1689f88e1e5d09516566a0db11c3be142cf64924ad9c7",
+  "scope": "Synthetic coverage and timing in one serial JSONL worker, excluding launch and Trainer.",
+  "coverage": [
+    {
+      "ante": "1sb",
+      "mode": "flop_only",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 14.055,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "research",
+          "ms": 52.782,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 13,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 4191,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "ante": "1sb",
+      "mode": "every_hand",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 11.98,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "research",
+          "ms": 53.473,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 13,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 4109,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "ante": "1sb",
+      "mode": "fixed100",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 18.135,
+          "completed": 169,
+          "limited": false,
+          "classes": 101,
+          "actions": 24
+        },
+        {
+          "model": "research",
+          "ms": 71.317,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 25,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 4181,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "flop_only",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 12.878,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "research",
+          "ms": 53.195,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 13,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 4016,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "every_hand",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 12.178,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "research",
+          "ms": 52.194,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 13,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 3980,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "fixed100",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 15.898,
+          "completed": 169,
+          "limited": false,
+          "classes": 96,
+          "actions": 19
+        },
+        {
+          "model": "research",
+          "ms": 66.575,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 22,
+          "sampling": "stratified_sis_169",
+          "support": {
+            "rows": 169,
+            "min_effective": 1.0,
+            "mean_effective": 1.0,
+            "visits_ge_32": 0,
+            "visits_ge_32_and_ess_ge_24": 0
+          },
+          "continuation_stats": {
+            "replies": 1,
+            "reported": 1,
+            "views": 4126,
+            "low_ess": 0,
+            "tempered": 0,
+            "fallback": 0,
+            "low_ess_rate": 0.0,
+            "fallback_rate": 0.0,
+            "mean_ess": 12.0,
+            "adjusted_ess": 12.0
+          }
+        }
+      ]
+    }
+  ],
+  "mixed_stack_roots": [
+    {
+      "name": "unopened_UTG",
+      "field": 9,
+      "pot": 36,
+      "ms": 13.465,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 25,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 2,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 778,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_UTG+1",
+      "field": 8,
+      "pot": 36,
+      "ms": 11.406,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 25,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 3,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 721,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_MP",
+      "field": 7,
+      "pot": 36,
+      "ms": 9.741,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 25,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 4,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 624,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_LJ",
+      "field": 6,
+      "pot": 36,
+      "ms": 7.747,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 25,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 5,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 540,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_HJ",
+      "field": 5,
+      "pot": 36,
+      "ms": 5.723,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 25,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 6,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 443,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_CO",
+      "field": 4,
+      "pot": 36,
+      "ms": 3.97,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 22,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 7,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 348,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_BTN",
+      "field": 3,
+      "pot": 36,
+      "ms": 2.531,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 17,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 269,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "unopened_SB",
+      "field": 2,
+      "pot": 36,
+      "ms": 1.363,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 15,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 0,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 162,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": 0.0,
+        "fallback_rate": 0.0,
+        "mean_ess": 12.0,
+        "adjusted_ess": 12.0
+      }
+    },
+    {
+      "name": "limpers_BTN",
+      "field": 5,
+      "pot": 48,
+      "ms": 5.407,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 22,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "c"
+          ],
+          [
+            3,
+            "c"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 422,
+        "low_ess": 216,
+        "tempered": 216,
+        "fallback": 0,
+        "low_ess_rate": 0.5118483412322274,
+        "fallback_rate": 0.0,
+        "mean_ess": 4.047435913507134,
+        "adjusted_ess": 5.624175737067257
+      }
+    },
+    {
+      "name": "squeeze_BTN",
+      "field": 5,
+      "pot": 72,
+      "ms": 3.856,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 12,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 401,
+        "low_ess": 296,
+        "tempered": 296,
+        "fallback": 0,
+        "low_ess_rate": 0.7381546134663342,
+        "fallback_rate": 0.0,
+        "mean_ess": 3.1555155116722813,
+        "adjusted_ess": 5.866105223255967
+      }
+    },
+    {
+      "name": "defend_BB",
+      "field": 2,
+      "pot": 54,
+      "ms": 1.439,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 15,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "r18"
+          ],
+          [
+            0,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 1,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 160,
+        "low_ess": 9,
+        "tempered": 9,
+        "fallback": 0,
+        "low_ess_rate": 0.05625,
+        "fallback_rate": 0.0,
+        "mean_ess": 8.916980319436712,
+        "adjusted_ess": 9.034308406034464
+      }
+    },
+    {
+      "name": "three_bet_UTG",
+      "field": 2,
+      "pot": 108,
+      "ms": 1.042,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 11,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "r54"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 2,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 140,
+        "low_ess": 97,
+        "tempered": 97,
+        "fallback": 0,
+        "low_ess_rate": 0.6928571428571428,
+        "fallback_rate": 0.0,
+        "mean_ess": 3.3049077031080185,
+        "adjusted_ess": 5.564686568291958
+      }
+    },
+    {
+      "name": "four_way_flop_BB",
+      "field": 4,
+      "pot": 102,
+      "ms": 2.321,
+      "completed": 32,
+      "limited": false,
+      "classes": 8,
+      "sizes": 9,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ]
+        ],
+        "board": "2h5c9s",
+        "continuation": "research"
+      },
+      "actor": 1,
+      "sampling": "joint",
+      "support": {
+        "rows": 8,
+        "min_effective": 1.0,
+        "mean_effective": 4.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 239,
+        "low_ess": 218,
+        "tempered": 218,
+        "fallback": 0,
+        "low_ess_rate": 0.9121338912133892,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.3532542464315958,
+        "adjusted_ess": 5.768516773673007
+      }
+    },
+    {
+      "name": "blind_isolation",
+      "field": 4,
+      "pot": 48,
+      "ms": 3.267,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 19,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "f"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 0,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 343,
+        "low_ess": 44,
+        "tempered": 44,
+        "fallback": 0,
+        "low_ess_rate": 0.1282798833819242,
+        "fallback_rate": 0.0,
+        "mean_ess": 5.994580996173387,
+        "adjusted_ess": 6.447783130887489
+      }
+    },
+    {
+      "name": "cold_four_bet",
+      "field": 5,
+      "pot": 108,
+      "ms": 3.372,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 10,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "r54"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 378,
+        "low_ess": 318,
+        "tempered": 318,
+        "fallback": 0,
+        "low_ess_rate": 0.8412698412698413,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.5776714019375375,
+        "adjusted_ess": 5.717377369596901
+      }
+    },
+    {
+      "name": "squeeze_SB",
+      "field": 5,
+      "pot": 90,
+      "ms": 3.416,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 11,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 0,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 409,
+        "low_ess": 369,
+        "tempered": 369,
+        "fallback": 0,
+        "low_ess_rate": 0.902200488997555,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.426233134552821,
+        "adjusted_ess": 5.854917205416394
+      }
+    },
+    {
+      "name": "three_way_turn",
+      "field": 3,
+      "pot": 174,
+      "ms": 1.527,
+      "completed": 32,
+      "limited": false,
+      "classes": 12,
+      "sizes": 9,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r30"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            1,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d4h",
+        "continuation": "research"
+      },
+      "actor": 1,
+      "sampling": "joint",
+      "support": {
+        "rows": 12,
+        "min_effective": 1.0,
+        "mean_effective": 2.6666666666666665,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 96,
+        "low_ess": 86,
+        "tempered": 86,
+        "fallback": 0,
+        "low_ess_rate": 0.8958333333333334,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.322895530071464,
+        "adjusted_ess": 5.653605757076336
+      }
+    },
+    {
+      "name": "four_way_raise",
+      "field": 4,
+      "pot": 174,
+      "ms": 1.852,
+      "completed": 32,
+      "limited": false,
+      "classes": 8,
+      "sizes": 10,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "joint",
+      "support": {
+        "rows": 8,
+        "min_effective": 1.0,
+        "mean_effective": 4.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 225,
+        "low_ess": 211,
+        "tempered": 211,
+        "fallback": 0,
+        "low_ess_rate": 0.9377777777777778,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.070647619513491,
+        "adjusted_ess": 5.871261956349267
+      }
+    },
+    {
+      "name": "nine_way_flop",
+      "field": 9,
+      "pot": 81,
+      "ms": 10.818,
+      "completed": 32,
+      "limited": false,
+      "classes": 11,
+      "sizes": 14,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "c"
+          ],
+          [
+            3,
+            "c"
+          ],
+          [
+            4,
+            "c"
+          ],
+          [
+            5,
+            "c"
+          ],
+          [
+            6,
+            "c"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "research"
+      },
+      "actor": 0,
+      "sampling": "joint",
+      "support": {
+        "rows": 11,
+        "min_effective": 1.0,
+        "mean_effective": 2.909090909090909,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 540,
+        "low_ess": 531,
+        "tempered": 531,
+        "fallback": 0,
+        "low_ess_rate": 0.9833333333333333,
+        "fallback_rate": 0.0,
+        "mean_ess": 1.918528948504989,
+        "adjusted_ess": 5.7509436033660455
+      }
+    },
+    {
+      "name": "three_way_river",
+      "field": 3,
+      "pot": 120,
+      "ms": 1.279,
+      "completed": 32,
+      "limited": false,
+      "classes": 15,
+      "sizes": 10,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ]
+        ],
+        "board": "Js8s2d4h9c",
+        "continuation": "research"
+      },
+      "actor": 8,
+      "sampling": "joint",
+      "support": {
+        "rows": 15,
+        "min_effective": 1.0,
+        "mean_effective": 2.1333333333333333,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 0,
+        "low_ess": 0,
+        "tempered": 0,
+        "fallback": 0,
+        "low_ess_rate": null,
+        "fallback_rate": null,
+        "mean_ess": null,
+        "adjusted_ess": null
+      }
+    },
+    {
+      "name": "limp_facing_isolation_UTG",
+      "field": 4,
+      "pot": 147,
+      "ms": 2.666,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 11,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1bb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "c"
+          ],
+          [
+            3,
+            "c"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "r36"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "f"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 2,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 324,
+        "low_ess": 296,
+        "tempered": 296,
+        "fallback": 0,
+        "low_ess_rate": 0.9135802469135802,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.4056880571158312,
+        "adjusted_ess": 6.0273162370495355
+      }
+    },
+    {
+      "name": "four_bet_response_CO",
+      "field": 2,
+      "pot": 249,
+      "ms": 0.913,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 12,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1bb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "r54"
+          ],
+          [
+            8,
+            "f"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "f"
+          ],
+          [
+            2,
+            "r132"
+          ]
+        ],
+        "board": "",
+        "continuation": "research"
+      },
+      "actor": 7,
+      "sampling": "stratified_sis_169",
+      "support": {
+        "rows": 32,
+        "min_effective": 1.0,
+        "mean_effective": 1.0,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 120,
+        "low_ess": 97,
+        "tempered": 97,
+        "fallback": 0,
+        "low_ess_rate": 0.8083333333333333,
+        "fallback_rate": 0.0,
+        "mean_ess": 3.044569170691406,
+        "adjusted_ess": 5.683658177915735
+      }
+    },
+    {
+      "name": "three_way_turn_check_raise",
+      "field": 3,
+      "pot": 429,
+      "ms": 1.09,
+      "completed": 32,
+      "limited": false,
+      "classes": 7,
+      "sizes": 3,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1bb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r30"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r48"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            1,
+            "r132"
+          ]
+        ],
+        "board": "Js8s2d4h",
+        "continuation": "research"
+      },
+      "actor": 2,
+      "sampling": "joint",
+      "support": {
+        "rows": 7,
+        "min_effective": 1.0,
+        "mean_effective": 4.571428571428571,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 95,
+        "low_ess": 84,
+        "tempered": 84,
+        "fallback": 0,
+        "low_ess_rate": 0.8842105263157894,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.2029848433920343,
+        "adjusted_ess": 5.740824163106101
+      }
+    },
+    {
+      "name": "short_all_in_three_way_turn",
+      "field": 3,
+      "pot": 807,
+      "ms": 0.96,
+      "completed": 32,
+      "limited": false,
+      "classes": 9,
+      "sizes": 4,
+      "request": {
+        "op": "solve",
+        "profile": "wpk9-each-1bb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          300,
+          600,
+          210,
+          1200,
+          450,
+          600,
+          1200,
+          480,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 32,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r186"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            7,
+            "r120"
+          ]
+        ],
+        "board": "5h6hQdKc",
+        "continuation": "research"
+      },
+      "actor": 1,
+      "sampling": "joint",
+      "support": {
+        "rows": 9,
+        "min_effective": 1.0,
+        "mean_effective": 3.5555555555555554,
+        "visits_ge_32": 0,
+        "visits_ge_32_and_ess_ge_24": 0
+      },
+      "continuation_stats": {
+        "replies": 1,
+        "reported": 1,
+        "views": 64,
+        "low_ess": 61,
+        "tempered": 61,
+        "fallback": 0,
+        "low_ess_rate": 0.953125,
+        "fallback_rate": 0.0,
+        "mean_ess": 1.8102099215552507,
+        "adjusted_ess": 5.917143326326323
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "name": "unopened_UTG",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 5408,
+        "actions": [],
+        "board": "",
+        "continuation": "research",
+        "seat": 2,
+        "hole": "AcKh"
+      },
+      "ms": 1710.298,
+      "reply": {
+        "action": "r37",
+        "actions": [
+          "f",
+          "c",
+          "r12",
+          "r15",
+          "r24",
+          "r36",
+          "r18",
+          "r30",
+          "r20",
+          "r34",
+          "r48",
+          "r597",
+          "r37"
+        ],
+        "actor": 2,
+        "all_negative_guard": false,
+        "baseline_action": "r24",
+        "baseline_mean_lift": 148.8828125,
+        "baseline_reraises": 1874,
+        "baseline_samples": 128,
+        "call": 6,
+        "call_dominated": false,
+        "class": "AKo",
+        "continuation_adjusted_ess": 12.0,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 0,
+        "continuation_mean_ess": 12.0,
+        "continuation_tempered": 0,
+        "continuation_views": 133238,
+        "effective_visits": 32.0,
+        "field": 9,
+        "infosets": 146989,
+        "insurance": "excluded",
+        "iterations": 5408,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "overbet_guard": [
+          {
+            "action": "r597",
+            "mean_vs_first": 72.18749999999994,
+            "se": 143.3588256724555
+          }
+        ],
+        "panel": 0,
+        "pot": 36,
+        "prob": [
+          0.029960301721139344,
+          0.14509524720404227,
+          0.010940551774479262,
+          0.16508950754277385,
+          0.02863965134369617,
+          0.02428264219576717,
+          0.042539832675314186,
+          0.03572745645398665,
+          0.029529883336680322,
+          0.1399519568429962,
+          0.018699082333751515,
+          0.0,
+          0.32954388657537304
+        ],
+        "raise_to": [
+          12,
+          597
+        ],
+        "raw_prob": [
+          0.028840695651684897,
+          0.14509524720404227,
+          0.010940551774479262,
+          0.16508950754277385,
+          0.02863965134369617,
+          0.02428264219576717,
+          0.042539832675314186,
+          0.03572745645398665,
+          0.029529883336680322,
+          0.1399519568429962,
+          0.018699082333751515,
+          0.0011196060694544491,
+          0.32954388657537304
+        ],
+        "sampling": "stratified_sis_169",
+        "spot": 0,
+        "visits": 32
+      }
+    },
+    {
+      "name": "squeeze_BTN",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 6400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "",
+        "continuation": "research",
+        "seat": 8,
+        "hole": "QdQh"
+      },
+      "ms": 679.342,
+      "reply": {
+        "action": "r85",
+        "actions": [
+          "f",
+          "c",
+          "r30",
+          "r54",
+          "r45",
+          "r72",
+          "r81",
+          "r48",
+          "r78",
+          "r108",
+          "r597",
+          "r85"
+        ],
+        "actor": 8,
+        "all_negative_guard": false,
+        "baseline_action": "r72",
+        "baseline_mean_lift": 194.078125,
+        "baseline_reraises": 1647,
+        "baseline_samples": 128,
+        "call": 18,
+        "call_dominated": false,
+        "class": "QQ",
+        "continuation_adjusted_ess": 5.916015514417477,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 62719,
+        "continuation_mean_ess": 3.1277551077679404,
+        "continuation_tempered": 62719,
+        "continuation_views": 85186,
+        "effective_visits": 37.55783734122295,
+        "field": 5,
+        "infosets": 61480,
+        "insurance": "excluded",
+        "iterations": 6400,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "overbet_guard": [],
+        "panel": 2,
+        "pot": 72,
+        "prob": [
+          0.0024117282056317114,
+          0.1140017343975359,
+          0.1949221587553987,
+          0.011466095007623422,
+          0.039219277774604995,
+          0.16136109838702398,
+          0.06970281156065833,
+          0.009291210050025976,
+          0.07606879688719906,
+          0.018398515304924062,
+          0.007796840075971876,
+          0.295359733593402
+        ],
+        "raise_to": [
+          30,
+          597
+        ],
+        "raw_prob": [
+          0.0024117282056317114,
+          0.1140017343975359,
+          0.1949221587553987,
+          0.011466095007623422,
+          0.039219277774604995,
+          0.16136109838702398,
+          0.06970281156065833,
+          0.009291210050025976,
+          0.07606879688719906,
+          0.018398515304924062,
+          0.007796840075971876,
+          0.295359733593402
+        ],
+        "sampling": "stratified_sis_169",
+        "spot": 3,
+        "visits": 38
+      }
+    },
+    {
+      "name": "three_way_turn",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r30"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            1,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d4h",
+        "continuation": "research",
+        "seat": 1,
+        "hole": "AsKs"
+      },
+      "ms": 71.538,
+      "reply": {
+        "action": "x",
+        "actions": [
+          "x",
+          "r6",
+          "r87",
+          "r261",
+          "r58",
+          "r116",
+          "r174",
+          "r549",
+          "r130"
+        ],
+        "actor": 1,
+        "baseline_action": "x",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 434,
+        "baseline_samples": 128,
+        "call": 0,
+        "call_dominated": false,
+        "class": "texture_21",
+        "continuation_adjusted_ess": 5.764517536006289,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 6909,
+        "continuation_mean_ess": 2.2814602630832543,
+        "continuation_tempered": 6909,
+        "continuation_views": 7470,
+        "effective_visits": 31.0,
+        "fallback": "paired_multiway",
+        "field": 3,
+        "infosets": 2874,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "panel": 1,
+        "pot": 174,
+        "raise_to": [
+          6,
+          549
+        ],
+        "sampling": "joint",
+        "spot": 0,
+        "visits": 31
+      }
+    },
+    {
+      "name": "four_way_raise",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "research",
+        "seat": 8,
+        "hole": "JcTh"
+      },
+      "ms": 109.986,
+      "reply": {
+        "action": "f",
+        "actions": [
+          "f",
+          "c",
+          "r72",
+          "r141",
+          "r351",
+          "r106",
+          "r176",
+          "r246",
+          "r579",
+          "r193"
+        ],
+        "actor": 8,
+        "all_negative_guard": true,
+        "baseline_action": "f",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 482,
+        "baseline_samples": 128,
+        "call": 36,
+        "call_dominated": false,
+        "class": "texture_41",
+        "continuation_adjusted_ess": 5.8297134104216415,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 17131,
+        "continuation_mean_ess": 2.1265031910531524,
+        "continuation_tempered": 17131,
+        "continuation_views": 18270,
+        "effective_visits": 180.0,
+        "field": 4,
+        "infosets": 3709,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "overbet_guard": [
+          {
+            "action": "r351",
+            "mean_vs_first": -56.47893451669222,
+            "se": 41.980628430020786
+          },
+          {
+            "action": "r579",
+            "mean_vs_first": -91.91111111111111,
+            "se": 40.73577658562644
+          }
+        ],
+        "panel": 2,
+        "pot": 174,
+        "prob": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raise_to": [
+          72,
+          579
+        ],
+        "raw_prob": [
+          0.5119321943915388,
+          0.28015217268842973,
+          0.010725192492510666,
+          0.005946777390531907,
+          0.046570392089877226,
+          0.03480609932905649,
+          0.04859745587028575,
+          0.0028259697952134678,
+          0.00025918934507561186,
+          0.05818455660748023
+        ],
+        "sampling": "joint",
+        "spot": 1,
+        "visits": 180
+      }
+    },
+    {
+      "name": "nine_way_flop",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 1600,
+        "actions": [
+          [
+            2,
+            "c"
+          ],
+          [
+            3,
+            "c"
+          ],
+          [
+            4,
+            "c"
+          ],
+          [
+            5,
+            "c"
+          ],
+          [
+            6,
+            "c"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "research",
+        "seat": 0,
+        "hole": "7c7h"
+      },
+      "ms": 397.257,
+      "reply": {
+        "action": "x",
+        "actions": [
+          "x",
+          "r6",
+          "r40",
+          "r121",
+          "r27",
+          "r54",
+          "r81",
+          "r591",
+          "r60"
+        ],
+        "actor": 0,
+        "all_negative_guard": true,
+        "baseline_action": "x",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 711,
+        "baseline_samples": 128,
+        "call": 0,
+        "call_dominated": false,
+        "class": "texture_32",
+        "continuation_adjusted_ess": 5.783935347348127,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 25687,
+        "continuation_mean_ess": 1.9357299512785353,
+        "continuation_tempered": 25687,
+        "continuation_views": 26591,
+        "effective_visits": 237.0,
+        "field": 9,
+        "infosets": 32623,
+        "insurance": "excluded",
+        "iterations": 1600,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "overbet_guard": [
+          {
+            "action": "r121",
+            "mean_vs_first": -132.26245402439477,
+            "se": 20.996292203472667
+          },
+          {
+            "action": "r591",
+            "mean_vs_first": -207.93487806307192,
+            "se": 32.00171271302807
+          }
+        ],
+        "panel": 0,
+        "pot": 81,
+        "prob": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raise_to": [
+          6,
+          591
+        ],
+        "raw_prob": [
+          0.8939538348075784,
+          0.030267473112999523,
+          0.0009294625412999256,
+          0.00027397009998044705,
+          0.06993805761900711,
+          0.002692308926289131,
+          0.00040264668617736807,
+          1.994517886911258e-05,
+          0.001522301027798885
+        ],
+        "sampling": "joint",
+        "spot": 0,
+        "visits": 237
+      }
+    },
+    {
+      "name": "three_way_river",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ]
+        ],
+        "board": "Js8s2d4h9c",
+        "continuation": "research",
+        "seat": 8,
+        "hole": "AsKs"
+      },
+      "ms": 42.368,
+      "reply": {
+        "action": "f",
+        "actions": [
+          "f",
+          "c",
+          "r72",
+          "r114",
+          "r270",
+          "r88",
+          "r140",
+          "r192",
+          "r579",
+          "r153"
+        ],
+        "actor": 8,
+        "all_negative_guard": true,
+        "baseline_action": "f",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 302,
+        "baseline_samples": 128,
+        "call": 36,
+        "call_dominated": false,
+        "class": "percentile_12",
+        "continuation_fallback": 0,
+        "continuation_low_ess": 0,
+        "continuation_tempered": 0,
+        "continuation_views": 0,
+        "effective_visits": 66.0,
+        "field": 3,
+        "infosets": 1862,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "showdown",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "overbet_guard": [
+          {
+            "action": "r270",
+            "mean_vs_first": -92.44213752058936,
+            "se": 26.65639997970358
+          },
+          {
+            "action": "r579",
+            "mean_vs_first": -242.03030303030303,
+            "se": 43.08227597696332
+          }
+        ],
+        "panel": 1,
+        "pot": 120,
+        "prob": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raise_to": [
+          72,
+          579
+        ],
+        "raw_prob": [
+          0.7987363807455243,
+          0.17693164493893657,
+          4.131249068804832e-05,
+          0.007143309369867234,
+          0.005697480470970163,
+          0.0006864730006458809,
+          9.230790779379967e-05,
+          0.0012817976523853043,
+          1.1739454256555667e-06,
+          0.009388119477763109
+        ],
+        "sampling": "joint",
+        "spot": 1,
+        "visits": 66
+      }
+    }
+  ],
+  "continuation": "research",
+  "summary": {
+    "all": {
+      "decisions": 6,
+      "adopted": 5,
+      "adoption_rate": 0.8333333333333334,
+      "fallbacks": 1,
+      "fallback_reasons": {
+        "paired_multiway": 1
+      },
+      "limited": 0,
+      "support": {
+        "rows": 6,
+        "min_effective": 31.0,
+        "mean_effective": 97.25963955687048,
+        "visits_ge_32": 5,
+        "visits_ge_32_and_ess_ge_24": 5
+      },
+      "continuation_stats": {
+        "replies": 6,
+        "reported": 6,
+        "views": 270755,
+        "low_ess": 112446,
+        "tempered": 112446,
+        "fallback": 0,
+        "low_ess_rate": 0.415305349855035,
+        "fallback_rate": 0.0,
+        "mean_ess": 7.285788492218206,
+        "adjusted_ess": 8.886957332034022
+      },
+      "decision_ms": {
+        "p50": 109.986,
+        "p95": 1710.298,
+        "p99": 1710.298,
+        "max": 1710.298,
+        "at_least_3000": 0,
+        "over_10000": 0
+      }
+    },
+    "preflop": {
+      "decisions": 2,
+      "adopted": 2,
+      "adoption_rate": 1.0,
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "limited": 0,
+      "support": {
+        "rows": 2,
+        "min_effective": 32.0,
+        "mean_effective": 34.778918670611475,
+        "visits_ge_32": 2,
+        "visits_ge_32_and_ess_ge_24": 2
+      },
+      "continuation_stats": {
+        "replies": 2,
+        "reported": 2,
+        "views": 218424,
+        "low_ess": 62719,
+        "tempered": 62719,
+        "fallback": 0,
+        "low_ess_rate": 0.2871433542101601,
+        "fallback_rate": 0.0,
+        "mean_ess": 8.539798495633812,
+        "adjusted_ess": 9.627228224055814
+      },
+      "decision_ms": {
+        "p50": 679.342,
+        "p95": 1710.298,
+        "p99": 1710.298,
+        "max": 1710.298,
+        "at_least_3000": 0,
+        "over_10000": 0
+      }
+    },
+    "postflop": {
+      "decisions": 4,
+      "adopted": 3,
+      "adoption_rate": 0.75,
+      "fallbacks": 1,
+      "fallback_reasons": {
+        "paired_multiway": 1
+      },
+      "limited": 0,
+      "support": {
+        "rows": 4,
+        "min_effective": 31.0,
+        "mean_effective": 128.5,
+        "visits_ge_32": 3,
+        "visits_ge_32_and_ess_ge_24": 3
+      },
+      "continuation_stats": {
+        "replies": 4,
+        "reported": 4,
+        "views": 52331,
+        "low_ess": 49727,
+        "tempered": 49727,
+        "fallback": 0,
+        "low_ess_rate": 0.9502398196097915,
+        "fallback_rate": 0.0,
+        "mean_ess": 2.0516847872240267,
+        "adjusted_ess": 5.79714576109198
+      },
+      "decision_ms": {
+        "p50": 71.538,
+        "p95": 397.257,
+        "p99": 397.257,
+        "max": 397.257,
+        "at_least_3000": 0,
+        "over_10000": 0
+      }
+    }
+  },
+  "child_max_rss_mib": 24.38
+}

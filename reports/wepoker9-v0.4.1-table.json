@@ -1,0 +1,100 @@
+{
+  "schema": "wpk9-offline-table-v3",
+  "config": {
+    "seed": 18,
+    "hands": 6,
+    "rotations": 1,
+    "ante": 3,
+    "mode": "flop_only",
+    "iterations": 5408,
+    "budget_ms": 2400,
+    "depth_bb": 100,
+    "continuation": "research"
+  },
+  "fees": {
+    "mode": "flop_only",
+    "rounding": "floor",
+    "allocation": "proportional"
+  },
+  "insurance": "excluded",
+  "rotation": 0,
+  "hero_seat": 2,
+  "lineup_by_id": [
+    "tight",
+    "station",
+    null,
+    "pressure",
+    "regular",
+    "station",
+    "tight",
+    "regular",
+    "pressure"
+  ],
+  "think_ms": null,
+  "book": {
+    "stable_classes": 3832,
+    "hits": 1,
+    "misses": 7
+  },
+  "ponder": {
+    "windows": 0,
+    "submitted": 0,
+    "completed": 0,
+    "discarded": 0,
+    "cancelled": 0,
+    "expired": 0,
+    "timeouts": 0,
+    "hits": 0,
+    "misses": 12,
+    "running": false,
+    "cached": 0
+  },
+  "result": {
+    "hero_net_chips": 638,
+    "table_fee_chips": 41,
+    "topups": 2,
+    "topup_chips": 1200,
+    "hero_topup_chips": 0,
+    "audit": {
+      "cards": "017e610977fba5232a4879e7142ae4a077f77fecc3215a3136f213da14f9f3cc",
+      "actions": "4277155389b801294a22cbc51f53faa526fd8f45031b302876c2dbab4ea338f2",
+      "byStreet": [
+        8,
+        2,
+        3,
+        0
+      ],
+      "multiway": [
+        8,
+        2,
+        1,
+        0
+      ],
+      "multiwayAdopted": [
+        8,
+        2,
+        1,
+        0
+      ]
+    },
+    "search": {
+      "decisions": 13,
+      "adopted": 13,
+      "adoption_rate": 1,
+      "river_enumerations": 0,
+      "limited": 0,
+      "fallbacks": 0,
+      "reasons": {},
+      "timeouts": 0,
+      "decision_ms": {
+        "p50": 362.027,
+        "p95": 1126.37,
+        "p99": 1126.37,
+        "max": 1126.37,
+        "at_least_3000": 0,
+        "over_10000": 0
+      }
+    },
+    "elapsed_ms": 4714.368
+  }
+}

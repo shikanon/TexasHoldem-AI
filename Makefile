@@ -211,3 +211,79 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 	build/opening_guard_test
 	build/river_stress --self-test
 	python3 -B tests/river_stress_test.py
+
+# Standalone room research. No ONNX, HU100 strategy or scorecard dependency.
+.PHONY: wepoker9-test wepoker9-trainer-test wepoker9-check
+WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
+build/wepoker9: tools/wepoker9.cpp build/multi_search.o build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_texture: tests/wepoker9_texture.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_equity: tests/wepoker9_equity.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_continuation: tests/wepoker9_continuation.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_train: tools/wepoker9_train.cpp $(WPK9_CORE) include/multi/blueprint.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_equities: tools/wepoker9_equities.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_settlement: tests/wepoker9_settlement.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_threshold: tests/wepoker9_threshold.cpp build/multi_betting.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_replay: tools/wepoker9_replay.cpp build/multi_betting.o build/common.o build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_pots: tests/wepoker9_pots.cpp build/game.o build/multi_betting.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+wepoker9-test: build/wepoker9_continuation build/wepoker9_texture build/wepoker9_equity build/wepoker9_pots build/wepoker9_replay build/wepoker9_settlement build/wepoker9_threshold build/wepoker9
+	build/wepoker9_continuation
+	build/wepoker9_texture
+	build/wepoker9_equity
+	build/wepoker9_settlement
+	build/wepoker9_threshold
+	build/wepoker9_pots </dev/null
+	python3 -B tests/wepoker9_draft_test.py
+	python3 -B tests/wepoker9_replay_test.py
+	python3 -B tests/wepoker9_engine_test.py
+	python3 -B tests/wepoker9_search_test.py
+	python3 -B tests/wepoker9_multiway_test.py
+	python3 -B tests/wepoker9_history_test.py
+	python3 -B tests/wepoker9_research_test.py
+	python3 -B tests/scenarios_test.py
+TRAINER_DIR ?= ../TexasHoldem-Trainer
+wepoker9-trainer-test: wepoker9-test
+	node tests/wepoker9_trainer.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_design.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_adapter.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_ponder.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_league.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_table.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_population.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_adapt.mjs
+	node tests/wepoker9_rating.mjs
+	node tests/wepoker9_arena.mjs "$(TRAINER_DIR)"
+wepoker9-check: wepoker9-trainer-test
+	node tests/wepoker9_roster.mjs
+	node tests/wepoker9_stats.mjs
+	node tests/wepoker9_insurance.mjs
+	node tests/wepoker9_worker.mjs --engine
+	node tests/wepoker9_book.mjs
+	node tests/wepoker9_session.mjs
+	node tests/wepoker9_shadow.mjs
+	node tools/wepoker9_demo.mjs "$(TRAINER_DIR)"
+	node tools/wepoker9_match.mjs "$(TRAINER_DIR)"
+
+# Isolated headless Trainer acceptance. No changes to the HU100 or WPK9 defaults.
+VISION_TRAINER := $(if $(wildcard $(TRAINER_DIR)/src/friends/Room.tsx),$(abspath $(TRAINER_DIR)),$(HOME)/Documents/TexasHoldem-Trainer)
+.PHONY: vision-unit vision-browser vision-check vision-mac-offline
+vision-unit: build/wepoker9 build/wepoker9_replay
+	@set -e; for unit in contracts room room-score aggregate tracker journal guard permit suite replay native-driver; do \
+		TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-$$unit.mjs; \
+	done
+vision-browser: vision-unit
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-browser.mjs
+vision-check: vision-browser
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-scenarios.mjs
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-research.mjs
+vision-mac-offline:
+	bash vision/macos/build.sh --test

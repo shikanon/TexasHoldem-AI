@@ -1,0 +1,78 @@
+{
+  "schema": "holdem-room-plan-v1",
+  "scenario": "9max-wepoker",
+  "revision": 3,
+  "status": "proposal",
+  "rules": null,
+  "permanent_baseline": null,
+  "room": {
+    "product": "WePoker / WPK 好友桌",
+    "game": "nlhe-cash",
+    "deck": 52,
+    "squid": false,
+    "capacity": 9,
+    "dealt_players": "variable",
+    "first_strategy_dealt_players": 9,
+    "reset_each_hand": false,
+    "usual_runouts": 1,
+    "blinds": [
+      {"name": "ABA", "ante": "1sb", "example": {"sb": 3, "bb": 6, "ante": 3}},
+      {"name": "ABB", "ante": "1bb", "example": {"sb": 3, "bb": 6, "ante": 6}}
+    ],
+    "fee_modes": {
+      "selection": "exclusive",
+      "percentage": {
+        "rate_bps": 300,
+        "cap_bb_per_hand": 3,
+        "trigger_options": ["flop_only", "every_hand"],
+        "rounding": null,
+        "side_pot_allocation": null
+      },
+      "fixed": {
+        "amount_chips": 100,
+        "charge_unit": "per_hand",
+        "trigger": "pot_at_least_minimum",
+        "minimum_pot_chips": 100,
+        "requires_flop": false,
+        "max_charges_per_hand": 1,
+        "source": "user",
+        "shortfall_policy": "waive",
+        "side_pot_allocation": null
+      }
+    },
+    "insurance": {
+      "available": true,
+      "policy": "user_outs_schedule",
+      "target_fraction_by_outs": [
+        {"min": 0, "max": 0, "fraction": 0, "source": "proposal"},
+        {"min": 1, "max": 2, "fraction": 1, "source": "user"},
+        {"min": 3, "max": 4, "fraction": 0.5, "source": "user"},
+        {"min": 5, "max": null, "fraction": 0, "source": "user"}
+      ],
+      "unknown_quote_or_fraction": "skip_and_flag"
+    }
+  },
+  "opponents": {
+    "binding": ["user_id", "seat"],
+    "scope": ["session_id", "hand_id"],
+    "user_id_type": "opaque_string",
+    "seat_range": [0, 8],
+    "seat_type": "physical",
+    "snapshot": "at_deal",
+    "profile_key": ["source", "user_id"],
+    "unknown_user": "base_strategy_no_profile_update"
+  },
+  "study_assumptions": {
+    "ante_paid_by": "each_dealt_seat",
+    "fixed_fee_source": "combined_pot_after_uncalled_returns",
+    "straddle": false,
+    "runouts": 1,
+    "insurance_base": "quoted_insurable_pot",
+    "stack_reference_bb": [50, 100, 200],
+    "also_test_unequal_stacks": true
+  },
+  "opening_examples": [
+    {"name": "ABA", "pot": 36, "raise_to_one_third": 20, "raise_to_two_thirds": 34, "four_way_pot_at_18": 102},
+    {"name": "ABB", "pot": 63, "raise_to_one_third": 29, "raise_to_two_thirds": 52, "four_way_pot_at_18": 129}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "holdem-room-draft-v1",
+  "id": "9max-wepoker",
+  "revision": 2,
+  "label": "微扑克 9 人桌",
+  "capacity": 9,
+  "status": "draft",
+  "first_strategy_dealt_players": 9,
+  "rules": null,
+  "permanent_baseline": null,
+  "room": {
+    "product": "WePoker / WPK 好友桌",
+    "game": "nlhe-cash",
+    "deck": 52,
+    "dealt_players": "variable",
+    "chip_unit": null,
+    "blinds": null,
+    "buy_in": null,
+    "reset_each_hand": false,
+    "top_up": null,
+    "ante": {"choices": ["1sb", "1bb"], "payer": null},
+    "straddle": null,
+    "fees": {
+      "rake_bps": 300,
+      "cap_bb_per_hand": 3,
+      "trigger": null,
+      "rounding": null,
+      "side_pot_allocation": null
+    },
+    "raise_reopening": null,
+    "odd_chip": null,
+    "runouts": {"usual": 1, "other_options": null},
+    "insurance": {"available": true, "ai_policy": "decline"},
+    "special_payoffs": null
+  }
+}

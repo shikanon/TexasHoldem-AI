@@ -1,0 +1,1389 @@
+{
+  "demo": {
+    "version": 1,
+    "badge": true,
+    "ackSeq": true,
+    "id": "f6e17be1-61b5-4075-b735-eed8a1d733ac",
+    "mode": "flop_only",
+    "ante": 3,
+    "hero": 0,
+    "lineup": "mix",
+    "seed": 17,
+    "depthBB": 100,
+    "split": "fixture",
+    "driver": "browser",
+    "scale": 1,
+    "theme": "classic",
+    "policy": {
+      "seed": 29,
+      "iterations": 169,
+      "budget_ms": 1900,
+      "continuation": "research"
+    },
+    "profile": "research",
+    "access": "auto",
+    "allowAllIn": false,
+    "maxChips": 2147483647,
+    "ponder": true,
+    "requested": 1,
+    "complete": true,
+    "frames": 24,
+    "attempts": 3,
+    "confirmed": 3,
+    "frameHashes": [
+      "cc49f3b0a5d7deed047ddc05ff01f67fb0ba95e9c8ff0d23ae46c33ddf8ce29e",
+      "aef916db93f7ccd676dc40167a3e2801f22fc0ebff299441a2d6de8ae4158fb4",
+      "839747ed1a5ef5f00195a49d730de9c374f41398f6f1b3c9b7020aa430791492",
+      "854aaf4868ce240c9dc848d19a285a44ad1619926fc874534659eaf79c6cde37",
+      "796ce51b03805382de9bbda24aa4cf7cfd50e2e8a3a4ada4292049b4b9c98b8d",
+      "8aa5b7fbcbd13c7996638e3b9df1d83fb0aa053d2238c74d0afa2a7ec003b528",
+      "a76c4749ff7119e7080d677bab5252c78ba7702d9981b0b0da3658712325807f",
+      "a528501e58daa51c7719aaeac710119b3c01fb48402b0e8ca875cbeb14278e66",
+      "a528501e58daa51c7719aaeac710119b3c01fb48402b0e8ca875cbeb14278e66",
+      "25c701cdf4cf6d36c08d9a0f17ee8fd070e1325d0378173e7020eded78d53ab3",
+      "37934a4b0434211e16c7492824ee7b2b3cda53c5a39554dcdaf0b604c95211c5",
+      "9261ca39a1f81124b96ce384053055c0084acfcc2542f6e0bd3c26d751cf6c8f",
+      "a112de77d7a504b1386f617a12699e7816ccc90a5bc988ee011949425803df8c",
+      "8ce80842e6b697e11e987b520c606703a64e8d265c3faa055bff8c332825e581",
+      "3bc3a77180c4728f42b690f6fa5e9bab24ab60869808e269307723093b790527",
+      "3bc3a77180c4728f42b690f6fa5e9bab24ab60869808e269307723093b790527",
+      "0989a348b1d5d9b250572fabfe4bf2be3bb9637932256b4a30b3e03a13b6ceb6",
+      "901750b07555409d5091ca8b570c7c6da670dc80ed450306cca5844b3d81f4a6",
+      "901750b07555409d5091ca8b570c7c6da670dc80ed450306cca5844b3d81f4a6",
+      "092990874a90182ac0faeb825e40b3813fc4283f76d9aea59b5370631dc31018",
+      "efd09f8c000f66e45af53f0b0e9193014f85bfe47b5a988f0325cd44b9bc147f",
+      "32651a5dcba2ec67908612d3dd247fa4a9469b4c4d37a202cdc228710e0b2535",
+      "b32ccc1a9726070667ed0bb6cd7e09c36baa91046582535df62a9dba45b1f529",
+      "3d8633fbd15ab7192b983691aa88f7c43ce2869613f73833ff2ecba38b5c83d1"
+    ],
+    "frameTimes": [
+      {
+        "startMs": 745.8095703125,
+        "readyMs": 770.314453125
+      },
+      {
+        "startMs": 796.904296875,
+        "readyMs": 820.240478515625
+      },
+      {
+        "startMs": 838.02880859375,
+        "readyMs": 861.98583984375
+      },
+      {
+        "startMs": 880.1884765625,
+        "readyMs": 904.72705078125
+      },
+      {
+        "startMs": 921.59130859375,
+        "readyMs": 945.1298828125
+      },
+      {
+        "startMs": 963.609375,
+        "readyMs": 986.678955078125
+      },
+      {
+        "startMs": 1006.814208984375,
+        "readyMs": 1028.408935546875
+      },
+      {
+        "startMs": 1046.647705078125,
+        "readyMs": 1069.94677734375
+      },
+      {
+        "startMs": 1092.049560546875,
+        "readyMs": 1110.741943359375,
+        "sendMs": 1120.03076171875,
+        "doneMs": 1126.701416015625
+      },
+      {
+        "startMs": 1126.75390625,
+        "readyMs": 1170.03076171875,
+        "sendMs": 1179.016357421875,
+        "doneMs": 1180.216064453125
+      },
+      {
+        "startMs": 1180.259033203125,
+        "readyMs": 1203.151123046875,
+        "sendMs": 1210.375,
+        "doneMs": 1213.9599609375
+      },
+      {
+        "startMs": 1214.003662109375,
+        "readyMs": 1236.385498046875,
+        "sendMs": 1256.897216796875,
+        "doneMs": 1259.482177734375
+      },
+      {
+        "startMs": 1271.75244140625,
+        "readyMs": 1295.093505859375
+      },
+      {
+        "startMs": 1321.460693359375,
+        "readyMs": 1344.67529296875
+      },
+      {
+        "startMs": 1364.941650390625,
+        "readyMs": 1387.36572265625
+      },
+      {
+        "startMs": 1423.168212890625,
+        "readyMs": 1439.689208984375,
+        "sendMs": 1459.868896484375,
+        "doneMs": 1461.827392578125
+      },
+      {
+        "startMs": 1472.337890625,
+        "readyMs": 1495.48583984375
+      },
+      {
+        "startMs": 1524.448486328125,
+        "readyMs": 1544.751220703125
+      },
+      {
+        "startMs": 1569.849853515625,
+        "readyMs": 1594.975341796875,
+        "sendMs": 1602.520263671875,
+        "doneMs": 1604.05322265625
+      },
+      {
+        "startMs": 1604.11083984375,
+        "readyMs": 1628.398681640625,
+        "sendMs": 1636.09716796875,
+        "doneMs": 1637.169189453125
+      },
+      {
+        "startMs": 1637.214111328125,
+        "readyMs": 1661.550537109375,
+        "sendMs": 1670.424560546875,
+        "doneMs": 1673.30810546875
+      },
+      {
+        "startMs": 1673.345947265625,
+        "readyMs": 1695.288818359375,
+        "sendMs": 1714.679443359375,
+        "doneMs": 1716.4697265625
+      },
+      {
+        "startMs": 1721.98779296875,
+        "readyMs": 1745.2685546875
+      },
+      {
+        "startMs": 1771.65185546875,
+        "readyMs": 1794.84716796875
+      }
+    ],
+    "steps": {
+      "openRaise": 2,
+      "focusAmount": 2,
+      "fill": 2,
+      "confirmRaise": 2,
+      "check": 1
+    },
+    "comparison": {
+      "paired": true,
+      "hands": 1,
+      "matchedActions": 14,
+      "comparedDecisions": 3,
+      "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "manifestSha256": "ef62694ad40d9d36debbd072cba009766b8d3ff7418f346dae69d285888b0a35",
+      "firstReferenceError": null,
+      "firstCandidateError": null,
+      "frozenVerified": true,
+      "firstDivergence": null,
+      "heroNetDelta": 0,
+      "heroTotalDelta": 0,
+      "feeDelta": 0,
+      "bbPer100Delta": null
+    },
+    "diagnostics": true,
+    "oracleStopped": false,
+    "receipts": 1,
+    "started": "2026-12-27T10:13:18.062Z",
+    "observedTypes": {
+      "allInRaise": 0,
+      "allInCall": 0,
+      "refundHands": 1,
+      "sidePotHands": 0
+    },
+    "perStreet": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+    "engine_sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+    "libraryHashes": [],
+    "palette": "09f33f4234478d1993264601084b30353ea9365e5ee967f695e9f428dbb3c270",
+    "startupMs": 715.49365234375,
+    "lastProposal": {
+      "action": "r207",
+      "source": "engine",
+      "method": "wpk9_research_v4",
+      "decision_ms": 6,
+      "hand": 1,
+      "turn": 12
+    },
+    "engine": {
+      "book_hits": 0,
+      "ponder_hits": 1,
+      "foreground": 2,
+      "failures": 0,
+      "windows": 4,
+      "submitted": 5,
+      "completed": 4,
+      "discarded": 0,
+      "cancelled": 1,
+      "expired": 0,
+      "running": false,
+      "cached": 0
+    },
+    "memory": {
+      "unit": "MiB",
+      "metric": "tree RSS sum",
+      "samples": 1,
+      "baseline": 61,
+      "ui": 613,
+      "peak": 872,
+      "stable": null,
+      "peakAdditional": 259,
+      "stableAdditional": null,
+      "last": 872,
+      "drift": null
+    },
+    "summary": {
+      "frames": 14,
+      "mismatches": 0,
+      "fieldErrors": {},
+      "decisions": 3,
+      "submitted": 3,
+      "verified": 3,
+      "timeouts": 0,
+      "missingIntents": 0,
+      "duplicates": 0,
+      "wrongTurn": 0,
+      "wrongAction": 0,
+      "wrongAmount": 0,
+      "unverifiedFrames": 0,
+      "invalidReceipts": 0,
+      "bySource": {
+        "ponder": 1,
+        "engine": 2
+      },
+      "byAction": {
+        "r": 2,
+        "x": 1
+      },
+      "firstDivergence": null,
+      "slow": [],
+      "arm": "vision",
+      "hands": 1,
+      "hero": 0,
+      "observedHands": 1,
+      "handsWithErrors": 0,
+      "handAccuracy": 1,
+      "fieldAccuracy": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "topups": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "insuranceReasons": {},
+      "opportunities": 3,
+      "observedOpportunities": 3,
+      "observedRate": 1,
+      "accuracy": 1,
+      "coverage": 1,
+      "latencyMs": {
+        "n": 3,
+        "p50": 192.02197265625,
+        "p95": 212.8359375,
+        "max": 212.8359375,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "uiOnly": false,
+      "fixtures": 1,
+      "insuranceHands": 0,
+      "pending": 0,
+      "ledgerComplete": true,
+      "heroNet": 111,
+      "fee": 6,
+      "heroTotal": 111,
+      "heroInsurance": null,
+      "bbPer100": null
+    },
+    "submissionMs": [
+      213,
+      97,
+      193
+    ],
+    "unknown": false,
+    "incompleteHands": 0,
+    "timing": {
+      "capture": {
+        "n": 24,
+        "p50": 23.214599609375,
+        "p95": 25.12548828125,
+        "max": 43.27685546875
+      },
+      "agent": {
+        "n": 24,
+        "p50": 8.971435546875,
+        "p95": 24.9755859375,
+        "max": 35.666748046875
+      },
+      "preVisible": {
+        "n": 3,
+        "p50": 8.884765625,
+        "p95": 10.99267578125,
+        "max": 10.99267578125
+      },
+      "ack": {
+        "n": 3,
+        "p50": 55.422119140625,
+        "p95": 57.109375,
+        "max": 57.109375
+      },
+      "engine": {
+        "n": 3,
+        "p50": 6,
+        "p95": 11,
+        "max": 11
+      },
+      "turnToAck": {
+        "n": 3,
+        "p50": 245.603759765625,
+        "p95": 277.1435546875,
+        "max": 277.1435546875
+      }
+    },
+    "elapsedMs": 1909.396484375,
+    "direct": {
+      "frames": 3,
+      "mismatches": 0,
+      "fieldErrors": {},
+      "decisions": 3,
+      "submitted": 3,
+      "verified": 3,
+      "timeouts": 0,
+      "missingIntents": 0,
+      "duplicates": 0,
+      "wrongTurn": 0,
+      "wrongAction": 0,
+      "wrongAmount": 0,
+      "unverifiedFrames": 0,
+      "invalidReceipts": 0,
+      "bySource": {
+        "engine": 3
+      },
+      "byAction": {
+        "r": 2,
+        "x": 1
+      },
+      "firstDivergence": null,
+      "slow": [],
+      "arm": "direct",
+      "hands": 1,
+      "hero": 0,
+      "observedHands": 1,
+      "handsWithErrors": 0,
+      "handAccuracy": 1,
+      "fieldAccuracy": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "topups": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "insuranceReasons": {},
+      "opportunities": 3,
+      "observedOpportunities": 3,
+      "observedRate": 1,
+      "accuracy": 1,
+      "coverage": 1,
+      "latencyMs": {
+        "n": 3,
+        "p50": 6.275499999999965,
+        "p95": 19.73479199999997,
+        "max": 19.73479199999997,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "uiOnly": false,
+      "fixtures": 1,
+      "insuranceHands": 0,
+      "pending": 0,
+      "ledgerComplete": true,
+      "heroNet": 111,
+      "fee": 6,
+      "heroTotal": 111,
+      "heroInsurance": null,
+      "bbPer100": null
+    }
+  },
+  "scenarios": [
+    {
+      "id": "0bbca94c-29e0-4466-a456-74a2fb6dd4e6",
+      "kind": "call",
+      "ante": 3,
+      "mode": "flop_only",
+      "pot": 182,
+      "fee": 5,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "750659aa-2c0f-4225-a260-46452d65b7ee",
+      "kind": "jam",
+      "ante": 3,
+      "mode": "flop_only",
+      "pot": 140,
+      "fee": 4,
+      "confirmed": 1,
+      "frames": 25
+    },
+    {
+      "id": "b6ed4a4a-6b9b-438c-a29a-8fdd2b0a42ac",
+      "kind": "refund",
+      "ante": 3,
+      "mode": "flop_only",
+      "pot": 42,
+      "fee": 0,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "adab70f2-8f88-42fa-98ca-1fe4ffb7fa3e",
+      "kind": "call",
+      "ante": 3,
+      "mode": "every_hand",
+      "pot": 182,
+      "fee": 5,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "7bda3cb6-7893-4f77-a222-f04b58a6a56c",
+      "kind": "jam",
+      "ante": 3,
+      "mode": "every_hand",
+      "pot": 140,
+      "fee": 4,
+      "confirmed": 1,
+      "frames": 20
+    },
+    {
+      "id": "4ca85b25-9743-4737-9203-f865d45189ab",
+      "kind": "refund",
+      "ante": 3,
+      "mode": "every_hand",
+      "pot": 42,
+      "fee": 1,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "f91f88d5-ea4d-4377-bcf9-35b1f669bd30",
+      "kind": "call",
+      "ante": 3,
+      "mode": "fixed100",
+      "pot": 182,
+      "fee": 100,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "43d08d57-58dd-4402-9686-f7640058a2dd",
+      "kind": "jam",
+      "ante": 3,
+      "mode": "fixed100",
+      "pot": 140,
+      "fee": 100,
+      "confirmed": 1,
+      "frames": 25
+    },
+    {
+      "id": "4f0dc501-a179-4658-ab1d-dc7d18c572da",
+      "kind": "refund",
+      "ante": 3,
+      "mode": "fixed100",
+      "pot": 42,
+      "fee": 0,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "8a4099e8-f11e-4b25-ab47-83aa99e997a1",
+      "kind": "call",
+      "ante": 6,
+      "mode": "flop_only",
+      "pot": 209,
+      "fee": 6,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "14ee92f1-d2af-4b58-ad88-664d4157e32e",
+      "kind": "jam",
+      "ante": 6,
+      "mode": "flop_only",
+      "pot": 167,
+      "fee": 5,
+      "confirmed": 1,
+      "frames": 20
+    },
+    {
+      "id": "2f08edb3-7a49-4799-b57b-3836113d62fa",
+      "kind": "refund",
+      "ante": 6,
+      "mode": "flop_only",
+      "pot": 69,
+      "fee": 0,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "73c20647-fad6-45c7-be25-9d8dff25fbb7",
+      "kind": "call",
+      "ante": 6,
+      "mode": "every_hand",
+      "pot": 209,
+      "fee": 6,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "93336bff-95e3-4db8-b8f9-e019a6d95a10",
+      "kind": "jam",
+      "ante": 6,
+      "mode": "every_hand",
+      "pot": 167,
+      "fee": 5,
+      "confirmed": 1,
+      "frames": 20
+    },
+    {
+      "id": "cc2eabd0-f13e-43f2-9ba6-295e996f456d",
+      "kind": "refund",
+      "ante": 6,
+      "mode": "every_hand",
+      "pot": 69,
+      "fee": 2,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "e4227e60-13e6-44d0-b641-9122bd2e5762",
+      "kind": "call",
+      "ante": 6,
+      "mode": "fixed100",
+      "pot": 209,
+      "fee": 100,
+      "confirmed": 1,
+      "frames": 11
+    },
+    {
+      "id": "cbb20c81-8657-4b2d-80cb-1941cb3116c0",
+      "kind": "jam",
+      "ante": 6,
+      "mode": "fixed100",
+      "pot": 167,
+      "fee": 100,
+      "confirmed": 1,
+      "frames": 25
+    },
+    {
+      "id": "c8f0d9e3-d901-4264-ba28-37e101ff28ca",
+      "kind": "refund",
+      "ante": 6,
+      "mode": "fixed100",
+      "pot": 69,
+      "fee": 0,
+      "confirmed": 1,
+      "frames": 11
+    }
+  ],
+  "initial": [
+    {
+      "id": "930a1049-76ac-4608-bfb9-ca88d7448785",
+      "hero": 2,
+      "mode": "flop_only",
+      "iterations": 5408,
+      "steps": {
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1,
+        "call": 1,
+        "check": 1,
+        "fold": 1
+      },
+      "verified": 4,
+      "complete": true,
+      "comparison": null,
+      "latencyMs": {
+        "n": 4,
+        "p50": 400.632080078125,
+        "p95": 2463.229248046875,
+        "max": 2463.229248046875,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 4,
+        "p50": 305,
+        "p95": 2205,
+        "max": 2205
+      },
+      "perStreet": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "flopSeats": 4,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 2463.229248046875
+        },
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 478.923583984375
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 400.632080078125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 117.594970703125
+        }
+      ],
+      "referenceError": "Vision engine: unknown method or limited search"
+    },
+    {
+      "id": "512841ab-ba26-4e8d-b02b-8f17b2d6641e",
+      "hero": 8,
+      "mode": "fixed100",
+      "iterations": 6400,
+      "steps": {
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1,
+        "call": 2
+      },
+      "verified": 3,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 16,
+        "comparedDecisions": 3,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "2d8bca632998827035a8fa4ee05c56c6a1bb11560ca01cc301c7da00e58f57d5",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 3,
+        "p50": 232.382080078125,
+        "p95": 1470.12255859375,
+        "max": 1470.12255859375,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 3,
+        "p50": 141,
+        "p95": 1251,
+        "max": 1251
+      },
+      "perStreet": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "flopSeats": 3,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 1470.12255859375
+        },
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 232.382080078125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 120.490966796875
+        }
+      ]
+    },
+    {
+      "id": "982df6a4-01eb-43df-a2da-94009f53aa80",
+      "hero": 1,
+      "mode": "every_hand",
+      "iterations": 2400,
+      "requestedFlopSeats": 3,
+      "steps": {
+        "check": 3,
+        "openRaise": 2,
+        "focusAmount": 2,
+        "fill": 2,
+        "confirmRaise": 2,
+        "call": 1
+      },
+      "verified": 6,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 23,
+        "comparedDecisions": 6,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "f172b27adc17fb9b56cbd7918271c224c20f65f696b97c69345034db3a7553ef",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 6,
+        "p50": 218.369873046875,
+        "p95": 285.417724609375,
+        "max": 285.417724609375,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 6,
+        "p50": 68,
+        "p95": 172,
+        "max": 172
+      },
+      "perStreet": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "flopSeats": 3,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 258.936279296875
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 218.369873046875
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 285.417724609375
+        },
+        {
+          "street": 2,
+          "source": "engine",
+          "ms": 148.23779296875
+        },
+        {
+          "street": 3,
+          "source": "engine",
+          "ms": 227.583740234375
+        },
+        {
+          "street": 3,
+          "source": "engine",
+          "ms": 97.703857421875
+        }
+      ]
+    },
+    {
+      "id": "1fc13ed5-0f17-4eaa-9a0c-96ebba2cabae",
+      "hero": 1,
+      "mode": "fixed100",
+      "iterations": 2400,
+      "requestedFlopSeats": 4,
+      "steps": {
+        "check": 2,
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1
+      },
+      "verified": 3,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 16,
+        "comparedDecisions": 3,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "f172b27adc17fb9b56cbd7918271c224c20f65f696b97c69345034db3a7553ef",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 3,
+        "p50": 366.915771484375,
+        "p95": 442.205078125,
+        "max": 442.205078125,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 3,
+        "p50": 240,
+        "p95": 340,
+        "max": 340
+      },
+      "perStreet": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "flopSeats": 4,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 442.205078125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 366.915771484375
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 279.67822265625
+        }
+      ]
+    },
+    {
+      "id": "fa2220cc-c266-46bf-8d99-b90971e696ec",
+      "hero": 1,
+      "mode": "flop_only",
+      "iterations": 1600,
+      "requestedFlopSeats": 9,
+      "steps": {
+        "check": 2,
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1,
+        "call": 1
+      },
+      "verified": 4,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 25,
+        "comparedDecisions": 4,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "b07270da823397b6e5ee45f742a0c12f55f6c5f968c8f7c3c3ac39b45706f246",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 4,
+        "p50": 309.0380859375,
+        "p95": 874.3134765625,
+        "max": 874.3134765625,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 4,
+        "p50": 136,
+        "p95": 783,
+        "max": 783
+      },
+      "perStreet": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "flopSeats": 9,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 874.3134765625
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 710.554443359375
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 309.0380859375
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 85.88720703125
+        }
+      ]
+    },
+    {
+      "cold": {
+        "n": 20,
+        "p50": 279.67822265625,
+        "p95": 1470.12255859375,
+        "max": 2463.229248046875
+      }
+    }
+  ],
+  "adjusted": [
+    {
+      "id": "568224de-339f-4f13-9369-4039629a0f88",
+      "hero": 2,
+      "mode": "flop_only",
+      "iterations": 3380,
+      "steps": {
+        "fold": 1
+      },
+      "verified": 1,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 16,
+        "comparedDecisions": 1,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "42e3bc3a9014a72f7b204e30deb12aee4d16fa5b61aaf0b9808dc23859102768",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 1,
+        "p50": 1736.244873046875,
+        "p95": 1736.244873046875,
+        "max": 1736.244873046875,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 1,
+        "p50": 1618,
+        "p95": 1618,
+        "max": 1618
+      },
+      "perStreet": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "flopSeats": 3,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 1736.244873046875
+        }
+      ]
+    },
+    {
+      "id": "af523e20-0a53-4203-87a1-0242f87eb10e",
+      "hero": 8,
+      "mode": "fixed100",
+      "iterations": 6400,
+      "steps": {
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1,
+        "call": 2
+      },
+      "verified": 3,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 16,
+        "comparedDecisions": 3,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "2d8bca632998827035a8fa4ee05c56c6a1bb11560ca01cc301c7da00e58f57d5",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 3,
+        "p50": 251.544189453125,
+        "p95": 1749.443603515625,
+        "max": 1749.443603515625,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 3,
+        "p50": 163,
+        "p95": 1477,
+        "max": 1477
+      },
+      "perStreet": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "flopSeats": 3,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 1749.443603515625
+        },
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 251.544189453125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 130.74365234375
+        }
+      ]
+    },
+    {
+      "id": "515fdf2c-1c6e-4fc6-a94a-2d587d7ae748",
+      "hero": 1,
+      "mode": "every_hand",
+      "iterations": 2400,
+      "requestedFlopSeats": 3,
+      "steps": {
+        "check": 3,
+        "openRaise": 2,
+        "focusAmount": 2,
+        "fill": 2,
+        "confirmRaise": 2,
+        "call": 1
+      },
+      "verified": 6,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 23,
+        "comparedDecisions": 6,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "f172b27adc17fb9b56cbd7918271c224c20f65f696b97c69345034db3a7553ef",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 6,
+        "p50": 265.525390625,
+        "p95": 335.3017578125,
+        "max": 335.3017578125,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 6,
+        "p50": 96,
+        "p95": 232,
+        "max": 232
+      },
+      "perStreet": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "flopSeats": 3,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 330.55078125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 265.525390625
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 335.3017578125
+        },
+        {
+          "street": 2,
+          "source": "engine",
+          "ms": 198.63037109375
+        },
+        {
+          "street": 3,
+          "source": "engine",
+          "ms": 273.3212890625
+        },
+        {
+          "street": 3,
+          "source": "engine",
+          "ms": 113.43994140625
+        }
+      ]
+    },
+    {
+      "id": "9eed39c2-a88d-4dd3-859a-1abba2457fc9",
+      "hero": 1,
+      "mode": "fixed100",
+      "iterations": 2400,
+      "requestedFlopSeats": 4,
+      "steps": {
+        "check": 2,
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1
+      },
+      "verified": 3,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 16,
+        "comparedDecisions": 3,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "f172b27adc17fb9b56cbd7918271c224c20f65f696b97c69345034db3a7553ef",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 3,
+        "p50": 472.5712890625,
+        "p95": 531.627197265625,
+        "max": 531.627197265625,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 3,
+        "p50": 348,
+        "p95": 424,
+        "max": 424
+      },
+      "perStreet": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "flopSeats": 4,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 531.627197265625
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 472.5712890625
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 334.264404296875
+        }
+      ]
+    },
+    {
+      "id": "b8789b21-3546-49de-bbfd-703c5097a662",
+      "hero": 1,
+      "mode": "flop_only",
+      "iterations": 1600,
+      "requestedFlopSeats": 9,
+      "steps": {
+        "check": 2,
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1,
+        "call": 1
+      },
+      "verified": 4,
+      "complete": true,
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 25,
+        "comparedDecisions": 4,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "b07270da823397b6e5ee45f742a0c12f55f6c5f968c8f7c3c3ac39b45706f246",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "latencyMs": {
+        "n": 4,
+        "p50": 407.21240234375,
+        "p95": 1183.846923828125,
+        "max": 1183.846923828125,
+        "atLeast3000": 0,
+        "over10000": 0
+      },
+      "engineMs": {
+        "n": 4,
+        "p50": 188,
+        "p95": 1087,
+        "max": 1087
+      },
+      "perStreet": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "flopSeats": 9,
+      "moves": [
+        {
+          "street": 0,
+          "source": "engine",
+          "ms": 1183.846923828125
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 1026.785888671875
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 407.21240234375
+        },
+        {
+          "street": 1,
+          "source": "engine",
+          "ms": 112.6396484375
+        }
+      ]
+    },
+    {
+      "cold": {
+        "n": 17,
+        "p50": 334.264404296875,
+        "p95": 1749.443603515625,
+        "max": 1749.443603515625
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+/* Large-type training theme for the unmodified Trainer Room component. All
+   information visible here is printed for people. No state markers or codes. */
+body {margin:0;width:1440px;height:900px;overflow:hidden;background:#0a1219}
+*,*:before,*:after {animation:none!important;transition:none!important}
+.palette {display:block;width:1440px;height:900px}
+.lab .mast {position:absolute;left:40px;top:0;width:1360px;height:60px;display:flex;align-items:center;justify-content:space-between;color:#adbdc8}
+.mast b {color:#67e6b8;letter-spacing:1.2px}
+.mast .rules {position:absolute;left:360px;width:320px;text-align:center;color:white}
+.lab .friends {position:absolute;left:40px;top:60px;width:1360px;max-width:none}
+.lab .fr-live {grid-template-columns:1000px 340px;gap:20px}
+.lab .fr-stage {height:820px;border:none;outline:1px solid #26343c}
+.lab .fr-stage header {padding:10px 20px 0;height:48px}
+.lab .fr-stage header h3 {font-size:14px}
+.lab .fr-stage header small {font-size:14px;line-height:19px}
+.lab .fr-info {position:absolute;top:51px;left:20px;width:960px;padding:0;color:#fff}
+.lab .fr-mat {position:absolute;left:0;top:80px;width:1000px;height:560px;margin:0}
+.lab .fr-center-board {top:50%;height:128px;display:block;width:450px}
+.lab .fr-center-board>b {display:block;color:#fff;height:28px}
+.lab .fr-board {margin:10px auto 0;justify-content:center;gap:6px}
+.lab .pl-cards {display:flex;gap:6px}
+.lab .pl-card,.lab .fr-board>i,.palette .pl-card {--w:46px!important;height:64px!important}
+.palette .pl-card {display:flex}
+.lab .fr-center-board strong{font-size:13px;margin-top:7px}
+.lab .fr-slot {width:148px;height:60px}
+.lab .fr-chair {display:block;width:100%;height:60px}
+.lab .fr-chair>div {height:60px;padding:5px 0;border:2px solid #546372}
+.lab .fr-chair.acting>div {border-color:#68f9bd}
+.lab .fr-chair>div>b {height:18px;line-height:18px}
+.lab .fr-chair strong {display:block;line-height:28px}
+.lab .fr-chair small {top:59px;left:50%;transform:translateX(-50%);padding:0 6px;font-size:16px;color:#fff;background:#101d23;height:28px}
+.lab .fr-chair .pl-cards {left:25px;bottom:64px}
+.lab .fr-position {left:-9px;top:-12px;padding:2px 5px;min-width:34px;height:32px}
+.lab .fr-chair.folded {opacity:1}
+.lab .fr-chair.folded>div {background:#1b232c;box-shadow:none;border-color:#354251}
+.lab .fr-chair.folded>div>b {color:#9ea8b3}
+.lab .fr-controls {position:absolute;bottom:62px;width:100%;height:106px;padding:0}
+.lab .fr-tools {position:absolute;bottom:0;width:100%;height:52px}
+.lab .fr-controls p {margin:0;height:30px;color:white}
+.lab .fr-actions {position:absolute;top:38px;left:140px;width:720px;max-width:none;height:58px;margin:0;gap:12px}
+.lab .fr-actions .btn {padding:0;border:none;flex:1 1 0;background:#2b3d4c;color:white}
+.lab .fr-actions .btn.primary {background:#096451;color:#fff}
+.lab .fr-actions .btn.fr-gold {background:#805316;color:#fff}
+.lab .fr-actions .btn:disabled {opacity:1; background:#222833;color:#87909e}
+.lab .fr-actions .btn:enabled:hover {outline:2px solid #a2ffe2;outline-offset:2px}
+.lab .fr-actions .btn:focus {box-shadow:none}
+.lab .fr-raise {position:fixed;left:1060px;top:490px;bottom:auto;width:340px;height:236px;border:1px solid #80ffd0;padding:10px;z-index:5}
+.lab .fr-raise .between {display:block;height:105px;color:white}
+.lab .fr-raise input[type=number] {position:absolute;top:61px;left:39px;width:260px;height:42px;appearance:textfield;padding:0;border:2px solid #455d6d;outline:0;color:white;caret-color:transparent;background:#0a141d}
+.lab .fr-raise input[type=number]:focus {border-color:#68f9bd}
+.lab .fr-raise input::-webkit-inner-spin-button,.lab .fr-raise input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.lab .fr-raise .between b {display:block;height:28px;margin:7px auto}
+.lab .fr-aside {height:820px;overflow:hidden}
+.lab .fr-aside .fr-events {font-size:14px}
+.palette .glyph,.lab .rules,.lab .fr-chair strong,.lab .fr-position,.lab .fr-chair small,
+.lab .fr-center-board>b,.lab .fr-info span:first-child,.lab .fr-controls p,
+.lab .fr-raise .between b,.lab .fr-raise input[type=number],.lab .fr-actions .btn:not(.fr-latest) {
+ font:700 20px/28px 'Courier New','PingFang SC',monospace;letter-spacing:0;white-space:pre;
+ font-kerning:none;font-variant-ligatures:none;font-synthesis:none;font-variant-numeric:normal;
+}
+.palette .glyph {color:white}
+.lab .mast .ordinal,.lab .mast .ack {position:absolute;left:640px;width:440px;color:#fff;white-space:pre;font:700 20px/28px 'Courier New','PingFang SC',monospace;font-synthesis:none;font-kerning:none}
+.lab .mast .rules {left:310px}
+.lab .fr-actions .btn.fr-gold:not(:disabled):hover {background:#805316;color:white}
+.lab .fr-actions .btn.primary:not(:disabled):hover {background:#096451;color:white}
+.lab .fr-actions .btn:not(.primary):not(.fr-gold):not(:disabled):hover {background:#2b3d4c;color:white}
+.lab .fr-backs {left:87px}
+.lab .fr-chair.mine .pl-cards {bottom:73px}
+.lab .fr-position {width:70px}
+.lab .fr-chair>div>b {padding-left:49px}
+
+.lab .mast .ordinal {left:568px;width:62px;text-align:center;background:#234251;border-radius:6px}
+.lab .fr-stage header .fr-share {
+  position:absolute;right:20px;top:10px;height:40px;width:108px;
+  padding:0;display:flex;justify-content:center;align-items:center;
+  border:1px solid #226754;background:#152728;color:white;
+  font:700 20px/28px 'Courier New','PingFang SC',monospace;
+  letter-spacing:0;font-kerning:none;font-synthesis:none
+}
+.lab .fr-stage header .fr-share svg {display:none}
+
+/* Keep seat baselines aligned to whole points on Retina WebKit. */
+html[data-mac] .lab .fr-slot:nth-child(1 of .fr-slot) {top:487px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(2 of .fr-slot),:nth-child(9 of .fr-slot)) {top:442px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(3 of .fr-slot),:nth-child(8 of .fr-slot)) {top:308px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(4 of .fr-slot),:nth-child(7 of .fr-slot)) {top:174px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(5 of .fr-slot),:nth-child(6 of .fr-slot)) {top:62px!important}

@@ -1,0 +1,3100 @@
+{
+  "schema": "wpk9-regression-v1",
+  "engines": {
+    "v0.2.0": {
+      "commit": "025bef00d16dece31a941e1ba094c90148e7f6a5",
+      "sha256": "3ef98661fe51e5880d1ac30076ab2799df443ed94200ac6f40539f5b925c6c18",
+      "continuation": "rollout",
+      "sources_sha256": "ba93f540a2b6a00e0fd93aa8465f25642c80a3816e7895b65d789a61c905e90f"
+    },
+    "v0.3.0": {
+      "commit": "5e0e32c5eed9668bbb88f3669c51c57611ff661c",
+      "sha256": "04a42edea8890ab5de6ebc386c2ce60b7234d4eb2ece282dd2a5824ee2cdfe2f",
+      "continuation": "multiway",
+      "sources_sha256": "06f9150b360b4268479617dcff005236324435af8b95fbe610f8f59ff4e46852"
+    },
+    "candidate": {
+      "sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "continuation": "research"
+    }
+  },
+  "cases_sha256": "191ae352a9e52b19ac9c2f596a82f893fd846557116e884d3b9f68aa5ccde334",
+  "recorded": false,
+  "iterations": 24,
+  "rules": 6,
+  "cases_per_engine": 108,
+  "contracts_passed": true,
+  "errors": {
+    "v0.2.0": {},
+    "v0.3.0": {},
+    "candidate": {}
+  },
+  "pairs": {
+    "v0.2.0 -> v0.3.0": {
+      "counts": {
+        "action_change": 19
+      },
+      "changes": {
+        "ABA/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        }
+      }
+    },
+    "v0.2.0 -> candidate": {
+      "counts": {
+        "action_change": 23
+      },
+      "changes": {
+        "ABA/flop_only/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/four_way_raise": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        }
+      }
+    },
+    "v0.3.0 -> candidate": {
+      "counts": {
+        "action_change": 14
+      },
+      "changes": {
+        "ABA/flop_only/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABA/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/flop_only/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/every_hand/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/unopened_UTG": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/squeeze_BTN": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        },
+        "ABB/fixed100/three_way_turn": {
+          "flags": [
+            "action_change"
+          ],
+          "tv": null
+        }
+      }
+    }
+  },
+  "evidence": {
+    "v0.2.0": {
+      "ABA/flop_only/unopened_UTG": {
+        "action": "r12",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/flop_only/squeeze_BTN": {
+        "action": "r48",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/flop_only/three_way_turn": {
+        "action": "r58",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/flop_only/four_way_raise": {
+        "action": "r106",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABA/flop_only/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000003
+      },
+      "ABA/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 74.00000000000001
+      },
+      "ABA/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000003
+      },
+      "ABA/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 340.99999999999994
+      },
+      "ABA/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/flop_only/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/flop_only/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/every_hand/unopened_UTG": {
+        "action": "r12",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/every_hand/squeeze_BTN": {
+        "action": "r48",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/every_hand/three_way_turn": {
+        "action": "r58",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/every_hand/four_way_raise": {
+        "action": "r106",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABA/every_hand/refund": {
+        "fee": 1,
+        "pot": 42,
+        "ledger": "a81e8d0a566a141d55413c26262ca3c9b4fecb76e56ca6319f8f203975b0e003"
+      },
+      "ABA/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000003
+      },
+      "ABA/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 74.00000000000001
+      },
+      "ABA/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000003
+      },
+      "ABA/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 340.99999999999994
+      },
+      "ABA/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/every_hand/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/every_hand/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/fixed100/unopened_UTG": {
+        "action": "r23",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/fixed100/squeeze_BTN": {
+        "action": "r48",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/fixed100/three_way_turn": {
+        "action": "r58",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/fixed100/four_way_raise": {
+        "action": "c",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABA/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABA/fixed100/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 77.9999999999999
+      },
+      "ABA/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "ea051a84d1a03cfc1b3682c91543142ed07c1bfd1224a154474837aeafe91e64"
+      },
+      "ABA/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -22.999999999999947
+      },
+      "ABA/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "5bbe895db28889c33e2a6ce8b202a9fe171d84b31eba233e6e38913ba520d2aa"
+      },
+      "ABA/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -21.0
+      },
+      "ABA/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "828e46410763781d792fbb1b7b2c3caa5dc1d0056cd94e7a3169c830ef386683"
+      },
+      "ABA/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "e08e4ddc39b1552beae531cd6e4f0fcbf59e4a9dbf2231a209111745c1d462ba"
+      },
+      "ABA/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 259.0000000000001
+      },
+      "ABA/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "fa619067763df71e6d27742da7badc6a3cc96e875c1f586c7cec8b44b5ef63d0"
+      },
+      "ABA/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "22ea740bc39d64cd3869ee9865595ac68015d63682cc9eaccb529715fe825b4a"
+      },
+      "ABA/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "9d18a480f45167ea04af62dfb57a6297080bb0f7a08da9b871f3451614d81d91"
+      },
+      "ABB/flop_only/unopened_UTG": {
+        "action": "r18",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/flop_only/squeeze_BTN": {
+        "action": "r57",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/flop_only/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/flop_only/four_way_raise": {
+        "action": "r115",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABB/flop_only/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000001
+      },
+      "ABB/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 89.00000000000006
+      },
+      "ABB/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000001
+      },
+      "ABB/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 352.9999999999996
+      },
+      "ABB/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/flop_only/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/flop_only/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/every_hand/unopened_UTG": {
+        "action": "r18",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/every_hand/squeeze_BTN": {
+        "action": "r57",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/every_hand/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/every_hand/four_way_raise": {
+        "action": "r115",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABB/every_hand/refund": {
+        "fee": 2,
+        "pot": 69,
+        "ledger": "c5ca68ad5888d6215bbf906a9cb675e014eb9d6670ed35643fa5987bfa0c3821"
+      },
+      "ABB/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000001
+      },
+      "ABB/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 89.00000000000006
+      },
+      "ABB/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000001
+      },
+      "ABB/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 352.9999999999996
+      },
+      "ABB/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/every_hand/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/every_hand/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/fixed100/unopened_UTG": {
+        "action": "r22",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/fixed100/squeeze_BTN": {
+        "action": "r57",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/fixed100/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/fixed100/four_way_raise": {
+        "action": "r115",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_rollout"
+      },
+      "ABB/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "external_sampling_one_street_v1",
+        "limited": false,
+        "fallback": "paired_checkdown"
+      },
+      "ABB/fixed100/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 89.99999999999997
+      },
+      "ABB/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "da2c6a4f6b6040e7d26fdd1775756916ac4063e8e389681ee9acbc03c166045e"
+      },
+      "ABB/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -8.0
+      },
+      "ABB/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "88d6f54a3efa921f9049225684ad89f72cd60fb14bc93abcc5ef616ee94e8ef9"
+      },
+      "ABB/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -9.000000000000012
+      },
+      "ABB/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "373312e1581dd4f1b190fa0317e5b9550822432b8d3cbdbd078e1947adac8ab9"
+      },
+      "ABB/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "66f8dc92ccd7e3b925afa40e6aae89687007a8ee6b8235f594ba236525729b5d"
+      },
+      "ABB/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 271.0000000000003
+      },
+      "ABB/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "18ca39e01383b8f4767cfb4f21f49e1fa812b6d87c5662acf56526452f81566e"
+      },
+      "ABB/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "9f14831d2b462fc8e601a9ae51ca27e0aff05253b41020b397084c3868b5c6d9"
+      },
+      "ABB/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "802bc2c100d7175a8d55e9fa2f3ae6792caecfb5d137e2f96dd1f69dbf56371c"
+      }
+    },
+    "v0.3.0": {
+      "ABA/flop_only/unopened_UTG": {
+        "action": "r12",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/squeeze_BTN": {
+        "action": "r45",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 75.99999999999997
+      },
+      "ABA/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 73.99999999999991
+      },
+      "ABA/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 75.99999999999997
+      },
+      "ABA/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 341.0000000000003
+      },
+      "ABA/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/flop_only/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/flop_only/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/every_hand/unopened_UTG": {
+        "action": "r12",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/squeeze_BTN": {
+        "action": "r45",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/refund": {
+        "fee": 1,
+        "pot": 42,
+        "ledger": "a81e8d0a566a141d55413c26262ca3c9b4fecb76e56ca6319f8f203975b0e003"
+      },
+      "ABA/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 75.99999999999997
+      },
+      "ABA/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 73.99999999999991
+      },
+      "ABA/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 75.99999999999997
+      },
+      "ABA/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 341.0000000000003
+      },
+      "ABA/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/every_hand/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/every_hand/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/fixed100/unopened_UTG": {
+        "action": "r12",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/squeeze_BTN": {
+        "action": "r45",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 78.00000000000006
+      },
+      "ABA/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "ea051a84d1a03cfc1b3682c91543142ed07c1bfd1224a154474837aeafe91e64"
+      },
+      "ABA/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -22.999999999999996
+      },
+      "ABA/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "5bbe895db28889c33e2a6ce8b202a9fe171d84b31eba233e6e38913ba520d2aa"
+      },
+      "ABA/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -20.999999999999964
+      },
+      "ABA/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "828e46410763781d792fbb1b7b2c3caa5dc1d0056cd94e7a3169c830ef386683"
+      },
+      "ABA/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "e08e4ddc39b1552beae531cd6e4f0fcbf59e4a9dbf2231a209111745c1d462ba"
+      },
+      "ABA/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 259.00000000000006
+      },
+      "ABA/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "fa619067763df71e6d27742da7badc6a3cc96e875c1f586c7cec8b44b5ef63d0"
+      },
+      "ABA/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "22ea740bc39d64cd3869ee9865595ac68015d63682cc9eaccb529715fe825b4a"
+      },
+      "ABA/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "9d18a480f45167ea04af62dfb57a6297080bb0f7a08da9b871f3451614d81d91"
+      },
+      "ABB/flop_only/unopened_UTG": {
+        "action": "r29",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/squeeze_BTN": {
+        "action": "r135",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000003
+      },
+      "ABB/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.99999999999991
+      },
+      "ABB/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000003
+      },
+      "ABB/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 353.0000000000001
+      },
+      "ABB/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/flop_only/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/flop_only/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/every_hand/unopened_UTG": {
+        "action": "r29",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/squeeze_BTN": {
+        "action": "r135",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/refund": {
+        "fee": 2,
+        "pot": 69,
+        "ledger": "c5ca68ad5888d6215bbf906a9cb675e014eb9d6670ed35643fa5987bfa0c3821"
+      },
+      "ABB/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000003
+      },
+      "ABB/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.99999999999991
+      },
+      "ABB/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.00000000000003
+      },
+      "ABB/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 353.0000000000001
+      },
+      "ABB/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/every_hand/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/every_hand/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/fixed100/unopened_UTG": {
+        "action": "r75",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/squeeze_BTN": {
+        "action": "r72",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_multiway_v3",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 89.99999999999996
+      },
+      "ABB/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "da2c6a4f6b6040e7d26fdd1775756916ac4063e8e389681ee9acbc03c166045e"
+      },
+      "ABB/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -8.0
+      },
+      "ABB/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "88d6f54a3efa921f9049225684ad89f72cd60fb14bc93abcc5ef616ee94e8ef9"
+      },
+      "ABB/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -8.999999999999995
+      },
+      "ABB/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "373312e1581dd4f1b190fa0317e5b9550822432b8d3cbdbd078e1947adac8ab9"
+      },
+      "ABB/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "66f8dc92ccd7e3b925afa40e6aae89687007a8ee6b8235f594ba236525729b5d"
+      },
+      "ABB/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 270.9999999999997
+      },
+      "ABB/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "18ca39e01383b8f4767cfb4f21f49e1fa812b6d87c5662acf56526452f81566e"
+      },
+      "ABB/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "9f14831d2b462fc8e601a9ae51ca27e0aff05253b41020b397084c3868b5c6d9"
+      },
+      "ABB/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "802bc2c100d7175a8d55e9fa2f3ae6792caecfb5d137e2f96dd1f69dbf56371c"
+      }
+    },
+    "candidate": {
+      "ABA/flop_only/unopened_UTG": {
+        "action": "r37",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/squeeze_BTN": {
+        "action": "r108",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/flop_only/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000006
+      },
+      "ABA/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 74.00000000000001
+      },
+      "ABA/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000006
+      },
+      "ABA/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 341.0000000000001
+      },
+      "ABA/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/flop_only/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/flop_only/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/every_hand/unopened_UTG": {
+        "action": "r48",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/squeeze_BTN": {
+        "action": "r108",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/every_hand/refund": {
+        "fee": 1,
+        "pot": 42,
+        "ledger": "a81e8d0a566a141d55413c26262ca3c9b4fecb76e56ca6319f8f203975b0e003"
+      },
+      "ABA/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000006
+      },
+      "ABA/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "81a679c32325028d4744b4713e00268d3ae8cc54c154de756185588d6dd9b988"
+      },
+      "ABA/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 74.00000000000001
+      },
+      "ABA/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "a1574ac5cb8eba246bdf93234ee7c2ad795357a769c7cfaa1df5abe784caaee0"
+      },
+      "ABA/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 76.00000000000006
+      },
+      "ABA/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "76b173c00be83c2605237f941c061b89398e58485fad4cd7e5dfb5af3d1385db"
+      },
+      "ABA/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "e38389cd5c4764da0324203e2b7996bd1cb3c33d22dc96ba4d25fa072089adca"
+      },
+      "ABA/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 341.0000000000001
+      },
+      "ABA/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "b5327ece19e91e6bf48ad9f9e132b40757d79784d7fc1f1b25944a9d4747cf50"
+      },
+      "ABA/every_hand/side_proportional": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "06f120135a418ca0df5d196ac27e0ba2344a86e6ea898258b46bd91a92e7cce6"
+      },
+      "ABA/every_hand/side_main_first": {
+        "fee": 3,
+        "pot": 132,
+        "ledger": "d34645a91fe365a38ef9fc69d1d4004518a9c7b28199b73586894562958c6cbf"
+      },
+      "ABA/fixed100/unopened_UTG": {
+        "action": "r48",
+        "actor": 2,
+        "pot": 36,
+        "call": 6,
+        "raise_to": [
+          12,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/squeeze_BTN": {
+        "action": "r108",
+        "actor": 8,
+        "pot": 72,
+        "call": 18,
+        "raise_to": [
+          30,
+          597
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 174,
+        "call": 0,
+        "raise_to": [
+          6,
+          549
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 174,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 81,
+        "call": 0,
+        "raise_to": [
+          6,
+          591
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 120,
+        "call": 36,
+        "raise_to": [
+          72,
+          579
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABA/fixed100/refund": {
+        "fee": 0,
+        "pot": 42,
+        "ledger": "8622bd3fcd95118bd568463da1db67454ac47aa1de61b674b7ace861fd351558"
+      },
+      "ABA/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 0,
+        "pot": 78,
+        "call": 21,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 77.99999999999997
+      },
+      "ABA/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "ea051a84d1a03cfc1b3682c91543142ed07c1bfd1224a154474837aeafe91e64"
+      },
+      "ABA/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 1,
+        "pot": 77,
+        "call": 23,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -23.00000000000001
+      },
+      "ABA/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "5bbe895db28889c33e2a6ce8b202a9fe171d84b31eba233e6e38913ba520d2aa"
+      },
+      "ABA/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 0,
+        "pot": 79,
+        "call": 22,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -21.000000000000025
+      },
+      "ABA/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "828e46410763781d792fbb1b7b2c3caa5dc1d0056cd94e7a3169c830ef386683"
+      },
+      "ABA/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "e08e4ddc39b1552beae531cd6e4f0fcbf59e4a9dbf2231a209111745c1d462ba"
+      },
+      "ABA/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 0,
+        "pot": 359,
+        "call": 302,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 259.0000000000003
+      },
+      "ABA/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "fa619067763df71e6d27742da7badc6a3cc96e875c1f586c7cec8b44b5ef63d0"
+      },
+      "ABA/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "22ea740bc39d64cd3869ee9865595ac68015d63682cc9eaccb529715fe825b4a"
+      },
+      "ABA/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 132,
+        "ledger": "9d18a480f45167ea04af62dfb57a6297080bb0f7a08da9b871f3451614d81d91"
+      },
+      "ABB/flop_only/unopened_UTG": {
+        "action": "r52",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/squeeze_BTN": {
+        "action": "r94",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/three_way_turn": {
+        "action": "r6",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/flop_only/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/flop_only/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 87.99999999999997
+      },
+      "ABB/flop_only/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/flop_only/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.99999999999999
+      },
+      "ABB/flop_only/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/flop_only/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 87.99999999999997
+      },
+      "ABB/flop_only/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/flop_only/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/flop_only/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 352.99999999999994
+      },
+      "ABB/flop_only/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/flop_only/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/flop_only/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/every_hand/unopened_UTG": {
+        "action": "r75",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/squeeze_BTN": {
+        "action": "r94",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/three_way_turn": {
+        "action": "x",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/every_hand/refund": {
+        "fee": 2,
+        "pot": 69,
+        "ledger": "c5ca68ad5888d6215bbf906a9cb675e014eb9d6670ed35643fa5987bfa0c3821"
+      },
+      "ABB/every_hand/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 87.99999999999997
+      },
+      "ABB/every_hand/settle_99": {
+        "fee": 2,
+        "pot": 99,
+        "ledger": "217449e140611a5143b67f3d8c289fdd21f89bfb96eba9ff513c21773b93e237"
+      },
+      "ABB/every_hand/last_call_100": {
+        "action": "c",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 88.99999999999999
+      },
+      "ABB/every_hand/settle_100": {
+        "fee": 3,
+        "pot": 100,
+        "ledger": "0987630fb12d011ea2a0af0e64bdb60110226d59f27ca0241a952b5db05a9110"
+      },
+      "ABB/every_hand/last_call_101": {
+        "action": "c",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 87.99999999999997
+      },
+      "ABB/every_hand/settle_101": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "6c5e7705b995739f94e3b9e1245effab6ee873e5764c511e7f3e27b6d16461b1"
+      },
+      "ABB/every_hand/split": {
+        "fee": 3,
+        "pot": 101,
+        "ledger": "4c22da76c43c62f4f473d39c180a98d2a53040e48d6a73aa01713bc5c9e69af4"
+      },
+      "ABB/every_hand/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 352.99999999999994
+      },
+      "ABB/every_hand/settle_661": {
+        "fee": 18,
+        "pot": 661,
+        "ledger": "865c77566eef116664e066666b4743566e7313d8c76ba2a33555bddcc039f08b"
+      },
+      "ABB/every_hand/side_proportional": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "30a7de2c9d1017db28cd92ef4fe892a812a6777000b536a8bb7031f0ed694387"
+      },
+      "ABB/every_hand/side_main_first": {
+        "fee": 4,
+        "pot": 159,
+        "ledger": "5a4a48bf5aa78b68e89d4ce36ff1668d290910f75b967b0239a0d8a933a8805f"
+      },
+      "ABB/fixed100/unopened_UTG": {
+        "action": "c",
+        "actor": 2,
+        "pot": 63,
+        "call": 6,
+        "raise_to": [
+          12,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/squeeze_BTN": {
+        "action": "r105",
+        "actor": 8,
+        "pot": 99,
+        "call": 18,
+        "raise_to": [
+          30,
+          594
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/three_way_turn": {
+        "action": "r6",
+        "actor": 1,
+        "pot": 201,
+        "call": 0,
+        "raise_to": [
+          6,
+          546
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/four_way_raise": {
+        "action": "f",
+        "actor": 8,
+        "pot": 201,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/nine_way_flop": {
+        "action": "x",
+        "actor": 0,
+        "pot": 108,
+        "call": 0,
+        "raise_to": [
+          6,
+          588
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/three_way_river": {
+        "action": "f",
+        "actor": 8,
+        "pot": 147,
+        "call": 36,
+        "raise_to": [
+          72,
+          576
+        ],
+        "method": "wpk9_research_v4",
+        "limited": false,
+        "fallback": "paired_multiway"
+      },
+      "ABB/fixed100/refund": {
+        "fee": 0,
+        "pot": 69,
+        "ledger": "96c95d9d7b8d6e76ee2ebc946053f937ab02451cbe6517d76c930dec439a88a8"
+      },
+      "ABB/fixed100/last_call_99": {
+        "action": "c",
+        "actor": 1,
+        "pot": 90,
+        "call": 9,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 90.00000000000004
+      },
+      "ABB/fixed100/settle_99": {
+        "fee": 0,
+        "pot": 99,
+        "ledger": "da2c6a4f6b6040e7d26fdd1775756916ac4063e8e389681ee9acbc03c166045e"
+      },
+      "ABB/fixed100/last_call_100": {
+        "action": "f",
+        "actor": 0,
+        "pot": 92,
+        "call": 8,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -8.0
+      },
+      "ABB/fixed100/settle_100": {
+        "fee": 100,
+        "pot": 100,
+        "ledger": "88d6f54a3efa921f9049225684ad89f72cd60fb14bc93abcc5ef616ee94e8ef9"
+      },
+      "ABB/fixed100/last_call_101": {
+        "action": "f",
+        "actor": 1,
+        "pot": 91,
+        "call": 10,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": -8.999999999999988
+      },
+      "ABB/fixed100/settle_101": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "373312e1581dd4f1b190fa0317e5b9550822432b8d3cbdbd078e1947adac8ab9"
+      },
+      "ABB/fixed100/split": {
+        "fee": 100,
+        "pot": 101,
+        "ledger": "66f8dc92ccd7e3b925afa40e6aae89687007a8ee6b8235f594ba236525729b5d"
+      },
+      "ABB/fixed100/last_call_661": {
+        "action": "c",
+        "actor": 1,
+        "pot": 371,
+        "call": 290,
+        "method": "river_call_enumeration_ignore_folded_ranges",
+        "call_minus_fold": 270.99999999999966
+      },
+      "ABB/fixed100/settle_661": {
+        "fee": 100,
+        "pot": 661,
+        "ledger": "18ca39e01383b8f4767cfb4f21f49e1fa812b6d87c5662acf56526452f81566e"
+      },
+      "ABB/fixed100/side_proportional": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "9f14831d2b462fc8e601a9ae51ca27e0aff05253b41020b397084c3868b5c6d9"
+      },
+      "ABB/fixed100/side_main_first": {
+        "fee": 100,
+        "pot": 159,
+        "ledger": "802bc2c100d7175a8d55e9fa2f3ae6792caecfb5d137e2f96dd1f69dbf56371c"
+      }
+    }
+  },
+  "scope": "Synthetic contract and policy drift only, no net earnings or promotion estimate."
+}
