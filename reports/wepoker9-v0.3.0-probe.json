@@ -1,0 +1,1164 @@
+{
+  "schema": "wpk9-probe-v3",
+  "seed": 17,
+  "budget_ms": 2300,
+  "engine_sha256": "643f31270cd9f93470e307ad9290c4324a626774deb95ae169577a521192852f",
+  "scope": "Synthetic coverage and timing in one serial JSONL worker, excluding launch and Trainer.",
+  "coverage": [
+    {
+      "ante": "1sb",
+      "mode": "flop_only",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 25.508,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "multiway",
+          "ms": 55.108,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 12
+        }
+      ]
+    },
+    {
+      "ante": "1sb",
+      "mode": "every_hand",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 19.28,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "multiway",
+          "ms": 53.441,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 12
+        }
+      ]
+    },
+    {
+      "ante": "1sb",
+      "mode": "fixed100",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 30.445,
+          "completed": 169,
+          "limited": false,
+          "classes": 101,
+          "actions": 24
+        },
+        {
+          "model": "multiway",
+          "ms": 74.227,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 24
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "flop_only",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 24.318,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "multiway",
+          "ms": 61.403,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 12
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "every_hand",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 17.52,
+          "completed": 169,
+          "limited": false,
+          "classes": 100,
+          "actions": 9
+        },
+        {
+          "model": "multiway",
+          "ms": 50.807,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 12
+        }
+      ]
+    },
+    {
+      "ante": "1bb",
+      "mode": "fixed100",
+      "rows": [
+        {
+          "model": "rollout",
+          "ms": 23.152,
+          "completed": 169,
+          "limited": false,
+          "classes": 96,
+          "actions": 19
+        },
+        {
+          "model": "multiway",
+          "ms": 64.194,
+          "completed": 169,
+          "limited": false,
+          "classes": 169,
+          "actions": 21
+        }
+      ]
+    }
+  ],
+  "mixed_stack_roots": [
+    {
+      "name": "unopened_UTG",
+      "field": 9,
+      "pot": 36,
+      "ms": 12.767,
+      "completed": 32,
+      "limited": false,
+      "classes": 32,
+      "sizes": 24
+    },
+    {
+      "name": "unopened_UTG+1",
+      "field": 8,
+      "pot": 36,
+      "ms": 10.218,
+      "completed": 32,
+      "limited": false,
+      "classes": 28,
+      "sizes": 24
+    },
+    {
+      "name": "unopened_MP",
+      "field": 7,
+      "pot": 36,
+      "ms": 8.418,
+      "completed": 32,
+      "limited": false,
+      "classes": 28,
+      "sizes": 24
+    },
+    {
+      "name": "unopened_LJ",
+      "field": 6,
+      "pot": 36,
+      "ms": 6.506,
+      "completed": 32,
+      "limited": false,
+      "classes": 29,
+      "sizes": 24
+    },
+    {
+      "name": "unopened_HJ",
+      "field": 5,
+      "pot": 36,
+      "ms": 5.179,
+      "completed": 32,
+      "limited": false,
+      "classes": 30,
+      "sizes": 24
+    },
+    {
+      "name": "unopened_CO",
+      "field": 4,
+      "pot": 36,
+      "ms": 3.957,
+      "completed": 32,
+      "limited": false,
+      "classes": 30,
+      "sizes": 21
+    },
+    {
+      "name": "unopened_BTN",
+      "field": 3,
+      "pot": 36,
+      "ms": 2.528,
+      "completed": 32,
+      "limited": false,
+      "classes": 28,
+      "sizes": 16
+    },
+    {
+      "name": "unopened_SB",
+      "field": 2,
+      "pot": 36,
+      "ms": 1.584,
+      "completed": 32,
+      "limited": false,
+      "classes": 30,
+      "sizes": 14
+    },
+    {
+      "name": "limpers_BTN",
+      "field": 5,
+      "pot": 48,
+      "ms": 5.42,
+      "completed": 32,
+      "limited": false,
+      "classes": 27,
+      "sizes": 21
+    },
+    {
+      "name": "squeeze_BTN",
+      "field": 5,
+      "pot": 72,
+      "ms": 3.608,
+      "completed": 32,
+      "limited": false,
+      "classes": 27,
+      "sizes": 11
+    },
+    {
+      "name": "defend_BB",
+      "field": 2,
+      "pot": 54,
+      "ms": 1.833,
+      "completed": 32,
+      "limited": false,
+      "classes": 29,
+      "sizes": 14
+    },
+    {
+      "name": "three_bet_UTG",
+      "field": 2,
+      "pot": 108,
+      "ms": 1.381,
+      "completed": 32,
+      "limited": false,
+      "classes": 29,
+      "sizes": 10
+    },
+    {
+      "name": "four_way_flop_BB",
+      "field": 4,
+      "pot": 102,
+      "ms": 2.341,
+      "completed": 32,
+      "limited": false,
+      "classes": 9,
+      "sizes": 8
+    },
+    {
+      "name": "blind_isolation",
+      "field": 4,
+      "pot": 48,
+      "ms": 3.431,
+      "completed": 32,
+      "limited": false,
+      "classes": 29,
+      "sizes": 17
+    },
+    {
+      "name": "cold_four_bet",
+      "field": 5,
+      "pot": 108,
+      "ms": 3.387,
+      "completed": 32,
+      "limited": false,
+      "classes": 28,
+      "sizes": 9
+    },
+    {
+      "name": "squeeze_SB",
+      "field": 5,
+      "pot": 90,
+      "ms": 3.061,
+      "completed": 32,
+      "limited": false,
+      "classes": 27,
+      "sizes": 10
+    },
+    {
+      "name": "three_way_turn",
+      "field": 3,
+      "pot": 174,
+      "ms": 1.638,
+      "completed": 32,
+      "limited": false,
+      "classes": 13,
+      "sizes": 8
+    },
+    {
+      "name": "four_way_raise",
+      "field": 4,
+      "pot": 174,
+      "ms": 2.095,
+      "completed": 32,
+      "limited": false,
+      "classes": 13,
+      "sizes": 9
+    },
+    {
+      "name": "nine_way_flop",
+      "field": 9,
+      "pot": 81,
+      "ms": 11.154,
+      "completed": 32,
+      "limited": false,
+      "classes": 15,
+      "sizes": 13
+    },
+    {
+      "name": "three_way_river",
+      "field": 3,
+      "pot": 120,
+      "ms": 1.251,
+      "completed": 32,
+      "limited": false,
+      "classes": 15,
+      "sizes": 9
+    }
+  ],
+  "decisions": [
+    {
+      "name": "unopened_UTG",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 5408,
+        "actions": [],
+        "board": "",
+        "continuation": "multiway",
+        "seat": 2,
+        "hole": "AcKh"
+      },
+      "ms": 1965.516,
+      "reply": {
+        "action": "r34",
+        "actions": [
+          "f",
+          "c",
+          "r12",
+          "r15",
+          "r24",
+          "r36",
+          "r18",
+          "r30",
+          "r20",
+          "r34",
+          "r48",
+          "r597"
+        ],
+        "actor": 2,
+        "all_negative_guard": false,
+        "baseline_action": "r12",
+        "baseline_mean_lift": 121.5078125,
+        "baseline_reraises": 1275,
+        "baseline_samples": 128,
+        "call": 6,
+        "call_dominated": false,
+        "class": "AKo",
+        "field": 9,
+        "infosets": 137467,
+        "insurance": "excluded",
+        "iterations": 5408,
+        "leaf": "multiway",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "overbet_guard": [],
+        "pot": 36,
+        "prob": [
+          0.021645268528245266,
+          0.24135702267395182,
+          0.03852976881562196,
+          0.05770576785051559,
+          0.20649135958120976,
+          0.053204113541709105,
+          0.06031786718821782,
+          0.0750936724465386,
+          0.0651503087265903,
+          0.09359508346273686,
+          0.08545724943043403,
+          0.00145251775422878
+        ],
+        "raise_to": [
+          12,
+          597
+        ],
+        "raw_prob": [
+          0.021645268528245266,
+          0.24135702267395182,
+          0.03852976881562196,
+          0.05770576785051559,
+          0.20649135958120976,
+          0.053204113541709105,
+          0.06031786718821782,
+          0.0750936724465386,
+          0.0651503087265903,
+          0.09359508346273686,
+          0.08545724943043403,
+          0.00145251775422878
+        ],
+        "sampling": "stratified_169",
+        "visits": 32
+      }
+    },
+    {
+      "name": "squeeze_BTN",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 6400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "",
+        "continuation": "multiway",
+        "seat": 8,
+        "hole": "QdQh"
+      },
+      "ms": 927.857,
+      "reply": {
+        "action": "r108",
+        "actions": [
+          "f",
+          "c",
+          "r30",
+          "r54",
+          "r45",
+          "r72",
+          "r81",
+          "r48",
+          "r78",
+          "r108",
+          "r597"
+        ],
+        "actor": 8,
+        "all_negative_guard": false,
+        "baseline_action": "r45",
+        "baseline_mean_lift": 322.1875,
+        "baseline_reraises": 1515,
+        "baseline_samples": 128,
+        "call": 18,
+        "call_dominated": false,
+        "class": "QQ",
+        "field": 5,
+        "infosets": 61267,
+        "insurance": "excluded",
+        "iterations": 6400,
+        "leaf": "multiway",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "overbet_guard": [],
+        "pot": 72,
+        "prob": [
+          0.002706157240754818,
+          0.11721606473419072,
+          0.04824747209524745,
+          0.14228391583734593,
+          0.031432545863453835,
+          0.09487283938160258,
+          0.14724103830170737,
+          0.03674964724606637,
+          0.1325280300822997,
+          0.2461891293431848,
+          0.0005331598741463464
+        ],
+        "raise_to": [
+          30,
+          597
+        ],
+        "raw_prob": [
+          0.002706157240754818,
+          0.11721606473419072,
+          0.04824747209524745,
+          0.14228391583734593,
+          0.031432545863453835,
+          0.09487283938160258,
+          0.14724103830170737,
+          0.03674964724606637,
+          0.1325280300822997,
+          0.2461891293431848,
+          0.0005331598741463464
+        ],
+        "sampling": "weighted_classes",
+        "visits": 35
+      }
+    },
+    {
+      "name": "three_way_turn",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r30"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            1,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d4h",
+        "continuation": "multiway",
+        "seat": 1,
+        "hole": "AsKs"
+      },
+      "ms": 90.506,
+      "reply": {
+        "action": "x",
+        "actions": [
+          "x",
+          "r6",
+          "r87",
+          "r261",
+          "r58",
+          "r116",
+          "r174",
+          "r549"
+        ],
+        "actor": 1,
+        "baseline_action": "x",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 485,
+        "baseline_samples": 128,
+        "call": 0,
+        "call_dominated": false,
+        "class": "texture_21",
+        "fallback": "paired_multiway",
+        "field": 3,
+        "infosets": 2713,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "multiway",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "pot": 174,
+        "raise_to": [
+          6,
+          549
+        ],
+        "sampling": "joint",
+        "visits": 31
+      }
+    },
+    {
+      "name": "four_way_raise",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "fixed100",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ],
+          [
+            7,
+            "c"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "multiway",
+        "seat": 8,
+        "hole": "JcTh"
+      },
+      "ms": 139.319,
+      "reply": {
+        "action": "f",
+        "actions": [
+          "f",
+          "c",
+          "r72",
+          "r141",
+          "r351",
+          "r106",
+          "r176",
+          "r246",
+          "r579"
+        ],
+        "actor": 8,
+        "all_negative_guard": true,
+        "baseline_action": "f",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 639,
+        "baseline_samples": 128,
+        "call": 36,
+        "call_dominated": false,
+        "class": "texture_41",
+        "field": 4,
+        "infosets": 4402,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "multiway",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "overbet_guard": [
+          {
+            "action": "r351",
+            "mean_vs_first": -67.96317795684793,
+            "se": 48.219344390586464
+          },
+          {
+            "action": "r579",
+            "mean_vs_first": -19.54326923076923,
+            "se": 49.870641752736894
+          }
+        ],
+        "pot": 174,
+        "prob": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raise_to": [
+          72,
+          579
+        ],
+        "raw_prob": [
+          0.19408766561675303,
+          0.1200971835247269,
+          0.06923025175154499,
+          0.060944476568163104,
+          0.00992374077921559,
+          0.10543675207487276,
+          0.19040941135311135,
+          0.11998948628138785,
+          0.12988103205022458
+        ],
+        "sampling": "joint",
+        "visits": 208
+      }
+    },
+    {
+      "name": "nine_way_flop",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 1600,
+        "actions": [
+          [
+            2,
+            "c"
+          ],
+          [
+            3,
+            "c"
+          ],
+          [
+            4,
+            "c"
+          ],
+          [
+            5,
+            "c"
+          ],
+          [
+            6,
+            "c"
+          ],
+          [
+            7,
+            "c"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "board": "Js8s2d",
+        "continuation": "multiway",
+        "seat": 0,
+        "hole": "7c7h"
+      },
+      "ms": 563.111,
+      "reply": {
+        "action": "r6",
+        "actions": [
+          "x",
+          "r6",
+          "r40",
+          "r121",
+          "r27",
+          "r54",
+          "r81",
+          "r591"
+        ],
+        "actor": 0,
+        "all_negative_guard": false,
+        "baseline_action": "x",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 735,
+        "baseline_samples": 128,
+        "call": 0,
+        "call_dominated": false,
+        "class": "texture_32",
+        "field": 9,
+        "infosets": 35800,
+        "insurance": "excluded",
+        "iterations": 1600,
+        "leaf": "multiway",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "overbet_guard": [
+          {
+            "action": "r121",
+            "mean_vs_first": -148.56000494888667,
+            "se": 31.804713531224227
+          },
+          {
+            "action": "r591",
+            "mean_vs_first": -187.94039093861508,
+            "se": 40.360402331836816
+          }
+        ],
+        "pot": 81,
+        "prob": [
+          0.2427542957408353,
+          0.7368426650755248,
+          0.009133637710031166,
+          0.0,
+          0.00456821398727009,
+          0.004762134198284138,
+          0.0019390532880547199,
+          0.0
+        ],
+        "raise_to": [
+          6,
+          591
+        ],
+        "raw_prob": [
+          0.24217846508576038,
+          0.7368426650755248,
+          0.009133637710031166,
+          0.000564509425357773,
+          0.00456821398727009,
+          0.004762134198284138,
+          0.0019390532880547199,
+          1.1321229717136591e-05
+        ],
+        "sampling": "joint",
+        "visits": 213
+      }
+    },
+    {
+      "name": "three_way_river",
+      "request": {
+        "op": "decide",
+        "profile": "wpk9-each-1sb",
+        "mode": "every_hand",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "seed": 17,
+        "budget_ms": 2300,
+        "iterations": 2400,
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "c"
+          ],
+          [
+            0,
+            "f"
+          ],
+          [
+            1,
+            "c"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "x"
+          ],
+          [
+            8,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ],
+          [
+            2,
+            "r36"
+          ]
+        ],
+        "board": "Js8s2d4h9c",
+        "continuation": "multiway",
+        "seat": 8,
+        "hole": "AsKs"
+      },
+      "ms": 63.575,
+      "reply": {
+        "action": "f",
+        "actions": [
+          "f",
+          "c",
+          "r72",
+          "r114",
+          "r270",
+          "r88",
+          "r140",
+          "r192",
+          "r579"
+        ],
+        "actor": 8,
+        "all_negative_guard": true,
+        "baseline_action": "f",
+        "baseline_mean_lift": 0.0,
+        "baseline_reraises": 294,
+        "baseline_samples": 128,
+        "call": 36,
+        "call_dominated": false,
+        "class": "percentile_12",
+        "field": 3,
+        "infosets": 1814,
+        "insurance": "excluded",
+        "iterations": 2400,
+        "leaf": "showdown",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_multiway_v3",
+        "overbet_guard": [
+          {
+            "action": "r270",
+            "mean_vs_first": -177.6775325614336,
+            "se": 28.441385942516966
+          },
+          {
+            "action": "r579",
+            "mean_vs_first": -347.3333333333333,
+            "se": 49.391499289049754
+          }
+        ],
+        "pot": 120,
+        "prob": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "raise_to": [
+          72,
+          579
+        ],
+        "raw_prob": [
+          0.9283964833264472,
+          0.06843089693809525,
+          0.0002220594830821681,
+          0.00047164201607950875,
+          5.8102326399974574e-05,
+          0.0007662357844311037,
+          0.0004961658313914636,
+          0.0008511490744861455,
+          0.0003072652195873578
+        ],
+        "sampling": "joint",
+        "visits": 45
+      }
+    }
+  ],
+  "child_max_rss_mib": 22.67
+}

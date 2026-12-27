@@ -81,7 +81,7 @@ Json dispatch(const Json& q) {
         require(i == state.actor, "action out of turn");
         auto a = hu::parse_action(e.at(1).get<std::string>());
         events.push_back({i,state.street,state.pot,state.call(),state.bet[i],
-                          *std::max_element(state.bet.begin(),state.bet.end()),state.can_raise(),a});
+                          *std::max_element(state.bet.begin(),state.bet.end()),state.can_raise(),a,int(state.live.count())});
         state.act(i,a);
     }
     require(close == state.done(), close ? "betting not closed" : "betting already closed");
@@ -98,8 +98,8 @@ Json dispatch(const Json& q) {
         const int n = integer(q.at("iterations"));
         require(budget >= 1 && budget <= 2400 && n >= 1 && n <= 1000000, "search limits");
         const auto leaf=q.value("continuation","checkdown");
-        require(leaf=="rollout" || leaf=="checkdown","unknown continuation");
-        Search cfg{unsigned(integer(q.at("seed"))), unsigned(n), started+budget, !decide,leaf=="rollout"};
+        require(leaf=="rollout" || leaf=="checkdown" || leaf=="multiway","unknown continuation");
+        Search cfg{unsigned(integer(q.at("seed"))), unsigned(n), started+budget, !decide,leaf!="checkdown",leaf=="multiway"};
         auto result = search(state,fees,events,board,hand,cfg);
         result["actor"] = state.actor;
         result["call"] = state.call();

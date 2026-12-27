@@ -1,9 +1,10 @@
-// One local JSONL engine per table. The caller still checks the room turn
+// One single-flight local JSONL engine. The caller still checks the room turn
 // before it applies a reply. No identity or session details go to the solver.
 import { spawn } from 'node:child_process'
+import { constants, setPriority } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
-const defaultBinary = fileURLToPath(new URL('../build/wepoker9', import.meta.url))
+export const defaultBinary = fileURLToPath(new URL('../build/wepoker9', import.meta.url))
 const int32 = n => Number.isInteger(n) && n >= 0 && n <= 2147483647
 const seat = n => int32(n) && n < 9
 const move = a => typeof a === 'string' && /^(?:f|x|c|r[1-9][0-9]{0,9})$/.test(a)
@@ -12,7 +13,7 @@ const decode = new TextDecoder('utf-8', {fatal:true})
 
 // Project individual validated scalars and numeric arrays. Do not serialize
 // the caller's object or nested objects that may have their own toJSON().
-function decisionInput(q) {
+export function decisionInput(q) {
   const {op,profile,sb,bb,button,stack,actions,board,mode,rounding,allocation,
     seat:actor,hole,budget_ms,iterations,seed} = q
   if (op !== 'decide' || !seat(actor) || !seat(button) ||
@@ -30,7 +31,7 @@ function decisionInput(q) {
   })
   const options = {}
   if (q.continuation !== undefined) {
-    if (!['rollout','checkdown'].includes(q.continuation)) throw Error('invalid continuation')
+    if (!['rollout','checkdown','multiway'].includes(q.continuation)) throw Error('invalid continuation')
     options.continuation = q.continuation
   }
   return {op,profile,sb,bb,button,stack:balances,actions:history,board,mode,rounding,...options,
@@ -57,11 +58,14 @@ export class Worker {
   #pending
   #counter = 0
   #closed = false
+  #background
 
-  constructor({binary = defaultBinary, timeoutMs = 2800} = {}) {
+  constructor({binary = defaultBinary, timeoutMs = 2800, background = false} = {}) {
     if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 9000) throw Error('invalid timeoutMs')
+    if (typeof background !== 'boolean') throw Error('invalid background')
     this.#binary = binary
     this.#timeoutMs = timeoutMs
+    this.#background = background
   }
 
   // Invalidate the whole process generation before notifying the caller.
@@ -90,6 +94,16 @@ export class Worker {
     child.once('close', () => this.#stop(child, 'worker exited'))
     child.stdout.once('end', () => this.#stop(child, 'worker output ended'))
     child.stdout.on('data', bytes => this.#receive(child, bytes))
+    if (this.#background) {
+      // Lower only the speculative child, before sending it any work.
+      try {
+        if (!child.pid) throw Error('worker unavailable')
+        setPriority(child.pid, constants.priority.PRIORITY_LOW)
+      } catch {
+        this.#stop(child, 'priority unavailable')
+        throw Error('priority unavailable')
+      }
+    }
     return child
   }
 

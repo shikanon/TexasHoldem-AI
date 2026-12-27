@@ -1,0 +1,598 @@
+{
+  "schema": "wpk9-league-v1",
+  "config": {
+    "seed": 17,
+    "train_blocks": 1,
+    "holdout_blocks": 1,
+    "hands": 2,
+    "rotations": 1,
+    "ante": 6,
+    "mode": "flop_only",
+    "depth_bb": 100,
+    "iterations": 8,
+    "budget_ms": 400
+  },
+  "versions": {
+    "node": "v24.23.0",
+    "engine_sha256": "643f31270cd9f93470e307ad9290c4324a626774deb95ae169577a521192852f",
+    "trainer_modules_sha256": "90898a59c5def5b1acd7e08a4925e5e9a045c2bd21e0b8efdaa7e834dd430b77"
+  },
+  "blinds": [
+    3,
+    6
+  ],
+  "rounding": "floor",
+  "allocation": "proportional",
+  "insurance": "excluded",
+  "opponent_ids": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "hero_id": 2,
+  "train": {
+    "lineups": {
+      "tight": [
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight"
+      ],
+      "station": [
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station"
+      ],
+      "pressure": [
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure"
+      ],
+      "regular": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular"
+      ],
+      "mix": [
+        "tight",
+        "station",
+        "pressure",
+        "regular",
+        "tight",
+        "station",
+        "pressure",
+        "regular"
+      ]
+    },
+    "ratings": [
+      {
+        "name": "tight",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": 358.33333333333337
+      },
+      {
+        "name": "station",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": 11925
+      },
+      {
+        "name": "pressure",
+        "blocks": 1,
+        "delta_bb_per_100": 83.33333333333334,
+        "penalized": null,
+        "multiway_bb_per_100": 5850
+      },
+      {
+        "name": "regular",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": 1100
+      },
+      {
+        "name": "mix",
+        "blocks": 1,
+        "delta_bb_per_100": -5425,
+        "penalized": null,
+        "multiway_bb_per_100": 1875.0000000000002
+      }
+    ],
+    "qualified": false,
+    "stats": {
+      "rollout": {
+        "net_chips": 3174,
+        "table_fee_chips": 101,
+        "topup_chips": 1800,
+        "decisions": 22,
+        "adopted": 0,
+        "limited": 0,
+        "fallback": {
+          "paired_rollout": 21,
+          "paired_checkdown": 1
+        },
+        "max_ms": 13.518,
+        "by_street": [
+          15,
+          5,
+          1,
+          1
+        ],
+        "multiway_by_street": [
+          14,
+          3,
+          1,
+          1
+        ],
+        "multiway_adopted": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "multiway": {
+        "net_chips": 2533,
+        "table_fee_chips": 83,
+        "topup_chips": 1800,
+        "decisions": 22,
+        "adopted": 0,
+        "limited": 0,
+        "fallback": {
+          "paired_multiway": 22
+        },
+        "max_ms": 21.632,
+        "by_street": [
+          14,
+          4,
+          3,
+          1
+        ],
+        "multiway_by_street": [
+          14,
+          2,
+          2,
+          1
+        ],
+        "multiway_adopted": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "exposure": {
+      "tight": {
+        "fold": 36,
+        "check": 15,
+        "call": 6,
+        "raise": 6
+      },
+      "station": {
+        "fold": 24,
+        "check": 39,
+        "call": 36,
+        "raise": 2
+      },
+      "pressure": {
+        "fold": 34,
+        "check": 2,
+        "call": 12,
+        "raise": 10
+      },
+      "regular": {
+        "fold": 34,
+        "check": 22,
+        "call": 11,
+        "raise": 12
+      }
+    },
+    "replays": [
+      {
+        "block": 0,
+        "actions": {
+          "tight": [
+            {
+              "rollout": "8336102b4d8789c85703078330deca189156532728db0687643717fe04ffee76",
+              "multiway": "ea036a945441b3aba8abe3957b6ece5c488e6f8c196e2913d84d3347b843911d"
+            }
+          ],
+          "station": [
+            {
+              "rollout": "e0ec1388d2225e17153fd2702d9ac85aeedd9bfbd7fa96332b906b5c7b2e1594",
+              "multiway": "bd48fa0d5c3a33c3f7899f6bfe183ac34ad0e3e77391928c0faa27d2f7a33fc3"
+            }
+          ],
+          "pressure": [
+            {
+              "rollout": "facc61cd39dd9fb61b7f0f5072b97cb2d46ca30c62d1d8477fd4185275eba41d",
+              "multiway": "0e2038d3d4dbeb54d6443920eef2d8e7c51d69a518de92a35bd34dd639376f70"
+            }
+          ],
+          "regular": [
+            {
+              "rollout": "f05b8b58c04db68554fd70498e3c35411a377ca5e378cd7eacdebab58e51e39f",
+              "multiway": "f05b8b58c04db68554fd70498e3c35411a377ca5e378cd7eacdebab58e51e39f"
+            }
+          ],
+          "mix": [
+            {
+              "rollout": "3326d7aaf1d537eba48187b1a48c14f01d1d78866c81135ad8ed2b79e6b6fb42",
+              "multiway": "41cebf6c7b082a9e5064ad0a1307dd4be5fd2b949bbe1cb8709e293ab05601ab"
+            }
+          ]
+        },
+        "cards": "a82ff6ab7faa5c2db3d09fc20133f08b29a503627ce382e8d9461dcf34277602"
+      }
+    ],
+    "rows": {
+      "tight": [
+        {
+          "rollout": 43,
+          "multiway": 43
+        }
+      ],
+      "station": [
+        {
+          "rollout": 1431,
+          "multiway": 1431
+        }
+      ],
+      "pressure": [
+        {
+          "rollout": 692,
+          "multiway": 702
+        }
+      ],
+      "regular": [
+        {
+          "rollout": 132,
+          "multiway": 132
+        }
+      ],
+      "mix": [
+        {
+          "rollout": 876,
+          "multiway": 225
+        }
+      ]
+    },
+    "hands_per_policy": 10,
+    "stress": [
+      "tight",
+      "regular",
+      "tight",
+      "station",
+      "tight",
+      "regular",
+      "tight",
+      "pressure"
+    ]
+  },
+  "frozen": {
+    "iterations": 8,
+    "budget_ms": 400,
+    "continuation": "rollout"
+  },
+  "holdout": {
+    "lineups": {
+      "tight": [
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight",
+        "tight"
+      ],
+      "station": [
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station",
+        "station"
+      ],
+      "pressure": [
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure",
+        "pressure"
+      ],
+      "regular": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular"
+      ],
+      "mix": [
+        "tight",
+        "station",
+        "pressure",
+        "regular",
+        "regular",
+        "pressure",
+        "station",
+        "tight"
+      ],
+      "stress": [
+        "tight",
+        "regular",
+        "tight",
+        "station",
+        "tight",
+        "regular",
+        "tight",
+        "pressure"
+      ]
+    },
+    "ratings": [
+      {
+        "name": "tight",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      },
+      {
+        "name": "station",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      },
+      {
+        "name": "pressure",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      },
+      {
+        "name": "regular",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      },
+      {
+        "name": "mix",
+        "blocks": 1,
+        "delta_bb_per_100": 575,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      },
+      {
+        "name": "stress",
+        "blocks": 1,
+        "delta_bb_per_100": 0,
+        "penalized": null,
+        "multiway_bb_per_100": -150,
+        "frozen_delta_bb_per_100": 0
+      }
+    ],
+    "qualified": false,
+    "stats": {
+      "rollout": {
+        "net_chips": -177,
+        "table_fee_chips": 84,
+        "topup_chips": 600,
+        "decisions": 14,
+        "adopted": 0,
+        "limited": 0,
+        "fallback": {
+          "paired_rollout": 14
+        },
+        "max_ms": 7.572,
+        "by_street": [
+          12,
+          2,
+          0,
+          0
+        ],
+        "multiway_by_street": [
+          12,
+          1,
+          0,
+          0
+        ],
+        "multiway_adopted": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "multiway": {
+        "net_chips": -108,
+        "table_fee_chips": 82,
+        "topup_chips": 600,
+        "decisions": 12,
+        "adopted": 0,
+        "limited": 0,
+        "fallback": {
+          "paired_multiway": 12
+        },
+        "max_ms": 20.702,
+        "by_street": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "multiway_by_street": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "multiway_adopted": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "exposure": {
+      "tight": {
+        "fold": 48,
+        "check": 18,
+        "call": 6,
+        "raise": 2
+      },
+      "station": {
+        "fold": 22,
+        "check": 72,
+        "call": 36,
+        "raise": 2
+      },
+      "pressure": {
+        "fold": 32,
+        "check": 6,
+        "call": 12,
+        "raise": 22
+      },
+      "regular": {
+        "fold": 40,
+        "check": 12,
+        "call": 2,
+        "raise": 6
+      }
+    },
+    "replays": [
+      {
+        "block": 0,
+        "actions": {
+          "tight": [
+            {
+              "rollout": "0a7e3369fece04df7d1619f32283bb36f0c49b0e690de9b1465f88d198d731ac",
+              "multiway": "0a7e3369fece04df7d1619f32283bb36f0c49b0e690de9b1465f88d198d731ac"
+            }
+          ],
+          "station": [
+            {
+              "rollout": "79b7017bdc5d371d2817fdff9a5224d95864af47737fd6b1a9ab1a5fc07ffb5c",
+              "multiway": "79b7017bdc5d371d2817fdff9a5224d95864af47737fd6b1a9ab1a5fc07ffb5c"
+            }
+          ],
+          "pressure": [
+            {
+              "rollout": "b5a0bc7c536c585fa70e87431f305b42beeb9c4a6d93ec1dedabccd29b24b46f",
+              "multiway": "b5a0bc7c536c585fa70e87431f305b42beeb9c4a6d93ec1dedabccd29b24b46f"
+            }
+          ],
+          "regular": [
+            {
+              "rollout": "5bb897501cdacafcd158a02a8254729d1faab914ffccb2fe2cf6cd79030f18e6",
+              "multiway": "5bb897501cdacafcd158a02a8254729d1faab914ffccb2fe2cf6cd79030f18e6"
+            }
+          ],
+          "mix": [
+            {
+              "rollout": "03d6ec008ebdbf629dfab6164299a09ae4a35a805c642cbdec42c0fa6725b1de",
+              "multiway": "b6a966a56ef1eb53645526fa93ca2bc5106b154ae56f97790493e34c823cf6f6"
+            }
+          ],
+          "stress": [
+            {
+              "rollout": "ba7809b6cd42d3466707c6c25aab865f282db349aa1c2a03da7e87819fa778b9",
+              "multiway": "ba7809b6cd42d3466707c6c25aab865f282db349aa1c2a03da7e87819fa778b9"
+            }
+          ]
+        },
+        "cards": "31ed3963a970031249d0db922d60dfaa6473e98872418d7d92f8c7f742fc46c6"
+      }
+    ],
+    "rows": {
+      "tight": [
+        {
+          "rollout": -18,
+          "multiway": -18
+        }
+      ],
+      "station": [
+        {
+          "rollout": -18,
+          "multiway": -18
+        }
+      ],
+      "pressure": [
+        {
+          "rollout": -18,
+          "multiway": -18
+        }
+      ],
+      "regular": [
+        {
+          "rollout": -18,
+          "multiway": -18
+        }
+      ],
+      "mix": [
+        {
+          "rollout": -87,
+          "multiway": -18
+        }
+      ],
+      "stress": [
+        {
+          "rollout": -18,
+          "multiway": -18
+        }
+      ]
+    },
+    "hands_per_policy": 12
+  },
+  "passed": false,
+  "recommended": {
+    "iterations": 8,
+    "budget_ms": 400,
+    "continuation": "rollout"
+  },
+  "scope": "同一版本的合成训练与留出对照，分数按独立牌序块聚合。未修改默认策略，不能据此推断实战盈利。"
+}

@@ -15,7 +15,10 @@ function cards(values, count) {
 // Supply the game immediately after begin(), the original friends-table cfg,
 // public [{id,seat}] members, and the Trainer's own act() and legal() functions.
 // Recreate for each hand. No log parsing, credential lookup or account storage.
-export function openTrainerHand({game, cfg, members, fees, act, legal}) {
+// Optional observer is a physical seat for the lifetime of this deal.
+// For lookahead, pass the Trainer's pure act as preview, even if the host
+// wraps act with effects. A preview must never change the real game.
+export function openTrainerHand({game, cfg, members, fees, act, legal, observer, preview}) {
   const {mode, rounding, allocation} = fees
   const bb = cfg.blind, sb = bb / 2
   check(['fixed100','every_hand','flop_only'].includes(mode) &&
@@ -26,9 +29,12 @@ export function openTrainerHand({game, cfg, members, fees, act, legal}) {
     game.live === 'no-limit' && game.cfg.blind === bb && game.street === 0 &&
     game.seats.length === 9 && !game.tournament && !game.huActions, 'unsupported table')
   // The roster is only for physical ordering here. No lookup crosses hands.
-  const {byActor} = bindTrainerHand({session_id:'local', hand_id:String(game.number),
-    dealOrder:game.seats.map(s => s.player), members})
+  const dealOrder = game.seats.map(s => s.player)
+  const {byActor} = bindTrainerHand({session_id:'local', hand_id:String(game.number), dealOrder, members})
   const physical = i => byActor[i].seat
+  const hero = byActor.findIndex(p => p.seat === observer)
+  check(observer === undefined || (hero >= 0 && typeof preview === 'function'), 'invalid observer or preview')
+  const listeners = new Set()
   const stack = Array(9)
   game.seats.forEach((s,i) => {
     const blind = i === 0 ? sb : i === 1 ? bb : 0
@@ -52,16 +58,64 @@ export function openTrainerHand({game, cfg, members, fees, act, legal}) {
     const {call,raise,min,max} = legal(g)
     return {call,raise,min,max}
   }
-  function decide({seed, iterations, budget_ms, continuation}) {
-    check(g.actor >= 0, 'betting closed')
+  function decision(i, {seed, iterations, budget_ms, continuation}) {
     check(chips(seed) && chips(iterations) && iterations > 0 && iterations <= 1000000 &&
       chips(budget_ms) && budget_ms > 0 && budget_ms <= 2400, 'invalid search limits')
-    const seat = physical(g.actor)
-    const hole = cards(g.seats[g.actor].hole,2)
-    check(continuation===undefined || continuation==='rollout' || continuation==='checkdown','invalid continuation')
-    pending = Object.freeze({...project('decide',false), seat, hole, seed, iterations, budget_ms,
-      ...(continuation===undefined ? {} : {continuation})})
+    const seat = physical(i)
+    const hole = cards(g.seats[i].hole,2)
+    check(continuation===undefined || ['rollout','checkdown','multiway'].includes(continuation),'invalid continuation')
+    return {...project('decide',false), seat, hole, seed, iterations, budget_ms,
+      ...(continuation===undefined ? {} : {continuation})}
+  }
+  function verifyRoster() {
+    check(dealOrder.every((id,i) => g.seats[i].player === id), 'changed roster')
+  }
+  function decide(params) {
+    check(g.actor >= 0, 'betting closed')
+    verifyRoster()
+    check(hero < 0 || hero === g.actor, 'wrong observer')
+    pending = Object.freeze(decision(g.actor, params))
     return pending
+  }
+  function turn(request) {
+    verifyRoster()
+    check(pending && request === pending && g.actor >= 0 && physical(g.actor) === request.seat,
+      'stale decision')
+    return {pot:g.pot, legal:limits()}
+  }
+  function watch(fn) {
+    listeners.add(fn)
+    return () => listeners.delete(fn)
+  }
+  // Preview only the immediately preceding opponent's move. In particular,
+  // the Trainer's full board, game log and all hole cards are inaccessible
+  // to preview(). Skip any path that would reveal a new card.
+  function forecast(params) {
+    verifyRoster()
+    if (g.actor < 0 || g.actor === hero || g.seats[hero].folded || !g.seats[hero].stack) return []
+    const {call,raise,min,max} = limits()
+    const candidates = call ? ['f','c'] : ['x']
+    if (raise) {
+      const size = g.street === 0 ? 3*g.bet : g.bet+Math.round((g.pot+call)/2)
+      candidates.push('r'+Math.min(max,Math.max(min,size)), 'r'+min)
+    }
+    const paths = []
+    for (const action of new Set(candidates)) {
+      const move = action[0] === 'r' ? {type:'raise',to:Number(action.slice(1))} :
+        {type:action === 'f' ? 'fold' : 'call'}
+      const after = preview({
+        live:'no-limit', cfg:{blind:bb,players:9}, log:[], board:[], street:g.street,
+        actor:g.actor, bet:g.bet, increment:g.increment, pot:g.pot,
+        seats:g.seats.map(({position,stack,paid,bet,acted,folded,reopen}) =>
+          ({position,stack,paid,bet,acted,folded,reopen})),
+      }, move)
+      if (after.actor !== hero || after.street !== g.street) continue
+      const q = decision(hero, params)
+      q.actions = Object.freeze([...q.actions,Object.freeze([physical(g.actor),action])])
+      const {call,raise,min,max} = legal(after)
+      paths.push({action, q:Object.freeze(q), pot:after.pot, legal:{call,raise,min,max}})
+    }
+    return paths
   }
   function play(action) {
     const l = limits()
@@ -78,13 +132,12 @@ export function openTrainerHand({game, cfg, members, fees, act, legal}) {
     g = act(g, move)
     actions.push(Object.freeze([seat, action]))
     pending = undefined
+    for (const notify of listeners) notify(action)
   }
   // Keep the original request object as a local turn token across the await.
   // A timeout fallback may supply only action. Both paths recheck legality.
   function apply(request, reply) {
-    check(pending && request === pending && g.actor >= 0 && physical(g.actor) === request.seat,
-      'stale decision')
-    const l = limits()
+    const {legal:l} = turn(request)
     check(reply && !reply.error && (!('actor' in reply) || reply.actor === request.seat) &&
       (!('call' in reply) || reply.call === l.call) && (!('pot' in reply) || reply.pot === g.pot) &&
       (!('raise_to' in reply) || (l.raise && Array.isArray(reply.raise_to) &&
@@ -120,5 +173,6 @@ export function openTrainerHand({game, cfg, members, fees, act, legal}) {
     check(won.reduce((a,b) => a+b) + receipt.fee === g.pot, 'unbalanced pot')
     return next_stack.slice()
   }
-  return Object.freeze({get closed() {return g.actor === -1}, legal:limits, decide, apply, play, settle, balances})
+  return Object.freeze({get closed() {return g.actor === -1}, legal:limits, decide, apply, play, settle, balances,
+    ...(hero < 0 ? {} : {forecast,watch,turn})})
 }

@@ -155,6 +155,12 @@ memory-sanitize: build/controller_san build/hu_san
 WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
 build/wepoker9: tools/wepoker9.cpp build/multi_search.o build/common.o $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_texture: tests/wepoker9_texture.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_equity: tests/wepoker9_equity.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wepoker9_equities: tools/wepoker9_equities.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 build/wepoker9_settlement: tests/wepoker9_settlement.cpp $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 build/wepoker9_threshold: tests/wepoker9_threshold.cpp build/multi_betting.o
@@ -163,7 +169,9 @@ build/wepoker9_replay: tools/wepoker9_replay.cpp build/multi_betting.o build/com
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 build/wepoker9_pots: tests/wepoker9_pots.cpp build/game.o build/multi_betting.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
-wepoker9-test: build/wepoker9_pots build/wepoker9_replay build/wepoker9_settlement build/wepoker9_threshold build/wepoker9
+wepoker9-test: build/wepoker9_texture build/wepoker9_equity build/wepoker9_pots build/wepoker9_replay build/wepoker9_settlement build/wepoker9_threshold build/wepoker9
+	build/wepoker9_texture
+	build/wepoker9_equity
 	build/wepoker9_settlement
 	build/wepoker9_threshold
 	build/wepoker9_pots </dev/null
@@ -171,17 +179,22 @@ wepoker9-test: build/wepoker9_pots build/wepoker9_replay build/wepoker9_settleme
 	python3 -B tests/wepoker9_replay_test.py
 	python3 -B tests/wepoker9_engine_test.py
 	python3 -B tests/wepoker9_search_test.py
+	python3 -B tests/wepoker9_multiway_test.py
 	python3 -B tests/scenarios_test.py
 TRAINER_DIR ?= ../TexasHoldem-Trainer
 wepoker9-trainer-test: wepoker9-test
 	node tests/wepoker9_trainer.mjs "$(TRAINER_DIR)"
 	node tests/wepoker9_design.mjs "$(TRAINER_DIR)"
 	node tests/wepoker9_adapter.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_ponder.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_league.mjs "$(TRAINER_DIR)"
+	node tests/wepoker9_table.mjs "$(TRAINER_DIR)"
 wepoker9-check: wepoker9-trainer-test
 	node tests/wepoker9_roster.mjs
 	node tests/wepoker9_stats.mjs
 	node tests/wepoker9_insurance.mjs
 	node tests/wepoker9_worker.mjs --engine
+	node tests/wepoker9_book.mjs
 	node tests/wepoker9_session.mjs
 	node tests/wepoker9_shadow.mjs
 	node tools/wepoker9_demo.mjs "$(TRAINER_DIR)"

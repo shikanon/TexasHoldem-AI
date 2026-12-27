@@ -1,0 +1,428 @@
+{
+  "scope": "Selected synthetic fixtures exercising precomputation and book reuse. Not a hit rate or win rate study.",
+  "engine_sha256": "643f31270cd9f93470e307ad9290c4324a626774deb95ae169577a521192852f",
+  "runs": [
+    {
+      "options": {
+        "seed": 18,
+        "hands": 4,
+        "book": "build/wepoker9-v0.3.0-aba-utg.json"
+      },
+      "plain": {
+        "schema": "wpk9-offline-table-v3",
+        "config": {
+          "seed": 18,
+          "hands": 4,
+          "rotations": 1,
+          "ante": 3,
+          "mode": "flop_only",
+          "iterations": 32,
+          "budget_ms": 900,
+          "depth_bb": 100,
+          "continuation": "multiway"
+        },
+        "fees": {
+          "mode": "flop_only",
+          "rounding": "floor",
+          "allocation": "proportional"
+        },
+        "insurance": "excluded",
+        "rotation": 0,
+        "hero_seat": 2,
+        "lineup_by_id": [
+          "tight",
+          "station",
+          null,
+          "pressure",
+          "regular",
+          "station",
+          "tight",
+          "regular",
+          "pressure"
+        ],
+        "think_ms": null,
+        "book": {
+          "stable_classes": 76,
+          "hits": 0,
+          "misses": 5
+        },
+        "ponder": {
+          "windows": 0,
+          "submitted": 0,
+          "completed": 0,
+          "discarded": 0,
+          "cancelled": 0,
+          "expired": 0,
+          "timeouts": 0,
+          "hits": 0,
+          "misses": 7,
+          "running": false,
+          "cached": 0
+        },
+        "result": {
+          "hero_net_chips": -309,
+          "table_fee_chips": 24,
+          "topups": 0,
+          "topup_chips": 0,
+          "hero_topup_chips": 0,
+          "audit": {
+            "cards": "038ed2581ce4473d1d76f89846d23df1b148ff8027fe4d154453f844b0d8acc5",
+            "actions": "ba15d904347fbb4a386b2526c0a7ed977f626b1a2292968f3a19586949059e1a",
+            "byStreet": [
+              5,
+              1,
+              1,
+              0
+            ],
+            "multiway": [
+              5,
+              1,
+              0,
+              0
+            ],
+            "multiwayAdopted": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "search": {
+            "decisions": 7,
+            "adopted": 0,
+            "adoption_rate": 0,
+            "river_enumerations": 0,
+            "limited": 0,
+            "fallbacks": 7,
+            "reasons": {
+              "paired_multiway": 7
+            },
+            "timeouts": 0,
+            "decision_ms": {
+              "p50": 7.853,
+              "p95": 24.212,
+              "p99": 24.212,
+              "max": 24.212,
+              "at_least_3000": 0,
+              "over_10000": 0
+            }
+          },
+          "elapsed_ms": 73.033
+        }
+      },
+      "delayed": {
+        "schema": "wpk9-offline-table-v3",
+        "config": {
+          "seed": 18,
+          "hands": 4,
+          "rotations": 1,
+          "ante": 3,
+          "mode": "flop_only",
+          "iterations": 32,
+          "budget_ms": 900,
+          "depth_bb": 100,
+          "continuation": "multiway"
+        },
+        "fees": {
+          "mode": "flop_only",
+          "rounding": "floor",
+          "allocation": "proportional"
+        },
+        "insurance": "excluded",
+        "rotation": 0,
+        "hero_seat": 2,
+        "lineup_by_id": [
+          "tight",
+          "station",
+          null,
+          "pressure",
+          "regular",
+          "station",
+          "tight",
+          "regular",
+          "pressure"
+        ],
+        "think_ms": 140,
+        "book": {
+          "stable_classes": 76,
+          "hits": 0,
+          "misses": 5
+        },
+        "ponder": {
+          "windows": 8,
+          "submitted": 21,
+          "completed": 21,
+          "discarded": 0,
+          "cancelled": 0,
+          "expired": 0,
+          "timeouts": 0,
+          "hits": 6,
+          "misses": 1,
+          "running": false,
+          "cached": 0
+        },
+        "result": {
+          "hero_net_chips": -309,
+          "table_fee_chips": 24,
+          "topups": 0,
+          "topup_chips": 0,
+          "hero_topup_chips": 0,
+          "audit": {
+            "cards": "038ed2581ce4473d1d76f89846d23df1b148ff8027fe4d154453f844b0d8acc5",
+            "actions": "ba15d904347fbb4a386b2526c0a7ed977f626b1a2292968f3a19586949059e1a",
+            "byStreet": [
+              5,
+              1,
+              1,
+              0
+            ],
+            "multiway": [
+              5,
+              1,
+              0,
+              0
+            ],
+            "multiwayAdopted": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "search": {
+            "decisions": 7,
+            "adopted": 0,
+            "adoption_rate": 0,
+            "river_enumerations": 0,
+            "limited": 0,
+            "fallbacks": 7,
+            "reasons": {
+              "paired_multiway": 7
+            },
+            "timeouts": 0,
+            "decision_ms": {
+              "p50": 0.116,
+              "p95": 25.137,
+              "p99": 25.137,
+              "max": 25.137,
+              "at_least_3000": 0,
+              "over_10000": 0
+            }
+          },
+          "elapsed_ms": 1165.96
+        }
+      }
+    },
+    {
+      "options": {
+        "seed": 19,
+        "hands": 4,
+        "book": "build/wepoker9-v0.3.0-aba-utg.json"
+      },
+      "plain": {
+        "schema": "wpk9-offline-table-v3",
+        "config": {
+          "seed": 19,
+          "hands": 4,
+          "rotations": 1,
+          "ante": 3,
+          "mode": "flop_only",
+          "iterations": 32,
+          "budget_ms": 900,
+          "depth_bb": 100,
+          "continuation": "multiway"
+        },
+        "fees": {
+          "mode": "flop_only",
+          "rounding": "floor",
+          "allocation": "proportional"
+        },
+        "insurance": "excluded",
+        "rotation": 0,
+        "hero_seat": 2,
+        "lineup_by_id": [
+          "tight",
+          "station",
+          null,
+          "pressure",
+          "regular",
+          "station",
+          "tight",
+          "regular",
+          "pressure"
+        ],
+        "think_ms": null,
+        "book": {
+          "stable_classes": 76,
+          "hits": 1,
+          "misses": 4
+        },
+        "ponder": {
+          "windows": 0,
+          "submitted": 0,
+          "completed": 0,
+          "discarded": 0,
+          "cancelled": 0,
+          "expired": 0,
+          "timeouts": 0,
+          "hits": 0,
+          "misses": 4,
+          "running": false,
+          "cached": 0
+        },
+        "result": {
+          "hero_net_chips": -45,
+          "table_fee_chips": 35,
+          "topups": 2,
+          "topup_chips": 1200,
+          "hero_topup_chips": 0,
+          "audit": {
+            "cards": "c781718fa8d62cd20fb88a1fc1267f23817d613ad63793c635da831dd846c9d9",
+            "actions": "4c9e12e6e74d9c96195189411c15d86b053015c544498f52e19547636899cf3c",
+            "byStreet": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "multiway": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "multiwayAdopted": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "search": {
+            "decisions": 5,
+            "adopted": 1,
+            "adoption_rate": 0.2,
+            "river_enumerations": 0,
+            "limited": 0,
+            "fallbacks": 4,
+            "reasons": {
+              "paired_multiway": 4
+            },
+            "timeouts": 0,
+            "decision_ms": {
+              "p50": 7.167,
+              "p95": 12.753,
+              "p99": 12.753,
+              "max": 12.753,
+              "at_least_3000": 0,
+              "over_10000": 0
+            }
+          },
+          "elapsed_ms": 40.137
+        }
+      },
+      "delayed": {
+        "schema": "wpk9-offline-table-v3",
+        "config": {
+          "seed": 19,
+          "hands": 4,
+          "rotations": 1,
+          "ante": 3,
+          "mode": "flop_only",
+          "iterations": 32,
+          "budget_ms": 900,
+          "depth_bb": 100,
+          "continuation": "multiway"
+        },
+        "fees": {
+          "mode": "flop_only",
+          "rounding": "floor",
+          "allocation": "proportional"
+        },
+        "insurance": "excluded",
+        "rotation": 0,
+        "hero_seat": 2,
+        "lineup_by_id": [
+          "tight",
+          "station",
+          null,
+          "pressure",
+          "regular",
+          "station",
+          "tight",
+          "regular",
+          "pressure"
+        ],
+        "think_ms": 140,
+        "book": {
+          "stable_classes": 76,
+          "hits": 1,
+          "misses": 4
+        },
+        "ponder": {
+          "windows": 4,
+          "submitted": 12,
+          "completed": 12,
+          "discarded": 0,
+          "cancelled": 0,
+          "expired": 0,
+          "timeouts": 0,
+          "hits": 3,
+          "misses": 1,
+          "running": false,
+          "cached": 0
+        },
+        "result": {
+          "hero_net_chips": -45,
+          "table_fee_chips": 35,
+          "topups": 2,
+          "topup_chips": 1200,
+          "hero_topup_chips": 0,
+          "audit": {
+            "cards": "c781718fa8d62cd20fb88a1fc1267f23817d613ad63793c635da831dd846c9d9",
+            "actions": "4c9e12e6e74d9c96195189411c15d86b053015c544498f52e19547636899cf3c",
+            "byStreet": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "multiway": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "multiwayAdopted": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "search": {
+            "decisions": 5,
+            "adopted": 1,
+            "adoption_rate": 0.2,
+            "river_enumerations": 0,
+            "limited": 0,
+            "fallbacks": 4,
+            "reasons": {
+              "paired_multiway": 4
+            },
+            "timeouts": 0,
+            "decision_ms": {
+              "p50": 0.13,
+              "p95": 12.995,
+              "p99": 12.995,
+              "max": 12.995,
+              "at_least_3000": 0,
+              "over_10000": 0
+            }
+          },
+          "elapsed_ms": 588.275
+        }
+      }
+    }
+  ]
+}

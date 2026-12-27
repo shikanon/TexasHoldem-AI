@@ -8,6 +8,7 @@ struct PublicAction {
     int seat, street, pot, call, bet, to_call;
     bool can_raise;
     hu::Action action;
+    int live;
 };
 
 struct Search {
@@ -15,6 +16,7 @@ struct Search {
     double stop_ms;
     bool all_classes;
     bool rollout;
+    bool multiway;
 };
 
 // A public root can be solved without specifying any player's actual cards.
