@@ -1,6 +1,7 @@
+import {DatabaseSync} from 'node:sqlite'
 import {fork} from 'node:child_process'
 import {randomUUID,createHash} from 'node:crypto'
-import {mkdirSync,writeFileSync,renameSync} from 'node:fs'
+import {mkdirSync,writeFileSync,renameSync,existsSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {isDeepStrictEqual as same} from 'node:util'
 import {setTimeout as sleep} from 'node:timers/promises'
@@ -89,11 +90,11 @@ export async function run({
     frameHashes:record?[]:undefined,frameTimes:record?[]:undefined,steps:{},comparison:null,diagnostics:record,
     oracleStopped:false,receipts:0,started:new Date().toISOString(),
     observedTypes:{allInRaise:0,allInCall:0,refundHands:0,sidePotHands:0},perStreet:[0,0,0,0]}
-  let candidate
+  let candidate,armed=false
   const checkpoint=state=>{
     const body={state,id,split,seed,hands:n,requested:hands,frames:report.frames,
       attempts:report.attempts,confirmed:report.confirmed,receipts:report.receipts,
-      windowUnknown:awaiting}
+      windowUnknown:awaiting||armed}
     save(join(dir,'next.json'),JSON.stringify(body))
     renameSync(join(dir,'next.json'),join(dir,'progress.json'))
   }
@@ -161,6 +162,7 @@ export async function run({
         timing.turnToAck.push(now()-turnAt)
         report.confirmed++
         awaiting=false
+        armed=false
         submittedAt=null
         if(access==='step'&&m.type!=='end'){report.stopped='step';break}
       }
@@ -189,6 +191,10 @@ export async function run({
         check(!held,'unexpected second proposal')
         latestPaint=server.paint
         held=permit(m.proposal,m.observation,{allowAllIn,maxChips,hero})
+        live()
+        const approval=await agent.ask({type:'reserve',hash:m.proposal.hash})
+        check(approval.type==='reserved','missing prewrite')
+        armed=true
       }else if(m.type==='input'){
         const c=m.command
         check(allowInput&&held&&
@@ -243,7 +249,21 @@ export async function run({
     if(h.returned?.some(n=>n>0))report.observedTypes.refundHands++
     if(h.pots?.length>1)report.observedTypes.sidePotHands++
   }
-  report.unknown=awaiting
+  const dbfile=join(dir,'journal.sqlite')
+  if(existsSync(dbfile)){
+    let db
+    try {
+      db=new DatabaseSync(dbfile,{readOnly:true})
+      const counts=db.prepare('SELECT status,count(*) AS n FROM intents GROUP BY status').all()
+      report.journal=Object.fromEntries(counts.map(x=>[x.status,x.n]))
+      if((report.journal.confirmed??0)!==report.confirmed||report.journal.reserved||report.journal.unknown){
+        armed=true
+        report.error??='journal reconciliation failed'
+      }
+    }catch{armed=true;report.error??='journal unreadable'}finally{db?.close()}
+  }
+  report.unknown=awaiting||armed
+  if(report.unknown)report.complete=false
   report.incompleteHands=hands-n
   report.timing=Object.fromEntries(Object.entries(timing).map(([k,arr])=>[k,distribution(arr)]))
   report.elapsedMs=now()-start

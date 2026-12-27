@@ -28,7 +28,8 @@ export class Agent {
   }
   close(){
     try {
-      if(this.pending)this.log.unknown(this.pending.id,'no_receipt')
+      const reserved=this.pending?.id??this.plan?.id
+      if(reserved)this.log.unknown(reserved,'no_receipt')
     } finally {
       this.pending=null
       this.tracker?.close()
@@ -59,16 +60,28 @@ export class Agent {
     this.engine.cancel()
     return {type:'end',hand:this.hand,intents:this.intents,stacks:seen.stacks,pot:seen.pot,fee,engine:this.engine.stats}
   }
+  reserve(hash) {
+    const p=this.plan
+    check(p&&!p.id&&!this.pending&&p.snap.hash===hash&&now()-p.first<9250,'unexpected reservation')
+    const {snap,decision,initial}=p
+    const {allowAllIn,maxChips,hero}=this.cfg
+    // Preview validation only. No screenshot or input capability is returned.
+    // The durable transaction can be slow. Capture AFTER it and revalidate
+    // against identical pixels on a separate, short-lived input lease.
+    const {amount}=guard(snap,decision,initial,initial,{phase:'choice',elapsedMs:now()-p.first,
+      ageMs:0,allowAllIn,maxChips})
+    p.id=this.log.reserve({hand:this.hand,turn:snap.turn_seq,hash,seat:hero,action:decision.action,amount})
+    return {type:'reserved'}
+  }
   async process({png,at,captured,submittedAt}) {
     const seen=this.reader.read(png),{frame}=seen
     const {hero,allowInput,policy,allowAllIn,maxChips}=this.cfg
     if(this.plan){
-      const {snap,decision,initial,phase,first,opts}=this.plan
+      check(this.plan.id,'missing durable reservation')
+      const {snap,decision,initial,phase,first}=this.plan
       const command=guard(snap,decision,initial,seen,{phase,allowAllIn,maxChips,elapsedMs:now()-first,ageMs:now()-captured})
       if(command.final) {
-        const id=this.log.reserve({hand:this.hand,turn:snap.turn_seq,hash:snap.hash,
-          seat:hero,action:decision.action,amount:command.amount})
-        this.pending={...this.plan,id,command}
+        this.pending={...this.plan,command}
         this.plan=null
       }else {
         this.plan.phase={choice:'edit',edit:'focus',focus:'filled'}[phase]
@@ -147,7 +160,8 @@ if(process.send){
       if(m.type==='init'&&!agent){
         agent=new Agent(m.cfg,m.palette)
         process.send({type:'ready',version:agent.version})
-      }else if(m.type==='frame'&&agent)process.send(await agent.process(m))
+      }else if(m.type==='reserve'&&agent)process.send(agent.reserve(m.hash))
+      else if(m.type==='frame'&&agent)process.send(await agent.process(m))
       else if(m.type==='stop'){stop();process.disconnect()}
       else throw Error('invalid agent packet')
     }catch(e){

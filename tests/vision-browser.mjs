@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {run,demo} from '../vision/run.mjs'
 import {replay} from '../vision/replay.mjs'
+import {testReserve} from './vision-reserve.mjs'
 import {browser} from '../vision/driver/browser.mjs'
 import {host,trainerDefault} from '../vision/server.mjs'
 import {Reader,calibrate} from '../vision/perception/reader.mjs'
@@ -67,6 +68,7 @@ try{
   assert.equal(h.events[8].pot,138)
   assert.equal(h.events[8].call,81)
   assert.ok(r.steps.confirmRaise&&r.steps.check)
+  await testReserve(dir)
   const replayed=await replay(dir,{overlay:join(dir,'verified.svg')})
   assert.ok(replayed.ok,JSON.stringify(replayed.failure))
   assert.ok(replayed.timingVerified&&replayed.numberedReceipts)
