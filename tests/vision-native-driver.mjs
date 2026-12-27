@@ -6,8 +6,30 @@ import {EventEmitter} from 'node:events'
 import {PassThrough} from 'node:stream'
 import {crc32,deflateSync} from 'node:zlib'
 import {readFileSync} from 'node:fs'
-import {native} from '../vision/driver/native.mjs'
+import {native,matchExpectedStep,validExpectedStep} from '../vision/driver/native.mjs'
 import {deck,cardX,cardY} from '../vision/ui/type.mjs'
+import {freshInputFrame,run} from '../vision/run.mjs'
+
+// Only slow, unseen captures may be discarded. A capture exception, halt or
+// exhausted time budget always stops. Never ask the driver to retry input.
+{
+  let clock=0,reads=0
+  const report={}
+  const capture=async durations=>freshInputFrame({
+    shot:async()=>{reads++;clock+=durations.shift();return reads}
+  },()=>{},report,()=>clock)
+  assert.equal(await capture([181,110]),2)
+  assert.equal(report.discardedCaptures,1)
+  await assert.rejects(capture([111,180,140,5]),/no fresh/)
+  assert.equal(reads,5)
+  await assert.rejects(freshInputFrame({shot(){throw Error('lost focus')}},()=>{},report),/lost focus/)
+  await assert.rejects(freshInputFrame({shot(){reads++}},()=>{throw Error('halt')},report),/halt/)
+  assert.equal(reads,5)
+  await assert.rejects(run({windowTest:true}),/invalid window test/)
+  await assert.rejects(run({driver:'macos',windowTest:true,picker:true,split:'fixture'}),/invalid window test/)
+  await assert.rejects(run({driver:'macos',expectedStep:'x'}),/for a macOS step/)
+  await assert.rejects(run({driver:'macos',access:'step',confirm:()=>true}),/for a macOS step/)
+}
 
 function paletteSample() {
   const be = n => {const b = Buffer.alloc(4); b.writeUInt32BE(n); return b}
@@ -35,7 +57,8 @@ const room = 'http://127.0.0.1:4183/training/0123456789abcdef0123456789abcdef/#/
 const hosts = []
 let fault = ''
 function fake(path,args,opts) {
-  assert.match(path,/\/build\/vision\/holdem-mac$/)
+  assert.match(path,/\/build\/vision\/holdem-mac(-window-test)?$/)
+  assert.equal(args[0],path.endsWith('-window-test')?'local-window-regression':'host')
   assert.ok(!args.join().includes('01234567'))
   assert.deepEqual(opts.stdio,['pipe','pipe','ignore'])
   assert.ok(hosts.every(h=>h.closed))
@@ -87,6 +110,20 @@ try {
     await assert.rejects(native(url),/untrusted_url/)
   }
   await assert.rejects(native(room,{allowInput:'false'}),/invalid_options/)
+  for(const token of ['','r','c','r00','f1','r-2','c01','c601','r999','x\n',2,null]){
+    assert.equal(validExpectedStep(token),false)
+    await assert.rejects(native(room,{allowInput:true,expectedStep:token}),/invalid_step/)
+  }
+  assert.equal(validExpectedStep('r87',86),false)
+  await assert.rejects(native(room,{expectedStep:'x'}),/invalid_step/)
+  await assert.rejects(native(room,{allowInput:true,windowTest:true,picker:true}),/invalid_options/)
+  for(const [token,action,role,amount] of [['f','f','fold',0],['x','x','check',0],['c15','c','call',15],['r87','r87','openRaise',87]]){
+    const p={hand:1,action,allIn:false,confirm:{role,amount,call:amount}}
+    assert.ok(matchExpectedStep(token,p))
+    for(const edit of [{hand:2},{action:'r10'},{allIn:true},{confirm:{...p.confirm,amount:3}}]){
+      assert.ok(!matchExpectedStep(token,{...p,...edit}))
+    }
+  }
   assert.equal(hosts.length,0)
   const read = await native(room)
   assert.deepEqual(read.palette,png)
@@ -119,6 +156,13 @@ try {
     ['click','openRaise',87,11], ['click','focusAmount',0,12], ['fill',undefined,87,13], ['click','confirmRaise',87,14]
   ])
   await active.close()
+  const step=await native(room,{allowInput:true,expectedStep:'r87'})
+  assert.deepEqual(hosts.at(-2).args,['host','-'])
+  assert.deepEqual(hosts.at(-1).args,['host','-','--allow-training-input','--single-step=r87'])
+  await step.close()
+  const test=await native(room,{windowTest:true,allowInput:true,expectedStep:'r87'})
+  assert.deepEqual(hosts.at(-1).args,['local-window-regression','-','--allow-training-input','--single-step=r87'])
+  await test.close()
   for (const [mode,error] of [['id',/invalid_reply/],['bad',/bad_json/],['permission',/capture_permission/]]) {
     fault = mode
     await assert.rejects(native(room),error)

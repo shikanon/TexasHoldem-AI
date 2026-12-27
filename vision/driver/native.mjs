@@ -19,11 +19,12 @@ function validateRoom(url) {
 
 // One in-flight JSONL request. Never retry an input, including on transport
 // failure. Diagnostics must not contain the launch URL, pixels or user input.
-function launch(url, picker, input) {
-  const args = ['host','-']
+function launch(url, picker, input, test, expectedStep) {
+  const args = [test?'local-window-regression':'host','-']
   if (picker) args.push('--picker')
   if (input) args.push('--allow-training-input')
-  const child = childProcess.spawn(binary, args, {stdio: ['pipe','pipe','ignore']})
+  if (expectedStep !== undefined) args.push('--single-step='+expectedStep)
+  const child = childProcess.spawn(test ? binary+'-window-test' : binary, args, {stdio: ['pipe','pipe','ignore']})
   let serial = 0, lastFrame = 0, pending, stopped, partial = '', closing
   let exited = false
   function fail(reason) {
@@ -140,13 +141,27 @@ function command({op,role,x,y,hand,turn,amount,allIn}, frame) {
   return action
 }
 
-export async function native(url, {allowInput=false,picker=false}={}) {
+export function validExpectedStep(token,limit=600) {
+  return typeof token==='string' && /^(?:x|f|[rc][1-9][0-9]{0,2})$/.test(token) &&
+    (token.length===1 || Number(token.slice(1))<=Math.min(600,limit))
+}
+
+export function matchExpectedStep(token,{hand,action,confirm:c,allIn}) {
+  if(!validExpectedStep(token)||hand!==1||allIn||!c||!Number.isInteger(c.amount))return false
+  const amount=Number(token.slice(1))
+  const role={r:'openRaise',c:'call',x:'check',f:'fold'}[token[0]]
+  return action===(token[0]==='c'?'c':token) && c.amount===amount && c.role===role &&
+    (token[0]!=='c'||c.call===amount)
+}
+
+export async function native(url, {allowInput=false,picker=false,windowTest=false,expectedStep}={}) {
   validateRoom(url)
-  if (typeof allowInput !== 'boolean' || typeof picker !== 'boolean') throw Error('invalid_options')
-  const reference = launch(url.replace('#/friends','#calibration'), picker, false)
+  if (typeof allowInput !== 'boolean' || typeof picker !== 'boolean' || typeof windowTest !== 'boolean' || (windowTest && picker)) throw Error('invalid_options')
+  if(expectedStep!==undefined && (!allowInput||!validExpectedStep(expectedStep)))throw Error('invalid_step')
+  const reference = launch(url.replace('#/friends','#calibration'), picker, false, windowTest)
   let palette
   try { palette = await reference.ready(true) } finally { await reference.close() }
-  const room = launch(url, picker, allowInput)
+  const room = launch(url, picker, allowInput, windowTest, expectedStep)
   try { await room.ready(false) } catch (e) { await room.close(); throw e }
   let available
   return {

@@ -77,8 +77,10 @@ function card(pic,x,y) {
 }
 export function calibrate(png) {
   const pic=decode(png)
+  const levels=[90,105,120,127,133,136,140,145,151,162,175]
+  const half=glyphs.every((_,i)=>compact(textMask(pic,symbolX(i),symbolY(i)+640,30,28,140)).total>0)
   const letters=glyphs.map((letter,i)=>{
-    const variants=[90,105,120,127,133,136,140,145,151,162,175].map(level=>compact(textMask(pic,symbolX(i),symbolY(i),30,28,level)))
+    const variants=(half?[0,640]:[0]).flatMap(dy=>levels.map(level=>compact(textMask(pic,symbolX(i),symbolY(i)+dy,30,28,level))))
     const t=variants[6]
     ensure(t.total>0,'missing glyph '+letter)
     return {letter,variants}

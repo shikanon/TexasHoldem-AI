@@ -31,6 +31,29 @@ private func parse(_ role: String, amount: Int = 0, frame: Int = 1, hand: Int = 
 }
 
 private func tests() throws {
+    let full = try trainerViewport(CGSize(width:1512,height:920))
+    let compact = try trainerViewport(CGSize(width:1512,height:890))
+    precondition(full == screenCSS && compact == compactCSS)
+    for size in [CGSize(width:1439,height:900),CGSize(width:1440,height:879)] {
+        rejected("viewport_too_small") { _ = try trainerViewport(size) }
+    }
+    for token in ["r0","c001","r601","x ","r87\n","f0","f1","hello"] {
+        rejected("invalid_step") { _ = try SingleStep(token) }
+    }
+    var step = try SingleStep("r87")
+    rejected("step_mismatch") { try step.allow(hand:2,role:.openRaise,amount:87) }
+    rejected("step_mismatch") { try step.allow(hand:1,role:.openRaise,amount:84) }
+    try step.allow(hand:1,role:.openRaise,amount:87)
+    rejected("step_mismatch") { try step.allow(hand:1,role:.confirmRaise,amount:87) }
+    try step.allow(hand:1,role:.focusAmount,amount:0)
+    try step.allow(hand:1,role:.fill,amount:87)
+    try step.allow(hand:1,role:.confirmRaise,amount:87)
+    rejected("step_mismatch") { try step.allow(hand:1,role:.openRaise,amount:87) }
+    for (token,role,amount) in [("x",Role.check,0),("c15",.call,15),("f",.fold,0)] {
+        var one = try SingleStep(token)
+        try one.allow(hand:1,role:role,amount:amount)
+        rejected("step_mismatch") { try one.allow(hand:1,role:role,amount:amount) }
+    }
     let prefix = "http://127.0.0.1:4183/training/0123456789abcdef0123456789abcdef/"
     let url = prefix + "#/friends"
     let trusted = try RoomTarget(url)
@@ -154,6 +177,15 @@ private func frameTests() throws {
     precondition(result.controls?.roles == [.fold,.call,.openRaise])
     let decoded = CIImage(data:result.png)!
     precondition(decoded.extent == CGRect(origin:.zero,size:screenCSS))
+    let compact = Layout(windowID:32,displayID:7,frame:CGRect(x:8,y:38,width:1440,height:880),scale:2)
+    let cropped = try FrameTransform(layout:compact,surface:size,
+        contentRect:CGRect(x:8,y:6,width:1440,height:880),contentScale:1,scaleFactor:2)
+    let center = try cropped.globalPoint(for: CGPoint(x:1230,y:573))
+    precondition(center == CGPoint(x:1238,y:611))
+    rejected("off_screen") { _ = try cropped.globalPoint(for: CGPoint(x:540,y:880)) }
+    let padded = try NativeFrame(raw:raw,transform:cropped,imageContext:context,checkControls:true)
+    precondition(padded.controls?.roles == [.fold,.call,.openRaise])
+    precondition(CIImage(data:padded.png)!.extent == CGRect(origin:.zero,size:screenCSS))
     try result.png.write(to:URL(fileURLWithPath:"build/vision/mac-native-sample.png"))
     rejected("surface_changed") {
         _ = try NativeFrame(raw:decoded,transform:transform,imageContext:context,checkControls:false)

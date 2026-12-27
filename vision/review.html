@@ -146,7 +146,7 @@ for(const [i,f] of frames.entries()){
   }
 }
 put('room','九人桌　3 / 6 ('+info.ante+')　·　'+fees[info.mode]+'　·　训练席 '+(info.hero+1)+' 号')
-put('foot','离线模拟　·　'+info.decisions+' 次决策　·　'+(info.timingVerified?'含原始时延':'未记录逐帧时钟')+'　·　连播为慢速演示')
+put('foot',(info.driver==='macos'?'macOS 原生窗口':'Chromium 后台窗口')+'　·　离线模拟　·　'+info.decisions+' 次决策　·　'+(info.timingVerified?'含原始时延':'未记录逐帧时钟')+'　·　连播为慢速演示')
 put('total',fmt(frames.length));put('keycount',fmt(entries.length))
 $('seek').max=frames.length
 function span(parent,tag,value,cls=''){

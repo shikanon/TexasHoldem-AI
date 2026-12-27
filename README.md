@@ -1,6 +1,6 @@
 # TexasHoldem AI · 按牌局规则管理策略
 
-[视觉训练房](vision/README.md)支持本地 Trainer 九人模拟房的后台截图识别、WPK9 决策、受控输入、离线回放与独立评分。默认只读。[后台浏览器验收报告](reports/vision-trainer-v1.md)记录了 10,800 手独立留出和 macOS 离线测试的范围。
+[视觉训练房](vision/README.md)支持本地 Trainer 九人模拟房的后台浏览器和 macOS 原生窗口截图识别、WPK9 决策、受控输入、离线回放与独立评分。默认只读。[后台浏览器验收报告](reports/vision-trainer-v1.md)记录了 10,800 手独立留出。[macOS 原生验收](reports/vision-macos-v1.md)单列只读、单步和连续自动对局。
 
 正式版本支持双人单挑 100 BB。[微扑克九人桌 v0.4.1](docs/wepoker9-v0.4.0.md)可在独立研究分支进行满桌求解、提前计算、五类陪练和历史回归，提供[本地天梯看板](reports/wepoker9-v0.4.0-arena.html)、[人群对照](reports/wepoker9-v0.4.0.md)与[最新求解诊断](reports/wepoker9-v0.4.1.md)，尚未启用为正式策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。
 

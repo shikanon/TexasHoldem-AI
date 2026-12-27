@@ -1,0 +1,999 @@
+{
+  "format": "trainer-macos-acceptance-v1",
+  "runtime": "v24.23.0",
+  "build": {
+    "host": "2649067e936cbcd2abae50edc393962719d07be417cbc55c9e23eb1e7ada93a3",
+    "windowTest": "87d2896c2d86dac1de4ae578416b2ddbef5e1a59533277a8a6fa5865aeb6a192",
+    "longWindowTest": "8159de69f2e0c67ad9d745b2c52aa3765e126b622b583669447acd87f199ac4c"
+  },
+  "unit": "directed_local_trainer_tests",
+  "holdout": false,
+  "automatic": {
+    "hands": 128,
+    "frames": 2154,
+    "discarded": 7,
+    "confirmed": 206,
+    "matchedActions": 1679,
+    "precomputed": 146,
+    "actions": {
+      "f": 93,
+      "c": 43,
+      "x": 23,
+      "r": 47
+    },
+    "dispatchMs": {
+      "n": 206,
+      "p50": 222,
+      "p95": 696,
+      "max": 1121
+    },
+    "receiptMs": {
+      "n": 206,
+      "p50": 330,
+      "p95": 814,
+      "max": 1234
+    },
+    "sidePots": 11,
+    "refunds": 106
+  },
+  "stages": [
+    {
+      "stage": "read",
+      "access": "preview",
+      "seed": 17,
+      "profile": "research",
+      "lineup": "mix",
+      "ante": 3,
+      "hero": 0,
+      "mode": "flop_only",
+      "windowTest": false,
+      "requested": 1,
+      "hands": 0,
+      "frames": 8,
+      "discardedCaptures": 0,
+      "checkedStates": 8,
+      "actions": {},
+      "confirmed": 0,
+      "perStreet": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 0,
+        "sidePotHands": 0
+      },
+      "steps": {},
+      "maxAmount": null,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {},
+      "dispatchMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "receiptMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "captureMs": {
+        "n": 8,
+        "p50": 74.32275390625,
+        "p95": 88.416015625,
+        "max": 88.416015625
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 1,
+        "baseline": 62,
+        "ui": 377,
+        "peak": 547,
+        "stable": null,
+        "peakAdditional": 170,
+        "stableAdditional": null,
+        "last": 547,
+        "drift": null
+      },
+      "comparison": null,
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 3244,
+      "replay": {
+        "ok": true,
+        "frames": 8,
+        "decoded": 8,
+        "hands": 0,
+        "decisions": 1,
+        "policyMatches": 1,
+        "confirmed": 0,
+        "observedActions": 7,
+        "inferredOpponentClosers": 0,
+        "steps": {},
+        "timingVerified": false,
+        "numberedReceipts": null,
+        "frameHashesPresent": true,
+        "binaryHashPresent": true,
+        "engine_sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af"
+      },
+      "reportSha256": "62c79fff482f3a633aff788886351efe74575a26bce949afb5b5224fef4366ff",
+      "journalSha256": "79e0d9766a4406e44708d9aae8727ec7d66acf8396326a12a0c480e27ed9ce10"
+    },
+    {
+      "stage": "step",
+      "access": "step",
+      "seed": 17,
+      "profile": "research",
+      "lineup": "mix",
+      "ante": 3,
+      "hero": 0,
+      "mode": "flop_only",
+      "windowTest": true,
+      "requested": 1,
+      "hands": 0,
+      "frames": 13,
+      "discardedCaptures": 0,
+      "checkedStates": 8,
+      "actions": {
+        "r": 1
+      },
+      "confirmed": 1,
+      "perStreet": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 0,
+        "sidePotHands": 0
+      },
+      "steps": {
+        "openRaise": 1,
+        "focusAmount": 1,
+        "fill": 1,
+        "confirmRaise": 1
+      },
+      "maxAmount": 87,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {},
+      "dispatchMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "receiptMs": {
+        "n": 1,
+        "p50": 855,
+        "p95": 855,
+        "max": 855
+      },
+      "captureMs": {
+        "n": 13,
+        "p50": 84.21630859375,
+        "p95": 91.23974609375,
+        "max": 91.23974609375
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 1,
+        "baseline": 62,
+        "ui": 371,
+        "peak": 547,
+        "stable": null,
+        "peakAdditional": 176,
+        "stableAdditional": null,
+        "last": 547,
+        "drift": null
+      },
+      "comparison": null,
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 4250,
+      "replay": {
+        "ok": true,
+        "frames": 13,
+        "decoded": 13,
+        "hands": 0,
+        "decisions": 1,
+        "policyMatches": 1,
+        "confirmed": 1,
+        "observedActions": 8,
+        "inferredOpponentClosers": 0,
+        "steps": {
+          "openRaise": 1,
+          "focusAmount": 1,
+          "fill": 1,
+          "confirmRaise": 1
+        },
+        "timingVerified": true,
+        "numberedReceipts": true,
+        "frameHashesPresent": true,
+        "binaryHashPresent": true,
+        "engine_sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af"
+      },
+      "reportSha256": "0e65eff742384f03ecf4c851885ad993a2d915094fa8f62055fc261c787e5cab",
+      "journalSha256": "d5ac649e85884687ac3eda241c820082526558a1d1630935a68c04acc60fe231"
+    },
+    {
+      "stage": "demo",
+      "access": "auto",
+      "seed": 17,
+      "profile": "research",
+      "lineup": "mix",
+      "ante": 3,
+      "hero": 0,
+      "mode": "flop_only",
+      "windowTest": true,
+      "requested": 1,
+      "hands": 1,
+      "frames": 24,
+      "discardedCaptures": 0,
+      "checkedStates": 14,
+      "actions": {
+        "r": 2,
+        "x": 1
+      },
+      "confirmed": 3,
+      "perStreet": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 1,
+        "sidePotHands": 0
+      },
+      "steps": {
+        "openRaise": 2,
+        "focusAmount": 2,
+        "fill": 2,
+        "confirmRaise": 2,
+        "check": 1
+      },
+      "maxAmount": 207,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {
+        "ponder": 1,
+        "engine": 2
+      },
+      "dispatchMs": {
+        "n": 3,
+        "p50": 670,
+        "p95": 707,
+        "max": 707
+      },
+      "receiptMs": {
+        "n": 3,
+        "p50": 781,
+        "p95": 827,
+        "max": 827
+      },
+      "captureMs": {
+        "n": 24,
+        "p50": 85.945068359375,
+        "p95": 90.9365234375,
+        "max": 93.50830078125
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 2,
+        "baseline": 62,
+        "ui": 371,
+        "peak": 558,
+        "stable": null,
+        "peakAdditional": 187,
+        "stableAdditional": null,
+        "last": 551,
+        "drift": null
+      },
+      "comparison": {
+        "paired": true,
+        "hands": 1,
+        "matchedActions": 14,
+        "comparedDecisions": 3,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "ef62694ad40d9d36debbd072cba009766b8d3ff7418f346dae69d285888b0a35",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": null
+      },
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 5226,
+      "replay": {
+        "ok": true,
+        "frames": 24,
+        "decoded": 24,
+        "hands": 1,
+        "decisions": 3,
+        "policyMatches": 3,
+        "confirmed": 3,
+        "observedActions": 13,
+        "inferredOpponentClosers": 1,
+        "steps": {
+          "openRaise": 2,
+          "focusAmount": 2,
+          "fill": 2,
+          "confirmRaise": 2,
+          "check": 1
+        },
+        "timingVerified": true,
+        "numberedReceipts": true,
+        "frameHashesPresent": true,
+        "binaryHashPresent": true,
+        "engine_sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af"
+      },
+      "reportSha256": "677463cb53963fae4c37f91c01f2aef661f270d13a3e58279b68b25c8eda254e",
+      "journalSha256": "a7252b99ffae478ded95e771c3f9da7b377c5b2904ef0d44c3cc0027588988d6"
+    },
+    {
+      "stage": "mix",
+      "access": "auto",
+      "seed": 32,
+      "profile": "blueprint",
+      "lineup": "mix",
+      "ante": 3,
+      "hero": 0,
+      "mode": "flop_only",
+      "windowTest": true,
+      "requested": 5,
+      "hands": 5,
+      "frames": 113,
+      "discardedCaptures": 0,
+      "checkedStates": 88,
+      "actions": {
+        "c": 2,
+        "x": 2,
+        "r": 3,
+        "f": 4
+      },
+      "confirmed": 11,
+      "perStreet": [
+        5,
+        4,
+        1,
+        1
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 2,
+        "sidePotHands": 2
+      },
+      "steps": {
+        "call": 2,
+        "check": 2,
+        "openRaise": 3,
+        "focusAmount": 3,
+        "fill": 3,
+        "confirmRaise": 3,
+        "fold": 4
+      },
+      "maxAmount": 355,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {
+        "ponder": 7,
+        "engine": 4
+      },
+      "dispatchMs": {
+        "n": 11,
+        "p50": 221,
+        "p95": 715,
+        "max": 715
+      },
+      "receiptMs": {
+        "n": 11,
+        "p50": 324,
+        "p95": 817,
+        "max": 817
+      },
+      "captureMs": {
+        "n": 113,
+        "p50": 85.434326171875,
+        "p95": 95.252685546875,
+        "max": 350.85888671875
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 5,
+        "baseline": 62,
+        "ui": 376,
+        "peak": 579,
+        "stable": 579,
+        "peakAdditional": 203,
+        "stableAdditional": 203,
+        "last": 579,
+        "drift": 11
+      },
+      "comparison": {
+        "paired": true,
+        "hands": 5,
+        "matchedActions": 88,
+        "comparedDecisions": 11,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "36092a53fa46ef08a89bec86f2009b7174a9b8eea0f8b2b444c46f915ca10307",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": 0
+      },
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 15326,
+      "replay": {
+        "ok": true,
+        "frames": 113,
+        "decoded": 113,
+        "hands": 5,
+        "decisions": 11,
+        "policyMatches": 11,
+        "confirmed": 11,
+        "observedActions": 83,
+        "inferredOpponentClosers": 5,
+        "steps": {
+          "call": 2,
+          "check": 2,
+          "openRaise": 3,
+          "focusAmount": 3,
+          "fill": 3,
+          "confirmRaise": 3,
+          "fold": 4
+        },
+        "timingVerified": true,
+        "numberedReceipts": true,
+        "frameHashesPresent": true,
+        "binaryHashPresent": true,
+        "engine_sha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af"
+      },
+      "reportSha256": "a7ff725d1c2a390214e2a3589fc49839a55b15e33d13c086ac797c8f0fbc2444",
+      "journalSha256": "2e0118d4ac100cd043fd99a95adb30a824a64cb658753515f5e043a6e0eb1d07"
+    },
+    {
+      "stage": "fixed",
+      "access": "auto",
+      "seed": 59,
+      "profile": "blueprint",
+      "lineup": "mix",
+      "ante": 6,
+      "hero": 5,
+      "mode": "fixed100",
+      "windowTest": true,
+      "requested": 22,
+      "hands": 22,
+      "frames": 435,
+      "discardedCaptures": 0,
+      "checkedStates": 377,
+      "actions": {
+        "c": 5,
+        "x": 1,
+        "f": 22,
+        "r": 2
+      },
+      "confirmed": 30,
+      "perStreet": [
+        28,
+        2,
+        0,
+        0
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 15,
+        "sidePotHands": 8
+      },
+      "steps": {
+        "call": 5,
+        "check": 1,
+        "fold": 22,
+        "openRaise": 2,
+        "focusAmount": 2,
+        "fill": 2,
+        "confirmRaise": 2
+      },
+      "maxAmount": 213,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {
+        "ponder": 26,
+        "engine": 4
+      },
+      "dispatchMs": {
+        "n": 30,
+        "p50": 221,
+        "p95": 696,
+        "max": 706
+      },
+      "receiptMs": {
+        "n": 30,
+        "p50": 328,
+        "p95": 812,
+        "max": 820
+      },
+      "captureMs": {
+        "n": 435,
+        "p50": 85.392333984375,
+        "p95": 94.16357421875,
+        "max": 287.03466796875
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 16,
+        "baseline": 62,
+        "ui": 364,
+        "peak": 632,
+        "stable": 581,
+        "peakAdditional": 268,
+        "stableAdditional": 217,
+        "last": 610,
+        "drift": 43
+      },
+      "comparison": {
+        "paired": true,
+        "hands": 22,
+        "matchedActions": 377,
+        "comparedDecisions": 30,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "36092a53fa46ef08a89bec86f2009b7174a9b8eea0f8b2b444c46f915ca10307",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": 0
+      },
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 49727,
+      "reportSha256": "e00dcebd3501fc33ab8480fbbeea672caebb31d93e0042f5a17d2e13d9904d74",
+      "journalSha256": "cfcfb7a5db7590f30d27cfe0be72c8a6d115401551e7824744513dd538a3a83d"
+    },
+    {
+      "stage": "nit",
+      "access": "auto",
+      "seed": 84,
+      "profile": "blueprint",
+      "lineup": "nit",
+      "ante": 6,
+      "hero": 2,
+      "mode": "every_hand",
+      "windowTest": true,
+      "requested": 100,
+      "hands": 100,
+      "frames": 1582,
+      "discardedCaptures": 7,
+      "checkedStates": 1200,
+      "actions": {
+        "c": 36,
+        "f": 67,
+        "r": 40,
+        "x": 19
+      },
+      "confirmed": 162,
+      "perStreet": [
+        107,
+        27,
+        18,
+        10
+      ],
+      "special": {
+        "allInRaise": 0,
+        "allInCall": 0,
+        "refundHands": 88,
+        "sidePotHands": 1
+      },
+      "steps": {
+        "call": 36,
+        "fold": 67,
+        "openRaise": 40,
+        "focusAmount": 40,
+        "fill": 40,
+        "confirmRaise": 40,
+        "check": 19
+      },
+      "maxAmount": 400,
+      "fields": {
+        "hand": 1,
+        "street": 1,
+        "actor": 1,
+        "button": 1,
+        "hole": 1,
+        "board": 1,
+        "pot": 1,
+        "stacks": 1,
+        "bets": 1,
+        "folded": 1,
+        "call": 1,
+        "canRaise": 1,
+        "ante": 1,
+        "bb": 1,
+        "actions": 1
+      },
+      "bySource": {
+        "engine": 50,
+        "ponder": 112
+      },
+      "dispatchMs": {
+        "n": 162,
+        "p50": 223,
+        "p95": 689,
+        "max": 1121
+      },
+      "receiptMs": {
+        "n": 162,
+        "p50": 330,
+        "p95": 800,
+        "max": 1234
+      },
+      "captureMs": {
+        "n": 1582,
+        "p50": 84.110107421875,
+        "p95": 92.708740234375,
+        "max": 492.637451171875
+      },
+      "memory": {
+        "unit": "MiB",
+        "metric": "tree RSS sum",
+        "samples": 60,
+        "baseline": 62,
+        "ui": 371,
+        "peak": 653,
+        "stable": 614,
+        "peakAdditional": 282,
+        "stableAdditional": 243,
+        "last": 631,
+        "drift": 50
+      },
+      "comparison": {
+        "paired": true,
+        "hands": 100,
+        "matchedActions": 1200,
+        "comparedDecisions": 162,
+        "engineSha256": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+        "manifestSha256": "36092a53fa46ef08a89bec86f2009b7174a9b8eea0f8b2b444c46f915ca10307",
+        "firstReferenceError": null,
+        "firstCandidateError": null,
+        "frozenVerified": true,
+        "firstDivergence": null,
+        "heroNetDelta": 0,
+        "heroTotalDelta": 0,
+        "feeDelta": 0,
+        "bbPer100Delta": 0
+      },
+      "engine": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af",
+      "trainer": "48027bb00e8b54426d89c7457e6229cf8bcc1953bc0c4ab23d07378095a42ba5",
+      "elapsedMs": 180447,
+      "reportSha256": "de4509b8e2074de9d423686d94554997bed6b9004c7f586f6b9818432c01c3b1",
+      "journalSha256": "2cc22b5393788df80be8efd6e7454711352e4ad0bb624aeed5197f29490f4e07"
+    }
+  ],
+  "earlierErrors": [
+    {
+      "stage": "read",
+      "error": "capture_metadata",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "d4e5fd5c3e450fe1fac0935261bfe9605aa11bb9109af40817a7e3a49ba9be96"
+    },
+    {
+      "stage": "read",
+      "error": "Vision: profile unreadable after 翻牌后 at 128 (抽 0.172/0.300)",
+      "frames": 1,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "journal": {},
+      "reportSha256": "6bee506db69d79eeb7186abe1bec211818457c329943b12907331c4dcbc1ed70"
+    },
+    {
+      "stage": "read",
+      "error": "Vision: uncertain card As 25/43",
+      "frames": 1,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "journal": {},
+      "reportSha256": "eecaa730385da3f4d9bec198af5a135a9a0346e5574e9a3716dbde96464fe387"
+    },
+    {
+      "stage": "read",
+      "error": "display_changed",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "4d307ebb4e155c8ccb0005120c998971ae7a2a5e1d239e87bbfac76796af60dc"
+    },
+    {
+      "stage": "read",
+      "error": "window_changed",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "1556f989682a6991b4fb615ee623c8cee4d19921d1930034cb9f7d52cec416dc"
+    },
+    {
+      "stage": "read",
+      "error": "capture_metadata",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "1fe7558e88a84585a7580c0cfa0ce84fcdbcfdb500441c333e0c2e5073068faa"
+    },
+    {
+      "stage": "read",
+      "error": "capture_metadata",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "9ef4d3ce5700591b6508d0b23dc05b0e90dea82e85c72e75a4b36c2efa714599"
+    },
+    {
+      "stage": "read",
+      "error": "viewport_too_small",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "4b73e845ab3dcdd1fa22db437b037d832a0598b7ee797a28a853282e51a5e5bd"
+    },
+    {
+      "stage": "read",
+      "error": "Vision: position8 unreadable after  at 0 (B 0.203/0.241)",
+      "frames": 1,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "journal": {},
+      "reportSha256": "0e558eb591139846dab97bb1648c398230d8d5bba16e5323ec746f925ef7ecc5"
+    },
+    {
+      "stage": "read",
+      "error": "display_changed",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "c21cb8da3041ba68142de6c43042c96d6c17dd01d76dbbaa5baeb7038770ecda"
+    },
+    {
+      "stage": "read",
+      "error": "unverified_window",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "9c08e99bb1cbb13a520c246063193f4a8783a549b390f6c16df0b9001f60d08c"
+    },
+    {
+      "stage": "read",
+      "error": "unverified_window",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "e82a73e604c228d0d94eed368d0a1b33948c09f0c7cabad4edfac017ded0e3f7"
+    },
+    {
+      "stage": "read",
+      "error": "covered",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "546ec29ebd1035724d24a4d32d6d36263172ce24c2dda4844a0e9d3e5fb7d7da"
+    },
+    {
+      "stage": "step",
+      "error": "focus_missing",
+      "frames": 11,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": true,
+      "journal": {
+        "unknown": 1
+      },
+      "reportSha256": "fe30b63141873c1e025a54df26877906ebf98dface44eb130a374014c27c6ade"
+    },
+    {
+      "stage": "step",
+      "error": "covered",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "73e48f12afca4c4ff4c85902e12a7c28a5ab61a775d52f92fb23d4a07e85a090"
+    },
+    {
+      "stage": "step",
+      "error": "event_creation",
+      "frames": 11,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": true,
+      "journal": {
+        "unknown": 1
+      },
+      "reportSha256": "26d78b326095c2b0ad2b1fd5dbd4c26e0ae8e56f448063c6be25fc24f1b6b0a7"
+    },
+    {
+      "stage": "step",
+      "error": "ax_no_focused_item",
+      "frames": 11,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": true,
+      "journal": {
+        "unknown": 1
+      },
+      "reportSha256": "9da520d22403da0a4f9c46c966be890a30c39995ee7db23e2e4c31b844aeab87"
+    },
+    {
+      "stage": "step",
+      "error": "stale_frame",
+      "frames": 11,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": true,
+      "journal": {
+        "unknown": 1
+      },
+      "reportSha256": "c1d1f1bc49724f51f722238bd91e8d99644c2a22be765e5436d1b7743596d65a"
+    },
+    {
+      "stage": "step",
+      "error": "calibration_failed",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "3482e5d6746b68a8b3ce0cc526a83d4951d4903aa7e027ae0d5eb0daa09cea52"
+    },
+    {
+      "stage": "step",
+      "error": "host_timeout",
+      "frames": 11,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": true,
+      "journal": {
+        "unknown": 1
+      },
+      "reportSha256": "87cc81488f95feb51b633bbaa781119d5da1536d43b83cc4f9ce6f0b70f0e1a0"
+    },
+    {
+      "stage": "step",
+      "error": "covered",
+      "frames": 0,
+      "attempts": 0,
+      "confirmed": 0,
+      "unknown": false,
+      "reportSha256": "fd2cf0f074d3ecc4f8251400e59f15d8d3878f5187621a89fb0e328b1e3129ae"
+    },
+    {
+      "stage": "nit",
+      "error": "stale_frame",
+      "frames": 34,
+      "attempts": 3,
+      "confirmed": 3,
+      "unknown": true,
+      "journal": {
+        "confirmed": 3,
+        "unknown": 1
+      },
+      "reportSha256": "d74145f61f19b3e118270771bb05940cec0c6feb622bde3459162d80fafd0b5f"
+    }
+  ]
+}

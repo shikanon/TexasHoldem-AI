@@ -36,6 +36,7 @@ export async function host(cfg) {
   const dir=resolve(cfg.trainerDir??trainerDefault)
   const assets=await bundle(dir)
   const hash=trainerHash(dir)
+  if(cfg.driver==='macos')assets.set('index.html',String(assets.get('index.html')).replace('<html ','<html data-mac="true" '))
   if(cfg.theme==='four')assets.set('index.html',String(assets.get('index.html')).replace('<html ','<html data-four="true" '))
   const table=await createTable({...cfg,trainerDir:dir})
   const clients=new Set()

@@ -77,3 +77,10 @@ body {margin:0;width:1440px;height:900px;overflow:hidden;background:#0a1219}
   letter-spacing:0;font-kerning:none;font-synthesis:none
 }
 .lab .fr-stage header .fr-share svg {display:none}
+
+/* Keep seat baselines aligned to whole points on Retina WebKit. */
+html[data-mac] .lab .fr-slot:nth-child(1 of .fr-slot) {top:487px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(2 of .fr-slot),:nth-child(9 of .fr-slot)) {top:442px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(3 of .fr-slot),:nth-child(8 of .fr-slot)) {top:308px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(4 of .fr-slot),:nth-child(7 of .fr-slot)) {top:174px!important}
+html[data-mac] .lab .fr-slot:is(:nth-child(5 of .fr-slot),:nth-child(6 of .fr-slot)) {top:62px!important}

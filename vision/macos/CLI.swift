@@ -18,6 +18,11 @@ enum Entry {
     }
     @MainActor static func main() {
         let args = Array(CommandLine.arguments.dropFirst())
+        #if TRAINER_WINDOW_TEST
+        let service = "local-window-regression"
+        #else
+        let service = "host"
+        #endif
         do {
             switch args.first {
             case "permissions" where args.count == 1:
@@ -27,14 +32,23 @@ enum Entry {
                           "post": CGPreflightPostEventAccess()])
             case "ocr": jsonLine(try ImageText.file(Array(args.dropFirst())))
             case "ocr-stdio" where args.count == 1: ImageText.serve()
-            case "host" where args.count >= 2:
+            case service where args.count >= 2:
+                #if TRAINER_WINDOW_TEST
+                guard args[1] == "-", !args.contains("--picker") else { throw Refusal("usage") }
+                #endif
                 let target = try RoomTarget(args[1] == "-" ? readURL() : args[1])
-                let flags = Set(args.dropFirst(2))
-                guard args.count == flags.count + 2, flags.isSubset(of: ["--picker", "--allow-training-input"]) else {
+                let prefix = "--single-step="
+                let steps = args.dropFirst(2).filter { $0.hasPrefix(prefix) }
+                let flags = Set(args.dropFirst(2).filter { !$0.hasPrefix(prefix) })
+                guard steps.count <= 1, steps.isEmpty || flags.contains("--allow-training-input"),
+                      args.count == flags.count + steps.count + 2,
+                      flags.isSubset(of: ["--picker", "--allow-training-input"]) else {
                     throw Refusal("usage")
                 }
+                let step = try steps.first.map { try SingleStep(String($0.dropFirst(prefix.count))) }
                 if #available(macOS 15.2, *) {
-                    try TrainingHost.run(target: target, picker: flags.contains("--picker"), input: flags.contains("--allow-training-input"))
+                    try TrainingHost.run(target: target, picker: flags.contains("--picker"),
+                                         input: flags.contains("--allow-training-input"), step: step)
                 } else { throw Refusal("host_requires_macos_15_2") }
             default: throw Refusal("usage")
             }

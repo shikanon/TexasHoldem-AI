@@ -90,7 +90,7 @@ export async function review(dir,output){
     (!r.confirmed||result.numberedReceipts===true)&&frames.at(-1)?.phase==='settlement'&&
     frames.at(-1).fee===r.summary.fee&&raw.equals(readFileSync(path)),
     '离线重放未通过，无法生成回放')
-  const model={frames,hero:r.hero,ante:r.ante,mode:r.mode,decisions:result.decisions,
+  const model={frames,hero:r.hero,ante:r.ante,mode:r.mode,driver:r.driver,decisions:result.decisions,
     timingVerified:result.timingVerified,policy:r.policy.continuation}
   const html=readFileSync(new URL('./review.html',import.meta.url),'utf8')
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1]

@@ -50,6 +50,18 @@ function worker(){
   }
   return {ask,close}
 }
+export async function freshInputFrame(surface,live,report,clock=now){
+  for(let i=0;i<3;i++){
+    live()
+    const start=clock()
+    const frame=await surface.shot()
+    live()
+    const elapsed=clock()-start
+    if(elapsed>=0&&elapsed<=110)return frame
+    report.discardedCaptures=(report.discardedCaptures??0)+1
+  }
+  throw Error('Lab: no fresh native input frame')
+}
 export const distribution=values=>{
   const xs=values.toSorted((a,b)=>a-b)
   const get=p=>xs[Math.ceil(xs.length*p)-1]??null
@@ -60,7 +72,7 @@ export async function run({
   hands=1,fixtures=[],initialStacks=null,driver='browser',scale=1,visible=false,picker=false,
   access='preview',allowAllIn=false,maxChips=2147483647,ponder=true,book,paired=false,
   out='build/vision/runs',record=false,split='development',profile='blueprint',iterations=169,
-  policySeed=29,budget=1900,onProgress,confirm,signal,theme='classic'
+  policySeed=29,budget=1900,onProgress,confirm,signal,theme='classic',windowTest=false,expectedStep
 }={}){
   check(['preview','step','auto'].includes(access)&&['browser','macos'].includes(driver)&&
     ['research','prior','blueprint'].includes(profile)&&Number.isSafeInteger(hands)&&hands>=1&&
@@ -73,6 +85,9 @@ export async function run({
     Number.isSafeInteger(budget)&&budget>0&&budget<=2400&&(!record||hands<=10),'invalid permissions or budget')
   check(driver!=='macos'||(!allowAllIn&&hands<=100&&scale===1&&theme==='classic'),'macOS input limits')
   if(driver==='macos')maxChips=Math.min(maxChips,600)
+  check(typeof windowTest==='boolean'&&(!windowTest||(driver==='macos'&&!picker&&split==='fixture')),'invalid window test')
+  check(driver==='macos'&&access==='step'?typeof expectedStep==='string':expectedStep===undefined,
+    'expected action required exclusively for a macOS step')
   check(['classic','four'].includes(theme),'unknown theme')
   const meter=await memory()
   check(!visible,'browser tests require a dedicated headless window')
@@ -85,7 +100,7 @@ export async function run({
   const scorer=new Scorer({hero})
   const metadata=()=>({policy,trainer:trainerHash(trainerDir),engine_sha256:fileHash(defaultBinary),
     libraryHashes:book?[book].flat().map(fileHash):[]})
-  const report={version:1,badge:true,ackSeq:true,id,mode,ante,hero,lineup,seed,depthBB,split,driver,scale,theme,policy,profile,
+  const report={version:1,windowTest:windowTest||undefined,expectedStep,badge:true,ackSeq:true,id,mode,ante,hero,lineup,seed,depthBB,split,driver,scale,theme,policy,profile,
     access,allowAllIn,maxChips,ponder,requested:hands,complete:false,frames:0,attempts:0,confirmed:0,
     frameHashes:record?[]:undefined,frameTimes:record?[]:undefined,steps:{},comparison:null,diagnostics:record,
     oracleStopped:false,receipts:0,started:new Date().toISOString(),
@@ -112,10 +127,10 @@ export async function run({
     checkpoint('preparing')
     candidate=metadata()
     Object.assign(report,candidate)
-    server=await host(cfg)
+    server=await host({...cfg,driver})
     check(server.hash===candidate.trainer,'Trainer changed')
     report.trainer=server.hash
-    surface=await (driver==='browser'?browser:native)(server.url,{trainerDir,allowInput,visible,picker,scale})
+    surface=await (driver==='browser'?browser:native)(server.url,{trainerDir,allowInput,visible,picker,scale,windowTest,expectedStep})
     const contract={run:id,badge:true,room:'trainer-'+id,hero,ante,mode,depthBB,policy,allowInput,step:access==='step',allowAllIn,
       maxChips,ponder,book,database:join(dir,'journal.sqlite'),startStack:initialStacks??undefined}
     await meter.start()
@@ -130,7 +145,12 @@ export async function run({
       check(++report.frames<=hands*600,'frame limit')
       scorer.mark(server.truth())
       const at=now()
-      const png=last=await surface.shot()
+      // A delayed system capture may already have spent the time needed to
+      // validate and deliver a click. Discard only before the agent sees it.
+      // Never retry an input, a receipt, or an unrecognized frame.
+      const png=last=driver==='macos'&&held&&!awaiting
+        ? await freshInputFrame(surface,live,report)
+        : await surface.shot()
       const captured=now()
       timing.capture.push(captured-at)
       const stamp={startMs:at-start,readyMs:captured-start}

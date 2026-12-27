@@ -2,6 +2,15 @@ import Foundation
 
 let trainingTitle = "TexasHoldem Trainer · Vision Lab"
 let screenCSS = CGSize(width: 1440, height: 900)
+// The last 20 points below the Trainer stage contain only background.
+// Never scroll, scale or move a target to accommodate a smaller display.
+let compactCSS = CGSize(width: 1440, height: 880)
+func trainerViewport(_ available: CGSize) throws -> CGSize {
+    guard available.width >= screenCSS.width, available.height >= compactCSS.height else {
+        throw Refusal("viewport_too_small")
+    }
+    return available.height >= screenCSS.height ? screenCSS : compactCSS
+}
 let readLease: TimeInterval = 0.150
 
 struct RoomTarget {
@@ -108,7 +117,7 @@ struct FrameTransform {
     init(layout: Layout, surface: CGSize, contentRect: CGRect, contentScale: CGFloat, scaleFactor: CGFloat) throws {
         guard scaleFactor.isFinite, (1...4).contains(scaleFactor), scaleFactor == layout.scale,
               contentScale.isFinite, (0.1...4).contains(contentScale),
-              layout.windowID > 0, layout.displayID > 0, layout.frame.size == screenCSS,
+              layout.windowID > 0, layout.displayID > 0, [screenCSS,compactCSS].contains(layout.frame.size),
               (1...8192).contains(surface.width), (1...8192).contains(surface.height),
               contentRect.minX.isFinite, contentRect.minY.isFinite,
               layout.frame.minX.isFinite, layout.frame.minY.isFinite,
@@ -126,9 +135,9 @@ struct FrameTransform {
     }
 
     func globalPoint(for target: CGPoint) throws -> CGPoint {
-        guard CGRect(origin: .zero, size: screenCSS).contains(target) else { throw Refusal("off_screen") }
+        guard CGRect(origin: .zero, size: layout.frame.size).contains(target) else { throw Refusal("off_screen") }
         let x = cropPixels.minX + target.x * cropPixels.width / screenCSS.width
-        let y = cropPixels.minY + target.y * cropPixels.height / screenCSS.height
+        let y = cropPixels.minY + target.y * cropPixels.height / layout.frame.height
         return CGPoint(x: layout.frame.minX + (x - cropPixels.minX) / ratio,
                        y: layout.frame.minY + (y - cropPixels.minY) / ratio)
     }
@@ -155,6 +164,36 @@ struct Target {
     let role: Role
     let amount: Int
     let validUntil: TimeInterval
+}
+
+// Scoped by the host's ordinary approval alert. Lease additionally requires
+// every edit to belong to the same turn, with a fresh authenticated frame.
+struct SingleStep {
+    let label: String
+    private let moves: [(Role, Int)]
+    private var offset = 0
+    init(_ text: String) throws {
+        switch text {
+        case "x": label = "过牌"; moves = [(.check,0)]
+        case "f": label = "弃牌"; moves = [(.fold,0)]
+        default:
+            guard let tag = text.first, tag == "r" || tag == "c",
+                  let n = Int(text.dropFirst()), (1...600).contains(n),
+                  text == String(tag) + String(n) else { throw Refusal("invalid_step") }
+            if tag == "r" {
+                label = "加注至 \(n) 训练筹码"
+                moves = [(.openRaise,n),(.focusAmount,0),(.fill,n),(.confirmRaise,n)]
+            } else {
+                label = "跟注 \(n) 训练筹码"
+                moves = [(.call,n)]
+            }
+        }
+    }
+    mutating func allow(hand: Int?, role: Role, amount: Int) throws {
+        guard hand == 1, offset < moves.count, moves[offset].0 == role, moves[offset].1 == amount
+        else { throw Refusal("step_mismatch") }
+        offset += 1
+    }
 }
 
 struct Lease {

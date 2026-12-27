@@ -14,6 +14,8 @@ function Palette() {
   return <main className="palette">
     {glyphs.map((g,i)=><span className="glyph" key={g} style={{position:'absolute',left:symbolX(i),top:symbolY(i)}}>{g}</span>)}
     {deck.map((c,i)=><div key={c} style={{position:'absolute',left:cardX(i),top:cardY(i)}}><PlayingCard card={c}/></div>)}
+    {document.documentElement.dataset.mac && glyphs.map((g,i)=><span className="glyph" key={'half'+g}
+      style={{position:'absolute',left:symbolX(i)+0.5,top:symbolY(i)+640}}>{g}</span>)}
   </main>
 }
 

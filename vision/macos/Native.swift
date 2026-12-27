@@ -5,6 +5,7 @@ import CoreImage
 import ImageIO
 import ScreenCaptureKit
 import WebKit
+import zlib
 
 private final class TableWindow: NSWindow {
     override var canBecomeKey: Bool { true }
@@ -23,32 +24,62 @@ struct NativeFrame {
         guard raw.extent.origin == .zero, surface == transform.surface else { throw Refusal("surface_changed") }
         var crop = transform.cropPixels
         crop.origin.y = surface.height - crop.maxY
-        let image = raw.cropped(to: crop)
+        let normalized = raw.cropped(to: crop)
             .transformed(by: CGAffineTransform(translationX: -crop.minX, y: -crop.minY))
             .transformed(by: CGAffineTransform(scaleX: 1/transform.ratio, y: 1/transform.ratio))
-        guard image.extent.size == screenCSS, let rgb = CGColorSpace(name: CGColorSpace.sRGB),
-              let data = imageContext.pngRepresentation(of: image, format: .RGBA8, colorSpace: rgb, options: [:])
+        guard normalized.extent.size == transform.layout.frame.size else { throw Refusal("capture_bounds") }
+        let bottom = screenCSS.height - normalized.extent.height
+        let image = normalized.transformed(by: CGAffineTransform(translationX: 0, y: bottom))
+            .composited(over: CIImage(color: .black).cropped(to: CGRect(origin: .zero, size: screenCSS)))
+        guard image.extent.size == screenCSS, let rgb = CGColorSpace(name: CGColorSpace.sRGB)
         else { throw Refusal("capture_encoding") }
-        png = data
-        if checkControls {
-            // Sample only the current training theme's button row. CI image
-            // coordinates start in the lower-left; CSS starts in the upper-left.
-            var row = [UInt8](repeating: 0, count: 1440 * 4)
-            row.withUnsafeMutableBytes { storage in
-                imageContext.render(image, toBitmap: storage.baseAddress!, rowBytes: 1440 * 4,
-                                    bounds: CGRect(x: 0, y: 900-1-779, width: 1440, height: 1),
-                                    format: .RGBA8, colorSpace: rgb)
+        // Render once. Use the very same pixels for the independent Swift
+        // control witness and the lossless frame sent to the observer.
+        let width = Int(screenCSS.width), height = Int(screenCSS.height)
+        let stride = width * 4
+        var pixels = [UInt8](repeating: 0, count: height * stride)
+        pixels.withUnsafeMutableBytes { storage in
+            imageContext.render(image, toBitmap: storage.baseAddress!, rowBytes: stride,
+                                bounds: image.extent, format: .RGBA8, colorSpace: rgb)
+        }
+        func color(_ x: Int, _ y: Int) -> Int {
+            let offset = y * stride + x * 4
+            return Int(pixels[offset]) * 65536 + Int(pixels[offset+1]) * 256 + Int(pixels[offset+2])
+        }
+        controls = checkControls ? ControlWitness(field: color(1100,573)) { color($0,779) } : nil
+        // Unfiltered rows make decoding bounded and keep input frames fresh.
+        var rows = Data(count: (stride+1) * height)
+        rows.withUnsafeMutableBytes { out in
+            pixels.withUnsafeBytes { src in
+                for y in 0..<height {
+                    memcpy(out.baseAddress! + y*(stride+1)+1, src.baseAddress! + y*stride, stride)
+                }
             }
-            var field = [UInt8](repeating: 0, count: 4)
-            field.withUnsafeMutableBytes { storage in
-                imageContext.render(image, toBitmap: storage.baseAddress!, rowBytes: 4,
-                                    bounds: CGRect(x: 1100, y: 900-1-573, width: 1, height: 1),
-                                    format: .RGBA8, colorSpace: rgb)
+        }
+        var length = compressBound(uLong(rows.count))
+        var compressed = Data(count: Int(length))
+        let result = compressed.withUnsafeMutableBytes { dest in
+            rows.withUnsafeBytes { src in
+                compress2(dest.bindMemory(to: UInt8.self).baseAddress, &length,
+                          src.bindMemory(to: UInt8.self).baseAddress, uLong(src.count), Z_BEST_SPEED)
             }
-            controls = ControlWitness(field: Int(field[0]) * 65536 + Int(field[1]) * 256 + Int(field[2])) { x in
-                Int(row[4*x]) * 65536 + Int(row[4*x+1]) * 256 + Int(row[4*x+2])
-            }
-        } else { controls = nil }
+        }
+        guard result == Z_OK else { throw Refusal("capture_encoding") }
+        compressed.count = Int(length)
+        func be(_ v: Int) -> Data { withUnsafeBytes(of: UInt32(v).bigEndian) { Data($0) } }
+        var packet = Data([137,80,78,71,13,10,26,10])
+        func chunk(_ type: String, _ data: Data) {
+            var bytes = Data(type.utf8)
+            bytes.append(data)
+            let checksum = bytes.withUnsafeBytes { crc32(0,$0.bindMemory(to: UInt8.self).baseAddress,uInt($0.count)) }
+            packet.append(be(data.count))
+            packet.append(bytes)
+            packet.append(be(Int(checksum)))
+        }
+        chunk("IHDR",be(width)+be(height)+Data([8,6,0,0,0]))
+        chunk("IDAT",compressed)
+        chunk("IEND",Data())
+        png = packet
     }
 }
 
@@ -66,27 +97,28 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
     private var controls: ControlWitness?
     private var eventMonitor: Any?
     private var hotKey: EventHotKeyRef?
-    private let eventStamp = Int64.random(in: 1...Int64.max)
     private var closing = false
     private var ready = false
     private var initialLoad = true
 
-    private init(target: RoomTarget, picker: Bool, input: Bool) {
+    private var step: SingleStep?
+    private init(target: RoomTarget, picker: Bool, input: Bool, step: SingleStep?) {
+        self.step = step
         self.target = target
         self.picker = picker
         lease = Lease(canAct: input, now: mono())
     }
 
-    static func run(target: RoomTarget, picker: Bool, input: Bool) throws {
+    static func run(target: RoomTarget, picker: Bool, input: Bool, step: SingleStep? = nil) throws {
         // Preflight only. System settings and permission prompts are not driven by this program.
         guard !(target.calibration && input) else { throw Refusal("calibration_read_only") }
         guard picker || CGPreflightScreenCaptureAccess() else { throw Refusal("capture_permission") }
         if input && (!AXIsProcessTrusted() || !CGPreflightPostEventAccess()) { throw Refusal("input_permission") }
         let app = NSApplication.shared
-        guard app.activationPolicy() == .regular || app.setActivationPolicy(.regular) else {
+        guard app.activationPolicy() == .accessory || app.setActivationPolicy(.accessory) else {
             throw Refusal("activation_failed")
         }
-        let host = TrainingHost(target: target, picker: picker, input: input)
+        let host = TrainingHost(target: target, picker: picker, input: input, step: step)
         Task { @MainActor in
             do { try await host.open() } catch { host.shutdown((error as? Refusal)?.code ?? "launch_failed") }
         }
@@ -110,21 +142,28 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
     }
 
     private func open() async throws {
-        guard let screen = NSScreen.main, screen.visibleFrame.width >= screenCSS.width,
-              screen.visibleFrame.height >= screenCSS.height else { throw Refusal("viewport_too_small") }
+        guard let screen = NSScreen.main else { throw Refusal("display_missing") }
+        let viewport = try trainerViewport(screen.visibleFrame.size)
+        #if !TRAINER_WINDOW_TEST
         if lease.canAct {
             NSApp.activate(ignoringOtherApps: true)
             try await awaitFront(requireWindow: false)
             let prompt = NSAlert()
-            prompt.messageText = "允许操作本地 Trainer 合成训练桌？"
-            prompt.informativeText = "仅限本进程专用窗口，最多 100 手，30 分钟，每笔不超过 600 训练筹码。按 Esc 或 Control + Option + Shift + K 急停。"
+            if let step {
+                prompt.messageText = "允许在本地 Trainer 模拟桌执行一次\(step.label)？"
+                prompt.informativeText = "仅限第一手首次行动。若识别到的合法动作与 AI 建议不符合此次授权，立即停止。按 Esc 或 Control + Option + Shift + K 急停。"
+            } else {
+                prompt.messageText = "允许操作本地 Trainer 合成训练桌？"
+                prompt.informativeText = "仅限本进程专用窗口，最多 100 手，30 分钟，每笔不超过 600 训练筹码。按 Esc 或 Control + Option + Shift + K 急停。"
+            }
             prompt.addButton(withTitle: "取消")
-            prompt.addButton(withTitle: "仅授权这次训练")
+            prompt.addButton(withTitle: step == nil ? "仅授权这次训练" : "仅授权这一步")
             let accepted = prompt.runModal() == .alertSecondButtonReturn
             prompt.window.orderOut(nil)
             guard accepted, isFront else { throw Refusal("declined") }
             guard AXIsProcessTrusted() && CGPreflightPostEventAccess() else { throw Refusal("input_permission") }
         }
+        #endif
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
@@ -143,15 +182,16 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         guard let rules else { throw Refusal("web_policy") }
         config.userContentController.add(rules)
         try await store.removeContentRuleList(forIdentifier: identifier)
-        let frame = CGRect(origin: CGPoint(x: floor(screen.visibleFrame.midX - screenCSS.width/2),
-                                           y: floor(screen.visibleFrame.midY - screenCSS.height/2)), size: screenCSS)
+        let frame = CGRect(origin: CGPoint(x: floor(screen.visibleFrame.minX + min(8, (screen.visibleFrame.width - viewport.width)/2)),
+                                           y: floor(screen.visibleFrame.midY - viewport.height/2)), size: viewport)
         window = TableWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
         window.isMovable = false
         window.acceptsMouseMovedEvents = true
         window.hasShadow = false
+        window.colorSpace = .sRGB
         window.title = trainingTitle
         window.delegate = self
-        browser = WKWebView(frame: CGRect(origin: .zero, size: screenCSS), configuration: config)
+        browser = WKWebView(frame: CGRect(origin: .zero, size: viewport), configuration: config)
         browser.allowsMagnification = false
         browser.allowsBackForwardNavigationGestures = false
         browser.navigationDelegate = self
@@ -160,6 +200,7 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         NSApp.activate(ignoringOtherApps: true)
         try installStop()
         try await awaitFront(requireWindow: true)
+        try await Task.sleep(nanoseconds: 300_000_000)
         // Pick an empty host first. The training UI treats a loss of focus
         // (including opening the system picker over it) as permanent revocation.
         if picker {
@@ -205,12 +246,6 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown,.keyUp,.leftMouseDown,.leftMouseUp,.rightMouseDown,
             .otherMouseDown,.scrollWheel,.leftMouseDragged,.mouseMoved,.flagsChanged]) { [weak self] event in
             guard let self else { return nil }
-            if event.cgEvent?.getIntegerValueField(.eventSourceUserData) == self.eventStamp {
-                guard !self.lease.revoked, self.window.isKeyWindow, event.windowNumber == self.window.windowNumber else {
-                    self.shutdown("routed_outside_window"); return nil
-                }
-                return event
-            }
             if event.keyCodeIfKey == UInt16(kVK_Escape) || (self.ready && self.lease.canAct) {
                 self.shutdown("user_intervened")
                 return nil
@@ -273,7 +308,7 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
                         $0.windowID == CGWindowID(self.window.windowNumber) && $0.owningApplication?.processID == getpid()
                     }) else { throw Refusal("window_missing") }
                     try await self.bind(SCContentFilter(desktopIndependentWindow: own))
-                } catch { self.shutdown("capture_failed") }
+                } catch { self.shutdown((error as? Refusal)?.code ?? "capture_failed") }
             }
         }
     }
@@ -328,12 +363,29 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
                 break
             }
             if area.intersects(frame) && (row[kCGWindowAlpha as String] as? NSNumber)?.doubleValue != 0 {
+                // Some macOS versions list the Dock's transparent full-display
+                // tracking surface above regular windows. Exclude that one layer
+                // only, then independently check WindowServer hit ownership.
+                if (row[kCGWindowLayer as String] as? NSNumber)?.intValue == 20,
+                   area == CGDisplayBounds(display.uint32Value),
+                   let pid = (row[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value,
+                   NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock" { continue }
+                if (row[kCGWindowLayer as String] as? NSNumber)?.int32Value == CGWindowLevelForKey(.cursorWindow),
+                   row[kCGWindowOwnerName as String] as? String == "Window Server" { continue }
                 covered = true
             }
         }
-        guard matched, browser.bounds.size == screenCSS, browser.pageZoom == 1,
+        guard matched, browser.bounds.size == frame.size, browser.pageZoom == 1,
               browser.magnification == 1, window.occlusionState.contains(.visible), window.isVisible, !window.isMiniaturized
-        else { throw Refusal("unverified_window") }
+        else { throw Refusal("unverified_bounds") }
+        if covered { throw Refusal("covered") }
+        guard NSWindow.windowNumber(at: CGPoint(x: window.frame.midX, y: window.frame.midY),
+                                    belowWindowWithWindowNumber: 0) == window.windowNumber
+        else { throw Refusal("obstructed_center") }
+        if !isFront { throw Refusal("inactive") }
+        if !window.isKeyWindow || NSApp.keyWindow !== window { throw Refusal("not_key") }
+        if browser.title != trainingTitle { throw Refusal("wrong_title") }
+        if browser.isLoading || browser.url?.absoluteString != target.url.absoluteString { throw Refusal("wrong_url") }
         return VisibleWindow(
             layout: Layout(windowID: CGWindowID(window.windowNumber), displayID: display.uint32Value,
                            frame: frame, scale: window.backingScaleFactor),
@@ -352,23 +404,37 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         let cfg = SCStreamConfiguration()
         cfg.showsCursor = false
         cfg.capturesAudio = false
+        cfg.colorSpaceName = CGColorSpace.sRGB
         cfg.ignoreShadowsSingleWindow = true
         cfg.pixelFormat = kCVPixelFormatType_32BGRA
         cfg.width = Int(screenCSS.width * before.layout.scale)
-        cfg.height = Int(screenCSS.height * before.layout.scale)
+        cfg.height = Int(before.layout.frame.height * before.layout.scale)
         let captured = mono()
         let sample = try await SCScreenshotManager.captureSampleBuffer(contentFilter: filter, configuration: cfg)
-        guard let buffer = sample.imageBuffer,
-              let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
-              let info = attachments.first, let status = info[.status] as? NSNumber,
-              status.intValue == SCFrameStatus.complete.rawValue,
-              let content = info[.contentRect] as? [String: Any],
-              let rect = CGRect(dictionaryRepresentation: content as CFDictionary),
-              let scale = info[.scaleFactor] as? NSNumber, let factor = info[.contentScale] as? NSNumber
-        else { throw Refusal("capture_metadata") }
+        guard sample.isValid, CMSampleBufferDataIsReady(sample), let buffer = sample.imageBuffer,
+              filter.contentRect == before.layout.frame, CGFloat(filter.pointPixelScale) == before.layout.scale else {
+            throw Refusal("capture_metadata")
+        }
         let surface = CGSize(width: CVPixelBufferGetWidth(buffer), height: CVPixelBufferGetHeight(buffer))
-        let transform = try FrameTransform(layout: before.layout, surface: surface, contentRect: rect,
+        let transform: FrameTransform
+        if let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false) {
+            guard let items = attachments as? [[SCStreamFrameInfo: Any]], items.count == 1,
+                  let info = items.first, let status = info[.status] as? NSNumber,
+                  status.intValue == SCFrameStatus.complete.rawValue,
+                  let content = info[.contentRect] as? [String: Any],
+                  let rect = CGRect(dictionaryRepresentation: content as CFDictionary),
+                  let scale = info[.scaleFactor] as? NSNumber, let factor = info[.contentScale] as? NSNumber
+            else { throw Refusal("capture_metadata") }
+            transform = try FrameTransform(layout: before.layout, surface: surface, contentRect: rect,
                                            contentScale: factor.doubleValue, scaleFactor: scale.doubleValue)
+        } else {
+            // One-shot ScreenCaptureKit buffers may have no SCStream attachments.
+            // Accept only the complete, shadow-free, native-resolution window.
+            guard surface == CGSize(width: cfg.width, height: cfg.height) else { throw Refusal("unverified_scale") }
+            transform = try FrameTransform(layout: before.layout, surface: surface,
+                 contentRect: CGRect(origin: .zero, size: filter.contentRect.size),
+                 contentScale: 1, scaleFactor: CGFloat(filter.pointPixelScale))
+        }
         guard CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA else {
             throw Refusal("capture_pixel_format")
         }
@@ -381,23 +447,30 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         jsonLine(["ok": true, "id": id, "width": 1440, "height": 900, "png": result.png.base64EncodedString(), "frame": serial])
     }
 
-    private func validTarget(_ target: Target) throws {
-        let state = try visible()
-        try lease.check(state, now: mono(), input: true)
+    private func validTarget(_ target: Target, state: VisibleWindow) throws -> CGPoint {
         guard mono() < target.validUntil else { throw Refusal("stale_frame") }
         let point = CGPoint(x: target.point.x - state.layout.frame.minX, y: state.layout.frame.maxY - target.point.y)
-        guard window.contentView === browser, let parent = browser.superview,
+        guard NSWindow.windowNumber(at: window.convertPoint(toScreen: point),
+                                    belowWindowWithWindowNumber: 0) == window.windowNumber,
+              window.contentView === browser, let parent = browser.superview,
               let hit = parent.hitTest(parent.superview?.convert(point, from: nil) ?? point),
               hit === browser || hit.isDescendant(of: browser) else { throw Refusal("miss") }
+        return point
     }
 
-    // Process-scoped Quartz only. Never post into the global event stream.
-    private func post(_ events: [CGEvent?], target: Target) throws {
-        guard !events.contains(where: { $0 == nil }) else { throw Refusal("event_creation") }
-        try validTarget(target)
-        for event in events.compactMap({$0}) {
-            event.setIntegerValueField(.eventSourceUserData, value: eventStamp)
-            event.postToPid(getpid())
+    // Events are delivered only to the AppKit window that owns the private
+    // Trainer view. Never inject into the system or move the desktop cursor.
+    private func click(_ target: Target, at p: CGPoint) throws {
+        for kind in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+            guard let event = NSEvent.mouseEvent(with: kind, location: p, modifierFlags: [],
+                timestamp: mono(), windowNumber: window.windowNumber, context: nil,
+                eventNumber: 0, clickCount: 1, pressure: kind == .leftMouseDown ? 1 : 0),
+                event.window === window, isFront, window.isKeyWindow, !closing,
+                mono() < target.validUntil else { throw Refusal("event_creation") }
+            window.sendEvent(event)
+        }
+        if target.role == .focusAmount {
+            _ = browser.accessibilityHitTest(window.convertPoint(toScreen: p))
         }
     }
 
@@ -406,45 +479,46 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
         let app = AXUIElementCreateApplication(getpid())
         AXUIElementSetMessagingTimeout(app, 0.025)
         var item: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &item) == .success,
-              let item, CFGetTypeID(item) == AXUIElementGetTypeID() else { throw Refusal("focus_missing") }
+        let result = AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &item)
+        if result == .noValue { throw Refusal("ax_no_focused_item") }
+        if result == .cannotComplete { throw Refusal("ax_unresponsive") }
+        guard result == .success,
+              let item, CFGetTypeID(item) == AXUIElementGetTypeID() else { throw Refusal("ax_focus_missing") }
         let focused = item as! AXUIElement
         AXUIElementSetMessagingTimeout(focused, 0.025)
-        var role: CFTypeRef?, position: CFTypeRef?, dimensions: CFTypeRef?
+        let keys = [kAXRoleAttribute, kAXPositionAttribute, kAXSizeAttribute] as CFArray
+        var values: CFArray?
         var origin = CGPoint.zero, size = CGSize.zero
-        guard AXUIElementCopyAttributeValue(focused, kAXRoleAttribute as CFString, &role) == .success,
-              (role as? String) == kAXTextFieldRole as String,
-              AXUIElementCopyAttributeValue(focused, kAXPositionAttribute as CFString, &position) == .success,
-              AXUIElementCopyAttributeValue(focused, kAXSizeAttribute as CFString, &dimensions) == .success,
-              let position, let dimensions, CFGetTypeID(position) == AXValueGetTypeID(),
-              CFGetTypeID(dimensions) == AXValueGetTypeID(),
-              AXValueGetValue(position as! AXValue, .cgPoint, &origin),
-              AXValueGetValue(dimensions as! AXValue, .cgSize, &size),
+        guard AXUIElementCopyMultipleAttributeValues(focused, keys, .stopOnError, &values) == .success,
+              let attrs = values as? [AnyObject], attrs.count == 3,
+              (attrs[0] as? String) == kAXTextFieldRole as String,
+              CFGetTypeID(attrs[1]) == AXValueGetTypeID(), CFGetTypeID(attrs[2]) == AXValueGetTypeID(),
+              AXValueGetValue(attrs[1] as! AXValue, .cgPoint, &origin),
+              AXValueGetValue(attrs[2] as! AXValue, .cgSize, &size),
               size.width <= 265, size.height <= 47, CGRect(origin: origin, size: size).contains(point)
         else { throw Refusal("field_unverified") }
     }
 
-    private func fill(_ target: Target) async throws {
-        // AX may need a response from our own main thread. Keep that queue free.
-        try await Task.detached { try Self.verifyField(target.point) }.value
-        let digits: [CGKeyCode] = [29, 18, 19, 20, 21, 23, 22, 26, 28, 25]
-        var events: [CGEvent?] = []
-        for down in [true, false] {
-            let event = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(kVK_ANSI_A), keyDown: down)
-            event?.flags = .maskCommand
-            events.append(event)
-        }
+    private func fill(_ target: Target) throws {
+        guard let view = window.firstResponder as? NSView,
+              view === browser || view.isDescendant(of: browser) else { throw Refusal("focus_missing") }
+        let digits: [UInt16] = [29, 18, 19, 20, 21, 23, 22, 26, 28, 25]
+        view.selectAll(nil)
         for code in String(target.amount).utf16 {
             guard (48...57).contains(code) else { throw Refusal("invalid_digits") }
-            for down in [true, false] {
-                let event = CGEvent(keyboardEventSource: nil, virtualKey: digits[Int(code)-48], keyDown: down)
-                event?.flags = []
-                var char = code
-                event?.keyboardSetUnicodeString(stringLength: 1, unicodeString: &char)
-                events.append(event)
+            let text = String(code-48)
+            for kind in [NSEvent.EventType.keyDown, .keyUp] {
+                guard let event = NSEvent.keyEvent(with: kind, location: .zero, modifierFlags: [],
+                      timestamp: mono(), windowNumber: window.windowNumber, context: nil,
+                      characters: text, charactersIgnoringModifiers: text, isARepeat: false,
+                      keyCode: digits[Int(code)-48]) else { throw Refusal("event_creation") }
+                guard event.window === window else { throw Refusal("wrong_key_window") }
+                guard window.firstResponder === view, isFront, window.isKeyWindow, !closing
+                else { throw Refusal("lost_key_focus") }
+                guard mono() < target.validUntil else { throw Refusal("stale_digit") }
+                window.sendEvent(event)
             }
         }
-        try post(events, target: target)
     }
 
     private func process(_ line: String) async {
@@ -461,19 +535,26 @@ final class TrainingHost: NSObject, NSWindowDelegate, WKNavigationDelegate, SCCo
             if req.op == "frame" {
                 try await capture(id, filter)
             } else {
-                let target = try lease.consume(req, window: visible(), now: mono())
+                // AX can message the host's own main thread. Query only the
+                // focused role and geometry, never the value or page tree.
+                if req.op == "fill" {
+                    guard lease.canAct, controls?.roles.contains(.fill) == true,
+                          let x = req.x, let y = req.y, CGPoint(x:x,y:y) == CGPoint(x:1230,y:573),
+                          let top = NSScreen.screens.first?.frame.maxY else { throw Refusal("invalid_fill") }
+                    let point = CGPoint(x: window.frame.minX+x, y: top-window.frame.maxY+y)
+                    try await Task.detached { try Self.verifyField(point) }.value
+                }
+                // No suspension between the final visible-window check and delivery.
+                let state = try visible()
+                let target = try lease.consume(req, window: state, now: mono())
+                try step?.allow(hand: req.hand, role: target.role, amount: target.amount)
+                let local = try validTarget(target, state: state)
                 guard controls?.roles.contains(target.role) == true else { throw Refusal("control_mismatch") }
                 controls = nil
                 if target.role == .fill {
-                    try await fill(target)
+                    try fill(target)
                 } else {
-                    let events = [CGEventType.leftMouseDown, .leftMouseUp].map { kind -> CGEvent? in
-                        let event = CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: target.point, mouseButton: .left)
-                        event?.flags = []
-                        event?.setIntegerValueField(.mouseEventClickState, value: 1)
-                        return event
-                    }
-                    try post(events, target: target)
+                    try click(target, at: local)
                 }
                 jsonLine(["id": id, "ok": true])
             }
