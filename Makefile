@@ -211,3 +211,11 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 	build/opening_guard_test
 	build/river_stress --self-test
 	python3 -B tests/river_stress_test.py
+
+build/range_panel: tools/range_panel.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) $(STRESS_LD) -o $@
+
+.PHONY: range-panel-test
+range-panel-test: build/range_panel
+	build/range_panel --self-test
+	python3 -B tests/range_panel_test.py
