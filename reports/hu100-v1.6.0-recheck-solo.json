@@ -1,0 +1,510 @@
+{
+  "scope": "First divergence per changed hand, offline only. Matched probability and status, not causal attribution. All unmatched hands retained.",
+  "counts": {
+    "nominal_off": 9,
+    "mix_off": 8,
+    "mix_native": 11,
+    "unmatched": 1
+  },
+  "delta_chips": {
+    "nominal_off": -10865,
+    "mix_off": 12027,
+    "mix_native": 3650,
+    "unmatched": 0
+  },
+  "rows": [
+    {
+      "deal": 63,
+      "seat": 0,
+      "event": 9,
+      "move": "f",
+      "recorded_probability": 0.9991961186315205,
+      "replay_probability": 0.9991961186315205,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -8400,
+      "pre_guard_delta_pct": [
+        0.1565800947774161,
+        -0.8588830211889311,
+        -1.0851380096927665
+      ]
+    },
+    {
+      "deal": 71,
+      "seat": 1,
+      "event": 6,
+      "move": "r600",
+      "recorded_probability": 0.973773066924706,
+      "replay_probability": 0.973773066924706,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        0.13062372663588223,
+        -0.4598554639495241,
+        -0.5287874752024941
+      ]
+    },
+    {
+      "deal": 114,
+      "seat": 0,
+      "event": 7,
+      "move": "f",
+      "recorded_probability": 0.49398590496523764,
+      "replay_probability": 0.49398590496523764,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 400,
+      "pre_guard_delta_pct": [
+        -0.0007439948136003174,
+        -0.003543362304863898,
+        -0.004625292702582274
+      ]
+    },
+    {
+      "deal": 119,
+      "seat": 1,
+      "event": 6,
+      "move": "r600",
+      "recorded_probability": 0.9320090091375504,
+      "replay_probability": 0.9320090091375504,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": -600,
+      "pre_guard_delta_pct": [
+        0.036970547284379936,
+        -0.1613863470447892,
+        -0.28788955038459163
+      ]
+    },
+    {
+      "deal": 122,
+      "seat": 0,
+      "event": 8,
+      "move": "r533",
+      "recorded_probability": 0.21717755176348777,
+      "replay_probability": 0.21717755176348777,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -3335,
+      "pre_guard_delta_pct": [
+        0.2645284905751976,
+        -1.1049506166722634,
+        -0.796900609341593
+      ]
+    },
+    {
+      "deal": 144,
+      "seat": 0,
+      "event": 7,
+      "move": "c",
+      "recorded_probability": 0.9985937198588122,
+      "replay_probability": 0.9985937198588122,
+      "recorded_status": "timeout",
+      "replay_status": "timeout",
+      "group": "unmatched",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        0.05517970094628095,
+        -0.2856317025916921,
+        0.044905094774114175
+      ]
+    },
+    {
+      "deal": 181,
+      "seat": 1,
+      "event": 8,
+      "move": "c",
+      "recorded_probability": 0.4510630663795494,
+      "replay_probability": 0.4510630663795494,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": -333,
+      "pre_guard_delta_pct": [
+        0.013815804810742668,
+        -0.048424477430562274,
+        -0.15703544717778528
+      ]
+    },
+    {
+      "deal": 213,
+      "seat": 1,
+      "event": 9,
+      "move": "f",
+      "recorded_probability": 0.6165004853008702,
+      "replay_probability": 0.6165004853008702,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": -7500,
+      "pre_guard_delta_pct": [
+        -0.002174880372503994,
+        -0.05885204760692434,
+        -0.10182130108403112
+      ]
+    },
+    {
+      "deal": 214,
+      "seat": 0,
+      "event": 7,
+      "move": "r150",
+      "recorded_probability": 0.9421973263794666,
+      "replay_probability": 0.9421973263794666,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        0.006873657208018688,
+        -0.12357193701511715,
+        -0.009005369003025178
+      ]
+    },
+    {
+      "deal": 214,
+      "seat": 1,
+      "event": 6,
+      "move": "x",
+      "recorded_probability": 0.42487237493827207,
+      "replay_probability": 0.42487237493827207,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 133,
+      "pre_guard_delta_pct": [
+        0.028630905839298122,
+        -0.06899864391077985,
+        -0.15547334324698803
+      ]
+    },
+    {
+      "deal": 236,
+      "seat": 1,
+      "event": 6,
+      "move": "r200",
+      "recorded_probability": 0.9946021770359411,
+      "replay_probability": 0.9946021770359411,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 200,
+      "pre_guard_delta_pct": [
+        0.020351953204514654,
+        -0.014114933696256656,
+        -0.03552510109390484
+      ]
+    },
+    {
+      "deal": 249,
+      "seat": 0,
+      "event": 9,
+      "move": "r3280",
+      "recorded_probability": 0.3977242508860052,
+      "replay_probability": 0.3977242508860052,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -8480,
+      "pre_guard_delta_pct": [
+        0.8322254098922925,
+        -3.4374374143294784,
+        -4.970564546750493
+      ]
+    },
+    {
+      "deal": 259,
+      "seat": 1,
+      "event": 9,
+      "move": "f",
+      "recorded_probability": 0.30067499830723027,
+      "replay_probability": 0.30067499830723027,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": 1200,
+      "pre_guard_delta_pct": [
+        0.20261878883512693,
+        -1.563422249220493,
+        -5.351863554150711
+      ]
+    },
+    {
+      "deal": 262,
+      "seat": 0,
+      "event": 7,
+      "move": "c",
+      "recorded_probability": 0.15415056633956048,
+      "replay_probability": 0.15415056633956048,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -1000,
+      "pre_guard_delta_pct": [
+        0.6176527165041432,
+        -3.581870554331919,
+        -5.5572840989744785
+      ]
+    },
+    {
+      "deal": 263,
+      "seat": 1,
+      "event": 6,
+      "move": "r667",
+      "recorded_probability": 0.6222105395504016,
+      "replay_probability": 0.6222105395504016,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 667,
+      "pre_guard_delta_pct": [
+        0.027214440324414346,
+        -0.1043352499455871,
+        -0.451158443444661
+      ]
+    },
+    {
+      "deal": 281,
+      "seat": 0,
+      "event": 9,
+      "move": "c",
+      "recorded_probability": 0.18060316813428814,
+      "replay_probability": 0.18060316813428814,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -3800,
+      "pre_guard_delta_pct": [
+        0.2744696270768076,
+        -2.2557256727648576,
+        -2.5883699616951605
+      ]
+    },
+    {
+      "deal": 289,
+      "seat": 0,
+      "event": 7,
+      "move": "r100",
+      "recorded_probability": 0.06979609104159773,
+      "replay_probability": 0.06979609104159773,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 50,
+      "pre_guard_delta_pct": [
+        -0.0025102465367980603,
+        -0.009984032402516227,
+        -0.004939839229270254
+      ]
+    },
+    {
+      "deal": 299,
+      "seat": 0,
+      "event": 7,
+      "move": "r100",
+      "recorded_probability": 0.5541576987701541,
+      "replay_probability": 0.5541576987701541,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        0.005195857695803103,
+        -0.007001156318187021,
+        -0.010701275862713265
+      ]
+    },
+    {
+      "deal": 312,
+      "seat": 1,
+      "event": 6,
+      "move": "r600",
+      "recorded_probability": 0.2890654218452712,
+      "replay_probability": 0.2890654218452712,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 1000,
+      "pre_guard_delta_pct": [
+        0.02547082987240495,
+        -0.07972963302357701,
+        -0.1655703443875631
+      ]
+    },
+    {
+      "deal": 320,
+      "seat": 0,
+      "event": 8,
+      "move": "r1417",
+      "recorded_probability": 0.08810213416274992,
+      "replay_probability": 0.08810213416274992,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": 7875,
+      "pre_guard_delta_pct": [
+        0.1791335330178084,
+        -0.532932782628718,
+        -0.8695888896121924
+      ]
+    },
+    {
+      "deal": 325,
+      "seat": 1,
+      "event": 6,
+      "move": "r100",
+      "recorded_probability": 0.5015309959555339,
+      "replay_probability": 0.5015309959555339,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 100,
+      "pre_guard_delta_pct": [
+        0.02027083834040279,
+        -0.096736494094206,
+        -0.017231997071753234
+      ]
+    },
+    {
+      "deal": 361,
+      "seat": 0,
+      "event": 8,
+      "move": "r9152",
+      "recorded_probability": 0.42352916413612696,
+      "replay_probability": 0.42352916413612696,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 5760,
+      "pre_guard_delta_pct": [
+        0.0831809326838854,
+        -0.3359784662019287,
+        -0.5073728573756977
+      ]
+    },
+    {
+      "deal": 364,
+      "seat": 0,
+      "event": 8,
+      "move": "r7500",
+      "recorded_probability": 0.9258986253870874,
+      "replay_probability": 0.9258986253870874,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 5000,
+      "pre_guard_delta_pct": [
+        0.13214088109708336,
+        -0.409987978804004,
+        -1.1801105157251968
+      ]
+    },
+    {
+      "deal": 404,
+      "seat": 1,
+      "event": 11,
+      "move": "f",
+      "recorded_probability": 0.9993261713925979,
+      "replay_probability": 0.9993261713925979,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": -1175,
+      "pre_guard_delta_pct": [
+        -0.06432830940149405,
+        -0.1054241145281748,
+        0.19628517920701996
+      ]
+    },
+    {
+      "deal": 408,
+      "seat": 0,
+      "event": 9,
+      "move": "r7400",
+      "recorded_probability": 0.22547439648925255,
+      "replay_probability": 0.22547439648925255,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 10400,
+      "pre_guard_delta_pct": [
+        0.08919174724491959,
+        -0.40346921602991825,
+        -1.032990451885801
+      ]
+    },
+    {
+      "deal": 441,
+      "seat": 0,
+      "event": 9,
+      "move": "c",
+      "recorded_probability": 0.9994043008107761,
+      "replay_probability": 0.9994043008107761,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "mix_off",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        -0.07352913341763195,
+        -4.136789880559914,
+        -8.55849680595049
+      ]
+    },
+    {
+      "deal": 464,
+      "seat": 1,
+      "event": 6,
+      "move": "r133",
+      "recorded_probability": 0.19411700077568303,
+      "replay_probability": 0.19411700077568303,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 400,
+      "pre_guard_delta_pct": [
+        0.015991100226048497,
+        -0.22079825478886989,
+        -0.2095692083847716
+      ]
+    },
+    {
+      "deal": 478,
+      "seat": 0,
+      "event": 7,
+      "move": "r150",
+      "recorded_probability": 0.9890230174386027,
+      "replay_probability": 0.9890230174386027,
+      "recorded_status": "ok",
+      "replay_status": "ok",
+      "group": "mix_native",
+      "delta_chips": 0,
+      "pre_guard_delta_pct": [
+        0.002478623194999381,
+        -0.006591506656516128,
+        -0.011494996363889903
+      ]
+    },
+    {
+      "deal": 501,
+      "seat": 1,
+      "event": 7,
+      "move": "x",
+      "recorded_probability": 0.9883860136241986,
+      "replay_probability": 0.9883860136241986,
+      "recorded_status": "ok_multi_approx",
+      "replay_status": "ok_multi_approx",
+      "group": "nominal_off",
+      "delta_chips": 6250,
+      "pre_guard_delta_pct": [
+        0.5076623859014409,
+        -1.3587770359080984,
+        -2.3023685509690517
+      ]
+    }
+  ]
+}

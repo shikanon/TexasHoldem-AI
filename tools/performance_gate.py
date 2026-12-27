@@ -131,7 +131,7 @@ def validate(reply, expected, mode):
     check(reply["event"] == expected["event"], "stale decision")
     dist = validate_dist(reply["policy"], expected)
     check(dist.get(reply["action"], 0) > 0, "invalid sample")
-    scheduled = mode != "base" and (expected["street"] == 3 or (expected["street"] == 2 and mode not in ("river", "plan", "robust")))
+    scheduled = mode != "base" and (expected["street"] == 3 or (expected["street"] == 2 and mode not in ("river", "plan", "robust", "multi")))
     if mode == "defense":
         scheduled = expected["street"] == 3 and expected["legal"] == ["f", "c"]
     check(reply["scheduled"] is scheduled, "unexpected search schedule")
@@ -144,8 +144,13 @@ def validate(reply, expected, mode):
         validate_dist(reply["candidate"], expected)
     eligible = (scheduled and status == "ok" and "candidate" in reply and
                 reply.get("approximate") is False and 0 <= reply.get("gap_pct", -1) <= .3)
+    if mode == "multi" and source == "experimental_dcfr":
+        approx = status == "ok_multi_approx"
+        check(reply.get("approximate") is approx and reply.get("multi_off")==int(approx),
+              "invalid approximate history")
+        eligible = scheduled and status in ("ok","ok_multi_approx") and "candidate" in reply and 0 <= reply.get("gap_pct",-1) <= .3
     if source == "experimental_dcfr":
-        if mode in ("plan","robust"):
+        if mode in ("plan","robust","multi"):
             check(reply.get("gap_scope") in ("river_root","locked_river_root") and
                   reply.get("plan_solves",0)>0 and reply.get("locked",-1)>=0,
                   "missing public plan diagnostics")
@@ -154,7 +159,7 @@ def validate(reply, expected, mode):
             before, after = reply["defense_before"], reply["defense_after"]
             check(after["br_chips"] < before["br_chips"] and
                   after["jam_chips"] <= before["jam_chips"] + 1e-7, "defense risk increased")
-        check(mode in ("river", "hybrid", "defense", "plan", "robust") and eligible and reply["candidate"] == reply["policy"],
+        check(mode in ("river", "hybrid", "defense", "plan", "robust", "multi") and eligible and reply["candidate"] == reply["policy"],
               "unverified search adopted")
     size = reply["footprint_mib"]
     check(type(size) is int and size >= 0, "bad memory sample")
@@ -308,7 +313,7 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--expected-model-sha256")
-    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow", "defense", "plan", "robust"), default="base")
+    parser.add_argument("--mode", choices=("base", "hybrid", "river", "shadow", "defense", "plan", "robust", "multi"), default="base")
     parser.add_argument("--include-defense", action="store_true", help="append the 32 frozen river jam positions")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeat", type=int, default=1)

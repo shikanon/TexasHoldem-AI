@@ -51,7 +51,8 @@ public:
         auto it=active_->tables.find(prefix);
         return it==active_->tables.end() ? nullptr : &it->second;
     }
-    const PolicyTable* choose(const State& root,const Ranges& ranges,const State& current,int budget_ms) {
+    const PolicyTable* choose(const State& root,const Ranges& ranges,const State& current,int budget_ms,
+                              RiverPlan* prepared=nullptr) {
         auto end=Clock::now()+std::chrono::milliseconds(budget_ms);
         auto remaining=[&] {
             return std::max(0,int(std::chrono::duration_cast<std::chrono::milliseconds>(end-Clock::now()).count()));
@@ -59,7 +60,7 @@ public:
         current.validate();
         root.validate();
         if (root.street!=3 || current.street!=3 || current.terminal || root.terminal ||
-            root.initial!=10000 || root.board!=current.board || root.button!=current.button ||
+            (root.initial!=10000 && root.initial!=20000) || root.board!=current.board || root.button!=current.button ||
             root.initial!=current.initial || root.history.size()>current.history.size() ||
             (!root.history.empty() && root.history.back().street==3) ||
             !std::equal(root.history.begin(),root.history.end(),current.history.begin()))
@@ -105,6 +106,11 @@ public:
                             return fail("unsupported_prefix");
                         const RiverPlan empty;
                         fresh=extend_river_plan(root,ranges,at,active_?*active_:empty,remaining(),limit,target);
+                    } else if (prepared && prepared->origin==root && !prepared->tables.empty()) {
+                        // Only supplied by the multi-range selector for this
+                        // exact fresh root. Never substitute for an extension.
+                        fresh=std::move(*prepared);
+                        prepared=nullptr;
                     } else {
                         fresh=solve_river_plan(root,ranges,remaining(),limit,target,true);
                     }

@@ -64,7 +64,7 @@ const std::set<std::string> training = {
     "river", "tag", "lag", "nit", "station", "maniac", "delay", "min", "overbet",
     "nearjam", "odd", "limpraise", "long", "lbr", "lbr-wide", "cfr", "cfr-menu"
 };
-const std::set<std::string> modes = {"base", "river", "shadow", "hybrid", "defense", "plan", "robust"};
+const std::set<std::string> modes = {"base", "river", "shadow", "hybrid", "defense", "plan", "robust", "multi"};
 
 std::uint64_t validate_header(const Json& h) {
     check_fields(h, {"deals","offset","opponent","rules","mode","old","model","old_model",
@@ -211,14 +211,16 @@ struct Stats {
         const bool planned = mode == "defense"
             ? (state.street == 3 && state.call() > 0 && state.stack[1-state.actor] == 0)
             : mode != "base" &&
-            (state.street == 3 || (state.street == 2 && mode != "river" && mode != "plan" && mode != "robust"));
+            (state.street == 3 || (state.street == 2 && mode != "river" && mode != "plan" && mode != "robust" && mode != "multi"));
         if (planned) {
             ++scheduled;
             statuses[status] = statuses.value(status, 0) + 1;
             if (status == "ok" && ms < 3000) ++in_time_ok;
         }
+        const bool approx=status=="ok_multi_approx";
+        if (approx) require(mode=="multi" && source=="experimental_dcfr","bad approximate adoption");
         if (source == "experimental_dcfr") {
-            require(planned && mode != "shadow" && status == "ok", "invalid search adoption");
+            require(planned && mode != "shadow" && (status == "ok" || approx), "invalid search adoption");
             ++adopted;
         }
         emergencies += source == "emergency";
@@ -240,7 +242,7 @@ struct Stats {
         // Arena does not log approximate flags or per-decision memory.
         // Check feasible bounds rather than inventing observations.
         const auto& passed = metrics.at("certified_local");
-        require(passed.is_number_integer() && passed >= adopted && passed <= in_time_ok &&
+        require(passed.is_number_integer() && passed >= adopted-statuses.value("ok_multi_approx",0) && passed <= in_time_ok &&
                 number(metrics.at("sampled_peak_mib")) >= 0, "invalid search or memory counters");
     }
 };
