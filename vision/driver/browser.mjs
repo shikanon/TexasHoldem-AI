@@ -19,7 +19,10 @@ export async function browser(url,{trainerDir,allowInput=false,visible=false,sca
       locale:'zh-CN',serviceWorkers:'block',acceptDownloads:false,permissions:[]})
     let stopped=false,issued=0,used=true,ready=false
     const abort=()=>{stopped=true}
-    await context.route('**/*',r=>r.request().url().startsWith(prefix)?r.continue():(abort(),r.abort()))
+    // Only intercept denials. A catch-all route retains a Playwright request,
+    // response and dispatcher per paint, even after every successful POST.
+    const outside=new RegExp('^(?!'+RegExp.escape(prefix)+')')
+    await context.route(outside,r=>{abort();return r.abort()})
     const page=await context.newPage()
     context.on('page',abort)
     for(const e of ['dialog','popup','download','crash','close','pageerror'])page.on(e,abort)
