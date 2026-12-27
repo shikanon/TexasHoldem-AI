@@ -1,0 +1,1078 @@
+{
+  "meta": {
+    "scope": "Synthetic CLI contracts only. No UI or screen data. The example action is diagnostic, not an optimality assertion.",
+    "base_commit": "4a9c6b53681f2a74dd865aeae37c212632c858a4",
+    "sha256": {
+      "wepoker9_replay": "276c82031b6072cdb4eb32513381d5b203e560e1825374ad8c0619280d83c511",
+      "wepoker9": "f5107a2205dba3dcc2abbf1f22d750800b61a79a8733070dcf024dc808ce81af"
+    }
+  },
+  "replay": {
+    "aba_posts": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": []
+      },
+      "output": {
+        "actor": 2,
+        "bet": [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "call": 6,
+        "closed": false,
+        "dealt": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "paid": [
+          6,
+          9,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pot": 36,
+        "profile": "wpk9-each-1sb",
+        "raise_to": [
+          12,
+          597
+        ],
+        "returned": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          594,
+          591,
+          597,
+          597,
+          597,
+          597,
+          597,
+          597,
+          597
+        ],
+        "street": 0
+      }
+    },
+    "abb_posts": {
+      "input": {
+        "profile": "wpk9-each-1bb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": []
+      },
+      "output": {
+        "actor": 2,
+        "bet": [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "call": 6,
+        "closed": false,
+        "dealt": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "paid": [
+          9,
+          12,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "pot": 63,
+        "profile": "wpk9-each-1bb",
+        "raise_to": [
+          12,
+          594
+        ],
+        "returned": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          591,
+          588,
+          594,
+          594,
+          594,
+          594,
+          594,
+          594,
+          594
+        ],
+        "street": 0
+      }
+    },
+    "sb_turn": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ]
+      },
+      "output": {
+        "actor": 0,
+        "bet": [
+          3,
+          6,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "call": 15,
+        "closed": false,
+        "dealt": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "live": [
+          0,
+          1,
+          2
+        ],
+        "paid": [
+          6,
+          9,
+          21,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pot": 54,
+        "profile": "wpk9-each-1sb",
+        "raise_to": [
+          30,
+          597
+        ],
+        "returned": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          594,
+          591,
+          579,
+          597,
+          597,
+          597,
+          597,
+          597,
+          597
+        ],
+        "street": 0
+      }
+    },
+    "raise_to_87": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ],
+          [
+            0,
+            "r87"
+          ]
+        ]
+      },
+      "output": {
+        "actor": 1,
+        "bet": [
+          87,
+          6,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "call": 81,
+        "closed": false,
+        "dealt": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "live": [
+          0,
+          1,
+          2
+        ],
+        "paid": [
+          90,
+          9,
+          21,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pot": 138,
+        "profile": "wpk9-each-1sb",
+        "raise_to": [
+          156,
+          597
+        ],
+        "returned": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          510,
+          591,
+          579,
+          597,
+          597,
+          597,
+          597,
+          597,
+          597
+        ],
+        "street": 0
+      }
+    },
+    "legal_but_wrong_84": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ],
+          [
+            0,
+            "r84"
+          ]
+        ]
+      },
+      "output": {
+        "actor": 1,
+        "bet": [
+          84,
+          6,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "call": 78,
+        "closed": false,
+        "dealt": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "live": [
+          0,
+          1,
+          2
+        ],
+        "paid": [
+          87,
+          9,
+          21,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pot": 135,
+        "profile": "wpk9-each-1sb",
+        "raise_to": [
+          150,
+          597
+        ],
+        "returned": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack": [
+          513,
+          591,
+          579,
+          597,
+          597,
+          597,
+          597,
+          597,
+          597
+        ],
+        "street": 0
+      }
+    },
+    "underraise": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ],
+          [
+            0,
+            "r29"
+          ]
+        ]
+      },
+      "output": {
+        "error": "illegal raise"
+      }
+    },
+    "skip_seat": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ]
+      },
+      "output": {
+        "error": "out of turn"
+      }
+    },
+    "short_forced": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          4,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": []
+      },
+      "output": {
+        "error": "short forced post needs room rules"
+      }
+    }
+  },
+  "decision": {
+    "small_blind": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "op": "decide",
+        "request_id": 1001,
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "seat": 0,
+        "hole": "AsAh",
+        "board": "",
+        "seed": 29,
+        "continuation": "research",
+        "iterations": 169,
+        "budget_ms": 900
+      },
+      "output": {
+        "action": "r87",
+        "actions": [
+          "f",
+          "c",
+          "r30",
+          "r54",
+          "r45",
+          "r72",
+          "r70",
+          "r41",
+          "r64",
+          "r87",
+          "r597",
+          "r77"
+        ],
+        "actor": 0,
+        "baseline_action": "r87",
+        "baseline_mean_lift": 343.96875,
+        "baseline_reraises": 1252,
+        "baseline_samples": 128,
+        "call": 15,
+        "call_dominated": false,
+        "class": "AA",
+        "continuation_adjusted_ess": 11.96769942738185,
+        "continuation_fallback": 0,
+        "continuation_low_ess": 0,
+        "continuation_mean_ess": 11.96769942738185,
+        "continuation_proposal": "conditional_sis",
+        "continuation_tempered": 0,
+        "continuation_views": 2103,
+        "effective_visits": 1.0,
+        "fallback": "paired_multiway",
+        "field": 3,
+        "infosets": 1500,
+        "insurance": "excluded",
+        "iterations": 169,
+        "leaf": "range_weighted",
+        "limited": false,
+        "max_new_raises": 3,
+        "method": "wpk9_research_v4",
+        "panel": 0,
+        "pot": 54,
+        "raise_to": [
+          30,
+          597
+        ],
+        "request_id": 1001,
+        "sampling": "stratified_sis_169",
+        "spot": 2,
+        "visits": 1
+      }
+    },
+    "private_field": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "op": "decide",
+        "request_id": 1001,
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "seat": 0,
+        "hole": "AsAh",
+        "board": "",
+        "seed": 29,
+        "continuation": "research",
+        "iterations": 169,
+        "budget_ms": 900,
+        "user_id": "synthetic"
+      },
+      "output": {
+        "error": "unexpected fields"
+      }
+    },
+    "wrong_actor": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "op": "decide",
+        "request_id": 1001,
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "seat": 2,
+        "hole": "AsAh",
+        "board": "",
+        "seed": 29,
+        "continuation": "research",
+        "iterations": 169,
+        "budget_ms": 900
+      },
+      "output": {
+        "error": "wrong decision seat"
+      }
+    },
+    "future_board": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "op": "decide",
+        "request_id": 1001,
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "seat": 0,
+        "hole": "AsAh",
+        "board": "2s3c7h",
+        "seed": 29,
+        "continuation": "research",
+        "iterations": 169,
+        "budget_ms": 900
+      },
+      "output": {
+        "error": "wrong card count for street"
+      }
+    },
+    "duplicate_card": {
+      "input": {
+        "profile": "wpk9-each-1sb",
+        "sb": 3,
+        "bb": 6,
+        "button": 8,
+        "stack": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ],
+        "actions": [
+          [
+            2,
+            "r18"
+          ],
+          [
+            3,
+            "f"
+          ],
+          [
+            4,
+            "f"
+          ],
+          [
+            5,
+            "f"
+          ],
+          [
+            6,
+            "f"
+          ],
+          [
+            7,
+            "f"
+          ],
+          [
+            8,
+            "f"
+          ]
+        ],
+        "op": "decide",
+        "request_id": 1001,
+        "mode": "flop_only",
+        "rounding": "floor",
+        "allocation": "proportional",
+        "seat": 0,
+        "hole": "AsAs",
+        "board": "",
+        "seed": 29,
+        "continuation": "research",
+        "iterations": 169,
+        "budget_ms": 900
+      },
+      "output": {
+        "error": "duplicate card"
+      }
+    }
+  }
+}
