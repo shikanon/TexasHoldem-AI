@@ -1,0 +1,1836 @@
+{
+  "schema": "hu100-multi-audit-v1",
+  "rules": "HU100-50-100-0-0-v1",
+  "model_sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+  "scope": "Offline restricted river attacker BR. Lower is better. No whole-game inference.",
+  "inference": "Three paired t comparisons with simultaneous 95% Bonferroni intervals. On River, old and linear coincide. On maniac, old is projected, not a live EV.",
+  "panels": {
+    "river": {
+      "seed": "527193480011",
+      "eligible": 381,
+      "log_sha256": "83e9b412116805f8f35158eedecfad3e663f1161a154dea91cee85b8a9587ec0",
+      "raw_sha256": "3f68c8f450af9843a10c756f544e8dca7e540e0cc5b0cea1883833ad49d9ea25",
+      "summary": {
+        "count": 16,
+        "pressure_selected": 12,
+        "mean_security_loss_bounds_pct": {
+          "multi": [
+            0.028613167131238838,
+            0.2117020863968516
+          ],
+          "linear": [
+            0.011963211674926278,
+            0.1962829567119201
+          ],
+          "old": [
+            0.011963211674926278,
+            0.1962829567119201
+          ]
+        },
+        "mean_joint_tv": {
+          "multi": 0.0672340024568431,
+          "linear": 1.7811249619721209e-13
+        },
+        "vs_old": {
+          "mean_delta_pp": 0.015419129684931492,
+          "simultaneous95_pp": [
+            -0.0036035305570467097,
+            0.034441789926909695
+          ],
+          "mean_delta_bb_per_root": 0.0032730410645600942,
+          "better": 3,
+          "worse": 9,
+          "regressions": [
+            {
+              "deal": 1,
+              "delta_pp": 0.05048624962822277
+            },
+            {
+              "deal": 2,
+              "delta_pp": 0.013647964833932158
+            },
+            {
+              "deal": 4,
+              "delta_pp": 0.010545455826894331
+            },
+            {
+              "deal": 13,
+              "delta_pp": 0.0944410141917958
+            },
+            {
+              "deal": 15,
+              "delta_pp": 0.051990832213579974
+            },
+            {
+              "deal": 18,
+              "delta_pp": 0.0006966516937039885
+            },
+            {
+              "deal": 20,
+              "delta_pp": 0.027215288665360937
+            },
+            {
+              "deal": 25,
+              "delta_pp": 0.010245202327510163
+            },
+            {
+              "deal": 28,
+              "delta_pp": 0.008305736308835488
+            }
+          ]
+        },
+        "vs_linear": {
+          "mean_delta_pp": 0.015419129684931492,
+          "simultaneous95_pp": [
+            -0.0036035305570467097,
+            0.034441789926909695
+          ],
+          "mean_delta_bb_per_root": 0.0032730410645600942,
+          "better": 3,
+          "worse": 9,
+          "regressions": [
+            {
+              "deal": 1,
+              "delta_pp": 0.05048624962822277
+            },
+            {
+              "deal": 2,
+              "delta_pp": 0.013647964833932158
+            },
+            {
+              "deal": 4,
+              "delta_pp": 0.010545455826894331
+            },
+            {
+              "deal": 13,
+              "delta_pp": 0.0944410141917958
+            },
+            {
+              "deal": 15,
+              "delta_pp": 0.051990832213579974
+            },
+            {
+              "deal": 18,
+              "delta_pp": 0.0006966516937039885
+            },
+            {
+              "deal": 20,
+              "delta_pp": 0.027215288665360937
+            },
+            {
+              "deal": 25,
+              "delta_pp": 0.010245202327510163
+            },
+            {
+              "deal": 28,
+              "delta_pp": 0.008305736308835488
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "actions": [
+            "c",
+            "r600",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "Jd4s9sKsTc",
+          "button": 0,
+          "deal": 1,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.13880661537211325,
+            "guard_bound_pct": 0.009999998157430837,
+            "guard_mix": 0.0005316042806953192,
+            "iterations": 352,
+            "joint_tv": 2.18444571496584e-13,
+            "pre_guard_br_bb": -0.13994777760082186,
+            "solve_gap_pct": 0.09673781564569439
+          },
+          "multi": {
+            "br_bb": -0.13274826541672652,
+            "guard_bound_pct": 0.009999997384120024,
+            "guard_mix": 0.0005814551841467619,
+            "iterations": 368,
+            "joint_tv": 0.11370475232590904,
+            "pre_guard_br_bb": -0.13418845868848003,
+            "solve_gap_pct": 0.09438529142038718
+          },
+          "old_br_bb": -0.13880661537211325,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 12.0,
+          "pressure_minus_nominal_pp": [
+            0.04799432426948064,
+            -0.1577391150343875,
+            -0.18930600493183747
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.16316485335572767,
+            -0.13994777760076102
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "x",
+            "r100",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "2h6dQs8sTd",
+          "button": 0,
+          "deal": 2,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.12711645718854,
+            "guard_bound_pct": 0.007501109142387654,
+            "guard_mix": 0.017569929594174027,
+            "iterations": 816,
+            "joint_tv": 5.9721931414314e-14,
+            "pre_guard_br_bb": -0.12771654591993223,
+            "solve_gap_pct": 0.09946915434178294
+          },
+          "multi": {
+            "br_bb": -0.12657053859518272,
+            "guard_bound_pct": 0.009999999426733583,
+            "guard_mix": 0.015095681650564075,
+            "iterations": 800,
+            "joint_tv": 0.069727674945421,
+            "pre_guard_br_bb": -0.12697711442909013,
+            "solve_gap_pct": 0.09928979760747536
+          },
+          "old_br_bb": -0.12711645718854,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 4.0,
+          "pressure_minus_nominal_pp": [
+            0.0184857872710457,
+            -0.05322003066052052,
+            -0.11290168982554367
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.13567407826725997,
+            -0.12771654591991732
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "r300",
+            "c",
+            "x",
+            "r450",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "3s5c7s8dKh",
+          "button": 0,
+          "deal": 4,
+          "defender": 0,
+          "linear": {
+            "br_bb": 5.235242985594543,
+            "guard_bound_pct": 0.009999999946200261,
+            "guard_mix": 0.06626823171973228,
+            "iterations": 176,
+            "joint_tv": 3.173912957700865e-13,
+            "pre_guard_br_bb": 5.232925165075273,
+            "solve_gap_pct": 0.08183909046334747
+          },
+          "multi": {
+            "br_bb": 5.236824803968577,
+            "guard_bound_pct": 0.009999999971217473,
+            "guard_mix": 0.06076912418939173,
+            "iterations": 176,
+            "joint_tv": 0.10117802308587712,
+            "pre_guard_br_bb": 5.23441155138613,
+            "solve_gap_pct": 0.09605867382169511
+          },
+          "old_br_bb": 5.235242985594543,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 15.0,
+          "pressure_minus_nominal_pp": [
+            0.009909242072379807,
+            -0.02704877420364347,
+            -0.06761375531321144
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            5.208373437932948,
+            5.2329251650719515
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "x",
+            "x",
+            "x",
+            "r100",
+            "c"
+          ],
+          "board": "TsTh7d8d5h",
+          "button": 0,
+          "deal": 11,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.4855728016534382,
+            "guard_bound_pct": 0.009999994578799107,
+            "guard_mix": 0.0006510636303573847,
+            "iterations": 880,
+            "joint_tv": 5.589611658693858e-14,
+            "pre_guard_br_bb": -0.4863638078805163,
+            "solve_gap_pct": 0.09908466443140362
+          },
+          "multi": {
+            "br_bb": -0.48561561305936785,
+            "guard_bound_pct": 0.009999994261033701,
+            "guard_mix": 0.0006775339134037495,
+            "iterations": 832,
+            "joint_tv": 0.11562228824093361,
+            "pre_guard_br_bb": -0.48656215281258786,
+            "solve_gap_pct": 0.09970122455828179
+          },
+          "old_br_bb": -0.4855728016534382,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 4.0,
+          "pressure_minus_nominal_pp": [
+            -0.004958623301792438,
+            -0.19524159692334472,
+            -0.2949923266213299
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.49429058103497425,
+            -0.48636380788046196
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "r600",
+            "c",
+            "x",
+            "r900",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "Kh8c4dAcQc",
+          "button": 0,
+          "deal": 13,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.322172342131988,
+            "guard_bound_pct": 0.009999999254954579,
+            "guard_mix": 0.006499299313873053,
+            "iterations": 144,
+            "joint_tv": 1.9810918475735036e-13,
+            "pre_guard_br_bb": -0.32817234168494896,
+            "solve_gap_pct": 0.08772522054303013
+          },
+          "multi": {
+            "br_bb": -0.29384003787444923,
+            "guard_bound_pct": 0.009999999840703542,
+            "guard_mix": 0.04728398425504565,
+            "iterations": 128,
+            "joint_tv": 0.11166431288659485,
+            "pre_guard_br_bb": -0.3008175419930113,
+            "solve_gap_pct": 0.09520427244664376
+          },
+          "old_br_bb": -0.322172342131988,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 30.0,
+          "pressure_minus_nominal_pp": [
+            0.09118266563976726,
+            -0.3315101449221373,
+            -0.5440147496202175
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.3808074740106371,
+            -0.328172341684819
+          ]
+        },
+        {
+          "actions": [
+            "r325",
+            "c",
+            "x",
+            "x",
+            "r488",
+            "c"
+          ],
+          "board": "Ah8dJcJdKc",
+          "button": 0,
+          "deal": 15,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.1552757759464801,
+            "guard_bound_pct": 0.009999995501677218,
+            "guard_mix": 0.08535427111200988,
+            "iterations": 224,
+            "joint_tv": 2.9965919590496215e-13,
+            "pre_guard_br_bb": -0.15852777448362582,
+            "solve_gap_pct": 0.09719666465373204
+          },
+          "multi": {
+            "br_bb": -0.146822066628552,
+            "guard_bound_pct": 0.00999999572310118,
+            "guard_mix": 0.08340798877179623,
+            "iterations": 304,
+            "joint_tv": 0.12411552219746155,
+            "pre_guard_br_bb": -0.15049384145989517,
+            "solve_gap_pct": 0.09617639549351334
+          },
+          "old_br_bb": -0.1552757759464801,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 16.26,
+          "pressure_minus_nominal_pp": [
+            0.04940918218775073,
+            -0.1656418832103167,
+            -2.160724618471278
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.19013612982892486,
+            -0.1585277744835312
+          ]
+        },
+        {
+          "actions": [
+            "r200",
+            "r650",
+            "c",
+            "x",
+            "r975",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "Th6c6dQd7h",
+          "button": 0,
+          "deal": 18,
+          "defender": 0,
+          "linear": {
+            "br_bb": 7.7271650383228625,
+            "guard_bound_pct": 0.009999999268558608,
+            "guard_mix": 0.005390806356444955,
+            "iterations": 144,
+            "joint_tv": 2.3206344499345526e-13,
+            "pre_guard_br_bb": 7.724162761605267,
+            "solve_gap_pct": 0.08619683539752714
+          },
+          "multi": {
+            "br_bb": 7.727391450123316,
+            "guard_bound_pct": 0.009999999786516509,
+            "guard_mix": 0.003666991600766778,
+            "iterations": 128,
+            "joint_tv": 0.08947127186990887,
+            "pre_guard_br_bb": 7.724153797140647,
+            "solve_gap_pct": 0.08192762632079044
+          },
+          "old_br_bb": 7.7271650383228625,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 32.5,
+          "pressure_minus_nominal_pp": [
+            -2.758296806157288e-05,
+            -0.0037123245962795356,
+            -0.02187163313766615
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            7.668134818593278,
+            7.72416276160167
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "r600",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "5dJh3sJsKc",
+          "button": 0,
+          "deal": 20,
+          "defender": 0,
+          "linear": {
+            "br_bb": 2.7233871220300245,
+            "guard_bound_pct": 0.009999975175517668,
+            "guard_mix": 8.941278792917728e-05,
+            "iterations": 240,
+            "joint_tv": 1.7256730580856308e-13,
+            "pre_guard_br_bb": 2.7230940782205537,
+            "solve_gap_pct": 0.09881635123717558
+          },
+          "multi": {
+            "br_bb": 2.726652956669868,
+            "guard_bound_pct": 0.009999984393917891,
+            "guard_mix": 9.384192526340485e-05,
+            "iterations": 256,
+            "joint_tv": 0.12631668469203622,
+            "pre_guard_br_bb": 2.7260598037009474,
+            "solve_gap_pct": 0.09677046836023469
+          },
+          "old_br_bb": 2.7233871220300245,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 12.0,
+          "pressure_minus_nominal_pp": [
+            0.02471437900326012,
+            -0.13200684471318025,
+            -0.18221659292452752
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            2.6993781539226918,
+            2.7230940782196136
+          ]
+        },
+        {
+          "actions": [
+            "r325",
+            "r963",
+            "r1929",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "9c2hKh6hKc",
+          "button": 0,
+          "deal": 25,
+          "defender": 0,
+          "linear": {
+            "br_bb": 6.213820034805377,
+            "guard_bound_pct": 0.00999999957046676,
+            "guard_mix": 0.004577239975333214,
+            "iterations": 144,
+            "joint_tv": 1.0286637589645377e-13,
+            "pre_guard_br_bb": 6.206106968186251,
+            "solve_gap_pct": 0.08292480731298361
+          },
+          "multi": {
+            "br_bb": 6.217772633863331,
+            "guard_bound_pct": 0.00999999924493221,
+            "guard_mix": 0.004903877852484584,
+            "iterations": 144,
+            "joint_tv": 0.1112204848860957,
+            "pre_guard_br_bb": 6.211267179338178,
+            "solve_gap_pct": 0.08454429697499746
+          },
+          "old_br_bb": 6.213820034805377,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 38.58,
+          "pressure_minus_nominal_pp": [
+            0.013375352908047866,
+            -0.012533916558868818,
+            -0.18540735272023842
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            6.1421221868622675,
+            6.206106968184965
+          ]
+        },
+        {
+          "actions": [
+            "r325",
+            "c",
+            "x",
+            "r488",
+            "c",
+            "x",
+            "r1220",
+            "c"
+          ],
+          "board": "4dAsKd6hJs",
+          "button": 0,
+          "deal": 28,
+          "defender": 0,
+          "linear": {
+            "br_bb": -7.029168316357242,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 1.0,
+            "iterations": 96,
+            "joint_tv": 1.2350311493244145e-13,
+            "pre_guard_br_bb": -7.029168316357266,
+            "solve_gap_pct": 0.09936897188319087
+          },
+          "multi": {
+            "br_bb": -7.0257912039740695,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 1.0,
+            "iterations": 96,
+            "joint_tv": 0.044038044663382576,
+            "pre_guard_br_bb": -7.025791203974065,
+            "solve_gap_pct": 0.09800990420147415
+          },
+          "old_br_bb": -7.029168316357242,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 40.66,
+          "pressure_minus_nominal_pp": [
+            0.008305736308907108,
+            -0.015934616508195245,
+            -0.011222967647332422
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -7.109975164290924,
+            -7.029168316355514
+          ]
+        },
+        {
+          "actions": [
+            "r250",
+            "c",
+            "r250",
+            "c",
+            "x",
+            "r1000",
+            "c"
+          ],
+          "board": "Qs6cAh3d7d",
+          "button": 0,
+          "deal": 34,
+          "defender": 0,
+          "linear": {
+            "br_bb": -7.74030817085564,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 1.0,
+            "iterations": 256,
+            "joint_tv": 2.4586918231680795e-13,
+            "pre_guard_br_bb": -7.740308170855639,
+            "solve_gap_pct": 0.08821157448133098
+          },
+          "multi": {
+            "br_bb": -7.74030817085564,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 1.0,
+            "iterations": 256,
+            "joint_tv": 2.4586918231680795e-13,
+            "pre_guard_br_bb": -7.740308170855639,
+            "solve_gap_pct": 0.08821157448133098
+          },
+          "old_br_bb": -7.74030817085564,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 30.0,
+          "pressure_minus_nominal_pp": [
+            0.10156554527063427,
+            0.027587186188194945,
+            -0.5342447075866167
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -7.793235115540645,
+            -7.740308170851846
+          ]
+        },
+        {
+          "actions": [
+            "r250",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "3c5hJd3h8c",
+          "button": 0,
+          "deal": 40,
+          "defender": 0,
+          "linear": {
+            "br_bb": -0.39152573782926486,
+            "guard_bound_pct": 0.00999999939292968,
+            "guard_mix": 0.00496519380249083,
+            "iterations": 608,
+            "joint_tv": 1.5597946409471418e-13,
+            "pre_guard_br_bb": -0.392525737768558,
+            "solve_gap_pct": 0.09905785549676623
+          },
+          "multi": {
+            "br_bb": -0.39152573782926486,
+            "guard_bound_pct": 0.00999999939292968,
+            "guard_mix": 0.00496519380249083,
+            "iterations": 608,
+            "joint_tv": 1.5597946409471418e-13,
+            "pre_guard_br_bb": -0.392525737768558,
+            "solve_gap_pct": 0.09905785549676623
+          },
+          "old_br_bb": -0.39152573782926486,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 5.0,
+          "pressure_minus_nominal_pp": [
+            0.004827847947547969,
+            0.0021768036602623627,
+            0.000975485769668111
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -0.4024315233181122,
+            -0.39252573776843563
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "r600",
+            "c",
+            "x",
+            "x",
+            "r900",
+            "c"
+          ],
+          "board": "7hJh4cQs9s",
+          "button": 0,
+          "deal": 46,
+          "defender": 0,
+          "linear": {
+            "br_bb": 6.335976397674747,
+            "guard_bound_pct": 0.00999999651314743,
+            "guard_mix": 0.0007380275055766106,
+            "iterations": 144,
+            "joint_tv": 1.3168037195199377e-13,
+            "pre_guard_br_bb": 6.336389951102051,
+            "solve_gap_pct": 0.09525732717929335
+          },
+          "multi": {
+            "br_bb": 6.335976397674747,
+            "guard_bound_pct": 0.00999999651314743,
+            "guard_mix": 0.0007380275055766106,
+            "iterations": 144,
+            "joint_tv": 1.3168037195199377e-13,
+            "pre_guard_br_bb": 6.336389951102051,
+            "solve_gap_pct": 0.09525732717929335
+          },
+          "old_br_bb": 6.335976397674747,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 30.0,
+          "pressure_minus_nominal_pp": [
+            0.4195120939935393,
+            -0.1176214710938806,
+            -3.9258565727539323
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            6.279235554792802,
+            6.336389951100378
+          ]
+        },
+        {
+          "actions": [
+            "r325",
+            "c",
+            "x",
+            "r488",
+            "c",
+            "x",
+            "r1220",
+            "c"
+          ],
+          "board": "Jh7c8dKsAh",
+          "button": 0,
+          "deal": 49,
+          "defender": 0,
+          "linear": {
+            "br_bb": -13.900554787316283,
+            "guard_bound_pct": 0.009999999806679982,
+            "guard_mix": 0.07006033672951162,
+            "iterations": 112,
+            "joint_tv": 1.7072476533507416e-13,
+            "pre_guard_br_bb": -13.908686787159056,
+            "solve_gap_pct": 0.08238706035631517
+          },
+          "multi": {
+            "br_bb": -13.90059740844236,
+            "guard_bound_pct": 0.009999999662605789,
+            "guard_mix": 0.07503075595013797,
+            "iterations": 112,
+            "joint_tv": 0.034267548386784634,
+            "pre_guard_br_bb": -13.908516080165349,
+            "solve_gap_pct": 0.0801690949547363
+          },
+          "old_br_bb": -13.900554787316283,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 40.66,
+          "pressure_minus_nominal_pp": [
+            0.0004198401222773935,
+            -0.0038071055676060736,
+            -0.013850111116516396
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -13.975683944636062,
+            -13.908686787154306
+          ]
+        },
+        {
+          "actions": [
+            "r200",
+            "c",
+            "x",
+            "r400",
+            "c",
+            "x",
+            "r900",
+            "c"
+          ],
+          "board": "Td8sAh5h7s",
+          "button": 0,
+          "deal": 51,
+          "defender": 0,
+          "linear": {
+            "br_bb": -6.081590224963068,
+            "guard_bound_pct": 0.00999999998760517,
+            "guard_mix": 0.8872585271019489,
+            "iterations": 192,
+            "joint_tv": 1.4293218938154378e-13,
+            "pre_guard_br_bb": -6.087590224955643,
+            "solve_gap_pct": 0.08754626356493797
+          },
+          "multi": {
+            "br_bb": -6.081590224963068,
+            "guard_bound_pct": 0.00999999998760517,
+            "guard_mix": 0.8872585271019489,
+            "iterations": 192,
+            "joint_tv": 1.4293218938154378e-13,
+            "pre_guard_br_bb": -6.087590224955643,
+            "solve_gap_pct": 0.08754626356493797
+          },
+          "old_br_bb": -6.081590224963068,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 30.0,
+          "pressure_minus_nominal_pp": [
+            0.033303843697602864,
+            -0.07818177921354788,
+            0.02817169302545282
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -6.140117983092861,
+            -6.087590224953899
+          ]
+        },
+        {
+          "actions": [
+            "r212",
+            "c",
+            "x",
+            "r212",
+            "c",
+            "x",
+            "r424",
+            "c"
+          ],
+          "board": "Jh3h5c8c8h",
+          "button": 0,
+          "deal": 56,
+          "defender": 0,
+          "linear": {
+            "br_bb": 1.6855854970317896,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 1.0,
+            "iterations": 208,
+            "joint_tv": 2.2239142851411057e-13,
+            "pre_guard_br_bb": 1.6855854970317836,
+            "solve_gap_pct": 0.09342755902527472
+          },
+          "multi": {
+            "br_bb": 1.68224552821709,
+            "guard_bound_pct": 0.009999999996022853,
+            "guard_mix": 0.8010937068611383,
+            "iterations": 304,
+            "joint_tv": 0.03441743112840799,
+            "pre_guard_br_bb": 1.680524903947329,
+            "solve_gap_pct": 0.09924877771021594
+          },
+          "old_br_bb": 1.6855854970317896,
+          "old_source": "robust",
+          "outside": null,
+          "pot_bb": 16.96,
+          "pressure_minus_nominal_pp": [
+            -0.029838402620583907,
+            -0.07560900654591703,
+            -0.10507181283252172
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            1.6538948690096575,
+            1.6855854970310307
+          ]
+        }
+      ]
+    },
+    "maniac": {
+      "seed": "72402863103",
+      "eligible": 75,
+      "log_sha256": "2068d4f4cb8b1cc5e21f1637eed6e1604938d57af953a671f5c18b41b8520c56",
+      "raw_sha256": "d0f6cc8546536a8d7f955c30ee49af88656b514e998289762fad310b46090bbc",
+      "summary": {
+        "count": 16,
+        "pressure_selected": 13,
+        "mean_security_loss_bounds_pct": {
+          "multi": [
+            6.915863294513567,
+            7.098489846032831
+          ],
+          "linear": [
+            7.25555922830494,
+            7.438185779824204
+          ],
+          "old": [
+            22.196254780027246,
+            22.37888133154651
+          ]
+        },
+        "mean_joint_tv": {
+          "multi": 0.7299531564459448,
+          "linear": 0.7924172539799501
+        },
+        "vs_old": {
+          "mean_delta_pp": -15.280391485513677,
+          "simultaneous95_pp": [
+            -29.659423594906073,
+            -0.9013593761212828
+          ],
+          "mean_delta_bb_per_root": -2.474987859371917,
+          "better": 14,
+          "worse": 2,
+          "regressions": [
+            {
+              "deal": 39,
+              "delta_pp": 10.680043424847744
+            },
+            {
+              "deal": 46,
+              "delta_pp": 11.001524103374711
+            }
+          ]
+        },
+        "vs_linear": {
+          "mean_delta_pp": -0.33969593379137275,
+          "simultaneous95_pp": [
+            -1.1636066887954921,
+            0.4842148212127466
+          ],
+          "mean_delta_bb_per_root": -0.10535517579229506,
+          "better": 11,
+          "worse": 2,
+          "regressions": [
+            {
+              "deal": 10,
+              "delta_pp": 1.8964856421975593
+            },
+            {
+              "deal": 142,
+              "delta_pp": 0.053076581146440205
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "actions": [
+            "c",
+            "x",
+            "r100",
+            "r700",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "TdQsQc8s3d",
+          "button": 0,
+          "deal": 9,
+          "defender": 1,
+          "linear": {
+            "br_bb": -7.597920820145183,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 192,
+            "joint_tv": 0.670527971524802,
+            "pre_guard_br_bb": -7.59792082014518,
+            "solve_gap_pct": 0.09689196372054099
+          },
+          "multi": {
+            "br_bb": -7.663460328326976,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 192,
+            "joint_tv": 0.537383972130394,
+            "pre_guard_br_bb": -7.663460328326985,
+            "solve_gap_pct": 0.08469900179242629
+          },
+          "old_br_bb": -6.025124357266292,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              550,
+              700,
+              850
+            ],
+            "index": 3,
+            "street": 1
+          },
+          "pot_bb": 16.0,
+          "pressure_minus_nominal_pp": [
+            -0.009729167641541324,
+            -0.1819922990117806,
+            -0.5516318271835716
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -7.714217527553884,
+            -7.682704695205987
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "r1650",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "KhAd5s9dKs",
+          "button": 0,
+          "deal": 10,
+          "defender": 1,
+          "linear": {
+            "br_bb": -7.499855375074532,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 128,
+            "joint_tv": 0.9811188024909329,
+            "pre_guard_br_bb": -7.499855375074545,
+            "solve_gap_pct": 0.08047352358445806
+          },
+          "multi": {
+            "br_bb": -6.874015113149337,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 128,
+            "joint_tv": 0.9532004457024102,
+            "pre_guard_br_bb": -6.874015113149338,
+            "solve_gap_pct": 0.0902111364712892
+          },
+          "old_br_bb": -3.8865179961188225,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 33.0,
+          "pressure_minus_nominal_pp": [
+            0.14523583130060946,
+            -0.2321635663749032,
+            -0.8513315060044155
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -13.286540299833861,
+            -13.229690403368615
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "r1650",
+            "c",
+            "x",
+            "x",
+            "r2475",
+            "c"
+          ],
+          "board": "Qs3dQh9s6d",
+          "button": 0,
+          "deal": 18,
+          "defender": 1,
+          "linear": {
+            "br_bb": -37.76331282846802,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 80,
+            "joint_tv": 0.9987221268679772,
+            "pre_guard_br_bb": -37.76331282846802,
+            "solve_gap_pct": 0.07732458364960787
+          },
+          "multi": {
+            "br_bb": -38.05950624998702,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 80,
+            "joint_tv": 0.9749829804330791,
+            "pre_guard_br_bb": -38.05950624998698,
+            "solve_gap_pct": 0.07042527908587971
+          },
+          "old_br_bb": -34.31789090703363,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 82.5,
+          "pressure_minus_nominal_pp": [
+            0.06337408233493332,
+            -0.039531194365301545,
+            -0.40570173589081976
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -41.345061346119664,
+            -41.19057739500005
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "4h2s4s6dAc",
+          "button": 0,
+          "deal": 22,
+          "defender": 1,
+          "linear": {
+            "br_bb": -0.126392380918084,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 416,
+            "joint_tv": 0.6574581968664507,
+            "pre_guard_br_bb": -0.12639238091808194,
+            "solve_gap_pct": 0.0981313531161019
+          },
+          "multi": {
+            "br_bb": -0.168171600674924,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 368,
+            "joint_tv": 0.5735172137563773,
+            "pre_guard_br_bb": -0.16817160067492104,
+            "solve_gap_pct": 0.09559611794253907
+          },
+          "old_br_bb": 6.644892238272186,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 8.0,
+          "pressure_minus_nominal_pp": [
+            0.020652678106226948,
+            -0.08911645788081306,
+            -0.18801313602028288
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.4181006309277278,
+            -0.40306413205645186
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "r1650",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "4d4s9d8dJh",
+          "button": 0,
+          "deal": 39,
+          "defender": 1,
+          "linear": {
+            "br_bb": 4.710286634834728,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 176,
+            "joint_tv": 0.9928376357870016,
+            "pre_guard_br_bb": 4.710286634834721,
+            "solve_gap_pct": 0.08418573079141177
+          },
+          "multi": {
+            "br_bb": 4.686528211926591,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 160,
+            "joint_tv": 0.971716186096943,
+            "pre_guard_br_bb": 4.686528211926597,
+            "solve_gap_pct": 0.07692553042760024
+          },
+          "old_br_bb": 1.1621138817268357,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 33.0,
+          "pressure_minus_nominal_pp": [
+            -0.011965211373661466,
+            -0.04678316474135751,
+            -0.06341578106619719
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -7.111742155809705,
+            -7.0503065155416165
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "r1200",
+            "r2700",
+            "c",
+            "r4650",
+            "c"
+          ],
+          "board": "8d4s7dJsTc",
+          "button": 0,
+          "deal": 46,
+          "defender": 1,
+          "linear": {
+            "br_bb": -28.492585436760322,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 32,
+            "joint_tv": 0.9651752626160891,
+            "pre_guard_br_bb": -28.492585436760322,
+            "solve_gap_pct": 0.08243090382688933
+          },
+          "multi": {
+            "br_bb": -28.492585436760322,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 32,
+            "joint_tv": 0.9651752626160891,
+            "pre_guard_br_bb": -28.492585436760322,
+            "solve_gap_pct": 0.08243090382688933
+          },
+          "old_br_bb": -45.544947796991124,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 155.0,
+          "pressure_minus_nominal_pp": [
+            0.36183645967342554,
+            -1.6043249107213573,
+            -3.5812175277516802
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -47.71482931411303,
+            -47.43025986408706
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "r1200",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "8d5hJhTcKd",
+          "button": 0,
+          "deal": 50,
+          "defender": 1,
+          "linear": {
+            "br_bb": -4.82944705021476,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 176,
+            "joint_tv": 0.6842584446720043,
+            "pre_guard_br_bb": -4.829447050214767,
+            "solve_gap_pct": 0.09589589365504203
+          },
+          "multi": {
+            "br_bb": -5.01715454583355,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 176,
+            "joint_tv": 0.5196230266094957,
+            "pre_guard_br_bb": -5.017154545833562,
+            "solve_gap_pct": 0.09697213276479921
+          },
+          "old_br_bb": -0.47117024839573374,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 32.0,
+          "pressure_minus_nominal_pp": [
+            0.11228923476834803,
+            -0.3505883135663006,
+            -0.5591833940207436
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -5.835252047631219,
+            -5.7723360218146675
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "8sQc6hAh3h",
+          "button": 0,
+          "deal": 86,
+          "defender": 1,
+          "linear": {
+            "br_bb": -1.7908568099217568,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 432,
+            "joint_tv": 0.5034619021111826,
+            "pre_guard_br_bb": -1.7908568099217563,
+            "solve_gap_pct": 0.09460462546922166
+          },
+          "multi": {
+            "br_bb": -1.7951607296232135,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 448,
+            "joint_tv": 0.45347432866258797,
+            "pre_guard_br_bb": -1.7951607296232117,
+            "solve_gap_pct": 0.09528410917830943
+          },
+          "old_br_bb": -0.68818039266243,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 8.0,
+          "pressure_minus_nominal_pp": [
+            0.014614091775738622,
+            -0.05524339150156782,
+            -0.06586339816441757
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -1.8974899953530837,
+            -1.882258641083107
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "x",
+            "r800",
+            "c"
+          ],
+          "board": "9s6hAd4h2h",
+          "button": 0,
+          "deal": 90,
+          "defender": 1,
+          "linear": {
+            "br_bb": -3.947687035103131,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 160,
+            "joint_tv": 0.7354880802043268,
+            "pre_guard_br_bb": -3.9476870351031383,
+            "solve_gap_pct": 0.09058965531906082
+          },
+          "multi": {
+            "br_bb": -3.947687035103131,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 160,
+            "joint_tv": 0.7354880802043268,
+            "pre_guard_br_bb": -3.9476870351031383,
+            "solve_gap_pct": 0.09058965531906082
+          },
+          "old_br_bb": 2.134263572783829,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 24.0,
+          "pressure_minus_nominal_pp": [
+            0.016613339606932433,
+            0.0013318175747336256,
+            -0.12007304416545725
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -4.48199061274337,
+            -4.439695780707054
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "r600",
+            "c",
+            "r1500",
+            "c"
+          ],
+          "board": "Td3hQc2sAs",
+          "button": 0,
+          "deal": 108,
+          "defender": 1,
+          "linear": {
+            "br_bb": -10.74449437008776,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 96,
+            "joint_tv": 0.7726615024312365,
+            "pre_guard_br_bb": -10.74449437008775,
+            "solve_gap_pct": 0.09571017013629264
+          },
+          "multi": {
+            "br_bb": -10.768088715048673,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 112,
+            "joint_tv": 0.7280084786448856,
+            "pre_guard_br_bb": -10.76808871504866,
+            "solve_gap_pct": 0.09943764898219286
+          },
+          "old_br_bb": -5.012087089581457,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 50.0,
+          "pressure_minus_nominal_pp": [
+            0.010856422391369702,
+            -0.011882134597151964,
+            -0.03951671620190502
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -11.92191641609241,
+            -11.83897253004892
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "r1650",
+            "c",
+            "x",
+            "x",
+            "x",
+            "x"
+          ],
+          "board": "AhKh4c5c7h",
+          "button": 0,
+          "deal": 114,
+          "defender": 1,
+          "linear": {
+            "br_bb": -6.206290814507656,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 192,
+            "joint_tv": 0.9721507679603443,
+            "pre_guard_br_bb": -6.206290814507643,
+            "solve_gap_pct": 0.09942129377168385
+          },
+          "multi": {
+            "br_bb": -6.34246336572677,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 192,
+            "joint_tv": 0.9479408837029589,
+            "pre_guard_br_bb": -6.342463365726758,
+            "solve_gap_pct": 0.09288693717572317
+          },
+          "old_br_bb": -2.3570297040578354,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 33.0,
+          "pressure_minus_nominal_pp": [
+            0.043248697770942396,
+            -0.1191013235620081,
+            -0.4584873680260535
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -9.070677448886807,
+            -9.013625070327636
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "r1200",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "7c6dAh3h9s",
+          "button": 0,
+          "deal": 120,
+          "defender": 1,
+          "linear": {
+            "br_bb": -8.339516262684787,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 96,
+            "joint_tv": 0.8017192610162617,
+            "pre_guard_br_bb": -8.339516262684793,
+            "solve_gap_pct": 0.08664031236516183
+          },
+          "multi": {
+            "br_bb": -8.339516262684787,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 96,
+            "joint_tv": 0.8017192610162617,
+            "pre_guard_br_bb": -8.339516262684793,
+            "solve_gap_pct": 0.08664031236516183
+          },
+          "old_br_bb": -3.6313775460881232,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 32.0,
+          "pressure_minus_nominal_pp": [
+            0.4183771644396078,
+            -1.351642238330418,
+            -2.8467947321225076
+          ],
+          "selected": false,
+          "value_bounds_bb": [
+            -9.77600037595206,
+            -9.717442314037932
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "r1200",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "KhTdAs2d2h",
+          "button": 0,
+          "deal": 125,
+          "defender": 1,
+          "linear": {
+            "br_bb": -5.994463292742886,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 240,
+            "joint_tv": 0.6492335184772478,
+            "pre_guard_br_bb": -5.994463292742888,
+            "solve_gap_pct": 0.09699076233954429
+          },
+          "multi": {
+            "br_bb": -7.405490156997843,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 192,
+            "joint_tv": 0.48497202727703376,
+            "pre_guard_br_bb": -7.405490156997839,
+            "solve_gap_pct": 0.08594200117438788
+          },
+          "old_br_bb": -2.05674663380815,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 32.0,
+          "pressure_minus_nominal_pp": [
+            0.09329660984619888,
+            -2.4606400333217717,
+            -7.868566989582746
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -7.765032594985658,
+            -7.708727429550481
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "x",
+            "r1200",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "Qs8h3sTdKs",
+          "button": 0,
+          "deal": 128,
+          "defender": 1,
+          "linear": {
+            "br_bb": -6.414632907781574,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 144,
+            "joint_tv": 0.7313556647406194,
+            "pre_guard_br_bb": -6.414632907781569,
+            "solve_gap_pct": 0.08789522959147433
+          },
+          "multi": {
+            "br_bb": -6.536119467679162,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 144,
+            "joint_tv": 0.5570143905078394,
+            "pre_guard_br_bb": -6.536119467679172,
+            "solve_gap_pct": 0.08691817984335515
+          },
+          "old_br_bb": -2.9522961280080318,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 32.0,
+          "pressure_minus_nominal_pp": [
+            0.06765488533658304,
+            -0.17760332665713086,
+            -0.3261068342178002
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -7.240102688794564,
+            -7.182717350526593
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "r600",
+            "c",
+            "x",
+            "x"
+          ],
+          "board": "Ah7c6dJd3c",
+          "button": 0,
+          "deal": 137,
+          "defender": 1,
+          "linear": {
+            "br_bb": 0.2144337083535125,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 240,
+            "joint_tv": 0.6999167074885381,
+            "pre_guard_br_bb": 0.2144337083535123,
+            "solve_gap_pct": 0.09474515476530954
+          },
+          "multi": {
+            "br_bb": 0.18793465119696465,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 240,
+            "joint_tv": 0.6543238548279605,
+            "pre_guard_br_bb": 0.18793465119695532,
+            "solve_gap_pct": 0.0932618575684799
+          },
+          "old_br_bb": 6.127066844342489,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 20.0,
+          "pressure_minus_nominal_pp": [
+            0.06362641344888416,
+            -0.19989754378567315,
+            -0.18899662795988065
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -0.42226225963880537,
+            -0.3850344499313699
+          ]
+        },
+        {
+          "actions": [
+            "r400",
+            "c",
+            "r600",
+            "c",
+            "r1500",
+            "c"
+          ],
+          "board": "6d9hQdAh8c",
+          "button": 0,
+          "deal": 142,
+          "defender": 1,
+          "linear": {
+            "br_bb": 4.047485295541951,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 112,
+            "joint_tv": 0.8625902184241863,
+            "pre_guard_br_bb": 4.047485295541931,
+            "solve_gap_pct": 0.08813810067639906
+          },
+          "multi": {
+            "br_bb": 4.074023586115171,
+            "guard_bound_pct": 0.0,
+            "guard_mix": 0.0,
+            "iterations": 112,
+            "joint_tv": 0.8207101109464745,
+            "pre_guard_br_bb": 4.074023586115157,
+            "solve_gap_pct": 0.07587315239324767
+          },
+          "old_br_bb": 8.01390545447998,
+          "old_source": "projected_model",
+          "outside": {
+            "amounts": [
+              325,
+              400,
+              475
+            ],
+            "index": 0,
+            "street": 0
+          },
+          "pot_bb": 50.0,
+          "pressure_minus_nominal_pp": [
+            0.00040486823323702785,
+            -0.047562968839595314,
+            -0.07622095050054907
+          ],
+          "selected": true,
+          "value_bounds_bb": [
+            -1.4589280148690267,
+            -1.3682263456150576
+          ]
+        }
+      ]
+    }
+  }
+}

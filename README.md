@@ -9,6 +9,10 @@ python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
 python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
 ```
 
+## HU100 1.6.0 RC1 多范围研究
+
+使用 `--mode multi` 比较原生及混合先验下的河牌防守。保留默认基准。CFR 按 100 BB 交换座位，Slumbot 使用独立 200 BB 适配器，结果分别统计。[候选记录](versions/hu100-v1.6.0-rc1/README.md) · [求解方法](docs/multi-range.md) · [对战与局部评测](reports/hu100-v1.6.0.md)
+
 ## HU100 非标准下注研究
 
 [范围研究 01](reports/hu100-range-01.md)比较四种河牌范围估计，验证相邻下注金额能解释哪些手牌分布。实验仅在离线评测中启用，沿用 1.5.0 实时引擎和原有回退。

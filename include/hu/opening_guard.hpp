@@ -18,7 +18,7 @@ inline OpeningGuard guard_opening(const State& root,const Ranges& ranges,
                                   const PolicyTable& network,RiverPlan& plan) {
     root.validate();
     const auto& original=plan.root;
-    if (root.initial!=10000 || root.street!=3 || root.terminal ||
+    if ((root.initial!=10000 && root.initial!=20000) || root.street!=3 || root.terminal ||
         (!root.history.empty() && root.history.back().street==3) ||
         root!=plan.origin || network.size()!=1326 || original.status!="ok" ||
         !(original.error_pct>=0 && original.error_pct<=.3) ||

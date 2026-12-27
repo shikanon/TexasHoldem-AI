@@ -28,7 +28,7 @@ FAMILY = {
     }.items()
     for name in names.split()
 }
-MODES = {"base", "shadow", "river", "hybrid", "defense", "plan", "robust"}
+MODES = {"base", "shadow", "river", "hybrid", "defense", "plan", "robust", "multi"}
 CFR_RELEASE = "v0.5.3"
 CFR_DIGEST = "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e"
 CFR_MODES = {"exact": {"positive-mass"}, "translated": {"positive-mass-witness"},
@@ -207,8 +207,12 @@ def load(path):
             for key in ("decisions", "scheduled", "certified_local", "adopted", "emergencies",
                         "ge_3s", "gt_10s"):
                 require(type(m[key]) is int and 0 <= m[key] <= count[version], "bad counter " + key)
+            multi = header["mode" if version=="new" else "old"]=="multi"
+            approx = m.get("statuses",{}).get("ok_multi_approx",0)
+            require(type(approx) is int and 0<=approx<=m["adopted"] and (multi or not approx),
+                    "invalid approximate adoption")
             require(m["decisions"] == count[version] and m["gt_10s"] <= m["ge_3s"] and
-                    m["adopted"] <= m["certified_local"] <= m["scheduled"], "inconsistent counters")
+                    m["adopted"] <= m["certified_local"]+approx <= m["scheduled"], "inconsistent counters")
             stats[version] = m
             seats[version] = {"BTN": seats[version][0] / n, "BB": seats[version][1] / n}
             key = "bb100" if version == "new" else "old_bb100"

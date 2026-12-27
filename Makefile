@@ -219,3 +219,22 @@ build/range_panel: tools/range_panel.cpp build/game.o build/river.o build/solver
 range-panel-test: build/range_panel
 	build/range_panel --self-test
 	python3 -B tests/range_panel_test.py
+
+build/multi_audit: tools/multi_audit.cpp build/game.o build/river.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) $(STRESS_LD) -o $@
+
+build/slumbot_multi: tools/slumbot_multi.cpp $(CORE) | build/hu
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) $(LDLIBS) -o $@
+
+build/multi_range_test: tests/multi_range_test.cpp build/game.o build/solver.o build/common.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(filter %.o,$^) -o $@
+
+.PHONY: multi-test
+multi-test: build/multi_range_test build/multi_audit build/slumbot_multi
+	build/multi_range_test
+	build/multi_audit --self-test
+	python3 -B tools/multi_audit.py --self-test
+	python3 -B tests/slumbot_pair16_test.py
+	python3 -B tests/plan_match_test.py
+	python3 -B tests/performance_gate_test.py
+	python3 -B tests/evaluate_test.py

@@ -1,0 +1,400 @@
+{
+  "plan": {
+    "schema": "slumbot-hu200-two-mode-pilot-01",
+    "initial": 20000,
+    "blinds": [
+      50,
+      100
+    ],
+    "endpoint": "https://slumbot.com/slumbot/api/",
+    "hands_per_block": 16,
+    "count": 256,
+    "seed": "3599873539783974289",
+    "blocks": [
+      {
+        "round": 1,
+        "mode": "multi",
+        "seed": "657155223119305713"
+      },
+      {
+        "round": 1,
+        "mode": "robust",
+        "seed": "522895916092833822"
+      },
+      {
+        "round": 2,
+        "mode": "multi",
+        "seed": "882089170793984703"
+      },
+      {
+        "round": 2,
+        "mode": "robust",
+        "seed": "429644833933531124"
+      },
+      {
+        "round": 3,
+        "mode": "multi",
+        "seed": "151882931666276007"
+      },
+      {
+        "round": 3,
+        "mode": "robust",
+        "seed": "660365442994540840"
+      },
+      {
+        "round": 4,
+        "mode": "robust",
+        "seed": "822691108426060515"
+      },
+      {
+        "round": 4,
+        "mode": "multi",
+        "seed": "1084319898240346919"
+      },
+      {
+        "round": 5,
+        "mode": "robust",
+        "seed": "905427331484141146"
+      },
+      {
+        "round": 5,
+        "mode": "multi",
+        "seed": "748385709085626720"
+      },
+      {
+        "round": 6,
+        "mode": "robust",
+        "seed": "97951802549774703"
+      },
+      {
+        "round": 6,
+        "mode": "multi",
+        "seed": "107807952570708737"
+      },
+      {
+        "round": 7,
+        "mode": "robust",
+        "seed": "951475972950798018"
+      },
+      {
+        "round": 7,
+        "mode": "multi",
+        "seed": "376592067096268542"
+      },
+      {
+        "round": 8,
+        "mode": "multi",
+        "seed": "1066049606389880210"
+      },
+      {
+        "round": 8,
+        "mode": "robust",
+        "seed": "234226657856306643"
+      }
+    ],
+    "concurrent_requests": 1,
+    "anonymous": true,
+    "protocol": "Eight rounds, randomly permuted balanced starting modes. Each block uses a new anonymous session with independent local RNG. Complete 16 hands per block. Never retry uncertain moves. Start a fresh session on a network interruption, record every interruption. Stop on 401/403/429 or 8 interruptions. No score-based stopping.",
+    "estimand": "Actual multi minus robust bb/100. Exploratory t interval over eight round-level contrasts (different deals, independent rounds assumed). Slumbot baseline_winnings is a secondary client-minus-self-play contrast.",
+    "assets": {
+      "build/slumbot_multi": "18abc76fe55e044444ff45f44fb09fbb158d01c2dace69ba6fe4d93a91cb6924",
+      "build/hu": "fc97cee2e4342ef9a1d1ebadea41d1dd36b810c883960836059f9e0a97738d73",
+      ".local/models/river-compact.onnx": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      ".local/onnx/lib/libonnxruntime.1.dylib": "b46713ea6a25a5227541c21001f6422c1ccdeaecc369aa026a61b752520325c3",
+      "tools/slumbot_pair16.py": "4e96aaca06315e0493ef7c395a31058af8c5774e331fbf53d3a3360662627721",
+      "tools/slumbot_match.py": "4e534f1bd8dfccc1298470a6da8d82b697c0643a1e45cfaf3bc3241062abb881",
+      "tools/evaluate.py": "03d08129232067777bbb90d8a13b697cc9e582d8bb3372125b54bf7f1a22e25e",
+      "tests/slumbot_replay.py": "db376a391190e64974be019d783b69f5c94722c87846e8dfd9e3c26d05b98653",
+      "tests/slumbot_policy_replay.py": "2a29ff937a54581f6e30c09192a8961e739cd017523b69dc171dc52155e23325"
+    },
+    "created": "2026-12-27T07:37:30.972401+00:00"
+  },
+  "receipt": {
+    "hands": 256,
+    "interrupted_requests": 7,
+    "sessions": 23,
+    "wall_s": 806.9629132919999,
+    "sha256": {
+      "plan.json": "b3b3aeea5d373c307db745d8cc7e8265f921a4ba0f079b9d46787ac538e003de",
+      "hands.jsonl": "02ded9b62af807cca3e350fdccf2da98b3c1b4ec5290b77225b81f7e9363908c",
+      "errors.jsonl": "4d03433668775e8e6b42f7f27880bd204525de39df322e910090bc69a506a5e3"
+    }
+  },
+  "interruptions": [
+    {
+      "after": 138,
+      "block": 8,
+      "session": 9,
+      "mode": "robust",
+      "kind": "timeout",
+      "actions": 2
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 10,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 11,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 12,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 13,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 14,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    },
+    {
+      "after": 138,
+      "block": 8,
+      "session": 15,
+      "mode": "robust",
+      "kind": "gaierror",
+      "actions": 0
+    }
+  ],
+  "by_mode": {
+    "robust": {
+      "hands": 128,
+      "net_bb": -22.5,
+      "interruptions": 7,
+      "missing_sensitivity_bb100": [
+        -1053.7037037037037,
+        1020.3703703703703
+      ],
+      "local_ms": {
+        "n": 391,
+        "maximum": 2048.4950419998995,
+        "p95": 1094.3126460000485
+      },
+      "river": {
+        "requests": 50,
+        "adopted": 41,
+        "multi": 0,
+        "statuses": {
+          "ok": 41,
+          "approximate_history": 5,
+          "plan_abandoned": 2,
+          "timeout": 2
+        },
+        "approximate": 5
+      },
+      "emergencies": 0,
+      "seats": {
+        "BB": {
+          "hands": 64,
+          "winnings": -120.515625,
+          "baseline_winnings": -204.109375
+        },
+        "BTN": {
+          "hands": 64,
+          "winnings": 85.359375,
+          "baseline_winnings": -87.296875
+        }
+      },
+      "winnings": {
+        "mean": -17.578125,
+        "sample_sd_bb": 8.583758753918499,
+        "t95": [
+          -167.71200466425617,
+          132.55575466425617
+        ],
+        "bootstrap95": null
+      },
+      "baseline_winnings": {
+        "mean": -145.703125,
+        "sample_sd_bb": 10.280267342289159,
+        "t95": [
+          -325.50971839698377,
+          34.10346839698374
+        ],
+        "bootstrap95": null
+      }
+    },
+    "multi": {
+      "hands": 128,
+      "net_bb": 25.1,
+      "interruptions": 0,
+      "missing_sensitivity_bb100": [
+        19.609375,
+        19.609375
+      ],
+      "local_ms": {
+        "n": 403,
+        "maximum": 2047.9199580000227,
+        "p95": 1566.9407419000772
+      },
+      "river": {
+        "requests": 58,
+        "adopted": 49,
+        "multi": 32,
+        "statuses": {
+          "ok": 43,
+          "ok_multi_approx": 6,
+          "multi_incomplete": 8,
+          "timeout": 1
+        },
+        "approximate": 6
+      },
+      "emergencies": 0,
+      "seats": {
+        "BB": {
+          "hands": 64,
+          "winnings": 29.953125,
+          "baseline_winnings": -73.953125
+        },
+        "BTN": {
+          "hands": 64,
+          "winnings": 9.265625,
+          "baseline_winnings": -84.484375
+        }
+      },
+      "winnings": {
+        "mean": 19.609375,
+        "sample_sd_bb": 12.149762139817135,
+        "t95": [
+          -192.89554031066635,
+          232.11429031066635
+        ],
+        "bootstrap95": null
+      },
+      "baseline_winnings": {
+        "mean": -79.21875,
+        "sample_sd_bb": 16.204898060815356,
+        "t95": [
+          -362.64985345725484,
+          204.21235345725484
+        ],
+        "bootstrap95": null
+      }
+    }
+  },
+  "unit": "bb/100 except *_bb and *_ms",
+  "contrast": {
+    "winnings": {
+      "block_means": [
+        -265.125,
+        455.4375,
+        -250.0,
+        -195.1875,
+        18.75,
+        68.0,
+        185.9375,
+        805.4375,
+        77.0625,
+        -350.0,
+        -42.5,
+        120.3125,
+        -398.75,
+        213.9375,
+        -136.4375,
+        -290.625
+      ],
+      "multi_minus_robust": [
+        -720.5625,
+        -54.8125,
+        -49.25,
+        619.5,
+        -427.0625,
+        162.8125,
+        612.6875,
+        154.1875
+      ],
+      "mean": 37.1875,
+      "round_t95": [
+        -350.51190581329325,
+        424.88690581329325
+      ]
+    },
+    "baseline_winnings": {
+      "block_means": [
+        494.25,
+        -400.8125,
+        -237.5,
+        -123.3125,
+        231.25,
+        -544.5,
+        98.4375,
+        -494.5625,
+        48.9375,
+        -681.25,
+        198.125,
+        -64.0625,
+        -451.875,
+        4.5625,
+        113.5625,
+        9.375
+      ],
+      "multi_minus_robust": [
+        895.0625,
+        -114.1875,
+        775.75,
+        -593.0,
+        -730.1875,
+        -262.1875,
+        456.4375,
+        104.1875
+      ],
+      "mean": 66.484375,
+      "round_t95": [
+        -438.4372265141269,
+        571.4059765141269
+      ]
+    }
+  },
+  "duplicate_deals": false,
+  "coverage": "Adopted solver and multi counts over all client river decisions including fallbacks",
+  "settlement": {
+    "verified": true,
+    "log_sha256": "02ded9b62af807cca3e350fdccf2da98b3c1b4ec5290b77225b81f7e9363908c",
+    "engine": "independent-python-high-seven-v1",
+    "first_index": 0,
+    "rules": "HU200-50-100",
+    "net_bb": 2.6,
+    "bb100": 1.015625,
+    "by_seat": {
+      "BB": {
+        "hands": 128,
+        "net_chips": -5796
+      },
+      "BTN": {
+        "hands": 128,
+        "net_chips": 6056
+      }
+    },
+    "hands": 256,
+    "net_chips": 260,
+    "actions": 1559,
+    "decisions": 794,
+    "showdowns": 62,
+    "folds": 194,
+    "wins": 119,
+    "losses": 135,
+    "ties": 2
+  }
+}

@@ -49,7 +49,7 @@ def validate(plan):
             pool and len(set(pool))==len(pool) and set(pool)<=set(FAMILY)-{'cfr-menu'} and
             plan['probes']==[], 'invalid plan')
     require(tuple(versions)==SIDES and (versions['new']['mode'],versions['old']['mode']) in
-            {('plan','defense'),('plan','base'),('robust','plan')} and
+            {('plan','defense'),('plan','base'),('robust','plan'),('multi','robust')} and
             versions['new']['name']!=versions['old']['name'], 'wrong comparison')
     require(plan['assets']==sc.hashed(sc.ROOT,ASSETS) and
             plan['cfr_cache']==(sc.cfr_identity() if 'cfr' in pool else None), 'evaluator or cache drift')
@@ -141,10 +141,12 @@ class Arm:
         used = False
         for event,source,status,ms,_ in hand['decisions']:
             river = phases[event]==3
-            scheduled = ((self.mode in ('plan','robust') and river) or
+            scheduled = ((self.mode in ('plan','robust','multi') and river) or
                          (self.mode=='defense' and jam and event==len(phases)-1))
+            if status=='ok_multi_approx':
+                require(self.mode=='multi' and source=='experimental_dcfr','bad approximate event')
             require(source in ('river_v3','experimental_dcfr','emergency') and
-                    (source!='experimental_dcfr' or (scheduled and status=='ok')) and
+                    (source!='experimental_dcfr' or (scheduled and status in ('ok','ok_multi_approx'))) and
                     (source=='emergency' or scheduled==(status!='not_requested')), 'invalid search trace')
             self.all.append(ms)
             if river:
@@ -169,7 +171,7 @@ class Arm:
                       statuses=dict(self.statuses), decisions=len(self.all), max_ms=max(self.all,default=0),
                       ge_3s=sum(ms>=3000 for ms in self.all), gt_10s=sum(ms>10000 for ms in self.all))
         require(all(stats[k]==v for k,v in counts.items()) and
-                self.adopted<=stats['certified_local']<=self.statuses['ok'] and
+                self.adopted-self.statuses['ok_multi_approx']<=stats['certified_local']<=self.statuses['ok'] and
                 finite(stats['sampled_peak_mib']) and stats['sampled_peak_mib']>=0, 'footer mismatch')
         return dict(live_river_hands=self.live, adopted_hands=self.adopted_hands,
                     adoption=self.adopted/len(self.scheduled) if self.scheduled else None,

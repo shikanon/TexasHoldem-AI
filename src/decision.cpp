@@ -4,6 +4,7 @@
 #include "hu/river.hpp"
 #include "hu/solver.hpp"
 #include "hu/river_strategy.hpp"
+#include "hu/multi_range.hpp"
 
 #include <algorithm>
 #include <cerrno>
@@ -37,10 +38,10 @@ namespace memory { Level test_pressure(Level actual); }
 #endif
 namespace {
 bool valid_mode(const std::string& mode) {
-    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense" || mode=="plan" || mode=="robust";
+    return mode=="base" || mode=="shadow" || mode=="river" || mode=="hybrid" || mode=="defense" || mode=="plan" || mode=="robust" || mode=="multi";
 }
 bool facing_river_jam(const State& s) {
-    return s.initial==10000 && s.street==3 && !s.terminal && s.call()>0 &&
+    return (s.initial==10000 || s.initial==20000) && s.street==3 && !s.terminal && s.call()>0 &&
            !s.stack[1-s.actor] && !s.history.empty() && s.history.back().street==3 &&
            s.history.back().action.kind==Kind::Raise;
 }
@@ -246,12 +247,18 @@ struct Search {
     int threads;
     std::list<Entry> preflop,postflop;
     PlanSession session;
+    State prior_root;
+    int prior_defender=-1;
+    Ranges prior_ranges{};
+    Json prior_stats;
     Search(River& net,const Config& cfg):model(net),threads(cfg.threads) {}
     Json search(const State& s,const Json& data) {
         double start=now_ms(),end=data.at("deadline").get<double>();
         const bool defense=data.value("defense",false);
         const bool plan=data.value("plan",false);
         const bool robust=data.value("robust",false);
+        const bool multi=data.value("multi",false);
+        if (multi && !robust) throw std::invalid_argument("multi requires robust mode");
         if (robust && !plan) throw std::invalid_argument("expected robust public plan");
         if (plan && (defense || s.street!=3))
             throw std::invalid_argument("plan requires a live river");
@@ -264,7 +271,7 @@ struct Search {
         };
         trim();
         if (!settings.lanes) return {{"status","memory_pressure"},{"memory_reason","critical"}};
-        State p=State::start(s.button);
+        State p=State::start(s.button,s.initial);
         Ranges ranges;
         for (auto& r:ranges) r.fill(1);
         const auto& committed=data.at("committed");
@@ -315,7 +322,7 @@ struct Search {
                 while(blocked(hand_of(j),q.board)) ++j;
                 bool off=false;
                 likelihood(model.predict(q,hand_of(j)),a,off);
-                if (off) return {{"status","approximate_history"},{"approximate",true}};
+                if (off && !multi) return {{"status","approximate_history"},{"approximate",true}};
             }
         }
         const bool direct_jam=robust && s.history.size()==prefix+1 && facing_river_jam(s);
@@ -356,7 +363,7 @@ struct Search {
             auto& entry=work[i];
             if (!entry.table)
                 return {{"status","range_budget"},{"hits",hits},{"range_ms",now_ms()-start}};
-            if (i<prefix)
+            if (i<prefix && !multi)
                 approx |= condition(ranges[entry.s.actor],entry.s,*entry.table,s.history[i].action);
         }
         for (auto i:missing) {
@@ -364,17 +371,41 @@ struct Search {
             cache.push_front(work[i]);
         }
         trim();
-        for (auto& r:ranges) normalize(r,s.board);
+        std::unique_ptr<RiverPlan> prepared;
+        if (multi) {
+            // Only reuse a public computation for the same seat and root.
+            // No private cards or observed river action enter these priors.
+            if (prior_defender!=s.actor || prior_root!=p) {
+                MultiRange mr;
+                try {
+                    for (size_t i=0;i<prefix;++i)
+                        mr.observe(work[i].s,*work[i].table,s.history[i].action);
+                    prepared=std::make_unique<RiverPlan>();
+                    ranges=mr.finish(p,s.actor,int(end-now_ms()-25),prepared.get());
+                } catch (const std::invalid_argument&) {
+                    return {{"status","unsupported_history"},{"approximate",true}};
+                } catch (const std::runtime_error&) {
+                    return {{"status","multi_incomplete"},{"approximate",mr.off_count>0}};
+                }
+                prior_stats={{"multi_used",mr.selected},{"multi_delta_pct",mr.delta_pct},
+                             {"multi_off",mr.off_count}};
+                prior_root=p;
+                prior_defender=s.actor;
+                prior_ranges=ranges;
+            } else ranges=prior_ranges;
+            approx=prior_stats.at("multi_off")==1;
+        } else for (auto& r:ranges) normalize(r,s.board);
         double t=now_ms();
         if (plan) {
             Json response={{"range_ms",t-start},{"hits",hits},{"approximate",approx},
                 {"search_lanes",lanes},{"batch_size",settings.batch},{"river_event",prefix}};
-            if (approx) {
+            if (multi) response.update(prior_stats);
+            else if (approx) {
                 response["status"]="approximate_history";
                 return response;
             }
             if (direct_jam) session.set_opening(*work.at(prefix).table);
-            const auto* policy=session.choose(p,ranges,s,int(end-t));
+            const auto* policy=session.choose(p,ranges,s,int(end-t),prepared.get());
             if (robust) {
                 const auto g=session.guard();
                 response.update({{"opening_guard",direct_jam},{"guard_mix",g.mix},
@@ -549,7 +580,16 @@ int worker(const Config& cfg,bool searching) {
         try {
             if (!net) net=std::make_unique<River>(cfg.model,searching?std::min(2,cfg.threads):cfg.threads);
             if (searching && !search) search=std::make_unique<Search>(*net,cfg);
-            auto s=decode(j);
+            // The Slumbot adapter is the only 200 BB entry point. Public
+            // HU100 encoders and arena fixtures retain their original schema.
+            auto s=State::start();
+            if (j.value("worker_initial",10000)==20000) {
+                s=State::start(j.at("button").get<int>(),20000);
+                auto board=parse_cards(j.at("board").get<std::string>());
+                for (const auto& t:j.at("actions")) advance(s,parse_action(t.get<std::string>()),board);
+                s.reveal(board);
+                s.validate();
+            } else s=decode(j);
             if (j.value("warmup",false)) {
                 net->predict(s,{0,1});
                 response["result"]=true;
@@ -571,7 +611,7 @@ struct Controller::Impl {
     memory::Guard guard;
     explicit Impl(const Config& c):cfg(c),base(c,false),search(c,true) {
         if (!valid_mode(cfg.mode))
-            throw std::invalid_argument("expected base, shadow, river, hybrid, defense, plan or robust");
+            throw std::invalid_argument("expected base, shadow, river, hybrid, defense, plan, robust or multi");
         if (cfg.limit_ms<50 || cfg.limit_ms>2850 || cfg.threads<1 || cfg.threads>8)
             throw std::invalid_argument("limit 50..2850 ms, threads 1..8");
         signal(SIGPIPE,SIG_IGN);
@@ -589,9 +629,11 @@ struct Controller::Impl {
     Decision choose(const State& s,Hand h,Rng& rng) {
         const auto started=now_ms();
         s.validate();
-        if (s.terminal || s.initial!=10000 || h[0]<0 || h[1]<0 || h[0]>=52 || h[1]>=52 ||
+        const bool multi=cfg.mode=="multi";
+        const bool robust=cfg.mode=="robust" || multi;
+        if (s.terminal || (s.initial!=10000 && !(robust && s.initial==20000)) || h[0]<0 || h[1]<0 || h[0]>=52 || h[1]>=52 ||
             h[0]==h[1] || blocked(h,s.board))
-            throw std::invalid_argument("expected live 100BB decision with two unblocked cards");
+            throw std::invalid_argument("expected supported live decision with two unblocked cards");
         if (h[0]>h[1]) std::swap(h[0],h[1]);
         const auto index=s.history.size();
         if (auto it=decisions.find(index); it!=decisions.end()) {
@@ -602,7 +644,7 @@ struct Controller::Impl {
         bool prior_emergency=false, abandoned=false;
         for (auto& [n,c]:decisions) {
             const auto& p=c.state;
-            if (n>=index || p.actor!=s.actor || p.button!=s.button || c.hand!=h ||
+            if (n>=index || p.actor!=s.actor || p.button!=s.button || p.initial!=s.initial || c.hand!=h ||
                 p.board.size()>s.board.size() || !std::equal(p.board.begin(),p.board.end(),s.board.begin()) ||
                 !std::equal(p.history.begin(),p.history.end(),s.history.begin()) ||
                 c.decision.action!=s.history[n].action)
@@ -611,13 +653,13 @@ struct Controller::Impl {
             abandoned |= p.street==3 && c.table.is_null();
         }
         auto call=encode(s);
+        if (s.initial==20000) call["worker_initial"]=20000;
         Dist fallback={{{s.call()?Kind::Fold:Kind::Check},1}};
         Decision d{{},fallback,{{"source","emergency"},{"status","not_requested"}}};
         auto& info=d.stats;
         const auto hard=started+cfg.limit_ms;
         const auto reserve=std::min(180.,cfg.limit_ms*.12);
         const bool defense=cfg.mode=="defense";
-        const bool robust=cfg.mode=="robust";
         const bool plan=cfg.mode=="plan" || robust;
         const bool scheduled=defense ? facing_river_jam(s) :
             cfg.mode!="base" && (s.street==3 || (s.street==2 && cfg.mode!="river" && !plan));
@@ -655,6 +697,7 @@ struct Controller::Impl {
                 if (defense) call["defense"]=true;
                 if (plan) call["plan"]=true;
                 if (robust) call["robust"]=true;
+                if (multi) call["multi"]=true;
                 long peak=0;
                 const auto watch=[&] {
                     auto current=memory();
@@ -716,7 +759,15 @@ struct Controller::Impl {
                             throw std::runtime_error("unverified river plan scope");
                     }
                     auto table=unpack(s,result.at("root"));
-                    const bool approve=cfg.mode!="shadow" && !result.at("approximate").get<bool>() &&
+                    if (multi) {
+                        const auto delta=result.at("multi_delta_pct").get<std::array<double,3>>();
+                        const int off=result.at("multi_off");
+                        if (off<0 || off>1 || (off==1)!=result.at("approximate").get<bool>() ||
+                            result.at("multi_used")!=MultiRange::accept(delta) ||
+                            !std::all_of(delta.begin(),delta.end(),[](double x){return std::isfinite(x);}))
+                            throw std::runtime_error("invalid multi-range decision");
+                    }
+                    const bool approve=cfg.mode!="shadow" && (multi || !result.at("approximate").get<bool>()) &&
                         result.at("status")=="ok" && result.at("gap_pct").get<double>()<=.3 &&
                         now_ms()<hard-25;
                     info["candidate"]=encode(table[combo(h)]);
@@ -744,6 +795,8 @@ struct Controller::Impl {
             info["status"]="stale";
             root=nullptr;
         }
+        if (multi && info["source"]=="experimental_dcfr" && info.at("approximate")==true)
+            info["status"]="ok_multi_approx";
         check_policy(s,d.policy);
         d.action=sample(d.policy,rng);
         info["event"]=index;
