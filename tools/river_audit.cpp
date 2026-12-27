@@ -380,7 +380,10 @@ void self_test() {
     near(ref.br_ev[0],-100);
     require(std::abs(ref.br_ev[1]-100)<.01,"DCFR reference differs from analytic value");
     auto loss=metrics(call,ref.br_ev,facing.pot()).at("security_loss_bb_bounds");
-    require(loss[0][0]<=19 && loss[0][1]>=19,"analytic loss outside bounds");
+    // The hand-pair sum can yield 1999.9999999999998 chips for a 2000
+    // chip payoff. Allow one ULP around the analytical 19 BB test value.
+    require(loss[0][0]<=std::nextafter(19.,20.) && loss[0][1]>=std::nextafter(19.,18.),
+            "analytic loss outside bounds");
     Audit checks(root,w);
     auto fold=checks.score(checks.build(root,2,nullptr),Policy::CheckFold);
     near(fold.br[0],100);

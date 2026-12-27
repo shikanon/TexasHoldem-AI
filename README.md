@@ -9,6 +9,10 @@ python3 -B tools/scenarios.py resolve --players 2 --rules HU100-50-100-0-0-v1
 python3 -B tools/import_reference.py ~/Downloads/hu100-v1-portable.zip
 ```
 
+## HU100 非标准下注研究
+
+[范围研究 01](reports/hu100-range-01.md)比较四种河牌范围估计，验证相邻下注金额能解释哪些手牌分布。实验仅在离线评测中启用，沿用 1.5.0 实时引擎和原有回退。
+
 ## HU100 研究版 1.5.0
 
 用 `--mode robust` 启用。河牌求解目标收紧到 0.10%。面对对手河牌第一次行动直接全下时，限制策略修正给对手增加的最佳响应收益。旧模式和默认基准保留。[版本卡](versions/hu100-v1.5.0/README.md) · [实现与数学边界](docs/robust-river.md) · [评测报告](reports/hu100-v1.5.0.md)
