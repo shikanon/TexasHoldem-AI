@@ -1,5 +1,6 @@
 // Strict public-state replay. Terminal evidence is only accepted by "settle".
 #include "multi/search.hpp"
+#include "multi/blueprint.hpp"
 
 #include <iostream>
 #include <limits>
@@ -98,8 +99,15 @@ Json dispatch(const Json& q) {
         const int n = integer(q.at("iterations"));
         require(budget >= 1 && budget <= 2400 && n >= 1 && n <= 1000000, "search limits");
         const auto leaf=q.value("continuation","checkdown");
-        require(leaf=="rollout" || leaf=="checkdown" || leaf=="multiway","unknown continuation");
-        Search cfg{unsigned(integer(q.at("seed"))), unsigned(n), started+budget, !decide,leaf!="checkdown",leaf=="multiway"};
+        const bool fast=leaf=="blueprint" || leaf=="prior", research=leaf=="research";
+        require(leaf=="rollout" || leaf=="checkdown" || leaf=="multiway" || research ||
+                (fast && decide),"unknown continuation");
+        const bool compatible=sb==3 && bb==6 && fees.rounding==Rounding::Floor &&
+                              fees.allocation==Allocation::Proportional;
+        require(leaf!="blueprint" || compatible,"unsupported blueprint rules");
+        const int panel=compatible && leaf!="prior" ? bp::room(start.ante_each,fees) : -1;
+        Search cfg{unsigned(integer(q.at("seed"))), unsigned(n), started+budget, !decide,leaf!="checkdown",
+                   leaf=="multiway" || research,research,panel,fast};
         auto result = search(state,fees,events,board,hand,cfg);
         result["actor"] = state.actor;
         result["call"] = state.call();

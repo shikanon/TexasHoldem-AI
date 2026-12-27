@@ -6,8 +6,8 @@ import { isDeepStrictEqual as same } from 'node:util'
 import { Worker, decisionInput, defaultBinary } from './wepoker9_worker.mjs'
 
 const schema = 'wpk9-public-book-v1'
-const method = 'wpk9_multiway_v3'
-const defaults = {profile:'wpk9-each-1sb',sb:3,bb:6,button:8,stack:Array(9).fill(600),
+const modes={multiway:['wpk9_multiway_v3','multiway'],research:['wpk9_research_v4','range_weighted']}
+const defaults = {continuation:'multiway',profile:'wpk9-each-1sb',sb:3,bb:6,button:8,stack:Array(9).fill(600),
   mode:'flop_only',rounding:'floor',allocation:'proportional',actions:[],
   seeds:[17,29],iterations:2704,budget_ms:2400}
 const ranks = '23456789TJQKA'
@@ -32,8 +32,10 @@ function publicRoot(q) {
       /^(?:f|x|c|r[1-9][0-9]{0,9})$/.test(p[1]),'bad action')
     return [p[0],p[1]]
   })
+  const continuation=q.continuation
+  check(typeof continuation==='string' && Object.hasOwn(modes,continuation),'invalid continuation')
   return {op:'solve',profile,sb,bb,button,mode,rounding,allocation,stack:Array.from(stack),
-    actions:history,board:'',continuation:'multiway'}
+    actions:history,board:'',continuation}
 }
 
 function config(input) {
@@ -44,13 +46,14 @@ function config(input) {
   check(amount(iterations) && iterations<=1000000 && amount(budget_ms) && budget_ms<=2400 &&
     Array.isArray(seeds) && seeds.length>=2 && seeds.length<=32 && Array.from(seeds).every(integer) &&
     new Set(seeds).size===seeds.length,'invalid search or duplicate seeds')
-  const {op,board,continuation,...room} = publicRoot(q)
+  const {op,board,...room} = publicRoot(q)
   return {...room,iterations,budget_ms,seeds:Array.from(seeds)}
 }
 
-function clean(result, iterations) {
+function clean(result, iterations, continuation) {
+  const [method,leaf]=modes[continuation]
   const {actor,pot,call,actions,raise_to:bounds} = result
-  check(result.method===method && result.leaf==='multiway' && result.limited===false &&
+  check(result.method===method && result.leaf===leaf && result.limited===false &&
     result.iterations===iterations && seat(actor) && amount(pot) && integer(call),'incomplete solve')
   const raises = bounds!==undefined
   if (raises) check(Array.isArray(bounds) && bounds.length===2 && bounds.every(amount) &&
@@ -73,10 +76,15 @@ function clean(result, iterations) {
     check(amount(n) && Array.isArray(prob) && prob.length===actions.length &&
       prob.every(p=>Number.isFinite(p) && p>=0 && p<=1) && Math.abs(total(prob)-1)<1e-9,'bad policy')
     rows[key] = {visits:n,prob:[...prob]}
+    if (continuation==='research') {
+      const e=row.effective_visits
+      check(Number.isFinite(e) && e>=1-1e-8 && e<=n+1e-8,'invalid effective sample size')
+      rows[key].effective_visits=Math.min(n,e)
+    }
     visits+=n
   }
   check(visits===iterations,'missing visits')
-  return {method,leaf:'multiway',limited:false,iterations,actor,pot,call,
+  return {method,leaf,limited:false,iterations,actor,pot,call,
     ...(raises ? {raise_to:[...bounds]} : {}),actions:[...actions],rows}
 }
 
@@ -87,24 +95,27 @@ function merge(data) {
   let header
   for (const {seed,result} of data.runs) {
     check(settings.seeds.includes(seed) && !samples.has(seed),'unknown or duplicate seed')
-    const {rows,...meta} = clean(result,settings.iterations)
+    const {rows,...meta} = clean(result,settings.iterations,settings.continuation)
     header ??= meta
     check(same(meta,header),'inconsistent engine replies')
     samples.set(seed,rows)
   }
   const rows = new Map()
+  const mass=r=>r.effective_visits??r.visits
   let supported = 0
   for (const key of new Set([...samples.values()].flatMap(Object.keys))) {
-    const draws = [...samples.values()].map(r=>r[key]).filter(r=>r?.visits>=8)
+    const draws = [...samples.values()].map(r=>r[key]).filter(r=>r?.visits>=8 && mass(r)>=6)
     const visits = total(draws.map(r=>r.visits))
-    if (draws.length<2 || visits<32) continue
+    const effective=total(draws.map(mass))
+    if (draws.length<2 || visits<32 || effective<24) continue
     supported++
     let tv = 0
     for (const a of draws) for (const b of draws)
       tv = Math.max(tv,total(a.prob.map((p,i)=>Math.abs(p-b.prob[i])))/2)
     if (tv>.20+1e-12) continue
-    const prob = header.actions.map((_,i)=>total(draws.map(r=>r.visits*r.prob[i]))/visits)
-    rows.set(key,{visits,prob,max_tv:tv,seeds:draws.length})
+    const prob = header.actions.map((_,i)=>total(draws.map(r=>mass(r)*r.prob[i]))/effective)
+    rows.set(key,{visits,prob,max_tv:tv,seeds:draws.length,
+      ...(settings.continuation==='research'?{effective_visits:effective}:{})})
   }
   return {root:publicRoot(settings),header,rows,supported}
 }
@@ -126,7 +137,7 @@ export async function buildBook(file, input={}, {binary=defaultBinary}={}) {
           attempts.push({seed,status:'limited',iterations:integer(r.iterations) ? r.iterations : null})
           continue
         }
-        const result = clean(r,iterations)
+        const result = clean(r,iterations,settings.continuation)
         data.runs.push({seed,result})
         attempts.push({seed,status:'accepted',iterations})
       } catch (e) {
@@ -161,7 +172,7 @@ function stamp(binary) {
 export class BookWorker {
   #binary
   #stamp
-  #book
+  #books=new Map()
   #worker
   #closed=false
   #hits=0
@@ -171,20 +182,30 @@ export class BookWorker {
     this.#stamp=stamp(this.#binary)
     this.#worker=new Worker({binary:this.#binary})
     try {
-      check(statSync(file).size<=16*1024*1024,'book too large')
-      const {data,sha256} = JSON.parse(readFileSync(file,'utf8'))
-      check(checksum(data)===sha256 && data.engine_sha256===sha(readFileSync(this.#binary)),'stale book')
-      this.#book=merge(data)
-    } catch { this.#book=undefined }
+      const files=Array.isArray(file)?file:[file]
+      check(files.length>0 && files.length<=128,'invalid file count')
+      const hash=sha(readFileSync(this.#binary))
+      let bytes=0
+      for (const path of files) {
+        const n=statSync(path).size
+        bytes+=n
+        check(n<=16*1024*1024 && bytes<=32*1024*1024,'book too large')
+        const {data,sha256} = JSON.parse(readFileSync(path,'utf8'))
+        check(checksum(data)===sha256 && data.engine_sha256===hash,'stale book')
+        const book=merge(data), key=checksum(book.root)
+        check(!this.#books.has(key),'duplicate root')
+        this.#books.set(key,book)
+      }
+    } catch { this.#books.clear() }
   }
   get stats() {
-    return {stable_classes:this.#book?.rows.size??0,hits:this.#hits,misses:this.#misses}
+    return {stable_classes:total([...this.#books.values()].map(b=>b.rows.size)),hits:this.#hits,misses:this.#misses}
   }
   #refresh() {
     const now=stamp(this.#binary)
     if (now!==this.#stamp && !this.#closed) {
       this.#stamp=now
-      this.#book=undefined
+      this.#books.clear()
       this.#worker.close()
       this.#worker=new Worker({binary:this.#binary})
     }
@@ -195,12 +216,13 @@ export class BookWorker {
   }
   lookup(q, legal) {
     this.#refresh()
-    const book=this.#book
-    if (!this.#closed && book?.rows.size) {
+    if (!this.#closed && this.#books.size) {
       try {
         const v=decisionInput(q)
+        const book=this.#books.get(checksum(publicRoot(v)))
+        if (!book?.rows.size) throw Error('other root')
         const h=book.header
-        check(v.continuation==='multiway' && v.board==='' && v.seat===h.actor &&
+        check(v.continuation===book.root.continuation && v.board==='' && v.seat===h.actor &&
           amount(v.iterations) && v.iterations<=1000000 && amount(v.budget_ms) && v.budget_ms<=2400 &&
           same(publicRoot(v),book.root),'other root')
         check(legal.call===h.call && legal.raise===!!h.raise_to &&

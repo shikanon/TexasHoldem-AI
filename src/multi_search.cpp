@@ -2,7 +2,9 @@
 #include "multi/threshold.hpp"
 #include "multi/equity.hpp"
 #include "multi/texture.hpp"
-#include "multi/preflop_prior.hpp"
+#include "multi/blueprint_policy.hpp"
+#include "multi/continuation.hpp"
+#include <optional>
 
 #include <algorithm>
 #include <cmath>
@@ -25,32 +27,12 @@ struct Combo {
     std::uint64_t mask;
     std::array<double,4> strength{};
     int bucket, response;
+    double compact=0;
 };
 
 double unit(Rng& rng) { return double(rng() >> 11) * 0x1p-53; }
-int preclass(Hand h) {
-    const int hi = std::max(h[0]%13,h[1]%13), lo = std::min(h[0]%13,h[1]%13);
-    return h[0]/13 == h[1]/13 ? 13*hi + lo : 13*lo + hi;
-}
-
-// Preflop ranks are weighted by the actual number of combos, including
-// 4 suited, 6 paired and 12 offsuit. Past events use the field at that event.
-double pre_pct(int id, int field) {
-    static const auto pct=[] {
-        std::array<std::array<double,169>,8> v{};
-        for (int n=0;n<8;++n) for (int i=0;i<169;++i) {
-            double lower=0;
-            for (int j=0;j<169;++j) {
-                const int mass=j/13==j%13 ? 6 : j/13>j%13 ? 4 : 12;
-                lower+=mass*(equity_ppm[j][n]<equity_ppm[i][n] ? 1.0 :
-                             equity_ppm[j][n]==equity_ppm[i][n] ? .5 : 0.0);
-            }
-            v[n][i]=lower/1326;
-        }
-        return v;
-    }();
-    return pct[field-2][id];
-}
+int preclass(Hand h) { return bp::hand_id(h); }
+double pre_pct(int id,int field) { return bp::percentile(id,field); }
 
 std::string label(int id, int street, bool multiway) {
     if (multiway && (street==1 || street==2)) return "texture_" + std::to_string(id);
@@ -139,8 +121,16 @@ double range_likelihood(const PublicAction& a, double strength, int bb, int butt
 struct Sample {
     Chips score{}, bucket{}, response{};
     double weight=1.;
-    std::array<double,max_seats> strength{};
-    struct Future { double equity, lead, defend, sizing; Shares shares{}; double react=0; };
+    std::array<double,max_seats> strength{}, compact{};
+    struct Future {
+        double equity, lead, defend, sizing;
+        Shares shares{};
+        double react=0;
+        Hand own{};
+        std::array<int,5> visible{};
+        std::uint64_t seed=0;
+        mutable std::optional<Continuation> cached{};
+    };
     std::array<std::array<Future,max_seats>,4> future{};
 };
 
@@ -180,16 +170,55 @@ class Ranges {
     std::array<double,169> class_mass{};
     std::array<std::array<double,169>,2> bucket_avg{};
     std::array<std::array<double,16>,8> pre_response{};
+    std::array<std::array<double,169>,2> post_avg{};
     bool stratified=false;
+    Seats root_live;
+    std::array<std::array<double,52>,9> marginals{};
+    std::array<std::array<double,52*52>,9> mass{};
+    // Probability a range avoids every card already allocated. Subtract
+    // singles and restore pairs counted twice. A hand has only two cards.
+    double available(int seat,std::uint64_t blocked) const {
+        double z=1;
+        while (blocked) {
+            int a=std::countr_zero(blocked);
+            z-=marginals[seat][a];
+            blocked&=blocked-1;
+            for (auto rest=blocked;rest;rest&=rest-1)
+                z+=mass[seat][52*a+std::countr_zero(rest)];
+        }
+        return z;
+    }
 public:
+    const bool v4;
+    mutable int views=0, shrunk=0, tempered=0, fallback=0;
+    mutable double ess_total=0, adjusted=0;
+    Quote quote(const Betting& s,const Sample::Future& v,Fees f) const {
+        if (!v4) return quote_call(s,v.shares,f);
+        if (!v.cached) {
+            Rng local(v.seed);
+            Board visible(v.visible.begin(),v.visible.begin()+2+s.street);
+            v.cached=continuation_view(v.own,visible,s.actor,root_live,local,[&](int seat,Hand h) {
+                return mass[seat][52*h[0]+h[1]]*combos.size();
+            });
+            ++views;
+            ess_total+=v.cached->ess;
+            shrunk+=v.cached->ess<4.;
+            adjusted+=v.cached->adjusted_ess;
+            tempered+=v.cached->tempered;
+            fallback+=v.cached->fallback;
+        }
+        return continuation_quote(s,*v.cached,f);
+    }
     bool uniform_root() const { return stratified; }
+    double compact_strength(bool responder,int id) const { return post_avg[responder][id]; }
     double prior_strength(bool responder, int bucket, int field) const {
         if (board.empty()) return responder ? pre_response[field-2][bucket] : pre_pct(bucket,field);
         return bucket_avg[responder][bucket];
     }
     Ranges(const Betting& root, const std::vector<PublicAction>& events, const Board& known,
-           double stop, bool enhanced) : board(known), multiway(enhanced) {
-        stratified=multiway && !root.street && events.empty();
+           double stop, bool enhanced, bool research) :
+        board(known), multiway(enhanced), root_live(root.live), v4(research) {
+        stratified=multiway && !root.street && (events.empty() || v4);
         for (int card : known) board_mask |= 1ULL << card;
         std::array<std::array<double,52*52>,4> tables{};
         std::array<Texture,4> textures{};
@@ -221,6 +250,7 @@ public:
                     }
                 }
             }
+            if (v4 && root.street) c.compact=bp::post_value(c.hand,known);
             combos.push_back(c);
         }
         for (int side=0;side<2;++side) {
@@ -228,11 +258,13 @@ public:
             for (const auto& c:combos) {
                 const int id=side ? c.response : c.bucket;
                 ++count[id];
+                post_avg[side][id]+=c.compact;
                 bucket_avg[side][id]+=c.strength[root.street];
                 if (multiway && side && !root.street)
                     for (int n=2;n<=9;++n) pre_response[n-2][id]+=pre_pct(c.bucket,n);
             }
             for (int j=0;j<169;++j) if (count[j]) {
+                post_avg[side][j]/=count[j];
                 bucket_avg[side][j]/=count[j];
                 if (multiway && side && !root.street) for (auto& row:pre_response) row[j]/=count[j];
             }
@@ -258,6 +290,22 @@ public:
             }
             for (auto& w:weights) w/=sum;
             if (multiway && !root.street && seat==root.actor) for (auto& w:class_mass) w/=sum;
+            if (v4) {
+                // A small uniform component prevents pathological histories
+                // from putting all mass on just a few mutually blocked cards.
+                if (seat==root.actor && !root.street) class_mass.fill(0.);
+                double prev=0;
+                for (std::size_t j=0;j<combos.size();++j) {
+                    const auto& c=combos[j];
+                    weights[j]=.995*weights[j]+.005*(j+1)/combos.size();
+                    if (j+1==combos.size()) weights[j]=1.;
+                    double w=weights[j]-prev;
+                    prev=weights[j];
+                    mass[seat][52*c.hand[0]+c.hand[1]]=w;
+                    for (int card:c.hand) marginals[seat][card]+=w;
+                    if (seat==root.actor && !root.street) class_mass[c.bucket]+=w;
+                }
+            }
         }
     }
     const Combo& find(Hand h) const {
@@ -272,6 +320,7 @@ public:
         std::array<const Combo*,max_seats> draw{};
         std::uint64_t mask;
         const bool proposal=multiway && !hero && !root.street;
+        double ratio=1.;
         for (int attempt=0;;++attempt) {
             if (attempt%32==0 && hu::now_ms()>=stop) throw Limit{};
             mask = board_mask;
@@ -292,8 +341,21 @@ public:
             for (; i<max_seats; ++i) {
                 if ((proposal || hero) && i==root.actor) continue;
                 const auto& w = cumulative[i];
-                draw[i] = &combos[std::upper_bound(w.begin(),w.end(),unit(rng))-w.begin()];
-                if (draw[i]->mask & mask) break;
+                if (proposal && v4) {
+                    // Sample from the remaining mass, restoring the skipped
+                    // normalizers in the importance weight. Divide by a
+                    // fixed uniform-deck probability to keep scale near 1.
+                    int remaining=52-std::popcount(mask);
+                    ratio*=available(i,mask)*1326/(remaining*(remaining-1)/2);
+                    for (int tries=0;;++tries) {
+                        draw[i]=&combos[std::upper_bound(w.begin(),w.end(),unit(rng))-w.begin()];
+                        if (!(draw[i]->mask&mask)) break;
+                        if ((tries&31)==31 && hu::now_ms()>=stop) throw Limit{};
+                    }
+                } else {
+                    draw[i]=&combos[std::upper_bound(w.begin(),w.end(),unit(rng))-w.begin()];
+                    if (draw[i]->mask & mask) break;
+                }
                 mask |= draw[i]->mask;
             }
             if (i==max_seats) break;
@@ -308,9 +370,10 @@ public:
         Sample result;
         // Correct the public root proposal for every traverser. The common
         // acceptance factor cancels. Within a class each suit is equiprobable.
-        if (proposal) result.weight=169.*class_mass[draw[root.actor]->bucket];
+        if (proposal) result.weight=ratio*169.*class_mass[draw[root.actor]->bucket];
         for (int i=0;i<max_seats;++i) if (root.live[i]) {
             result.bucket[i] = draw[i]->bucket;
+            result.compact[i]=draw[i]->compact;
             result.response[i] = draw[i]->response;
             result.score[i] = hu::rank7(draw[i]->hand,run);
             result.strength[i] = draw[i]->strength[root.street];
@@ -322,6 +385,16 @@ public:
                     else {
                         // A separate stream per agent and street prevents the
                         // number of equity draws from affecting other seats.
+                        if (v4) {
+                            view.own=draw[i]->hand;
+                            std::copy(prefix.begin(),prefix.end(),view.visible.begin());
+                            view.seed=(*rollout)();
+                            view.lead=unit(*rollout);
+                            view.defend=unit(*rollout);
+                            view.sizing=unit(*rollout);
+                            view.react=unit(*rollout);
+                            continue;
+                        }
                         Rng local((*rollout)());
                         view={0,unit(local),unit(local),unit(local)};
                         view.react=unit(local);
@@ -371,14 +444,14 @@ bool dominated(const Betting& s, Fees fees) {
 
 // The enhanced continuation allows a raise after the first bet. Each
 // simulated seat prices its own eligible share, with no view of other hands.
-int finish(Betting s, const Sample& sample, int hero, Fees fees, bool rollout, bool multiway) {
+int finish(const Ranges& ranges,Betting s, const Sample& sample, int hero, Fees fees, bool rollout, bool multiway) {
     if (!s.live[hero]) return -s.paid[hero];
     std::array<int,4> bets{};
     while (!s.done()) {
         const auto& view=sample.future[s.street][s.actor];
         Action a{Kind::Check};
         if (multiway) {
-            const auto quote=quote_call(s,view.shares,fees);
+            const auto quote=ranges.quote(s,view,fees);
             const double edge=quote.share-quote.fair;
             const bool facing=s.call()>0;
             if (facing) a.kind=Kind::Call;
@@ -509,6 +582,50 @@ std::size_t select(const std::vector<double>& p, double u) {
     return i;
 }
 
+bp::Path current_path(const std::vector<PublicAction>& history,int street) {
+    bp::Path h{};
+    for (const auto& e:history) if (e.street==street) h=h.next(e.action,false);
+    return h;
+}
+
+Json blueprint(const Betting& s,Fees f,bp::Path path,const Board& board,Hand h,Search params) {
+    double strength=s.street ? bp::post_value(h,board) : pre_pct(preclass(h),int(s.live.count()));
+    const auto row=bp::lookup(s,path,strength,f,params.panel);
+    std::vector<std::string> actions;
+    std::vector<double> prob;
+    const bool exclude=dominated(s,f);
+    for (int i=0;i<4;++i) {
+        if (row.choice.prior[i]<=0 || (i==1 && exclude)) continue;
+        actions.push_back(hu::token(row.choice.moves[i]));
+        prob.push_back(row.prob[i]);
+    }
+    prob=normalized(prob);
+    Rng roll(hu::derive(params.seed,1));
+    return {{"method",params.panel>=0 ? "wpk9_blueprint_v4" : "wpk9_prior_v4"},
+            {"actions",actions},{"prob",prob},{"action",actions[select(prob,unit(roll))]},
+            {"panel",params.panel},{"cell",row.choice.key},{"training_visits_capped",row.visits},
+            {"field",s.live.count()},{"spot",bp::situation(s,path)},{"call_dominated",exclude},
+            {"insurance","excluded"},{"limited",false},{"iterations",0}};
+}
+
+// Spread the compact strategy across the expanded menu. Closest legal
+// sizes inherit its probability. A residual prior keeps other sizes alive.
+std::vector<double> warm(const Betting& s,Fees fees,bp::Path h,double strength,
+                         const std::vector<Action>& m,int panel,double compact) {
+    const auto row=bp::lookup(s,h,s.street ? compact : strength,fees,panel);
+    auto out=seed_policy(s,m,strength);
+    for (auto& x:out) x*=.28;
+    for (int k=0;k<4;++k) if (row.prob[k]>0) {
+        const auto& target=row.choice.moves[k];
+        int best=-1;
+        for (std::size_t j=0;j<m.size();++j)
+            if (m[j].kind==target.kind && (best<0 || std::abs(m[j].to-target.to)<std::abs(m[best].to-target.to)))
+                best=int(j);
+        if (best>=0) out[best]+=.72*row.prob[k];
+    }
+    return normalized(out);
+}
+
 // Sparse public solves need a usable independent baseline. Pair all candidate
 // actions on the SAME joint deal. The enhanced model includes re-raises.
 // Use matched random streams across actions for the same seat and bet count.
@@ -530,7 +647,7 @@ struct Baseline {
 };
 
 Baseline baseline(const Betting& root, Fees fees, const std::vector<Action>& root_menu,
-                  const Ranges& ranges, const Combo& hero, Search params) {
+                  const Ranges& ranges, const Combo& hero, Search params,bp::Path root_path) {
     const int seat=root.actor;
     std::vector<Action> actions;
     for (auto a:root_menu) {
@@ -556,14 +673,17 @@ Baseline baseline(const Betting& root, Fees fees, const std::vector<Action>& roo
             Betting s=root;
             s.act(seat,actions[j]);
             int bets=actions[j].kind==Kind::Raise;
+            auto line=root_path.next(actions[j],false);
             while (s.live[seat] && !s.done() && s.street==root.street) {
                 const int p=s.actor;
                 if (params.multiway) {
                     const auto options=menu(s,fees,bets,false,true);
-                    const auto policy=seed_policy(s,options,s.street ? sample.strength[p] :
-                        pre_pct(sample.bucket[p],s.live.count()));
+                    const double strength=s.street ? sample.strength[p] : pre_pct(sample.bucket[p],s.live.count());
+                    const auto policy=params.research ? warm(s,fees,line,strength,options,params.panel,sample.compact[p]) :
+                                                      seed_policy(s,options,strength);
                     auto next=options[select(policy,response[bets][p])];
                     if (next.kind==Kind::Raise && ++bets>=2) ++result.reraises;
+                    line=line.next(next,false);
                     s.act(p,next);
                     continue;
                 }
@@ -575,7 +695,7 @@ Baseline baseline(const Betting& root, Fees fees, const std::vector<Action>& roo
                 }
                 s.act(p,{k});
             }
-            const int net=finish(s,sample,seat,fees,params.rollout,params.multiway);
+            const int net=finish(ranges,s,sample,seat,fees,params.rollout,params.multiway);
             if (!j) reference=net;
             values[j].add(double(net)-reference);
         }
@@ -599,6 +719,8 @@ Baseline baseline(const Betting& root, Fees fees, const std::vector<Action>& roo
 
 struct Row {
     std::vector<double> sum, delta, squares;
+    double weight=0, weight2=0;
+    double ess() const { return weight2 ? weight*weight/weight2 : 0.; }
     int visits=0;
 };
 
@@ -616,8 +738,10 @@ std::vector<double> execution(const Betting& root, const std::vector<Action>& me
     const int price=root.bet[root.actor]+root.call(), after=root.pot+root.call();
     for (std::size_t i=1;i<p.size();++i) {
         if (menu[i].kind!=Kind::Raise || menu[i].to-price<=after) continue;
-        const Estimate e{row.visits,row.delta[i],row.squares[i]};
-        if (row.visits>=8 && e.mean()>e.error()) continue;
+        const int count=row.weight ? std::max(1,int(row.ess()+1e-8)) : row.visits;
+        const double scale=row.weight ? count/row.weight : 1.;
+        const Estimate e{count,row.delta[i]*scale,row.squares[i]*scale};
+        if (count>=8 && e.mean()>e.error()) continue;
         blocked.push_back({{"action",hu::token(menu[i])},{"mean_vs_first",e.mean()},
                            {"se",e.count>1 ? Json(e.error()) : Json(nullptr)}});
         p.front()+=p[i];
@@ -627,7 +751,7 @@ std::vector<double> execution(const Betting& root, const std::vector<Action>& me
     // In a well-visited row the time-averaged strategy may still assign
     // most mass to early exploration, even though every paired alternative
     // ended below the legal check/fold. Retain the raw row for evaluation.
-    const bool negative=row.visits>=32 && p.size()>1 &&
+    const bool negative=row.visits>=32 && (!row.weight || row.ess()>=24) && p.size()>1 &&
         std::all_of(row.delta.begin()+1,row.delta.end(),[](double d){return d<0;});
     audit["all_negative_guard"]=negative;
     if (negative) {
@@ -645,23 +769,25 @@ class Solver {
     Fees fees;
     Rng rng;
     Rng later;
-    const bool rollout, multiway;
+    const bool rollout, multiway, research;
+    const int panel;
+    const bp::Path root_path;
     struct Record { std::vector<double> regret; unsigned visits=0; };
     std::unordered_map<std::string,Record> regrets;
     struct Update { Record* record; std::vector<double> change; };
     std::vector<Update> pending;
     const double stop;
     std::uint64_t nodes=0;
-    double visit(const Ranges& ranges, const Betting& s, const Sample& deal, int who, int raises, std::string path) {
+    double visit(const Ranges& ranges, const Betting& s, const Sample& deal, int who, int raises, std::string path, bp::Path line) {
         if ((++nodes & 127)==0 && hu::now_ms()>=stop) throw Limit{};
         if (!s.live[who]) return -double(s.paid[who]);
-        if (s.done() || s.street != root.street) return finish(s,deal,who,fees,rollout,multiway);
+        if (s.done() || s.street != root.street) return finish(ranges,s,deal,who,fees,rollout,multiway);
         const auto actions = path.empty() ? root_menu : menu(s,fees,raises,false,multiway);
         const int seat = s.actor;
         if (multiway && !path.empty() && actions.size()==1) {
             Betting next=s;
             next.act(seat,actions.front());
-            return visit(ranges,next,deal,who,raises,path+char(0));
+            return visit(ranges,next,deal,who,raises,path+char(0),line.next(actions.front(),false));
         }
         // The actor remembers its root class. Other players use a smaller
         // response partition, with draw information in the enhanced model.
@@ -672,7 +798,8 @@ class Solver {
         auto policy=found==regrets.end() ?
             std::vector<double>(actions.size(),1.0/actions.size()) : normalized(found->second.regret);
         if (multiway && actions.size()>1) {
-            const auto base=seed_policy(s,actions,ranges.prior_strength(responder,bucket,s.live.count()));
+            const double strength=ranges.prior_strength(responder,bucket,s.live.count());
+            const auto base=research ? warm(s,fees,line,strength,actions,panel,ranges.compact_strength(responder,bucket)) : seed_policy(s,actions,strength);
             const double visits=found==regrets.end() ? 0. : found->second.visits;
             // A few uncontested steals can dominate nominal regret for
             // a deep jam. Shrink such noisy deviations more than small bets.
@@ -689,7 +816,7 @@ class Solver {
         const auto child = [&](std::size_t a) {
             Betting next = s;
             next.act(seat,actions[a]);
-            return visit(ranges,next,deal,who,raises+(actions[a].kind==Kind::Raise),path+char(a));
+            return visit(ranges,next,deal,who,raises+(actions[a].kind==Kind::Raise),path+char(a),line.next(actions[a],false));
         };
         if (who!=seat) {
             return child(select(policy,unit(rng)));
@@ -700,12 +827,14 @@ class Solver {
         if (regrets.size()>=160000) throw Limit{};
         if (path.empty()) {
             auto& row=rows[deal.bucket[seat]];
+            const double w=research ? deal.weight : 1.;
+            if (research) { row.weight+=w; row.weight2+=w*w; }
             row.delta.resize(actions.size());
             if (multiway) row.squares.resize(actions.size());
             for (std::size_t i=0;i<actions.size();++i) {
                 const double diff=values[i]-values.front();
-                row.delta[i]+=diff;
-                if (multiway) row.squares[i]+=diff*diff;
+                row.delta[i]+=w*diff;
+                if (multiway) row.squares[i]+=w*diff*diff;
             }
         }
         auto& r=regrets[key];
@@ -717,7 +846,7 @@ class Solver {
         if (path.empty()) {
             auto& row = rows[deal.bucket[seat]];
             row.sum.resize(actions.size());
-            for (std::size_t i=0;i<actions.size();++i) row.sum[i]+=policy[i];
+            for (std::size_t i=0;i<actions.size();++i) row.sum[i]+=(research ? deal.weight : 1.)*policy[i];
             ++row.visits;
         }
         return expected;
@@ -726,9 +855,15 @@ public:
     std::vector<Action> root_menu;
     std::map<int,Row> rows;
     int completed=0;
-    Solver(const Betting& s, Fees f, Search p)
+    Solver(const Betting& s, Fees f, Search p,bp::Path path)
         :root(s), fees(f), rng(p.seed), later(hu::derive(p.seed,4)), rollout(p.rollout), multiway(p.multiway),
-         stop(p.stop_ms), root_menu(menu(s,f,0,true,p.multiway)) {}
+         research(p.research),panel(p.panel),root_path(path),stop(p.stop_ms),root_menu(menu(s,f,0,true,p.multiway)) {
+        if (!research || !s.can_raise()) return;
+        // Add context-specific isolation and squeeze sizes to v3's menu.
+        const auto d=bp::options(s,path,.75,f);
+        for (int k:{2,3}) if (d.prior[k]>0 && std::find(root_menu.begin(),root_menu.end(),d.moves[k])==root_menu.end())
+            root_menu.push_back(d.moves[k]);
+    }
     std::size_t size() const { return regrets.size(); }
 
     void run(const Ranges& ranges, unsigned n) {
@@ -744,7 +879,7 @@ public:
             const auto draw=ranges.deal(root,rng,stop,rollout ? &later : nullptr,nullptr,stratum);
             for (int j=1;j<=max_seats;++j) {
                 const int who=(root.actor+j)%max_seats;
-                if (root.live[who] && root.stack[who]) visit(ranges,root,draw,who,0,{});
+                if (root.live[who] && root.stack[who]) visit(ranges,root,draw,who,0,{},root_path);
             }
             // All traversers used a frozen policy for this deal. In
             // particular, no seat can react to another seat's freshly
@@ -816,7 +951,9 @@ Json river_scenarios(const Betting& root, Fees fees, const Board& board,
 hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>& history,
                 const hu::Board& board, hu::Hand hero, Search params) {
     if (root.done()) throw std::invalid_argument("search on closed hand");
-    Solver solver(root,fees,params);
+    const auto path=current_path(history,root.street);
+    if (params.fast) return blueprint(root,fees,path,board,hero,params);
+    Solver solver(root,fees,params,path);
     auto actions=Json::array();
     for (auto a:solver.root_menu) actions.push_back(hu::token(a));
     Json out{{"method","external_sampling_one_street_v1"},{"actions",actions},
@@ -829,11 +966,18 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
         out["field"]=root.live.count();
         out["sampling"]=root.street ? "joint" : history.empty() ? "stratified_169" : "weighted_classes";
     }
+    if (params.research) {
+        out["method"]="wpk9_research_v4";
+        out["panel"]=params.panel;
+        out["spot"]=bp::situation(root,path);
+        out["sampling"]=root.street ? "joint" : "stratified_sis_169";
+        out["leaf"]=root.street==3 ? "showdown" : "range_weighted";
+    }
     Baseline fallback{Action{root.call() ? Kind::Fold : Kind::Check}};
     int selected=-1;
     bool limited=false;
     try {
-        const Ranges ranges(root,history,board,params.stop_ms,params.multiway);
+        const Ranges ranges(root,history,board,params.stop_ms,params.multiway,params.research);
         if (!params.all_classes) {
             selected = ranges.find(hero).bucket;
             if (root.street==3 && root.live.count()==2 && !root.can_raise() && root.call()) {
@@ -884,9 +1028,20 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
                 auto shadow=river_scenarios(root,fees,board,hero,solver.root_menu);
                 if (!shadow.is_null()) out["river_scenarios"]=std::move(shadow);
             }
-            fallback=baseline(root,fees,solver.root_menu,ranges,ranges.find(hero),params);
+            fallback=baseline(root,fees,solver.root_menu,ranges,ranges.find(hero),params,path);
         }
-        solver.run(ranges,params.iterations);
+        try { solver.run(ranges,params.iterations); }
+        catch (const Limit&) { limited=true; }
+        if (params.research) {
+            out["continuation_views"]=ranges.views;
+            out["continuation_low_ess"]=ranges.shrunk;
+            out["continuation_tempered"]=ranges.tempered;
+            out["continuation_fallback"]=ranges.fallback;
+            if (ranges.views) {
+                out["continuation_mean_ess"]=ranges.ess_total/ranges.views;
+                out["continuation_adjusted_ess"]=ranges.adjusted/ranges.views;
+            }
+        }
     } catch (const Limit&) { limited=true; }
     out["limited"]=limited;
     out["iterations"]=solver.completed;
@@ -896,9 +1051,10 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
         for (const auto& [id,row]:solver.rows) {
             if (!row.visits) continue;
             auto mean=row.delta;
-            for (auto& x : mean) x/=row.visits;
+            for (auto& x : mean) x/=(params.research ? row.weight : row.visits);
             auto& record=rows[label(id,root.street,params.multiway)];
             record={{"visits",row.visits},{"training_delta_vs_first",mean}};
+            if (params.research) record["effective_visits"]=row.ess();
             record["prob"]=execution(root,solver.root_menu,row,record,params.multiway);
         }
         out["rows"]=std::move(rows);
@@ -912,7 +1068,8 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
             out["baseline_reraises"]=fallback.reraises;
         }
         out["baseline_mean_lift"]=fallback.lift;
-        if (row.visits<32 || solver.root_menu.size()==1) {
+        if (params.research) out["effective_visits"]=row.ess();
+        if (row.visits<32 || (params.research && row.ess()<24) || solver.root_menu.size()==1) {
             out["action"]=hu::token(fallback.choice);
             out["fallback"]=solver.root_menu.size()==1 ? "forced_or_dominated" :
                 fallback.samples<16 ? "insufficient_budget" :

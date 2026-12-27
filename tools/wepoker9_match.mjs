@@ -28,16 +28,16 @@ function describe(times, reasons, limited, enumerations) {
 
 // A caller may supply a separate replay domain and a policy consuming only
 // Trainer's actor-scoped DecisionView. The caller owns the sequential worker.
-export async function openMatches(trainerDir, input, worker, {domain,opponent,planner}={}) {
+export async function openMatches(trainerDir, input, worker, {domain,opponent,planner,bench}={}) {
   check(input && typeof input==='object' && !Array.isArray(input) &&
     Object.keys(input).every(k=>Object.hasOwn(base,k)), 'unknown option')
   check((domain === undefined && opponent === undefined) ||
-    (typeof domain==='string' && domain.length && typeof opponent==='function'), 'invalid replay domain')
+    (typeof domain==='string' && domain.length && (typeof opponent==='function' || !!bench)), 'invalid replay domain')
   const config = {...base,...input}
   const {seed,hands,rotations,ante,mode,iterations,budget_ms,depth_bb,continuation} = config
   const initial = depth_bb*bb
   check([seed,hands,rotations,ante,iterations,budget_ms,depth_bb].every(Number.isSafeInteger) &&
-    ['checkdown','rollout','multiway'].includes(continuation) && seed>=0 && hands>0 && rotations>=1 && rotations<=9 && [3,6].includes(ante) &&
+    ['checkdown','rollout','multiway','research','blueprint','prior'].includes(continuation) && seed>=0 && hands>0 && rotations>=1 && rotations<=9 && [3,6].includes(ante) &&
     ['fixed100','flop_only','every_hand'].includes(mode) && iterations>0 && iterations<=1000000 &&
     budget_ms>0 && budget_ms<=2400 && depth_bb>=2 && initial*9<=2147483647 &&
     Number.isSafeInteger(hands*rotations*2147483647), 'invalid configuration')
@@ -84,7 +84,7 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
   async function run(rotation, ai) {
     // Rotate people, not cards. Player 2 starts UTG, and remains the only
     // changed policy. Match opponents keep their styles by synthetic ID.
-    check(ai===false || ['rollout','checkdown','multiway'].includes(ai),'invalid arm')
+    check(ai===false || ['rollout','checkdown','multiway','research','blueprint','prior'].includes(ai),'invalid arm')
     check(Number.isInteger(rotation) && rotation>=0 && rotation<9,'invalid rotation')
     const cardsHash = domain && createHash('sha256')
     const playHash = domain && createHash('sha256')
@@ -93,7 +93,7 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
     const players = members.map(({id,seat})=>({user_id:'synthetic-'+id,seat}))
     const hero = members[2].seat
     const started = performance.now()
-    const db = new SessionStore(':memory:')
+    const db = bench ? null : new SessionStore(':memory:')
     const times = [], reasons = {}
     let limited = 0, enumerations = 0
     const result = {hero_net_chips:0,table_fee_chips:0,topups:0,topup_chips:0,hero_topup_chips:0}
@@ -131,7 +131,8 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
             const crowded = game.seats.filter(s=>!s.folded).length>2
             if (crowded) multiway[street]++
             const q = hand.decide(params(key))
-            const reply = planner ? await planner.decide(hand,q) : await worker.decide(q,hand.legal())
+            const reply = bench ? await bench.decide({q,legal:hand.legal(),players,hero}) :
+              planner ? await planner.decide(hand,q) : await worker.decide(q,hand.legal())
             hand.apply(q,reply)
             const ms = performance.now()-t
             times.push(ms)
@@ -151,14 +152,18 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
             }
             const next = words('rules',...key)
             const random = ()=>next()/2**32
-            const move = opponent ? opponent(decisionView(game), localDecision, random) : ruleAction(game,random)
+            // For Arena participants the physical actor gets exactly the
+            // same Trainer projection as the hero, with only their own hand.
+            const move = bench ? await bench.opponent(hand.decide({...params(key),continuation:'blueprint'}),
+              decisionView(game),random) :
+              opponent ? opponent(decisionView(game), localDecision, random) : ruleAction(game,random)
             hand.play(move.type==='raise' ? 'r'+move.to : move.type==='fold' ? 'f' :
               hand.legal().call ? 'c' : 'x')
           }
         }
         planner?.cancel()
         const request = hand.settle()
-        const receipt = await db.commit(worker,{source:'synthetic',session_id:'pair-'+rotation+'-'+(ai || 'rules'),
+        const receipt = bench ? await bench.settle({request,players,hero,sequence}) : await db.commit(worker,{source:'synthetic',session_id:'pair-'+rotation+'-'+(ai || 'rules'),
           hand_id:String(sequence),sequence,hero,players,adjustments,request})
         stack = hand.balances(receipt)
         playHash?.update(JSON.stringify([request.actions,receipt.total_net,receipt.fee]))
@@ -173,7 +178,7 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
       return {...result,elapsed_ms:round(performance.now()-started)}
     } finally {
       planner?.cancel()
-      db.close()
+      db?.close()
     }
   }
 

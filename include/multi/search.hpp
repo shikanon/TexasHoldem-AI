@@ -17,6 +17,9 @@ struct Search {
     bool all_classes;
     bool rollout;
     bool multiway;
+    bool research=false;
+    int panel=-1;
+    bool fast=false;
 };
 
 // A public root can be solved without specifying any player's actual cards.

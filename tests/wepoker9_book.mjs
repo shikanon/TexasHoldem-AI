@@ -43,7 +43,7 @@ for await (const line of createInterface({input:process.stdin})) {
     console.log(JSON.stringify({...header,action:'c',method:'ordinary'}))
     continue
   }
-  if (q.op!=='solve' || q.board!=='' || q.continuation!=='multiway' ||
+  if (q.op!=='solve' || q.board!=='' || !['research','multiway'].includes(q.continuation) ||
       ['hole','seat','user_id','show'].some(k=>k in q)) process.exit(1)
   const a=q.seed===17
   const row=(visits,p)=>({visits,prob:[p,1-p,0,0]})
@@ -52,6 +52,15 @@ for await (const line of createInterface({input:process.stdin})) {
   if (a) rows['22']=row(35,.3)
   const r={...header,method:'wpk9_multiway_v3',leaf:'multiway',limited:false,
     iterations:113,actions:['f','c','r12','r597'],rows}
+  if (q.continuation==='research') {
+    r.method='wpk9_research_v4'
+    r.leaf='range_weighted'
+    for (const x of Object.values(rows)) x.effective_visits=x.visits
+    rows.AA.effective_visits=a?6:18
+    rows.AKs.effective_visits=11
+    rows.AKo.effective_visits=a?5:16
+    if (q.seed===36) rows.AA.effective_visits=30
+  }
   if (q.seed===30) r.limited=true
   if (q.seed===31) r.actions.push('r600')
   if (q.seed===32) r.rows.AA.prob=[1,1,0,0]
@@ -91,6 +100,18 @@ for await (const line of createInterface({input:process.stdin})) {
     assert.notEqual((await worker.decide({...q,...change},legal)).method,'wpk9_book_v1')
   for (const change of [{call:3},{raise:false},{min:14},{max:500}])
     assert.notEqual((await worker.decide(q,{...legal,...change})).method,'wpk9_book_v1')
+  const v4=join(dir,'v4.json')
+  const research=await buildBook(v4,{iterations:113,seeds:[17,29,36],continuation:'research'},opts)
+  assert.deepEqual(research.stable,['AA'])
+  assert.equal(research.attempts.at(-1).status,'invalid')
+  const multi=load([file,v4],opts)
+  const cached=multi.lookup({...q,continuation:'research'},legal)
+  assert.equal(cached.effective_visits,24)
+  assert.equal(cached.leaf,'range_weighted')
+  assert.equal(multi.lookup(q,legal).leaf,'multiway')
+  assert.equal(worker.lookup({...q,continuation:'research'},legal),undefined)
+  assert.equal(multi.lookup({...q,hole:'KhAh',continuation:'research'},legal),undefined)
+  assert.equal(load([file,file],opts).stats.stable_classes,0)
   const saved=readFileSync(file,'utf8')
   writeFileSync(file,saved.replace('flop_only','every_hand'))
   assert.equal(load(file,opts).stats.stable_classes,0)

@@ -12,14 +12,14 @@ nice -n 15 node tools/wepoker9_book.mjs "$book_dir/utg.json" '{"seeds":[17,29],"
 nice -n 15 node tests/wepoker9_book.mjs
 ```
 
-可改 `profile`、`sb`、`bb`、`button`、`stack`、`mode`、`rounding`、`allocation` 和 `actions`。历史动作采用物理座位和动作码的二元数组，金额为本街总额。筹码用本手开始前的九人实际余额。程序只构建 `op=solve`、空公牌、`continuation=multiway` 的请求，拒绝传入私牌和身份字段。构建摘要中 `attempts` 显示每个种子的完成情况，`supported_classes` 给出样本量达标的类别数，`stable_classes` 是再通过种子间一致性检查的类别数。后者可以为零。
+可改 `profile`、`sb`、`bb`、`button`、`stack`、`mode`、`rounding`、`allocation` 和 `actions`。历史动作采用物理座位和动作码的二元数组，金额为本街总额。筹码用本手开始前的九人实际余额。程序只构建 `op=solve`、空公牌的请求，默认 `continuation=multiway`。可选 [v0.4 的 research 模式](wepoker9-v0.4.0.md)，它还校验有效样本量，拒绝传入私牌和身份字段。构建摘要中 `attempts` 显示每个种子的完成情况，`supported_classes` 给出样本量达标的类别数，`stable_classes` 是再通过种子间一致性检查的类别数。后者可以为零。
 
 在使用 `openTrainerHand` 的本地脚本中可显式替换决策端。一个实例可跨多手串行复用，换桌或更换文件时新建实例。
 
 ```js
 import { BookWorker } from './tools/wepoker9_book.mjs'
 
-const worker = new BookWorker(file)
+const worker = new BookWorker(file) // 也可传入多个不同根的文件路径数组
 try {
   const q = hand.decide({continuation:'multiway',seed:42,iterations:128,budget_ms:400})
   const reply = await worker.decide(q,hand.legal())

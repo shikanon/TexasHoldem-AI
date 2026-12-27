@@ -63,7 +63,7 @@ export function openTrainerHand({game, cfg, members, fees, act, legal, observer,
       chips(budget_ms) && budget_ms > 0 && budget_ms <= 2400, 'invalid search limits')
     const seat = physical(i)
     const hole = cards(g.seats[i].hole,2)
-    check(continuation===undefined || ['rollout','checkdown','multiway'].includes(continuation),'invalid continuation')
+    check(continuation===undefined || ['rollout','checkdown','multiway','research','blueprint','prior'].includes(continuation),'invalid continuation')
     return {...project('decide',false), seat, hole, seed, iterations, budget_ms,
       ...(continuation===undefined ? {} : {continuation})}
   }

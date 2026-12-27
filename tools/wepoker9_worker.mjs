@@ -31,7 +31,7 @@ export function decisionInput(q) {
   })
   const options = {}
   if (q.continuation !== undefined) {
-    if (!['rollout','checkdown','multiway'].includes(q.continuation)) throw Error('invalid continuation')
+    if (!['rollout','checkdown','multiway','research','blueprint','prior'].includes(q.continuation)) throw Error('invalid continuation')
     options.continuation = q.continuation
   }
   return {op,profile,sb,bb,button,stack:balances,actions:history,board,mode,rounding,...options,

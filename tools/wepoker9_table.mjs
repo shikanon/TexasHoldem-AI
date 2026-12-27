@@ -8,8 +8,10 @@ import { BookWorker } from './wepoker9_book.mjs'
 import { Ponder } from './wepoker9_ponder.mjs'
 
 export async function table(dir, input={}) {
-  const {book,think_ms=null,rotation=0,...room}=input
-  if ((book!==undefined && typeof book!=='string') ||
+  const {book,think_ms=null,rotation=0,continuation='multiway',...room}=input
+  if (!['multiway','research'].includes(continuation) ||
+      (book!==undefined && typeof book!=='string' && !(Array.isArray(book) && book.length>0 &&
+        book.length<=128 && Array.from(book).every(f=>typeof f==='string'))) ||
       (think_ms!==null && (!Number.isInteger(think_ms) || think_ms<0 || think_ms>9000)) ||
       Object.keys(room).some(k=>!['seed','hands','ante','mode','depth_bb','budget_ms','iterations'].includes(k)))
     throw Error('invalid table settings')
@@ -37,8 +39,8 @@ export async function table(dir, input={}) {
   }
   try {
     const {run,config,fees}=await openMatches(dir,{ante:3,mode:'flop_only',iterations:32,budget_ms:900,
-      continuation:'multiway',...room},workers,{domain:'wpk9-table-v3',opponent,planner})
-    const result=await run(rotation,'multiway')
+      continuation,...room},workers,{domain:'wpk9-table-v3',opponent,planner})
+    const result=await run(rotation,continuation)
     return {schema:'wpk9-offline-table-v3',config,fees,insurance:'excluded',rotation,hero_seat:(2+rotation)%9,
       lineup_by_id:lineup,think_ms,book:lookup?.stats,ponder:ponder.stats,result}
   } finally {
