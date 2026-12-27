@@ -210,3 +210,18 @@ wepoker9-check: wepoker9-trainer-test
 	node tests/wepoker9_shadow.mjs
 	node tools/wepoker9_demo.mjs "$(TRAINER_DIR)"
 	node tools/wepoker9_match.mjs "$(TRAINER_DIR)"
+
+# Isolated headless Trainer acceptance. No changes to the HU100 or WPK9 defaults.
+VISION_TRAINER := $(if $(wildcard $(TRAINER_DIR)/src/friends/Room.tsx),$(abspath $(TRAINER_DIR)),$(HOME)/Documents/TexasHoldem-Trainer)
+.PHONY: vision-unit vision-browser vision-check vision-mac-offline
+vision-unit: build/wepoker9 build/wepoker9_replay
+	@set -e; for unit in contracts room room-score aggregate tracker journal guard permit suite replay native-driver; do \
+		TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-$$unit.mjs; \
+	done
+vision-browser: vision-unit
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-browser.mjs
+vision-check: vision-browser
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-scenarios.mjs
+	TRAINER_DIR="$(VISION_TRAINER)" node tests/vision-research.mjs
+vision-mac-offline:
+	bash vision/macos/build.sh --test
