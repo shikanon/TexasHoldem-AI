@@ -1,0 +1,54 @@
+{
+  "engine": "build/wpk9_search",
+  "phase": "validation",
+  "seed": 2026122911,
+  "blocks": 80,
+  "hands": 100,
+  "rotations": 9,
+  "jobs": 3,
+  "room_ids": [
+    0
+  ],
+  "lineups": [
+    "B",
+    "Exam"
+  ],
+  "primary": "B",
+  "baseline": "current",
+  "strong": [
+    "Exam"
+  ],
+  "custom": {
+    "Exam": [
+      "eWide",
+      "equity_tight",
+      "eNet",
+      "cfr_wide",
+      "eNet",
+      "equity_loose",
+      "eWide",
+      "cfr_narrow"
+    ]
+  },
+  "guests": {
+    "eNet": {
+      "kind": "blueprint",
+      "binary": "build/wpk2",
+      "weights": "versions/wpk9-v2/models/exam.wpk"
+    },
+    "eWide": {
+      "kind": "blueprint",
+      "binary": "build/wpk2",
+      "weights": "versions/wpk9-v2/models/exam-wide.wpk"
+    }
+  },
+  "history": "ledger",
+  "arms": {
+    "current": {
+      "kind": "blueprint"
+    },
+    "prior": {
+      "kind": "prior"
+    }
+  }
+}

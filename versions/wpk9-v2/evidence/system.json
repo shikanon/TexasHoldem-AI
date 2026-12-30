@@ -1,0 +1,14 @@
+{
+  "device": "Apple M6 · 12 核 · 16 GiB · macOS 27.2.1",
+  "os": "Darwin arm64",
+  "compiler": "Apple clang 21.0.0 (clang-2100.5.3.3)",
+  "cpp": "-std=c++20 -O3 -mcpu=native",
+  "node": "24.24.0",
+  "training": "MLX, GPU",
+  "inference": "C++ single-threaded, local pipes",
+  "watchdog_ms": 2800,
+  "iteration_budget_ms": 2400,
+  "latency_ceiling_ms": 3000,
+  "peak_tree_kib": 2097152,
+  "system_ram_bytes": 17179869184
+}

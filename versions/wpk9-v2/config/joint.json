@@ -1,0 +1,19 @@
+{
+  "format": "wpk2-joint-schedule-1",
+  "seed": 761039163,
+  "epochs": 16,
+  "batch": 8192,
+  "lr": 0.00115,
+  "weight": 850,
+  "prior": 0.48,
+  "maskProbability": 0.10,
+  "transfer": {
+    "seed": 761049337,
+    "parts": 8,
+    "episodes": 128,
+    "hands": 128,
+    "policies": ["base", "student", "seeker"]
+  },
+  "range": {"seed": 761051347, "per_street": 1800, "episode_hands": 100},
+  "trial": {"seed": 761061238, "blocks": 36}
+}

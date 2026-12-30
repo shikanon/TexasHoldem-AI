@@ -1,0 +1,22 @@
+{
+  "seed": 392741165,
+  "parts": 96,
+  "episodes": 768,
+  "hands": 100,
+  "train": 80,
+  "validation": 8,
+  "bundle": "models/t7pd.wpk",
+  "continuation": "sparring/student.wpk",
+  "field": ["snapshots/n4.wpk", "snapshots/n7.wpk", "snapshots/response.wpk", "sparring/base.wpk", "sparring/student.wpk"],
+  "seeds": [436455154,436455189,436455205],
+  "epochs": 17,
+  "batch": 8192,
+  "lr": 0.0027,
+  "risks": [0.03,0.085,0.18],
+  "spread_penalties": [0,0.65],
+  "temperatures": [0.012,0.035],
+  "prior_weights": [0.1,0.33],
+  "decision_cost": 0.12,
+  "design_seed": 392744297,
+  "transfer_seed": 392838673
+}

@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WPK9 · 九人桌实验记录</title>
+<style>
+:root{font:15px/1.62 system-ui,"PingFang SC",sans-serif;color:#142e2b;background:#f5f5ef;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:38px 24px 64px}
+header,.row,nav{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1px}
+h2{font-size:20px;margin-bottom:4px}h3{font-size:14px;margin:10px 0}
+small,.sub,figcaption{font-size:13px;color:#526865}.eyebrow{font-size:12px;letter-spacing:2px;color:#1d705d;font-weight:700}
+nav{justify-content:flex-start;margin:24px 0 16px}label{font-size:12px;font-weight:600;color:#40615b}
+select,button{font:inherit;border:1px solid #c6d1cc;border-radius:8px;background:#fff;color:#173934;padding:8px 13px;cursor:pointer}
+select{display:block;min-width:120px;max-width:100%;font-size:14px;margin-top:3px}
+button:hover,select:hover{border-color:#277367}
+section,.hero{border-radius:14px;border:1px solid #dee5dd;padding:23px 26px;background:white;margin:15px 0}
+.hero{background:#0b3c35;color:white;border:none}.hero .sub{color:#b1d8cf}
+.hero h2{font-size:23px}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid #35635a;padding:19px 0 15px;margin-top:16px}
+.numbers b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.4;font-weight:600}
+.scroller{overflow:auto;margin:12px 0}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #e7ece6;padding:10px}th{font-size:12px;background:#f3f6f1;color:#475c56}
+td:first-child,th:first-child{text-align:left}tr.active{background:#e4f3ed}tr:hover{background:#f3f6f1}
+.pos{color:#006d58}.neg{color:#b24a30}#season details{border-top:none;padding:0}#season summary{font-weight:600}#chart{width:100%;height:auto;min-width:500px;display:block}
+aside{margin:8px 0 20px}aside button{padding:5px 10px;font-size:13px;margin:4px}
+aside button[aria-pressed=true]{background:#103e37;color:white}
+details{border-top:1px solid #dce5de;padding:10px 0}summary{cursor:pointer}footer{margin-top:22px;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:21px 12px}section,.hero{padding:16px}nav label{width:calc(50% - 4px)}nav select{width:100%}.numbers{grid-template-columns:1fr 1fr;gap:13px}label{min-width:0;max-width:100%}
+table{font-size:13px}th,td{padding:8px}.hero h2{font-size:19px}nav{gap:7px}select{min-width:92px;padding:8px}}
+</style>
+<main>
+<header><div><div class="eyebrow">WPK9　/　离线对战实验室</div><h1>九人桌实验记录</h1></div><button id="print">打印当前视图</button></header>
+<nav><label>实验批次<select id="study"></select></label><label>房规<select id="room"></select></label><label>阵容<select id="line"></select></label><label>受测策略<select id="arm"></select></label></nav>
+<div class="hero" aria-live="polite"><div class="sub" id="meta"></div><h2 id="headline"></h2><div class="numbers" id="numbers"></div><div id="claim"></div><div class="sub" id="limits"></div></div>
+<section id="arkOverview" hidden><h2>两版合计 · 模型出牌记录</h2><p class="sub" id="arkDeals"></p>
+<div id="arkModels" class="scroller"></div></section>
+<section id="arkSeat" hidden><h2>方舟对手席实测</h2><p class="sub" id="arkNote"></p>
+<div id="arkTable" class="scroller"></div><p class="sub">两席按独立裁判账本分别计分，表中为实际累计 BB。行动列只统计模型席。后续表格按我方受测席统计。短场结果只用于检查模型行为和接入质量。</p></section>
+<section id="season"><details><summary>查看逐代决策和版本指纹</summary><h2>持续训练记录</h2><p class="sub">每轮冻结候选后才进行独立留出测试。只在通过晋级条件的房规切换研究参照。</p><div id="generations" class="scroller"></div></details></section>
+<section><h2>同桌版本比较</h2><p class="sub" id="design"></p><div class="scroller" id="versions"></div><p class="sub" id="notice"></p>
+<div class="row"><h3 id="deltaTitle"></h3><span id="beat" class="sub"></span></div>
+<div class="scroller"><svg viewBox="0 0 980 164" id="chart" aria-label="各独立牌序块的收益差"></svg></div>
+<figcaption>每柱代表一个独立牌序块，绿色为增益，橙色为退步。九次换座仍按一块计算。将指针移到柱上可读单块差值。</figcaption></section>
+<section><h2>更换对手的影响</h2><div id="compare" class="scroller"></div><p id="contrast" class="sub"></p></section>
+<section><h2>收益来自哪些牌局</h2><aside id="breakdown"></aside><div id="segments" class="scroller"></div><p class="sub">净贡献按总手数归一化，各行相加得到本策略整体 BB/100。不同策略可能到达不同分支，条件均值仅用于定位问题。</p></section>
+<section><h2>受测席的打法</h2><p class="sub" id="actionNote"></p><div id="playStyle" class="scroller"></div>
+<details><summary>分位置率先加注频率</summary><div id="opening" class="scroller"></div><p class="sub">只统计此前全弃、有加注权的实际机会。小盲补齐不计为加注。大盲前方全弃时直接收池。</p></details></section>
+<section><h2>对手表现与策略覆盖</h2><p id="coverage" class="sub"></p><div id="rivals" class="scroller"></div><p class="sub">主动入池、翻前加注与再加注按实际机会数计算。CFR 在不同前注和抽水条件的运行会标记外推。GTOpen 只在翻前查表，未覆盖时改用教材规则，命中中可能包含筹码近似。</p></section>
+<section><h2>决策质量与风险</h2><div class="scroller" id="risk"></div><p class="sub" id="solver"></p><p class="sub" id="billing"></p>
+<div id="observers"><h3>画像和语言模型</h3><div class="scroller" id="observerStats"></div>
+<p class="sub">预测采用按实际机会加权的对数损失，越小越好。模型延迟与受测席延迟分开统计。小样本和低触发率不支持收益结论。</p></div>
+<div id="guard"  class="scroller"></div><p class="sub">上表仅筛查统计和执行条件。压力桌单独校准，通过校准和留出检查后才可晋级。表中的 95% 区间是按独立块计算的描述性双侧 t 区间。晋级另用多重比较校正后的单侧界和最差 5% 完整百手窗口损失。无经验方差或样本不足时不作通过声明。</p></section>
+<details open><summary>如何解读</summary><p class="sub">BB/100 表示每百手结算后净赚的大盲数。已计抽水，未计保险，补码不算利润。盈利手比例与百手场次盈利率衡量不同问题。未完成场次不进行配对推断。阵容、短场次及模型试验只用于离线研究，无法直接估算真实玩家收益。</p></details>
+<footer class="sub" id="foot"></footer>
+</main>
+<script>
+const {data,generations}=/*DATA*/null
+const $=k=>document.getElementById(k),fmt=x=>x==null?'—':(x>0?'+':'')+x.toFixed(2),n=x=>x==null?'—':x.toLocaleString('en-US'),
+  pct=x=>x==null?'—':(100*x).toFixed(2)+'%',ms=x=>x==null?'—':x.toFixed(1),color=x=>'<span class="'+(x<0?'neg':'pos')+'">'+fmt(x)+'</span>',
+  range=x=>x?.lower==null?'—':'['+fmt(x.lower)+', '+fmt(x.upper)+']',ratio=(x,t)=>t?pct((x||0)/t):'—'
+const views={KimiFlash:'Kimi K3.2 Flash',DeepSeekFlash:'DeepSeek V4.1 Flash',A:'同源桌',B:'混合桌',C:'替换两席',C1:'替换松凶席',C2:'替换松跟席',D:'镜像座次',E:'树外压力',F:'中途变风格',G:'语言模型',H:'风格压力',R:'独立规则',T:'风格压力',Fbase:'固定紧手',Fadapt:'自适应对手',I:'行为克隆',J:'权益估计压力',Efull:'非常规下注等深',P:'翻前近似',remember:'语言模型带记忆',priorLLM:'语言模型带先验'}
+const policy={current:'当前基础策略',prior:'训练前先验',fine:'细化翻前',special:'3 BB 开池专项',hu:'仅单挑时适应',base:'基础策略',adaptive:'公开历史适应',mixed:'混合续局',normal:'普通续局',search:'选择性搜索',incumbent:'在位版本',challenger:'候选版本'}
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const label=id=>policy[id]||id
+const room=i=>'前注 '+(i<3?3:6)+' · '+['见翻牌抽','每手抽','满 100 收 100'][i%3]
+const group=x=>['KimiFlash','DeepSeekFlash'].includes(x)?views[x]:x+' '+(views[x]||'')
+const arkName=x=>group(x.config.primary)+(x.ark.simulation?'（模拟）':'')
+const fill=(k,entries,f,active)=>{$(k).replaceChildren(...entries.map(x=>new Option(f(x),x,false,x===active)))}
+const human={train:'开发',validation:'验证',holdout:'留出',pilot:'试跑',reject:'未通过',insufficient:'证据不足',pass:'通过'}
+function table(k,heads,rows,idx=-1){$(k).innerHTML='<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>'<tr class="'+(i===idx?'active':'')+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const splits={
+  位置:['UTG','UTG+1','MP','LJ','HJ','CO','BTN','SB','BB'],
+  翻前路径:['unopened','limp','open','squeeze','3bet','4bet+','forced'],
+  翻后人数:['no_post','heads_up','3_to_4','5_plus'],
+  起始筹码:['short','middle','deep'],底池:['<90','90..110','>110'],边池:['main_only','side_pots'],
+  局内进程:['first50','next50','after100'],风格切换:['before_switch','after_switch'],回退:['with_fallback','without_fallback']
+}
+const display={unopened:'无人入池',limp:'前方平跟',open:'已有加注',squeeze:'加注后有跟注',forced:'无自主决策',no_post:'无翻后决策',heads_up:'剩余两人','3_to_4':'三至四人','5_plus':'至少五人',short:'低于 50 BB',middle:'50–150 BB',deep:'高于 150 BB',main_only:'单池',side_pots:'多池',first50:'前 50 手',next50:'51–100 手',after100:'100 手以后',with_fallback:'有回退',without_fallback:'无回退',before_switch:'切换前',after_switch:'切换后'}
+let split='位置',r
+for(const text in splits){const b=document.createElement('button');b.textContent=text;b.onclick=()=>{split=text;render()};$('breakdown').appendChild(b)}
+function chart(xs){
+ if(!xs){$('chart').innerHTML='';return}
+ const m=xs.reduce((m,v)=>Math.max(m,Math.abs(v)),1),d=908/xs.length
+ $('chart').innerHTML='<path stroke="#a8bdb4" d="M60 82H980"/><text x="4" y="86" font-size="12">0</text>'+
+  xs.map((v,i)=>'<rect fill="'+(v>=0?'#117d64':'#cc603c')+'" x="'+(61+i*d)+'" y="'+(82-69*Math.max(v,0)/m)+'" width="'+d*.85+'" height="'+Math.max(.4,69*Math.abs(v)/m)+'"><title>第 '+(i+1)+' 组　'+fmt(v)+'</title></rect>').join('')
+}
+function invert(d){
+ return d?{mean:-d.mean,lower:d.upper==null?null:-d.upper,upper:d.lower==null?null:-d.lower}:null
+}
+function render(){
+ const c=r.config,roomId=+$('room').value,line=$('line').value,id=$('arm').value
+ const panels=r.panels.filter(p=>p.room===roomId),items=panels.find(p=>p.label===line).arms,ids=Object.keys(items)
+ const models=data.filter(x=>x.ark)
+ $('arkOverview').hidden=!r.ark||models.length<2
+ if(!$('arkOverview').hidden){
+   const paired=models.every(x=>x.ark.decks===r.ark.decks&&x.config.rotations===c.rotations&&x.config.room_ids[0]===roomId)
+   $('arkDeals').textContent=(paired?'各批次使用相同牌序。':'各批次的牌序、轮换或房规有差异。')+'行动次数覆盖我方两个版本，可能在同一手内多次出牌。选择实验批次可切换查看对手。'
+   table('arkModels',['方舟模型','决策','弃牌','跟注','过牌','加注','回退','成功 / 请求','Token'],models.map(x=>{
+     const rows=Object.values(x.ark.arms)
+     return [safe(arkName(x)),n(x.ark.moves),...['f','c','x','r'].map(k=>n(rows.reduce((s,v)=>s+v.actions[k],0))),
+       n(rows.reduce((s,v)=>s+v.fallbacks,0)),n(x.usage.confirmed)+' / '+n(x.usage.calls),n(x.usage.total)]
+   }),models.indexOf(r))
+ }
+ $('arkSeat').hidden=!r.ark
+ if(r.ark){
+   $('arkNote').textContent=(r.ark.simulation?'本地模拟 · ':'按量接口 · ')+r.ark.model+'　输入 '+n(r.ark.input)+'，输出 '+n(r.ark.output)+' Token。'
+   table('arkTable',['我方策略','手数','我方净 BB','模型净 BB','弃牌','跟注','过牌','加注','原始非法','回退','p50 秒','p95 秒'],ids.map(k=>{
+     const v=r.ark.arms[k],a=v.actions
+     return [label(k),v.hands,color(v.heroChips/6),color(v.modelChips/6),a.f,a.c,a.x,a.r,v.rawInvalid,v.fallbacks,
+       ...['p50','p95'].map(x=>v.latencyMs[x]==null?'—':(v.latencyMs[x]/1000).toFixed(2))]
+   }),ids.indexOf(id))
+ }
+ const reverse=id===c.baseline,ref=reverse?ids.find(k=>k!==id):c.baseline
+ const a=items[id],b=items[ref],d=reverse?invert(b.delta95):a.delta95
+ const diff=reverse?b.pairedBlocks?.map(x=>-x):a.pairedBlocks
+ $('meta').textContent=human[c.phase]+'　/　'+n(r.replayed)+' 手总回放　/　每版每桌 '+n(a.hands)+' 手'
+ $('headline').textContent=label(id)+' · '+group(line)
+ $('numbers').innerHTML=[['净收益 BB/100',fmt(a.bb100)],['对比 '+label(ref),fmt(d?.mean)],['单手盈利率',pct(a.handWin)],['百手盈利率',pct(a.profit100)]].map(([k,v])=>'<div><span class="sub">'+k+'</span><b>'+v+'</b></div>').join('')
+ $('claim').textContent=!d?'场次未完成，未做配对推断':'相对'+label(ref)+'的差值 95% 区间为 '+range(d)+' BB/100。'+(d.lower==null?'独立样本或差异不足。':d.lower>0?'本组增益区间高于零。':d.upper<0?'本组增益区间低于零。':'区间跨零，变化方向尚不确定。')
+ if(r.ark&&c.blocks<20){
+   $('numbers').innerHTML=[['我方累计 BB',fmt(r.ark.arms[id].heroChips/6)],['模型累计 BB',fmt(r.ark.arms[id].modelChips/6)],['模型决策',n(r.ark.arms[id].decisions)],['回退',n(r.ark.arms[id].fallbacks)]].map(([k,v])=>'<div><span class="sub">'+k+'</span><b>'+v+'</b></div>').join('')
+   $('claim').textContent='小样本接入测试。每个版本只打了 '+n(a.hands)+' 手，不能由此判断模型强弱。'
+ }
+ $('limits').textContent=(r.ark?'九人混合桌 · ':'模拟对手 · ')+room(roomId)+' · '+(c.depths[line]||line==='E'?'混合筹码':'起始 '+c.depth_bb+' BB')+' · '+({carry:'余额结转',reset:'逐手重置',no_rebuy:'不补码'})[c.balance]
+ $('design').textContent=c.blocks+' 个独立块 × '+c.hands+' 手 × '+c.rotations+' 次轮换，受测席策略以外的规则保持一致。'
+ table('versions',['策略','净收益 BB/100','净收益 95% 区间','对比 '+label(c.baseline),'百手中位数','百手最差 5% 损失'],ids.map(x=>{const y=items[x];return [label(x),color(y.bb100),range(y.absolute95),color(y.delta95?.mean),fmt(y.median100),ms(y.es5)]}),ids.indexOf(id))
+ $('notice').textContent='本席抽水影响约 '+ms(a.feeImpact)+' BB/100，按相同动作下未抽水的派彩估计。最大场内回撤 '+ms(a.maxDrawdownBB)+' BB。'
+ $('deltaTitle').textContent=label(id)+' 相对 '+label(ref)+' 的每块差值'
+ $('beat').textContent=!diff?'':'正增益块 '+diff.filter(v=>v>0).length+' / '+c.blocks
+ chart(diff)
+ table('compare',['阵容','净收益','相对参照策略','策略差 95% 区间','相对主桌','换桌差 95% 区间','盈利手比例','百手盈利率'],panels.map(p=>{const y=p.arms[id];return [group(p.label),color(y.bb100),color(y.delta95?.mean),range(y.delta95),color(y.tableShift?.mean),range(y.tableShift),pct(y.handWin),pct(y.profit100)]}),panels.findIndex(p=>p.label===line))
+ $('contrast').textContent='换桌差比较同一策略在本桌和 '+group(c.primary)+' 的配对收益，包含其他七席对换人作出的反应。'
+ for(const x of $('breakdown').children)x.setAttribute('aria-pressed',x.textContent===split)
+ table('segments',['分组','到达手数','占比','条件净收益','净贡献',label(ref)+'贡献'],splits[split].map(k=>{const s=a.segments[k];return [display[k]||k,n(s?.n),pct(s?.frequency),color(s?.bb100),color(s?.contribution),color(b.segments[k]?.contribution)]}))
+ $('actionNote').textContent='本席有 '+n(a.showdowns)+' 次摊牌，补码 '+n(a.rebuys)+' 次，共补入 '+ms(a.topupBB)+' BB。摊牌平分另列。'
+ table('playStyle',['策略','入池率','翻前加注','率先加注','3-bet','摊牌赢池','摊牌平分','最差场内回撤 BB'],ids.map(k=>{
+   const x=items[k],h=x.profiles.hero
+   return [label(k),...['vpip','pfr','rfi','three_bet'].map(m=>ratio(h[m],h[m+'_n'])),pct(x.showdownWin),pct(x.showdownSplit),ms(x.maxDrawdownBB)]
+ }),ids.indexOf(id))
+ table('opening',['位置','机会','加注次数',label(id),label(ref)],splits.位置.slice(0,8).map(k=>{
+   const h=a.profiles.hero,g=b.profiles.hero,key='rfi_'+k,den=key+'_n'
+   return [k,n(h[den]||0),n(h[key]||0),ratio(h[key],h[den]),ratio(g[key],g[den])]
+ }))
+ const u=a.profiles.usage,rows=Object.entries(u)
+ const failures=Object.entries(a.profiles.reasons).sort((a,b)=>b[1]-a[1])
+ $('coverage').textContent='按对手策略聚合。回退和未命中均纳入实际收益。'+(failures.length?' 主要回退原因　'+failures.slice(0,3).map(([k,v])=>k+' × '+n(v)).join('　'):'')
+ table('rivals',['对手','决策数','入池率','翻前加注','3-bet','命中 / 查询','其中近似匹配','筹码近似','规则外推','回退数'],rows.map(([k,v])=>{
+  const x=a.profiles.rivals[k]||{}
+  return [safe(k),n(v.decisions),...['vpip','pfr','three_bet'].map(t=>ratio(x[t],x[t+'_n'])),v.lookup?n(v.hit)+' / '+n(v.lookup):'—',n(v.projection||0),n(v.stack_projection||0),n(v.out_of_room||0),n(v.fallback)]
+ }))
+ table('risk',['策略','决策数','限时截断','回退','超时','p50 毫秒','p95','p99','最大'],ids.map(k=>{const v=items[k];return [label(k),n(v.search.decisions),n(v.search.limited),n(v.search.fallbacks),n(v.search.timeouts),...Object.values(v.latencyMs).map(ms)]}),ids.indexOf(id))
+ const t=a.profiles.tags
+ $('solver').textContent='触发搜索 '+n(t.searched||0)+' 次，采用 '+n(t.adopted||0)+' 次，引擎内部抽样对比改变 '+n(t.changed||0)+' 次。细化翻前命中 '+n(t.source_fine||0)+' 次。'
+ $('billing').textContent=r.usage?.ark?(r.usage.simulation?'模拟接口 · ':'火山方舟 · ')+r.usage.model+
+   '　上游成功 '+n(r.usage.confirmed)+' / '+n(r.usage.calls)+'，输入 '+n(r.usage.input)+'，输出 '+n(r.usage.output)+
+   ' Token。按量费用以方舟账单为准。':r.usage?'整批语言模型调用 '+n(r.usage.calls)+' 次，计费或保留预算 '+r.usage.accountedUsd.toFixed(4)+' 美元。':''
+ const actors=Object.entries(a.profiles.adapters||{})
+ $('observers').hidden=!actors.length
+ table('observerStats',['策略','决策数','概率调整','实改动作','全桌预测损失','个性预测损失','调用','非法输出','修复','超时','回退','最长耗时 ms'],actors.map(([k,o])=>[
+   safe(k),n(o.decisions),n(o.adjusted),n(o.changed),o.population?.log_loss?.toFixed(4)??'—',o.personal?.log_loss?.toFixed(4)??'—',n(o.calls),n(o.raw_invalid),n(o.repairs),n(o.timeouts),n(o.fallbacks),ms(o.decision_ms)]))
+ const checks=r.checks.filter(x=>x.room===roomId)
+ table('guard',['策略','统计筛查','主阵容增益','样本与协议','已设压力桌','净收益下界为正'],checks.map(x=>{const word=v=>v==null?'待验证':v?'通过':'未通过';return [label(x.id),human[x.result],word(x.checks.improved),word(x.checks.blind),word(x.checks.controls),word(x.positiveNet)]}))
+ $('foot').textContent='本地离线记录　·　实验摘要 '+r.plan.slice(0,16)+'　·　对局摘要 '+r.records.slice(0,16)
+}
+function change(){
+ r=data[+$('study').value];const c=r.config
+ document.querySelector('h1').textContent=r.ark?'九人桌 · 方舟模型实测':'九人桌实验记录'
+ for(const k of ['line','room'])$(k).parentElement.hidden=!!r.ark
+ fill('room',c.room_ids,room,c.room_ids[0]);fill('line',c.lineups,group,c.primary)
+ const ids=Object.keys(c.arms)
+ fill('arm',ids,label,c.baseline==='current'&&ids.includes('prior')?'current':ids.find(x=>x!==c.baseline))
+ render()
+}
+fill('study',data.map((_,i)=>i),i=>data[i].ark?arkName(data[i]):({pilot:'基准与换座',rules:'六种房规',panels:'对手消融','v1-panels':'换人和翻前近似','v1-refine':'169 类翻前训练','v1-adapt':'200 手对手适应','long-action':'400 手对手适应','v1-search-validation':'选择性搜索','search-pressure':'搜索换人复测','llm-batch':'本地语言模型',holdout:'独立留出检验',calibration:'压力桌校准'}[data[i].title]||data[i].title),0)
+$('study').onchange=change
+for(const k of ['room','line','arm'])$(k).onchange=render
+$('print').onclick=()=>window.print()
+$('season').hidden=!generations.length
+const issue={blind:'试验规模',controls:'压力桌',improved:'增益',strong:'压力桌差值',tail:'尾部风险',baseline:'参照质量',coverage:'回退率',timing:'时延',calibrated:'校准',rivals:'对手覆盖',external:'外部调用'}
+function reason(items){
+ return items.map(x=>(issue[x.replace('!','')]||x)+(x.endsWith('!')?'未通过':'待核实')).join('、')||'全部通过'
+}
+table('generations',['轮次','房规','训练发牌 / 档','入选候选','主桌差值','晋级检查','保留版本','检查明细'],generations.map(x=>[x.generation,room(x.room),n(x.deals),label(x.policy),color(x.delta),human[x.decision],x.hash,reason(x.missing)]))
+change()
+</script></html>

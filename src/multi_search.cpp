@@ -2,7 +2,7 @@
 #include "multi/threshold.hpp"
 #include "multi/equity.hpp"
 #include "multi/texture.hpp"
-#include "multi/blueprint_policy.hpp"
+#include "multi/refinement.hpp"
 #include "multi/continuation.hpp"
 #include <optional>
 
@@ -120,6 +120,7 @@ double range_likelihood(const PublicAction& a, double strength, int bb, int butt
 
 struct Sample {
     Chips score{}, bucket{}, response{};
+    std::array<ContinuationStyle,max_seats> styles{};
     double weight=1.;
     std::array<double,max_seats> strength{}, compact{};
     struct Future {
@@ -132,6 +133,23 @@ struct Sample {
         mutable std::optional<Continuation> cached{};
     };
     std::array<std::array<Future,max_seats>,4> future{};
+};
+
+struct Rollouts {
+    ContinuationStyle style;
+    unsigned seed;
+    int root_actor;
+    std::array<std::uint64_t,2> sequence{};
+    std::array<std::uint64_t,4> actions{};
+    void assign(Sample& sample,const Betting& root,bool paired) {
+        // Paired fallbacks must not advance the stream used by public solves.
+        // Reuse the seat draw across branches, streets and traversers.
+        const auto stream=hu::derive(seed,paired ? 21 : 20);
+        const auto i=sequence[paired]++;
+        for (int seat=0;seat<max_seats;++seat) if (seat!=root.actor && root.live[seat])
+            sample.styles[seat]=style==ContinuationStyle::Mixed ?
+                ContinuationStyle(hu::derive(stream,max_seats*i+seat)%4) : style;
+    }
 };
 
 // The continuation player only sees its own cards and this board prefix.
@@ -210,6 +228,7 @@ class Ranges {
     }
 public:
     const bool v4;
+    Rollouts* const experiment;
     mutable int views=0, shrunk=0, tempered=0, fallback=0;
     mutable double ess_total=0, adjusted=0;
     Quote quote(const Betting& s,const Sample::Future& v,Fees f) const {
@@ -242,8 +261,8 @@ public:
         return bucket_avg[responder][bucket];
     }
     Ranges(const Betting& root, const std::vector<PublicAction>& events, const Board& known,
-           double stop, bool enhanced, bool research) :
-        board(known), multiway(enhanced), root_live(root.live), v4(research) {
+           double stop, bool enhanced, bool research, Rollouts* audit) :
+        board(known), multiway(enhanced), root_live(root.live), v4(research), experiment(audit) {
         condition_views=v4 && !events.empty();
         stratified=multiway && !root.street && (events.empty() || v4);
         for (int card : known) board_mask |= 1ULL << card;
@@ -395,6 +414,7 @@ public:
             mask |= 1ULL<<c;
         }
         Sample result;
+        if (experiment && root.street<3) experiment->assign(result,root,hero!=nullptr);
         // Correct the public root proposal for every traverser. The common
         // acceptance factor cancels. Within a class each suit is equiprobable.
         if (proposal) result.weight=ratio*169.*class_mass[draw[root.actor]->bucket];
@@ -482,11 +502,20 @@ int finish(const Ranges& ranges,Betting s, const Sample& sample, int hero, Fees 
             const double edge=quote.share-quote.fair;
             const bool facing=s.call()>0;
             if (facing) a.kind=Kind::Call;
-            const double cutoff=quote.price+.035+.09*(view.defend-.5);
+            const auto style=sample.styles[s.actor];
+            if (ranges.experiment && s.actor!=ranges.experiment->root_actor)
+                ++ranges.experiment->actions[int(style)];
+            const double shift=style==ContinuationStyle::Fold ? .085 :
+                               style==ContinuationStyle::Call ? -.085 :
+                               style==ContinuationStyle::Raise ? -.035 : 0.;
+            const double cutoff=quote.price+.035+.09*(view.defend-.5)+shift;
             if (facing && (dominated(s,fees) || quote.share<cutoff)) a.kind=Kind::Fold;
             else if (quote.available && bets[s.street]<2 && s.can_raise()) {
-                const double aggression=facing ? (edge>.32 ? .47 : edge>.16 ? .12 : .015) :
+                double aggression=facing ? (edge>.32 ? .47 : edge>.16 ? .12 : .015) :
                     (edge>.25 ? .76 : edge>.08 ? .35 : .09/(s.live.count()-1));
+                if (style==ContinuationStyle::Raise) aggression=std::min(.95,1.6*aggression+.07);
+                if (style==ContinuationStyle::Call) aggression*=.45;
+                if (style==ContinuationStyle::Fold) aggression*=.75;
                 if ((facing ? view.react : view.lead)<aggression) {
                     long long to=s.bet[s.actor]+s.call()+
                         (view.sizing<.5 ? 1LL : 2LL)*(s.pot+s.call())/3;
@@ -615,9 +644,11 @@ bp::Path current_path(const std::vector<PublicAction>& history,int street) {
     return h;
 }
 
-Json blueprint(const Betting& s,Fees f,bp::Path path,const Board& board,Hand h,Search params) {
+Json blueprint(const Betting& s,Fees f,bp::Path path,const Board& board,Hand h,Search params,
+               fine::Opening opening) {
     double strength=s.street ? bp::post_value(h,board) : pre_pct(preclass(h),int(s.live.count()));
-    const auto row=bp::lookup(s,path,strength,f,params.panel);
+    auto row=bp::lookup(s,path,strength,f,params.panel);
+    const auto match=fine::refine(row,params.model,params.panel,s,path,opening,preclass(h));
     std::vector<std::string> actions;
     std::vector<double> prob;
     const bool exclude=dominated(s,f);
@@ -628,18 +659,28 @@ Json blueprint(const Betting& s,Fees f,bp::Path path,const Board& board,Hand h,S
     }
     prob=normalized(prob);
     Rng roll(hu::derive(params.seed,1));
-    return {{"method",params.panel>=0 ? "wpk9_blueprint_v4" : "wpk9_prior_v4"},
+    Json out={{"method",params.panel>=0 ? "wpk9_blueprint_v4" : "wpk9_prior_v4"},
             {"actions",actions},{"prob",prob},{"action",actions[select(prob,unit(roll))]},
             {"panel",params.panel},{"cell",row.choice.key},{"training_visits_capped",row.visits},
             {"field",s.live.count()},{"spot",bp::situation(s,path)},{"call_dominated",exclude},
             {"insurance","excluded"},{"limited",false},{"iterations",0}};
+    if (params.model) {
+        out["refinement"]={{"version",params.model->version},{"format",fine::format},
+            {"seed",params.model->seed},{"deals_per_panel",params.model->deals},
+            {"source",s.street ? "postflop" : match.visits ? "fine" : match.code ? "coarse" : "unsupported"},
+            {"key",match.code},{"visits",match.visits},{"weight",match.weight}};
+        if (!s.street) out["refinement"]["class"]=label(preclass(h),0,true);
+    }
+    return out;
 }
 
 // Spread the compact strategy across the expanded menu. Closest legal
 // sizes inherit its probability. A residual prior keeps other sizes alive.
 std::vector<double> warm(const Betting& s,Fees fees,bp::Path h,double strength,
-                         const std::vector<Action>& m,int panel,double compact) {
-    const auto row=bp::lookup(s,h,s.street ? compact : strength,fees,panel);
+                         const std::vector<Action>& m,int panel,double compact,
+                         const fine::Model* model=nullptr,fine::Opening opening={},int id=-1) {
+    auto row=bp::lookup(s,h,s.street ? compact : strength,fees,panel);
+    if (model) fine::refine(row,model,panel,s,h,opening,id);
     auto out=seed_policy(s,m,strength);
     for (auto& x:out) x*=.28;
     for (int k=0;k<4;++k) if (row.prob[k]>0) {
@@ -799,6 +840,8 @@ class Solver {
     const bool rollout, multiway, research;
     const int panel;
     const bp::Path root_path;
+    const fine::Model* const model;
+    const fine::Opening opening;
     struct Record { std::vector<double> regret; unsigned visits=0; };
     std::unordered_map<std::string,Record> regrets;
     struct Update { Record* record; std::vector<double> change; };
@@ -826,7 +869,11 @@ class Solver {
             std::vector<double>(actions.size(),1.0/actions.size()) : normalized(found->second.regret);
         if (multiway && actions.size()>1) {
             const double strength=ranges.prior_strength(responder,bucket,s.live.count());
-            const auto base=research ? warm(s,fees,line,strength,actions,panel,ranges.compact_strength(responder,bucket)) : seed_policy(s,actions,strength);
+            // Use the sampled public-root class only, never the caller's
+            // private hand. Other seats keep their smaller response buckets.
+            const auto base=research ? warm(s,fees,line,strength,actions,panel,ranges.compact_strength(responder,bucket),
+                                            path.empty() ? model : nullptr,opening,bucket) :
+                                       seed_policy(s,actions,strength);
             const double visits=found==regrets.end() ? 0. : found->second.visits;
             // A few uncontested steals can dominate nominal regret for
             // a deep jam. Shrink such noisy deviations more than small bets.
@@ -882,9 +929,10 @@ public:
     std::vector<Action> root_menu;
     std::map<int,Row> rows;
     int completed=0;
-    Solver(const Betting& s, Fees f, Search p,bp::Path path)
+    Solver(const Betting& s, Fees f, Search p,bp::Path path,fine::Opening first)
         :root(s), fees(f), rng(p.seed), later(hu::derive(p.seed,4)), rollout(p.rollout), multiway(p.multiway),
-         research(p.research),panel(p.panel),root_path(path),stop(p.stop_ms),root_menu(menu(s,f,0,true,p.multiway)) {
+         research(p.research),panel(p.panel),root_path(path),model(p.model),opening(first),
+         stop(p.stop_ms),root_menu(menu(s,f,0,true,p.multiway)) {
         if (!research || !s.can_raise()) return;
         // Add context-specific isolation and squeeze sizes to v3's menu.
         const auto d=bp::options(s,path,.75,f);
@@ -973,14 +1021,10 @@ Json river_scenarios(const Betting& root, Fees fees, const Board& board,
     }
     return {{"opponent",them},{"rows",std::move(rows)}};
 }
-} // namespace
 
-hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>& history,
-                const hu::Board& board, hu::Hand hero, Search params) {
-    if (root.done()) throw std::invalid_argument("search on closed hand");
-    const auto path=current_path(history,root.street);
-    if (params.fast) return blueprint(root,fees,path,board,hero,params);
-    Solver solver(root,fees,params,path);
+Json solve(const Betting& root, Fees fees, const std::vector<PublicAction>& history,
+           const Board& board,Hand hero,Search params,bp::Path path,fine::Opening opening,Rollouts* audit) {
+    Solver solver(root,fees,params,path,opening);
     auto actions=Json::array();
     for (auto a:solver.root_menu) actions.push_back(hu::token(a));
     Json out{{"method","external_sampling_one_street_v1"},{"actions",actions},
@@ -1006,7 +1050,7 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
     int selected=-1;
     bool limited=false;
     try {
-        const Ranges ranges(root,history,board,params.stop_ms,params.multiway,params.research);
+        const Ranges ranges(root,history,board,params.stop_ms,params.multiway,params.research,audit);
         if (!params.all_classes) {
             selected = ranges.find(hero).bucket;
             if (root.street==3 && root.live.count()==2 && !root.can_raise() && root.call()) {
@@ -1111,6 +1155,118 @@ hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>&
             out["action"]=hu::token(solver.root_menu[select(prob,unit(roll))]);
         }
     }
+    return out;
+}
+
+// This is a scheduling heuristic, not an estimate of expected profit.
+std::string trigger(const Betting& root,Fees fees,double gap) {
+    if (!root.street) return "skip_preflop";
+    if (root.street==3 && root.live.count()==2 && root.call() && !root.can_raise()) {
+        Betting called=root;
+        called.act(root.actor,{Kind::Call});
+        if (called.done()) return "river_enumeration";
+    }
+    if (root.live.count()>2) {
+        for (int i=0;i<max_seats;++i)
+            if (root.live[i] && !root.stack[i]) return "multiway_all_in";
+    }
+    if (fees.mode==FeeMode::Fixed100 && root.pot<125 &&
+        (root.pot+root.call()>=75 || !threshold_raises(root).empty())) return "fee_cliff";
+    if (root.pot>=24LL*root.big_blind()) return "large_pot";
+    if (gap<.08) return "close_policy";
+    return "skip_low_priority";
+}
+
+Json context(const Betting& s,const std::vector<PublicAction>& history,const Board& board,Hand hero) {
+    int active=0, cover=0, aggressor=-1;
+    for (int i=0;i<max_seats;++i) if (s.live[i] && s.stack[i]) {
+        ++active;
+        if (i!=s.actor) cover=std::max(cover,s.stack[i]+s.bet[i]);
+    }
+    for (const auto& e:history) if (e.street==s.street-1 && e.action.kind==Kind::Raise) aggressor=e.seat;
+    const int effective=std::max(0,std::min(cover,s.max_to())-s.bet[s.actor]-s.call());
+    Json out={{"street",s.street},{"active",active},{"live",s.live.count()},
+              {"position",(s.actor+9-s.button())%9},{"previous_aggressor",aggressor},
+              {"spr",double(effective)/(s.pot+s.call())}};
+    if (board.empty()) return out;
+    unsigned ranks=0, all=0;
+    std::array<unsigned,4> suits{}, held{};
+    for (int c:board) {
+        ranks|=1u<<(c%13);
+        suits[c/13]|=1u<<(c%13);
+    }
+    all=ranks;
+    for (int c:hero) {
+        all|=1u<<(c%13);
+        held[c/13]|=1u<<(c%13);
+    }
+    int max_suit=0;
+    bool blocker=false, flush_draw=false;
+    for (int i=0;i<4;++i) {
+        int n=std::popcount(suits[i]);
+        max_suit=std::max(max_suit,n);
+        blocker|=n>=2 && (held[i]&std::bit_floor(0x1fffu^suits[i]));
+        flush_draw|=s.street<3 && held[i] && std::popcount(suits[i]|held[i])==4;
+    }
+    unsigned gaps=0;
+    if (s.street<3) for (int lo=-1;lo<=8;++lo) {
+        unsigned run=lo<0 ? 0x100fu : 31u<<lo;
+        if (!(run&~all)) { gaps=0; break; }
+        if ((run&all&~ranks) && std::has_single_bit(run&~all)) gaps|=run&~all;
+    }
+    out["texture"]={{"paired",std::popcount(ranks)<int(board.size())},{"max_suit",max_suit},
+                    {"flush_draw",flush_draw},{"straight_draw_ranks",std::popcount(gaps)},
+                    {"high_suit_blocker",blocker}};
+    return out;
+}
+} // namespace
+
+hu::Json search(const Betting& root, Fees fees, const std::vector<PublicAction>& history,
+                const hu::Board& board, hu::Hand hero, Search params) {
+    if (root.done()) throw std::invalid_argument("search on closed hand");
+    const auto path=current_path(history,root.street);
+    fine::Opening opening;
+    if (params.model && !root.street)
+        for (const auto& e:history) opening=opening.next(e.seat,root.button(),e.action);
+    if (params.fast) return blueprint(root,fees,path,board,hero,params,opening);
+    if (!params.research || (!params.model && !params.audit && !params.selective &&
+                            params.style==ContinuationStyle::Normal))
+        return solve(root,fees,history,board,hero,params,path,opening,nullptr);
+
+    Rollouts audit{params.style,params.seed,root.actor};
+    Json base, metadata;
+    std::string reason="public_solve";
+    if (!params.all_classes) {
+        base=blueprint(root,fees,path,board,hero,params,opening);
+        auto p=base.at("prob").get<std::vector<double>>();
+        std::sort(p.rbegin(),p.rend());
+        const double gap=p.front()-(p.size()>1 ? p[1] : 0.);
+        reason=params.selective ? trigger(root,fees,gap) : "all";
+        metadata=context(root,history,board,hero);
+        metadata["blueprint_action"]=base.at("action");
+        metadata["probability_gap"]=gap;
+    }
+    const bool run=!reason.starts_with("skip_");
+    auto out=run ? solve(root,fees,history,board,hero,params,path,opening,&audit) : base;
+    if (params.model) {
+        if (!params.all_classes) out["refinement"]=base.at("refinement");
+        else out["refinement"]={{"format",fine::format},{"version",params.model->version},
+            {"seed",params.model->seed},{"deals_per_panel",params.model->deals},
+            {"source",root.street ? "postflop" : "public_root"}};
+    }
+    if (!params.all_classes) {
+        // Below 16 samples even the paired baseline cannot be estimated.
+        if (params.selective && out.value("fallback","")=="insufficient_budget")
+            out["action"]=base.at("action");
+        metadata["changed"]=out.at("action")!=base.at("action");
+        metadata["adopted"]=run && !out.contains("fallback");
+    }
+    metadata["scope"]=params.selective ? "selective" : "all";
+    metadata["continuation"]=style_names[int(params.style)];
+    metadata["trigger"]=reason;
+    metadata["searched"]=run;
+    metadata["rollout_actions"]=audit.actions;
+    out["experiment"]=std::move(metadata);
     return out;
 }
 } // namespace multi

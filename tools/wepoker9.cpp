@@ -1,9 +1,11 @@
 // Strict public-state replay. Terminal evidence is only accepted by "settle".
 #include "multi/search.hpp"
-#include "multi/blueprint.hpp"
+#include "multi/refinement.hpp"
 
+#include <cstdlib>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <set>
 
 namespace {
@@ -55,7 +57,29 @@ struct Cards {
     }
 };
 
-Json dispatch(const Json& q) {
+// Load exactly once per worker. Paths and flags are never part of player input.
+struct Options {
+    std::optional<fine::Model> model;
+    ContinuationStyle style=ContinuationStyle::Normal;
+    bool selective=false, audit=false;
+    Options() {
+        if (const char* name=std::getenv("WPK9_CONTINUATION")) {
+            auto it=std::find(style_names.begin(),style_names.end(),std::string_view(name));
+            require(it!=style_names.end(),"invalid WPK9_CONTINUATION");
+            style=ContinuationStyle(it-style_names.begin());
+            audit=true;
+        }
+        if (const char* name=std::getenv("WPK9_SEARCH_SCOPE")) {
+            const std::string_view scope(name);
+            require(scope=="all" || scope=="selective","invalid WPK9_SEARCH_SCOPE");
+            selective=scope=="selective";
+            audit=true;
+        }
+        if (const char* file=std::getenv("WPK9_PREFLOP_FILE")) model=fine::Model::load(file);
+    }
+};
+
+Json dispatch(const Json& q,const Options& options) {
     const auto started = hu::now_ms();
     const auto op = q.at("op").get<std::string>();
     const bool close = op == "settle", decide = op == "decide";
@@ -108,6 +132,12 @@ Json dispatch(const Json& q) {
         const int panel=compatible && leaf!="prior" ? bp::room(start.ante_each,fees) : -1;
         Search cfg{unsigned(integer(q.at("seed"))), unsigned(n), started+budget, !decide,leaf!="checkdown",
                    leaf=="multiway" || research,research,panel,fast};
+        if (options.model && compatible && (research || leaf=="blueprint")) cfg.model=&*options.model;
+        if (research) {
+            cfg.style=options.style;
+            cfg.selective=options.selective;
+            cfg.audit=options.audit;
+        }
         auto result = search(state,fees,events,board,hand,cfg);
         result["actor"] = state.actor;
         result["call"] = state.call();
@@ -140,7 +170,8 @@ Json dispatch(const Json& q) {
 }
 } // namespace
 
-int main() {
+int main() try {
+    const Options options;
     for (std::string line; std::getline(std::cin,line); ) {
         try {
             require(line.size() <= 262144, "request too large");
@@ -152,7 +183,7 @@ int main() {
                 return true;
             });
             const int id = input.contains("request_id") ? integer(input.at("request_id")) : -1;
-            auto response = dispatch(input);
+            auto response = dispatch(input,options);
             if (id >= 0) response["request_id"] = id;
             std::cout << response.dump() << std::endl;
         } catch (const Json::exception&) {
@@ -161,4 +192,8 @@ int main() {
             std::cout << Json{{"error",e.what()}}.dump() << std::endl;
         }
     }
+    return 0;
+} catch (const std::exception& e) {
+    std::cerr<<"wpk9 worker configuration: "<<e.what()<<"\n";
+    return 1;
 }

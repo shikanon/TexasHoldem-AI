@@ -1,0 +1,10 @@
+{
+  "engine":"build/wpk9_search","phase":"validation","seed":291251206,"blocks":40,"hands":100,"rotations":9,"jobs":6,
+  "primary":"B","room_ids":[0],"lineups":["B"],
+  "iterations":5408,"budget_ms":2400,
+  "baseline":"current","arms":{
+    "current":{"kind":"blueprint"},
+    "normal":{"kind":"research","scope":"selective","continuation":"normal"},
+    "mixed":{"kind":"research","scope":"selective","continuation":"mixed"}
+  }
+}

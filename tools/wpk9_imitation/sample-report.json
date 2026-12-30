@@ -1,0 +1,177 @@
+{
+  "source": "synthetic",
+  "version": "wpk9.public-frequencies.v1",
+  "sha256": "b41d055b7ea85a73d5278e8cecc06a2bd3af4df10da2b4d705d591fea37e7765",
+  "split": {
+    "players": 8,
+    "held_players": 2,
+    "periods": 100,
+    "training_periods": 80,
+    "training": 6505,
+    "excluded": 1873
+  },
+  "temporal": {
+    "n": 1568,
+    "observed": [
+      914,
+      447,
+      207
+    ],
+    "baseline": {
+      "brier": 0.41891623713285714,
+      "log_loss": 0.7223128667718153,
+      "mean_prediction": [
+        0.5464587244236838,
+        0.2932219135021832,
+        0.1603193620741374
+      ],
+      "ece": 0.04870691909874764,
+      "bins": [
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 46,
+          "confidence": 0.583850931677019,
+          "accuracy": 0.6956521739130435
+        },
+        {
+          "n": 1522,
+          "confidence": 0.6910449461209073,
+          "accuracy": 0.7378449408672799
+        },
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        }
+      ]
+    },
+    "conditional": {
+      "brier": 0.3913274867033437,
+      "log_loss": 0.6727667644473195,
+      "mean_prediction": [
+        0.5462856571752476,
+        0.2831699627307263,
+        0.1705443800940241
+      ],
+      "ece": 0.051500903178631235,
+      "bins": [
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 35,
+          "confidence": 0.35962291397182883,
+          "accuracy": 0.42857142857142855
+        },
+        {
+          "n": 340,
+          "confidence": 0.5291382344608958,
+          "accuracy": 0.5911764705882353
+        },
+        {
+          "n": 745,
+          "confidence": 0.6959203006600713,
+          "accuracy": 0.7704697986577181
+        },
+        {
+          "n": 448,
+          "confidence": 0.8354735672286485,
+          "accuracy": 0.8392857142857143
+        }
+      ]
+    }
+  },
+  "unseen": {
+    "n": 460,
+    "observed": [
+      325,
+      83,
+      52
+    ],
+    "baseline": {
+      "brier": 0.31623599341948927,
+      "log_loss": 0.5872773005739542,
+      "mean_prediction": [
+        0.5629511705950263,
+        0.28153354786918283,
+        0.1555152815357897
+      ],
+      "ece": 0.15437662824899373,
+      "bins": [
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 16,
+          "confidence": 0.5838509316770184,
+          "accuracy": 0.875
+        },
+        {
+          "n": 444,
+          "confidence": 0.6906421984203391,
+          "accuracy": 0.8400900900900901
+        },
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        }
+      ]
+    },
+    "conditional": {
+      "brier": 0.2888612668223608,
+      "log_loss": 0.5282184414008617,
+      "mean_prediction": [
+        0.5773544300910673,
+        0.2574087298897778,
+        0.16523684001915587
+      ],
+      "ece": 0.13265212436746357,
+      "bins": [
+        {
+          "n": 0,
+          "confidence": null,
+          "accuracy": null
+        },
+        {
+          "n": 17,
+          "confidence": 0.35987146252225427,
+          "accuracy": 0.29411764705882354
+        },
+        {
+          "n": 84,
+          "confidence": 0.5380727259590498,
+          "accuracy": 0.6785714285714286
+        },
+        {
+          "n": 200,
+          "confidence": 0.7012394914015698,
+          "accuracy": 0.88
+        },
+        {
+          "n": 159,
+          "confidence": 0.8405775496413267,
+          "accuracy": 0.9182389937106918
+        }
+      ]
+    }
+  }
+}

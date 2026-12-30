@@ -1,0 +1,35 @@
+{
+  "format": "wpk9-pool-snapshots-1",
+  "recipe": "e8576834eec6ec20b4201490af2e3356f3225b406af4e70275bd93abf5d537cb",
+  "sources": {
+    "tools/wpk9_pool/teacher.py": "00ba58d0700aab45cf3d2dbcf9d2176340ac9e4b5d4213478915afeef2601bfb",
+    "tools/wpk9_pool/response.py": "073fdf6ebbc1a63e8f83c3469c6af5160f997ff5f1bdc02a2602d653fb0fb8ba",
+    "tools/wpk9_pool/condition.py": "8893e36fa3cc31de5937603894d9fb9e07ad5a945805381e553b9ae8aaf81245",
+    "tools/wpk9_pool/check.py": "343c58acb8bd5bd7893955852a7f302f5113a587b03930912fb53aed8f66dcb2",
+    "tools/wpk9_history/fit_history.py": "24c5a759d1b66c8821f501b47f549839ae23953c4c21b49b9ef86ed48b7251f2",
+    "tools/wpk9_history/sessions.cpp": "8f3e49142d5969f090f7f70ada991249c1ef04e3c8c11dd88fe47ba19da71f51",
+    "tools/wpk9_v2/teacher.cpp": "a5483010e41ab48f2bd5723bb9138a0a0aed8d5dec8e021ce8ab060ba334ac60",
+    "tools/wpk9_v2/student.py": "7794e4a3bedb652908f6bcf01f19f7d83717e99ab3d979aa85bbcdb869b487ea",
+    "tools/wpk9_v2/fit.py": "4d3e6ad09c29437e83df8ac2b6e2e59c3d65d7d613e3ef9b41a96c8db839dda7",
+    "tools/wpk9_v2/counter.py": "92f475bbceefd9b412354be8a09ab84559b1ac1e9629d48b920c7a8494868221",
+    "tools/wpk9_v2/weights.py": "f7d6a88216b4718134e426050690472f182928fb8e487cee6b860e5b33b72f26",
+    "tools/wpk9_v2/bundle.py": "5c6a1591db96ff6530ff927e2d3695cfe362721732ea2af5d32fadbfdaf098d7",
+    "tools/wpk9_v2/recipe.py": "d1fba1ababd419ec56159c960734800853195bc0aaa0f8f5bdf3281affd101ba",
+    "tools/wpk9_v2/deals.cpp": "1ab036ff9edb59014468d75b52a4b9bb423128cf6c0fe4877bd6cf251b6e2c02",
+    "tools/wpk9_v2/actions.cpp": "e2696317cbf3dd323a97176504a32bd935d5658105989e66731cdbdf24e00d78"
+  },
+  "files": {
+    "distill.json": "3b10313900b72b5dca7206ffb714f90f103cb65d7924c5e536bfa56a186d88c7",
+    "student2.wpk": "b8184de1cb9c2c24cc399d5deeea0365e904bf4ff9d4d5c564d0cc4f938c3f43",
+    "value2.wpk": "767f98a44f8a589e567b71a9027acc4a43f49dfcdb1415555dc8df2e08cb51f5",
+    "seeker2.wpk": "36f3e96b54dfdd776dee7edf19a421ccde6042240323dc64368071a561235acc",
+    "actor2.wpk": "8b582477a307d977b1eb44addacd9be248e340fbcb95cbd15d181a426dd44960",
+    "both2.wpk": "a628ffad114154fa17e6259ad4580ff542ef6e7bd0aff9d646cad9430d49e0e3",
+    "response.json": "cd7b21d27d90f24fe3a9796ea330a1f464857e77fe643063f90c388803c4dd38",
+    "first.json": "074a45ebfde9af06e997418a4694c6efe5886ac8418a87459c91fb26b3fae04e",
+    "first.wph": "6c9f9f8b50bc6742784ebe68247b768322b3215cf0b541ba385cf8ca72b017be",
+    "second.json": "ddeadfef3d7d33ac86fb84f4caafed8fbbfed77ebd190474553e0a198c44bfd0",
+    "second.wph": "be27bc26206a36881bca13ba2f37a42d98c361100c7ab8e7a09c693df7ceab97",
+    "histories.json": "599c21fefc0fbfc2fe2cf1e95951b24d27a57c48cee9131144ba743e25c025ec"
+  }
+}

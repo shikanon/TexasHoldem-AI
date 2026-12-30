@@ -1,0 +1,15 @@
+{
+  "seed": 291229811,
+  "per_street": 2400,
+  "models": {
+    "initial": ".local/wpk2-range-fixtures/r7.wpk",
+    "balanced": ".local/wpk2-range-fixtures/rA2.wpk"
+  },
+  "population": [
+    ".local/wpk2-range-fixtures/s47.wpk",
+    ".local/wpk2-range-fixtures/s67.wpk",
+    ".local/wpk2-range-fixtures/fe13.wpk",
+    ".local/wpk2-range-fixtures/s457.wpk",
+    ".local/wpk2-range-fixtures/s46.wpk"
+  ]
+}

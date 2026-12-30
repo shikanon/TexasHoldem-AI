@@ -1,0 +1,91 @@
+{
+  "format": "wpk2-compute-1",
+  "value": "0afe6c5443911d0ad94300099275c89ef2b6e993efad4b912a6465e23ccf6501",
+  "actor": "6acc7cd3715f86230cbc6c0ad16fb7afaa507a6e0b6bc653b097257d252311be",
+  "schedules": {
+    "mentor": {
+      "settings": {
+        "pre": 0.76,
+        "post": 0.92,
+        "closing": 0.89,
+        "field": 0.48,
+        "tempering": 1.1,
+        "uncertainty": 0.5,
+        "risk": 0.052,
+        "temperature": 0.014,
+        "samples": 448,
+        "opponents": 5,
+        "pre_min": 40,
+        "post_min": 36,
+        "pre_raises": 1,
+        "gate": 0.0,
+        "prior_samples": 28,
+        "offgrid": 0.38
+      },
+      "sha256": "050556fa94bf56dd96086bd714c13625160b60d3a17270f651316c6b1765ddb0"
+    },
+    "quick": {
+      "settings": {
+        "pre": 0.76,
+        "post": 0.92,
+        "closing": 0.89,
+        "field": 0.48,
+        "tempering": 1.1,
+        "uncertainty": 0.5,
+        "risk": 0.052,
+        "temperature": 0.014,
+        "samples": 112,
+        "opponents": 5,
+        "pre_min": 40,
+        "post_min": 36,
+        "pre_raises": 1,
+        "gate": 0.0,
+        "prior_samples": 7,
+        "offgrid": 0.38
+      },
+      "sha256": "64353111d1c4b53a118b0650fb67b345f3d35eeb202ad307d62e646191555faa"
+    },
+    "deep": {
+      "settings": {
+        "pre": 0.76,
+        "post": 0.92,
+        "closing": 0.89,
+        "field": 0.48,
+        "tempering": 1.1,
+        "uncertainty": 0.5,
+        "risk": 0.052,
+        "temperature": 0.014,
+        "samples": 1792,
+        "opponents": 5,
+        "pre_min": 40,
+        "post_min": 36,
+        "pre_raises": 1,
+        "gate": 0.0,
+        "prior_samples": 112,
+        "offgrid": 0.38
+      },
+      "sha256": "97f62a49c2f224b8368a2ed9bbe37fb992837d5e7ce897bdde0e726c795b56f4"
+    },
+    "broader": {
+      "settings": {
+        "pre": 0.76,
+        "post": 0.92,
+        "closing": 0.89,
+        "field": 0.48,
+        "tempering": 1.1,
+        "uncertainty": 0.5,
+        "risk": 0.052,
+        "temperature": 0.014,
+        "samples": 448,
+        "opponents": 6,
+        "pre_min": 30,
+        "post_min": 20,
+        "pre_raises": 1,
+        "gate": 0.0,
+        "prior_samples": 28,
+        "offgrid": 0.38
+      },
+      "sha256": "c1c215791549b74993d26dce3ebc52323c83d4dbdd28206e8723779c948d6655"
+    }
+  }
+}

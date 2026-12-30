@@ -1,0 +1,5 @@
+{
+  "phase":"pilot","seed":291251200,"blocks":2,"hands":12,"rotations":2,"history":"ledger",
+  "room_ids":[0,1,2,3,4,5],"lineups":["B","P","E","I"],"primary":"B",
+  "baseline":"current","arms":{"current":{"kind":"blueprint"},"prior":{"kind":"prior"}}
+}

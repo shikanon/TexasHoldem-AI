@@ -29,7 +29,7 @@ function betaFraction(a,b,x) {
   }
   throw Error('WPK9 ratings: incomplete beta did not converge')
 }
-function critical(df, p) {
+export function critical(df, p) {
   if (df===1) return 1/Math.tan(Math.PI*p)
   const a=df/2, b=.5, norm=logGamma(a+b)-logGamma(a)-logGamma(b)
   function survival(t) {
@@ -53,7 +53,7 @@ function estimate(mean, se, t) {
   const width=se>0 && t!==null ? se*t : null
   return {mean,se,lower:width===null ? null : mean-width,upper:width===null ? null : mean+width}
 }
-function blockMean(values,t) {
+export function blockMean(values,t) {
   const n=values.length, mean=sum(values)/n
   const variance=n>1 ? sum(values.map(x=>(x-mean)**2))/(n*(n-1)) : null
   const se=variance===null ? null : values.every(v=>v===values[0]) ? 0 : Math.sqrt(variance)

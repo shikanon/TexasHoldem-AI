@@ -1,0 +1,9 @@
+{
+  "engine":"build/wpk9_search","phase":"validation","seed":291251203,"blocks":4,"hands":100,"rotations":9,"jobs":3,
+  "primary":"B","strong":["C"],"room_ids":[0,1,2,3,4,5],"lineups":["B","C","H"],
+  "baseline":"current","arms":{
+    "current":{"kind":"blueprint"},
+    "fine":{"kind":"blueprint","weights":".local/wpk9-search/v07-524288-71001.json"},
+    "adaptive":{"kind":"adaptive"}
+  }
+}

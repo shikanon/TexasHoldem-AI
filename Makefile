@@ -215,8 +215,314 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 # Standalone room research. No ONNX, HU100 strategy or scorecard dependency.
 .PHONY: wepoker9-test wepoker9-trainer-test wepoker9-check
 WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
-build/wepoker9: tools/wepoker9.cpp build/multi_search.o build/common.o $(WPK9_CORE)
+WPK2_RETRY := build/wpk2_retry_headers
+$(WPK2_RETRY)/%.hpp: include/%.hpp tools/wpk9_retry/overlay.py
+	python3 -B tools/wpk9_retry/overlay.py $*.hpp
+build/wpk2_retry: tools/wpk9_v2/worker.cpp build/common.o $(WPK9_CORE) $(WPK2_RETRY)/wpk9_v2/resolve.hpp
+	$(CXX) -I$(WPK2_RETRY) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_RESOLVE -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_retry_fusion: tools/wpk9_fusion/worker.cpp build/common.o $(WPK9_CORE) $(WPK2_RETRY)/wpk9_v2/resolve.hpp $(WPK2_RETRY)/wpk9_field/search.hpp
+	$(CXX) -I$(WPK2_RETRY) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2-retry-check wpk2-retry-demo
+wpk2-retry-check: build/wpk2e build/wpk2_fusion build/wpk2_memory build/wpk2_retry build/wpk2_retry_fusion
+	node tools/wpk9_retry/audit.mjs smoke
+wpk2-retry-demo: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_public
+	node tools/wpk9_retry/cli.mjs < versions/wpk9-v2/examples/session.jsonl
+build/wpk2_drift: tools/wpk9_drift/measure.cpp include/wpk9_drift/filter.hpp $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_guard: tools/wpk9_drift/transfer.cpp include/wpk9_drift/guard.hpp include/wpk9_drift/filter.hpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_recall_data: tools/wpk9_recall/collect.cpp include/wpk9_recall/retention.hpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_recall_score: tools/wpk9_recall/score.cpp include/wpk9_recall/retention.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+build/wpk2_recall_public: tools/wpk9_recall/public.cpp include/wpk9_recall/retention.hpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_recall: tools/wpk9_recall/update.cpp include/wpk9_recall/retention.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+build/wpk2_history_update: tools/wpk9_drift/update.cpp include/wpk9_drift/guard.hpp include/wpk9_drift/filter.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+build/wpk2_drift_test: tests/wpk2_drift.cpp include/wpk9_drift/filter.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+.PHONY: wpk2-drift-check
+wpk2-drift-check: build/wpk2_drift build/wpk2_drift_test build/wpk2_guard build/wpk2_history_update
+	build/wpk2_drift_test
+	node tests/wpk2_drift.mjs
+build/wpk2_blockers: tools/wpk9_blockers/probe.cpp build/common.o $(WPK9_CORE) include/wpk9_blockers/cavity.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_blockers_test: tests/wpk2_blockers.cpp include/wpk9_blockers/cavity.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+.PHONY: wpk2-blockers-check
+wpk2-blockers-check: build/wpk2_blockers build/wpk2_blockers_test
+	build/wpk2_blockers_test
+build/wpk2_joint_audit: tools/wpk9_joint/audit.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_fusion: tools/wpk9_fusion/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_memory: tools/wpk9_fusion/update.cpp $(foreach d,v2 history drift fusion,$(wildcard include/wpk9_$(d)/*.hpp)) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+build/wpk2_combined: tools/wpk9_combined/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_referee: tools/wpk9_play/referee.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_field: tools/wpk9_field/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_future: tools/wpk9_field/continuation.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_gated: tools/wpk9_field/continuation.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME -DWPK2_FAST $(filter %.cpp %.o,$^) -o $@
+build/wpk2_public: tools/wpk9_session/public.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_table_data: tools/wpk9_table/generate.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_table_score: tools/wpk9_table/score.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_table: tools/wpk9_table/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_river: tools/wpk9_river/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_river_test: tests/wpk2_river.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_bracket: tools/wpk9_defense/bracket.cpp build/common.o $(WPK9_CORE) $(wildcard include/wpk9_river/*.hpp)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_three: tools/wpk9_defense/three.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_balance: tools/wpk9_balance/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field history river balance,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_envelope.cpp: tools/wpk9_envelope/overlay.py tools/wpk9_balance/worker.cpp | build
+	python3 -B tools/wpk9_envelope/overlay.py
+build/wpk2_envelope: build/wpk2_envelope.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field history river balance envelope,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_river_measure: tools/wpk9_river/measure.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_make_equity: tools/wpk9_precision/table.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_precise: tools/wpk9_precision/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_precision_test: tests/wpk2_precision.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+
+build/wpk2_predict: tools/wpk9_phh/predict.cpp $(WPK9_CORE) $(foreach d,v2 history drift fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_phh: tools/wpk9_phh/pool.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+
+build/wpk2_sessions: tools/wpk9_history/sessions.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2_history: tools/wpk9_history/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_actions: tools/wpk9_v2/actions.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2_deals: tools/wpk9_v2/deals.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2_arena: tools/wpk9_v2/arena.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2_cards: tests/wpk2_cards.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_core: tests/wpk2_core.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_range_test: tools/wpk9_v2/range_test.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_runouts: tools/wpk9_v2/runouts.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_teacher: tools/wpk9_v2/teacher.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2_odds: tools/wpk9_v2/odds.cpp build/game.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
+build/wpk2: tools/wpk9_v2/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2r: tools/wpk9_v2/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_RESOLVE $(filter %.cpp %.o,$^) -o $@
+build/wpk2e: tools/wpk9_v2/worker.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_RESOLVE -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2 wpk2-train-tools wpk2-check wpk2-demo wpk2-verify wpk2-lab-check wpk2-match wpk2-history-check wpk2-precision-check wpk2-river-check wpk2-table-tools
+wpk2-table-tools: build/wpk2_table_data build/wpk2_table_score build/wpk2_table
+.PHONY: wpk2-table-check wpk2-session-check wpk2-session-demo wpk2-research-check wpk2-package
+wpk2-table-check: wpk2-table-tools build/wpk2e
+	python3 -B tools/wpk9_table/assess.py --verify
+	node tests/wpk2_table.mjs
+wpk2-session-check: build/wpk2e build/wpk2_history build/wpk2_public
+	node tests/wpk2_session.mjs
+wpk2-session-demo: build/wpk2e build/wpk2_history build/wpk2_public
+	node tools/wpk9_session/cli.mjs < versions/wpk9-v2/examples/session.jsonl
+.PHONY: wpk2-field-check wpk2-play wpk2-play-check wpk2-combined-check wpk2-combined-demo
+wpk2-combined-check: build/wpk2_combined build/wpk2_field build/wpk2_history build/wpk2_table build/wpk2e build/wpk2_public
+	node tests/wpk2_combined.mjs
+wpk2-combined-demo: build/wpk2_combined build/wpk2_public
+	node tools/wpk9_combined/cli.mjs < versions/wpk9-v2/examples/combined.jsonl
+.PHONY: wpk2-fusion-check wpk2-fusion-demo
+wpk2-fusion-check: build/wpk2_memory build/wpk2_fusion build/wpk2_combined build/wpk2_public
+	node tests/wpk2_fusion.mjs
+wpk2-fusion-demo: build/wpk2_memory build/wpk2_fusion build/wpk2_public
+	node tools/wpk9_fusion/runtime.mjs < versions/wpk9-v2/examples/session.jsonl
+.PHONY: wpk2-balance-check wpk2-balance-demo
+wpk2-balance-check: build/wpk2_balance build/wpk2_memory build/wpk2_fusion build/wpk2_public
+	node tests/wpk2_balance.mjs
+wpk2-balance-demo: build/wpk2_balance build/wpk2_memory build/wpk2_fusion build/wpk2_public
+	node tools/wpk9_balance/play.mjs < versions/wpk9-v2/examples/balance.jsonl
+.PHONY: wpk2-pool-check wpk2-pool-demo wpk2-recall-check wpk2-recall-demo
+wpk2-recall-check: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance build/wpk2_public build/wpk2_recall build/wpk2_recall_score build/wpk2_recall_public build/wpk2_recall_data
+	node tests/wpk2_recall.mjs
+wpk2-recall-demo: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance build/wpk2_public build/wpk2_recall
+	node tools/wpk9_recall/play.mjs < versions/wpk9-v2/examples/session.jsonl
+.PHONY: wpk2-envelope-check wpk2-envelope-demo
+wpk2-envelope-check: build/wpk2_envelope build/wpk2_retry_fusion build/wpk2_balance build/wpk2_memory build/wpk2_public build/wpk2_recall
+	node tests/wpk2_envelope.mjs
+wpk2-envelope-demo: build/wpk2_envelope build/wpk2_retry_fusion build/wpk2_balance build/wpk2_memory build/wpk2_public build/wpk2_recall
+	node tools/wpk9_envelope/play.mjs < versions/wpk9-v2/examples/balance.jsonl
+.PHONY: wpk2-selector-check wpk2-selector-demo
+wpk2-selector-check: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_public build/wpk2_combined
+	node tests/wpk2_selector.mjs
+wpk2-selector-demo: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_public
+	node tools/wpk9_selector/play.mjs < versions/wpk9-v2/examples/selector.jsonl
+wpk2-pool-check: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance build/wpk2_public build/wpk2_referee wpk2-recall-check wpk2-envelope-check wpk2-selector-check
+	node tests/wpk2_finalist.mjs
+	node tests/wpk2_transfer.mjs
+	node tests/wpk2_generations.mjs
+	node tests/wpk2_pool.mjs
+wpk2-pool-demo: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance build/wpk2_public
+	node tools/wpk9_pool/play.mjs river < versions/wpk9-v2/examples/balance.jsonl
+wpk2-play: build/wpk2e build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+	node tools/wpk9_play/server.mjs --open
+wpk2-play-check: build/wpk2e build/wpk2_referee build/wepoker9 build/wpk2_combined build/wpk2_public wpk2-fusion-check wpk2-balance-check build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+	node tests/wpk2_defaults.mjs
+	node tests/wpk2_play.mjs
+	node tests/wpk2_play_history.mjs
+	node tests/wpk2_notebook.mjs
+	node tests/wpk2_contenders.mjs
+wpk2-field-check: build/wpk2e build/wpk2_history build/wpk2_field build/wpk2 build/wpk2_future build/wpk2_gated
+	node tests/wpk2_field.mjs
+	python3 -B tests/wpk2_future.py
+wpk2-research-check: wpk2-table-check wpk2-session-check wpk2-river-check wpk2-precision-check wpk2-field-check wpk2-play-check wpk2-combined-check wpk2-blockers-check wpk2-drift-check wpk2-retry-check wpk2-pool-check build/wpk2_three
+	build/wpk2_three --check
+WPK2_OUT ?= dist/WPK9-v2-Mac.zip
+wpk2-package: build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_history build/wpk2e build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+	python3 -B tools/wpk9_v2/export.py "$(WPK2_OUT)"
+wpk2-river-check: build/wpk2_river build/wpk2_river_test build/wpk2e
+	build/wpk2_river_test versions/wpk9-v2/models/t7pd.wpk
+	python3 -B tests/wpk2_river.py
+wpk2-precision-check: build/wpk2_precision_test build/wpk2_precise build/wpk2e
+	node tools/wpk9_precision/catalog.mjs verify
+	build/wpk2_precision_test versions/wpk9-v2/precision/preflop.wpo --full
+	python3 -B tests/wpk2_precision.py
+wpk2: build/wpk2 build/wpk2r build/wpk2e
+wpk2-train-tools: build/wpk2_actions build/wpk2_deals build/wpk2_arena build/wpk2_range_test build/wpk2_odds build/wpk2_teacher build/wpk2_sessions build/wpk2_history
+wpk2-check: wpk2 wpk2-train-tools build/wpk2_cards build/wpk2_core build/wpk2_runouts build/wpk2_phh build/wpk2_predict
+	build/wpk2_cards
+	python3 -B tests/wpk2_worker.py
+	node tests/wpk2_api.mjs
+	node tests/wpk2_evidence.mjs
+	node tests/wpk2_runouts.mjs
+	python3 -B tests/wpk2_teacher.py
+	python3 -B tests/wpk2_phh.py
+	python3 -B tests/wpk2_predict.py
+	node tests/wpk2_phh.mjs
+wpk2-history-check: wpk2 build/wpk2_history build/wpk2_sessions build/wepoker9
+	node tests/wpk2_history.mjs
+wpk2-lab-check: wpk2-check wpk9-setup wpk2-history-check
+	node tests/wpk2_ark.mjs "$(TRAINER_DIR)"
+# Verify the published snapshot from a clean source tree, without executing
+# the research engines or assuming experiments outside this snapshot exist.
+.PHONY: wpk2-checkpoint-verify
+wpk2-checkpoint-verify:
+	cd versions/wpk9-v2 && shasum -a 256 -c SHA256SUMS --quiet
+	cd tools/wpk9_external/data && shasum -a 256 -c SHA256SUMS --quiet
+	node tools/wpk9_v2/summary.mjs reports/wpk9-v2.csv --available --check
+	node tools/wpk9_v2/experiment_tables.mjs --check
+	node tools/wpk9_v2/checks.mjs
+	node tools/wpk9_v2/checks.mjs --session
+	node tools/wpk9_v2/release.mjs check
+	node tools/wpk9_combined/trial.mjs verify
+	node tools/wpk9_play/defaults.mjs verify
+	node tools/wpk9_fusion/trial.mjs verify
+	node tools/wpk9_fusion/release.mjs verify
+	node tools/wpk9_finalist/trial.mjs verify versions/wpk9-v2/finalist normal
+	node tools/wpk9_finalist/trial.mjs verify versions/wpk9-v2/finalist fusion
+	node tools/wpk9_pool/trial.mjs verify screen
+	node tools/wpk9_pool/trial.mjs verify exam
+	node tools/wpk9_selector/fit.mjs verify
+	node tools/wpk9_fusion/trace.mjs verify
+	node tools/wpk9_retry/incidents.mjs verify
+	node tools/wpk9_v2/ark_evidence.mjs verify
+	node tools/wpk9_play/graduation.mjs
+wpk2-verify:
+	node tools/wpk9_selector/fit.mjs verify
+	node tools/wpk9_selector/trial.mjs verify
+	node tools/wpk9_recall/study.mjs verify
+	node tools/wpk9_recall/retest.mjs verify
+	node tools/wpk9_recall/trial.mjs verify
+	node tools/wpk9_recall/trace.mjs verify
+	node tools/wpk9_envelope/study.mjs verify
+	node tools/wpk9_envelope/trial.mjs verify
+	python3 -B tools/wpk9_pool/check.py
+	node tools/wpk9_pool/trial.mjs verify screen
+	node tools/wpk9_pool/trial.mjs verify exam
+	node tools/wpk9_phh/fit.mjs verify
+	python3 -B tools/wpk9_phh/predict.py verify
+	node tools/wpk9_phh/forecast.mjs verify
+	node tools/wpk9_v2/ark_evidence.mjs verify
+	python3 -B tools/wpk9_v2/budgets.py
+	python3 -B tools/wpk9_v2/verify_student.py
+	node tests/wpk2_checks.mjs
+	node tools/wpk9_v2/checks.mjs
+	node tools/wpk9_v2/release.mjs check
+	node tools/wpk9_v2/pilots.mjs verify
+	node tools/wpk9_history/trial.mjs verify
+	node tools/wpk9_precision/catalog.mjs verify
+	node tools/wpk9_precision/audit.mjs verify
+	node tools/wpk9_river/measure.mjs verify
+	python3 -B tools/wpk9_table/assess.py --verify
+	node tools/wpk9_table/trial.mjs verify
+	node tools/wpk9_session/controls.mjs verify
+	node tools/wpk9_v2/checks.mjs --session
+	node tools/wpk9_retry/audit.mjs verify
+	node tools/wpk9_retry/incidents.mjs verify
+	node tools/wpk9_session/windows.mjs verify
+	node tools/wpk9_field/trial.mjs verify
+	node tools/wpk9_combined/trial.mjs verify
+	node tools/wpk9_play/defaults.mjs verify
+	node tools/wpk9_fusion/pilot.mjs verify
+	node tools/wpk9_fusion/trial.mjs verify
+	node tools/wpk9_fusion/endurance.mjs verify
+	node tools/wpk9_fusion/trace.mjs verify
+	node tools/wpk9_fusion/grid.mjs verify
+	node tools/wpk9_defense/inspect.mjs verify
+	node tools/wpk9_defense/three.mjs verify
+	node tools/wpk9_balance/measure.mjs verify
+	node tools/wpk9_balance/trial.mjs verify
+	node tools/wpk9_fusion/circuit.mjs verify
+	node tools/wpk9_fusion/release.mjs verify
+	node tools/wpk9_finalist/trial.mjs verify
+	node tools/wpk9_transfer/trial.mjs verify
+	node tools/wpk9_generations/study.mjs verify
+	node tools/wpk9_play/graduation.mjs
+	node tools/wpk9_combined/ranges.mjs verify
+	node tools/wpk9_joint/measure.mjs verify
+	node tools/wpk9_joint/trial.mjs verify
+	node tools/wpk9_blockers/audit.mjs verify
+	node tools/wpk9_round/study.mjs verify
+	node tools/wpk9_drift/measure.mjs verify
+	node tools/wpk9_drift/confirm.mjs verify
+	node tools/wpk9_drift/trial.mjs verify
+	@set -e; folder=$$(mktemp -d); trap 'rm -rf "$$folder"' EXIT; python3 -B tools/wpk9_v2/counter.py "$$folder/peer" --frozen
+WPK2_ROOM ?= 0
+wpk2-match: wpk2 wpk9-setup
+	@set -e; mkdir -p .local/wpk2; folder=$$(mktemp -d .local/wpk2/match-XXXXXX); \
+	TRAINER_DIR="$(TRAINER_DIR)" node tools/wpk9_v2/replay.mjs sample "$$folder/match" "$$folder/复盘.html" "$(WPK2_ROOM)"; \
+	printf '\n%s/%s/复盘.html\n' "$$PWD" "$$folder"
+wpk2-demo: wpk2
+	node tools/wpk9_v2/engine.mjs < versions/wpk9-v2/examples/public.jsonl
+build/wepoker9: tools/wepoker9.cpp build/multi_search.o build/multi_refinement.o build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+# Keep experimental candidates separate from an incumbent running a match.
+build/wpk9_search_impl.o: src/multi_search.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+build/wpk9_search: tools/wepoker9.cpp build/wpk9_search_impl.o build/multi_refinement.o build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk9_train: tools/wpk9_train.cpp build/common.o $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk9-search-test
+wpk9-search-test: build/wpk9_search build/wpk9_train
+	python3 -B tests/wpk9_search_test.py
 build/wepoker9_texture: tests/wepoker9_texture.cpp build/game.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 build/wepoker9_equity: tests/wepoker9_equity.cpp build/common.o $(WPK9_CORE)
@@ -314,3 +620,38 @@ multi-test: build/multi_range_test build/multi_audit build/slumbot_multi
 	python3 -B tests/plan_match_test.py
 	python3 -B tests/performance_gate_test.py
 	python3 -B tests/evaluate_test.py
+
+# Offline nine-seat laboratory. Keep default HU and existing WPK9 entry points unchanged.
+WPK9_CONFIG := versions/wpk9-v1/config
+WPK9_OUT ?= .local/wpk9-runs
+WPK9_LEAGUE ?= $(WPK9_OUT)/league
+WPK9_SCHEDULE ?= $(WPK9_CONFIG)/league.json
+UNTIL ?= 1
+.PHONY: wpk9-setup wpk9-check wpk9-smoke wpk9-cycle wpk9-weights wpk9-status
+.local/wpk9_external/spiel9: tools/wpk9_external/cli.cpp tools/wpk9_external/abstraction.hpp tools/wpk9_external/build.sh $(WPK9_CORE) build/common.o
+	bash tools/wpk9_external/build.sh
+wpk9-setup: build/wepoker9 build/wepoker9_replay build/wpk9_search build/wpk9_train .local/wpk9_external/spiel9
+	@test -x .local/wpk9_external/cfr_narrow && test -x .local/wpk9_external/cfr_wide || bash tools/wpk9_external/build.sh
+	cd tools/wpk9_external/data && shasum -a 256 -c SHA256SUMS
+wpk9-weights: build/wpk9_train
+	mkdir -p .local/wpk9-search
+	test -s .local/wpk9-search/v07-524288-71001.json || build/wpk9_train --deals 524288 --seed 71001 --output .local/wpk9-search/v07-524288-71001.json
+	test -s .local/wpk9-search/v07-r18-524288-71001.json || build/wpk9_train --deals 524288 --seed 71001 --opponent-open-to 18 --output .local/wpk9-search/v07-r18-524288-71001.json
+wpk9-check: wpk9-setup wpk9-search-test wepoker9-check
+	node tests/wpk9_external.mjs
+	node tests/wpk9_external_projection.mjs
+	node tests/wpk9_equity.mjs
+	node tests/wpk9_agents_test.mjs
+	node tests/wpk9_agents_isolation.mjs "$(TRAINER_DIR)" 100
+	node tests/wpk9_imitation.mjs "$(TRAINER_DIR)" tools/wpk9_imitation/synthetic.json
+	node tests/wpk9_metrics.mjs
+	node tests/wpk9_ledger.mjs "$(TRAINER_DIR)"
+	node tests/wpk9_lab.mjs "$(TRAINER_DIR)"
+	node tests/wpk9_ark.mjs "$(TRAINER_DIR)"
+wpk9-smoke: wpk9-setup
+	node tools/wpk9.mjs run "$(WPK9_OUT)/smoke" $(WPK9_CONFIG)/smoke.json "$(TRAINER_DIR)"
+	TRAINER_DIR="$(TRAINER_DIR)" node tools/wpk9.mjs verify "$(WPK9_OUT)/smoke" --ledger --inputs
+wpk9-cycle: wpk9-setup
+	node tools/wpk9.mjs cycle "$(WPK9_LEAGUE)" "$(WPK9_SCHEDULE)" "$(UNTIL)" "$(TRAINER_DIR)"
+wpk9-status:
+	node tools/wpk9.mjs status "$(WPK9_LEAGUE)"

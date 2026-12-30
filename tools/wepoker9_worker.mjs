@@ -59,13 +59,15 @@ export class Worker {
   #counter = 0
   #closed = false
   #background
+  #env
 
-  constructor({binary = defaultBinary, timeoutMs = 2800, background = false} = {}) {
+  constructor({binary = defaultBinary, timeoutMs = 2800, background = false, env = {}} = {}) {
     if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 9000) throw Error('invalid timeoutMs')
     if (typeof background !== 'boolean') throw Error('invalid background')
     this.#binary = binary
     this.#timeoutMs = timeoutMs
     this.#background = background
+    this.#env = {...process.env,...env}
   }
 
   // Invalidate the whole process generation before notifying the caller.
@@ -85,7 +87,7 @@ export class Worker {
   }
 
   #start() {
-    const child = spawn(this.#binary, [], {stdio:['pipe','pipe','ignore']})
+    const child = spawn(this.#binary, [], {stdio:['pipe','pipe','ignore'],env:this.#env})
     this.#child = child
     const fail = () => this.#stop(child, 'worker I/O failure')
     child.on('error', fail)

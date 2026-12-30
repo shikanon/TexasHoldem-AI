@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>什么时候切换策略 · WPK9 v2</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#13352f;--sea:#116451;--rust:#a04628;--gold:#f4cb83;--dim:#536e67;--line:#d6e0d9;--paper:#fffefa}
+body{margin:0;background:#f1f3ee;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f2b;color:white}
+main,header>div,footer{width:min(1150px,94%);margin:auto}
+header>div{padding:22px 0 33px}
+nav,.row,.buttons,.head,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav,.row,.head{justify-content:space-between}
+nav{font-size:13px;letter-spacing:.07em;color:#c7dad1}
+nav b{display:flex;gap:10px;align-items:center}
+a{color:var(--sea);font-weight:600;text-underline-offset:4px}
+header a{color:var(--gold);letter-spacing:0}
+.icon{background:var(--gold);color:#173c35;font-size:21px;line-height:38px;text-align:center;width:31px;border-radius:5px;transform:rotate(-7deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.4vw,45px);letter-spacing:-.035em;margin-top:21px}
+header p{max-width:800px;color:#d0e3db;font-size:16px;margin-top:5px}
+header small{display:block;color:#a9c7bf;margin-top:10px}
+main{display:grid;gap:18px;padding-top:20px;grid-template-columns:minmax(0,1fr)}
+section,.box{background:var(--paper);border:1px solid var(--line);padding:22px 24px;border-radius:15px;min-width:0}
+h2{font-size:21px;line-height:1.45}
+h3{font-size:16px}
+h2 span{font-size:13px;color:var(--sea);padding-right:12px;vertical-align:3px}
+p,summary{margin-top:9px}
+small,.note,.hint,footer{font-size:13px;color:var(--dim)}
+button,select{border-radius:8px;min-height:40px;border:1px solid #c9d6cf;padding:7px 13px;background:#fffefa;color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+:focus-visible{outline:3px solid #d28b21;outline-offset:2px}
+.cards,.pair,.choice{display:grid;gap:13px}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:17px}
+.box{background:#f4f7f1;padding:15px 17px;border-radius:10px}
+.box small,.box b{display:block}
+.box b{font-size:clamp(21px,2.1vw,29px);line-height:1.5}
+.up{color:var(--sea)}.down{color:var(--rust)}
+.scroll{max-width:100%;overflow-x:auto;margin-top:13px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid #e0e6df}
+th{background:#f2f4ef;font-weight:500;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+tr.chosen{background:#eef6f1}
+table button{min-height:33px;padding:3px 9px;font-weight:500;font-size:14px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+.tip{margin:14px 0 0;background:#f9f4e8;border-left:4px solid #dfb567;border-radius:0 6px 6px 0;padding:10px 15px}
+.pair{grid-template-columns:1.32fr 1fr}
+.pair>*{min-width:0}
+figure{margin:13px 0 4px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+input{display:block;width:100%;margin:5px 0;accent-color:var(--sea);min-height:30px;cursor:ew-resize}
+.choice{grid-template-columns:1fr 1fr;margin-top:14px;gap:4px 13px;padding:14px 16px;border-radius:10px;background:#eaf3ed}
+.choice strong{font-size:18px}.choice span:last-child{text-align:right}
+.key{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px}
+.key i{background:#16745f;width:16px;height:4px;border-radius:5px}
+.key i.alt{background:#b45b32}
+.key i.off{background:#b1c4b8}
+.remarks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:15px}
+.remarks p{font-size:14px;color:var(--dim);margin-top:5px}
+footer{padding:21px 0 32px;overflow-wrap:anywhere}
+@media(max-width:870px){.cards{grid-template-columns:1fr 1fr}.pair,.remarks{grid-template-columns:minmax(0,1fr)}.remarks{gap:12px}}
+@media(max-width:760px){
+table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;border-bottom:1px solid var(--line);padding:7px 2px;gap:5px}
+.scroll td{padding:2px;border:0;white-space:normal;text-align:right}
+td::before{display:block;content:attr(data-label);font-size:11px;color:var(--dim)}
+#scores td:first-child{grid-column:1/3;grid-row:1;text-align:left}
+#scores td:first-child::before{content:none}
+#scores td:nth-child(2){text-align:left}
+#scores td:nth-child(4){grid-column:3;grid-row:1;font-size:16px}
+#scores td:nth-child(5){grid-column:1/3;grid-row:3;text-align:left}
+#scores td:last-child{grid-row:3;grid-column:3}
+#risk td:nth-child(2){grid-column:2/4}
+}
+@media(max-width:600px){section{padding:16px 13px}header>div{padding:17px 3px 24px}header p{font-size:15px}
+main{gap:13px;padding-top:13px}h2{font-size:19px}h1{margin-top:15px}button,select{font-size:14px;padding:7px 9px}.buttons{gap:5px}
+.box{padding:11px 9px}.cards{gap:8px}.box small{font-size:12px}.box b{font-size:20px}.choice{grid-template-columns:1fr}.choice span:last-child{text-align:left}
+table{font-size:13px}th,td{padding:8px}.note{font-size:12px}.head{gap:8px}.key{font-size:12px}}
+</style>
+<header><div>
+<nav><b><span class="icon" aria-hidden="true">♠</span>WPK9　v2</b><a href="wpk9-v2.html">返回总看板 ↗</a></nav>
+<h1>什么时候切换策略？</h1>
+<p>对手打法不同，同一套策略的优势也会变。这里用公开行动判断整桌风格，在渐进组合和第一代自博弈组合之间切换。每一手开始前确定策略，手内继续逐席读牌。</p>
+<small id="context"></small>
+</div></header>
+<main>
+<section>
+<div class="head"><h2><span>01</span>切换后能多赢多少</h2><div class="buttons" id="choices" aria-label="选择对照策略"></div></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<p id="judgment" class="tip"></p>
+<div class="scroll"><table id="scores"></table></div>
+<p class="note">各行均为扣费后的 BB/100。区间按独立牌序块计算，对六对版本和八个估计同时校正。相同路线导致配对差无波动时不推断区间。首列可切换下方复盘。最后一列统计按桌版选用自博弈组合的手数占比。</p>
+<details><summary>核对四个版本的收益、差场与运行限制</summary><div class="scroll"><table id="risk"></table></div>
+<p class="note">ES₅ 为最差 5% 百手场的平均损失，单位 BB。补牌校正是在锁定下注后平均所有合法公共牌结果。全桌观察版沿用原搜索程序，其余三个版本均使用增加重抽次数后的同一程序。</p></details>
+</section>
+<div class="pair">
+<section>
+<div class="head"><h2><span>02</span>看一场的切换依据</h2><select id="panel" aria-label="复盘阵容"></select></div>
+<p class="note" id="roster"></p>
+<div class="choice" id="now" aria-live="polite"></div>
+<figure id="series"></figure>
+<input type="range" id="step" min="1" max="100" value="35" aria-label="查看第几手">
+<div class="row"><span class="key"><i></i>近期与中期平均相似度</span><span class="key"><i class="alt"></i>选用自博弈组合</span></div>
+<p class="note" id="details"></p>
+<p class="note">每组固定取第一块、第一次轮换。曲线仅用该手之前的记录。下方横条表示本手选择，灰绿为渐进组合。相似度描述公开行为，不代表胜率或真实身份。</p>
+</section>
+<section>
+<div class="head"><h2><span>03</span>风格突变后</h2><div class="buttons" id="directions" aria-label="变化方向"></div></div>
+<p class="note">把两张桌上已结束的公开记录在第 51 手起对调，检查记忆会不会及时修正。只重放观察记录，未重算换人后的牌局收益。</p>
+<figure id="shift"></figure>
+<div class="row"><span class="key"><i></i>采用后半场目标策略的占比</span><span class="key"><i class="alt"></i>记录切换点</span></div>
+<p id="response"></p>
+<p class="note" id="recovery"></p>
+</section>
+</div>
+<section>
+<h2><span>04</span>怎样读这次对照</h2>
+<div class="remarks">
+<div><h3>不提前看牌</h3><p>只使用其他八席已结算的公开行动。最早第 12 手切换。每手只调用一套决策引擎，手牌信息不会进入整桌判断。</p></div>
+<div><h3>连续确认两次</h3><p>平均相似度至少 70%，且近期至少 55%，才考虑切入自博弈组合。平均降到 35% 或近期降到 15% 时考虑切回。两种方向都要连续满足两手。</p></div>
+<div><h3>适用范围</h3><p>来自本地九人模拟桌。现实对手可能与训练风格完全不同。该项独立研究不影响原定三轮的默认版本，也不能用来评定职业等级。</p></div>
+</div>
+<details><summary>训练与核对</summary><p id="training" class="note"></p>
+<p class="note">九个物理座位轮换，100 BB 开局，盲注 3/6，每人前注 3，见翻牌收费 3%，封顶 18。各策略重放相同发牌，独立结算和结转。混合场中可能出现训练未覆盖的对手。所有试验按预设手数结束。</p></details>
+</section>
+</main>
+<footer><p><a href="wpk9-v2-pool.html">查看两代筛选</a>　<a href="wpk9-v2-finalist.html">查看正式选拔</a>　<a href="wpk9-v2.csv">下载逐组数据</a></p>
+<p id="digest"></p></footer>
+<script>
+'use strict'
+const d=__TABLES__,el=k=>document.getElementById(k)
+const names={origin:'渐进组合',memory1:'自博弈组合',full:'全桌观察',selector:'按桌调整'}
+const titles=['标准混合','途中变招','压力桌','跨类型','四席自博弈','六席自博弈','多代自博弈']
+const lineups=['两席外部 CFR，两席 GTOpen，另有两席翻前指南、松凶和跟注站。','四席会在中途变招，另有跟注站、松凶、挤压和紧凶各一席。','四席独立训练的考官、两席外部 CFR 和两席牌力估计。','混合模仿、估值考官、外部 CFR、自博弈陪练和规则打法。','四个自博弈对手与设陷阱、施压、紧凶、松凶各一席。','六个自博弈对手加一席挤压和一席翻前指南。','两代学生、应对网络和搜索策略同桌。']
+const num=(x,n=1)=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:n,minimumFractionDigits:n}):'—'
+const pct=(x,n=1)=>Number.isFinite(x)?num(100*x,n)+'%':'—'
+const cash=x=>(x>0?'+':'')+num(x)
+const style=x=>x<0?'down':'up'
+const range=x=>x.lower==null?'—':'['+num(x.lower)+', '+num(x.upper)+']'
+const table=(k,labels,rows)=>el(k).innerHTML='<thead><tr>'+labels.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(k==='scores'&&i===panel?'chosen':'')+'">'+r.map((s,j)=>'<td data-label="'+labels[j]+'">'+s+'</td>').join('')+'</tr>').join('')+'</tbody>'
+let base='origin',panel=6,direction='towards'
+function buttons(k,options,active,select){
+  el(k).replaceChildren(...Object.entries(options).map(([v,name])=>{
+    const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(v===active))
+    b.onclick=()=>{select(v);refresh();el(k).children[Object.keys(options).indexOf(v)].focus({preventScroll:true})}
+    return b
+  }))
+}
+function overview(){
+  const p=d.pairs.find(q=>q.base===base),a=p.all.simultaneous,g=d.group.selector
+  const item=(head,metric,note,tone='')=>`<div class="box"><small>${head}</small><b class="${tone}">${metric}</b><small>${note}</small></div>`
+  const worst=Math.min(...p.tables.map(t=>t.simultaneous.mean))
+  const where=p.tables.findIndex(t=>t.simultaneous.mean===worst)
+  el('cards').innerHTML=item('按桌版净收益',cash(g.net.mean),'七组等权 · BB/100')+
+    item('相对'+names[base],cash(a.mean),'校正区间 '+range(a),style(a.mean))+
+    item('增益最低的阵容',cash(worst),titles[where],style(worst))+
+    item('按桌版最慢决策',num(g.peak)+' ms','共 '+num(g.decisions,0)+' 次决策')
+  el('judgment').textContent=d.preview?'界面测试用例，未用于结论。':(a.lower>0?'校正区间仍在零以上，七组平均结果支持按桌版领先'+names[base]+'。':
+    a.upper<0?'校正区间仍在零以下，七组平均结果支持'+names[base]+'领先。':'校正后尚不能确定按桌版与'+names[base]+'谁的平均收益更高。')+
+    '七组各占相同权重，换成其他对手构成，结论可能不同。'
+  table('scores',['复盘阵容','按桌版',names[base],'配对差','同时 95% 区间','启用自博弈'],d.panels.map(({arms,summary:s},i)=>{
+    const x=p.tables[i].simultaneous
+    return [`<button aria-pressed="${panel===i}">${titles[i]}</button>`,cash(arms.selector.net),cash(arms[base].net),
+      `<b class="${style(x.mean)}">${cash(x.mean)}</b>`,range(x),pct(s.special/d.per)]
+  }))
+  el('scores').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    panel=i;refresh();el('scores').querySelectorAll('button')[i].focus({preventScroll:true})
+    el('panel').scrollIntoView({block:'center'})
+  })
+  const list=['selector','origin','memory1','full']
+  table('risk',['阵容','版本','净值','补牌校正','ES₅','P95 毫秒','最慢毫秒','受限','回退','超时'],d.panels.flatMap(({arms},i)=>list.map(k=>{
+    const a=arms[k]
+    return [titles[i],names[k],cash(a.net),num(a.corrected),num(a.es),num(a.p95),num(a.max),a.limited,a.fallback,a.timeout]
+  })))
+}
+function draw(id,values,cursor,strip){
+  const w=Math.max(260,el(id).clientWidth),l=39,r=w-15
+  const x=i=>l+(r-l)*i/99,y=v=>12+142*(1-v)
+  let html=`<svg viewBox="0 0 ${w} 204" role="img" aria-label="${strip?'相似度和实际使用的组合':'逐手采用目标策略比例'}">`
+  const text=(xx,yy,s,anchor='middle')=>`<text x="${xx}" y="${yy}" font-size="11" fill="#536e67" text-anchor="${anchor}">${s}</text>`
+  for(const a of [0,.5,1]){
+    html+=`<path d="M${l} ${y(a)}H${r}" stroke="#d4dfd6"/>`+text(l-7,y(a)+4,pct(a,0),'end')
+  }
+  if(strip){
+    for(const a of [.7,.35])html+=`<path d="M${l} ${y(a)}H${r}" stroke="#b1bfb6" stroke-dasharray="3 3"/>`
+    html+=strip.map((f,i)=>`<rect x="${x(i-.5)}" y="164" width="${(r-l)/99+.2}" height="11" fill="${f?'#b45b32':'#b1c4b8'}"/>`).join('')
+  }else{
+    html+=`<path d="M${x(49.5)} 10V155" stroke="#b45b32" stroke-width="2" stroke-dasharray="4 3"/>`
+  }
+  html+=`<polyline fill="none" stroke="#16745f" stroke-width="2.5" stroke-linejoin="round" points="${values.map((z,i)=>x(i)+','+y(z)).join(' ')}"/>`
+  if(cursor!=null)html+=`<path d="M${x(cursor)} 9V177" stroke="#1d382f"/><circle cx="${x(cursor)}" cy="${y(values[cursor])}" r="5" stroke="#fff" stroke-width="2" fill="#132f29"/>`
+  for(const i of [0,24,49,74,99])html+=text(x(i),194,i+1)
+  el(id).innerHTML=html+'</svg>'
+}
+function hand(){
+  const {example:v,summary:s}=d.panels[panel],i=+el('step').value-1
+  const [active,a,b]=v[i],short=a/10000,long=b/10000
+  draw('series',v.map(([,x,y])=>(x+y)/2e4),i,v.map(x=>x[0]))
+  el('now').innerHTML=`<strong>第 ${i+1} 手 · ${active?'自博弈':'渐进'}</strong><span>${i<10?'积累公开记录中':'相似度 '+pct((short+long)/2)}</span><span>近期 ${i?pct(short):'—'}</span><span>中期 ${i?pct(long):'—'}</span>`
+  el('roster').textContent=lineups[panel]
+  el('details').textContent='本组 '+num(s.sessions,0)+' 场中有 '+num(s.activated,0)+' 场启用过自博弈组合，'+
+    num(s.diverged,0)+' 场实际行动与全程采用渐进组合有过分歧。'
+}
+function swap(){
+  const v=d.swaps[direction],t=direction==='towards'
+  draw('shift',v.correct.map(x=>x/v.n),null,null)
+  el('response').textContent='从'+(t?'变招桌转到多代自博弈桌':'多代自博弈桌转到变招桌')+'。第 70 手时有 '+
+    pct(v.correct[69]/v.n)+' 的记录选用了'+(t?'自博弈组合':'渐进组合')+'，到第 100 手为 '+pct(v.correct[99]/v.n)+'。'
+  el('recovery').textContent='第 50 手仍用原策略的 '+v.initial+' 条记录中，'+v.reached+
+    ' 条在后半场至少切换过一次。'+(v.median?'按成功切换者计算，首次选用目标组合的中位数是后半场第 '+v.median+' 手。':'')
+}
+function refresh(){
+  buttons('choices',{origin:'渐进组合',memory1:'自博弈组合',full:'全桌观察'},base,k=>base=k)
+  buttons('directions',{towards:'切入自博弈',away:'切回渐进'},direction,k=>direction=k)
+  el('panel').value=String(panel)
+  overview();hand();swap()
+}
+el('context').textContent=(d.preview?'界面测试 · ':'')+'七种阵容　/　四个版本　/　每组每版 '+num(d.per,0)+' 手　/　共复核 '+num(d.total,0)+' 手回放'
+el('panel').innerHTML=titles.map((s,i)=>`<option value="${i}">${s}</option>`).join('')
+el('panel').onchange=e=>{panel=+e.target.value;refresh()}
+el('step').oninput=hand
+el('digest').textContent='记录摘要　'+d.records
+el('training').textContent='只从七版初筛中提取两版的已结算行动。前 16 个独立牌序块拟合，后四块检查。在 '+
+  num(d.check.n,0)+' 个相关联的观察时点中，有 '+d.check.positive+' 个来自自博弈陪练桌。只看 70% 相似度阈值，达到阈值的有 '+
+  d.check.detected+' 个目标时点和 '+d.check.false+' 个其他时点。这里仅检验风格识别，收益另用新牌序验证。'
+window.addEventListener('resize',()=>{hand();swap()})
+refresh()
+</script>
+</html>

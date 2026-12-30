@@ -1,0 +1,12 @@
+{
+  "cpu": {
+    "brier": 0.12961385191775712,
+    "count": 235692,
+    "duels": 80624,
+    "heads_up_nll": 0.8468182668392772,
+    "nll": 0.6518786856955477
+  },
+  "layer": "644fce9c867e204bd02c7567bff231c9bcf216fc53511b8e5769b57270730aa1",
+  "model": "6acc7cd3715f86230cbc6c0ad16fb7afaa507a6e0b6bc653b097257d252311be",
+  "dataset": "2267d05dd443bc7b04d40ee104c56758e4050bb0bbb071e921bd53268376a4f6"
+}

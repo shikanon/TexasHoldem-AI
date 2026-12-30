@@ -1,0 +1,9 @@
+# Offline training only. The published tables use CPython 3.12 on macOS arm64.
+open-spiel==2.0.2
+numpy==2.5.5
+scipy==1.18.1
+pybind11==3.1.0
+attrs==26.1.0
+ml-collections==1.1.0
+absl-py==2.5.1
+PyYAML==6.0.5

@@ -1,0 +1,26 @@
+{
+  "version": "wpk9-pool-response-1",
+  "teacher": {
+    "name": "both", "room": 0, "seed": 761202436, "parts": 32, "per": 15000,
+    "population": ["student","student","student","seeker","seeker","seeker","s7p","s47p","s7res","mix7r","s7duo","s6","s5","sh47","s7"],
+    "fit": {"seed": 711804205, "epochs": 34, "batch": 2048, "lr": 0.0012, "warm": "student"}
+  },
+  "value": {
+    "seed": 761202438, "per": 35000, "parts": 64, "share": 76,
+    "flags": ["--balanced","--fee=0","--ante=3","--repeat=3"],
+    "inputs": ["student2","student2","student2","student2","student2","student2","student","student","student","seeker","seeker","s7p","s47p","s7res","mix7r","s7duo"],
+    "fit": {"seed": 711804207, "epochs": 12, "batch": 8192, "lr": 0.00125, "warm": "value"}
+  },
+  "actor": {
+    "seed": 761202440, "per": 32000, "parts": 60, "share": null,
+    "flags": ["--balanced"],
+    "inputs": ["student2","student2","student2","student2","student","student","student","seeker2","seeker2","seeker","s7p","s47p","s7res","mix7r","s7duo","s5","sh47","s7","s6"],
+    "fit": {"seed": 711804209, "epochs": 10, "batch": 8192, "lr": 0.00105, "warm": "actor"}
+  },
+  "history": {
+    "seed": 761202442, "parts": 48, "episodes": 320, "hands": 128,
+    "inputs": ["student2","student2","student2","student","student","seeker2","seeker2","seeker","seeker","s7p","s47p","s7res","mix7r","s7duo","s6","s5","sh47","s7"],
+    "fit": {"seed": 711804211, "epochs": 12, "batch": 8192, "lr": 0.008, "field": 0.48}
+  },
+  "control": "steady", "search": "t7pd"
+}

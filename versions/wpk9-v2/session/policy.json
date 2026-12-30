@@ -1,0 +1,1 @@
+{"format":"wpk2-session-policy-1","config":{"room":0,"weight":850,"minHands":10,"minObservations":7,"decay":0.976,"baseBudget":1200,"historyBudget":1000,"baseTimeout":1550,"historyTimeout":1150},"weights":"050556fa94bf56dd96086bd714c13625160b60d3a17270f651316c6b1765ddb0","history":"644fce9c867e204bd02c7567bff231c9bcf216fc53511b8e5769b57270730aa1"}

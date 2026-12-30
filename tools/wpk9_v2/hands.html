@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>WPK9 · 九人桌逐手复盘</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--sheet:#fff;--ink:#132923;--soft:#536760;--edge:#dae0d9;--ok:#076653;--loss:#ac362c;--warm:#efc075;--cool:#63dac4}
+body{margin:0;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+button,select{color:inherit;font:inherit;cursor:pointer;padding:8px 13px;background:white;border:1px solid var(--edge);border-radius:9px;white-space:nowrap}
+button:hover,select:hover{border-color:var(--ok);color:var(--ok)}
+button:focus-visible,select:focus-visible{outline:3px solid #c7782d;outline-offset:2px}
+button:disabled{cursor:default;opacity:.38}
+.nav button,.nav select{font-weight:550;font-size:14px}
+header{background:var(--ink);color:#fbfcfa}
+.nav,main{width:min(1400px,95%);margin:auto}
+.nav{display:flex;align-items:center;gap:12px;min-height:58px}
+.nav b{font-size:18px;letter-spacing:1px}
+.nav .suit{display:grid;place-items:center;font:25px Georgia;width:32px;height:32px;border-radius:50%;color:var(--ink);background:var(--warm)}
+.nav .note{margin-left:auto;color:#becfc8}
+main{padding:25px 0 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;line-height:1.25}
+h2{font-size:19px;line-height:1.42}
+.group,.spread,.title,.views,.tools,.transport,.pocket,.board,.labels,.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread,.title{justify-content:space-between}
+.title{gap:14px;margin-bottom:18px}
+.title p,.muted,.note{font-size:13px;color:var(--soft)}
+.title p{margin-top:7px}
+.switch{display:flex;align-items:stretch;gap:3px;padding:4px;border-radius:12px;background:#e3e7e0}
+.switch button{border:0;background:none;font-size:14px;padding:8px 13px;line-height:1.25;font-weight:580}
+.switch [aria-pressed=true]{color:white;background:var(--ink);box-shadow:0 2px 6px #122d2421}
+.tools{border-top:1px solid var(--edge);padding-top:15px;justify-content:space-between}
+.views{gap:12px;flex-wrap:nowrap}
+.selects {display:flex;gap:6px;max-width:100%}
+.selects select{min-width:0}
+.quick button{font-size:14px;padding:8px 12px}
+.score{display:flex;gap:25px}
+.score div{min-width:92px}
+.score strong{display:block;font-size:19px}
+.down{color:var(--loss)}
+.up{color:var(--ok)}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(326px,1fr);gap:16px;margin:16px auto}
+.arena,.side,.timeline,details{border-radius:18px;border:1px solid var(--edge);min-width:0}
+.arena{background:#10251f;color:white;padding:16px 19px 17px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.arena .muted{color:#b0c7be}
+.arena .stage{background:#254539;color:#ddf5ea;font-size:13px;padding:4px 12px;border-radius:24px;letter-spacing:.5px}
+.table{position:relative;isolation:isolate;width:100%;margin:6px auto 0;container-type:inline-size;aspect-ratio:1.69;min-height:386px}
+.felt{position:absolute;inset:15% 7% 15%;z-index:-1;border-radius:45% / 52%;background:radial-gradient(ellipse at 50% 43%,#25705d,#1a5b4c 62%,#124439);border:6px solid #50756a;box-shadow:0 0 0 6px #213c34,0 8px 20px #0005,inset 0 0 28px #0f2d2b85}
+.felt:after{content:'';position:absolute;inset:6% 5%;border:1px solid #ffffff33;border-radius:inherit}
+.place{position:absolute;transform:translate(-50%,-50%);text-align:center;line-height:1.3;min-width:0;width:clamp(86px,16.2cqw,132px);padding:7px 3px;border-radius:11px;color:#e9fbf5;background:#243f36;box-shadow:0 3px 10px #07181240;border:1px solid #6c8b80}
+.place .pos{font-weight:570;font-size:clamp(10px,1.7cqw,13px);letter-spacing:.2px;white-space:nowrap}
+.place .name{color:#abc2b9;font-size:clamp(10px,1.6cqw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place b{display:block;font-size:clamp(13px,2.2cqw,18px);letter-spacing:.1px}
+.place.acting{box-shadow:0 0 0 3px var(--cool),0 0 24px #6ffee83d}
+.place.mine{background:#f7e8c5;color:#132923;border-color:#ffe5ae}
+.place.mine .name{color:#665539}
+.place.folded{background:#192f29;color:#a3b0ab;border-color:#374b42;box-shadow:none}
+.place.folded .name{color:#859b93}
+.place.winner{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm)}
+.last{font-weight:560;position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#0c201bde;color:#d9f3ec;font-size:clamp(10px,1.6cqw,12px);white-space:nowrap}
+.last.top{top:auto;bottom:calc(100% + 3px)}
+.place.mine .last{color:#ffe2a5}
+.place.acting .last{color:var(--cool)}
+.place.winner .last{color:var(--warm)}
+.center{position:absolute;top:49.5%;left:50%;transform:translate(-50%,-50%);width:57%;text-align:center}
+.board{justify-content:center;gap:1.1cqw;flex-wrap:nowrap;margin:1cqw 0}
+.chips{font-size:clamp(14px,2.65cqw,22px);letter-spacing:.2px;font-weight:650}
+.chips:before{content:'';display:inline-block;width:.66em;height:.66em;border-radius:50%;margin-right:.33em;background:#d99840;border:2px dashed #ffdfa9;box-shadow:0 2px #794814}
+.price{font-size:clamp(11px,1.8cqw,14px);color:#dcebe4}
+.card{flex-shrink:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:1.65em;height:2.25em;border-radius:.22em;box-shadow:0 2px 4px #00170e2e;background:#fffdf7;color:#172626;font:700 23px/.98 Georgia,serif}
+.card span{font-size:1.12em}
+.card.red,.red{color:#c83c38}
+.blank{background:#0d352552;border:1px dashed #a2cabc70;box-shadow:none}
+.board .card{font-size:clamp(18px,3.65cqw,32px)}
+.hole{border-top:1px solid #385247;padding:15px 0 0;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.pocket{gap:5px;flex-wrap:nowrap}
+.hole .info{flex:1}
+.hole .info b{display:block;font-size:17px}
+.hole .pay{font-size:19px;color:var(--warm)}
+.side{padding:20px 22px;background:var(--sheet);overflow:hidden}
+.eyebrow{color:var(--ok);font-size:12px;font-weight:660;letter-spacing:1px;margin-bottom:6px}
+.next{border-radius:12px;padding:15px;margin:16px 0;background:#eef5f0}
+.next b{display:block;font-size:22px;margin-top:1px}
+.dist{display:grid;grid-template-columns:minmax(72px,1.1fr) 1.7fr 1fr;gap:9px;align-items:center;padding:8px 0;font-size:13px;border-bottom:1px solid #edf0eb}
+.dist.chosen{font-weight:650;color:var(--ok)}
+.dist .right{text-align:right}
+.dist .rail{flex:1;min-width:12px;background:#edf0eb;border-radius:6px;height:8px;overflow:hidden}
+.dist .fill{background:#74a698;height:100%;border-radius:6px}
+.dist.chosen .fill{background:var(--ok)}
+.dist .group{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+.labels{margin-top:13px;font-size:12px}
+.labels span{color:var(--ok);background:#f1f5ee;padding:3px 8px;border-radius:8px}
+.side p{font-size:13px;color:var(--soft);line-height:1.75;margin-top:12px}
+.side .title2{margin:18px 0 5px;font-weight:650}
+.stat{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #edf0eb}
+.stat span{color:var(--soft)}
+.timeline,details{background:white;padding:17px 21px}
+.transport{justify-content:flex-end}
+.transport button{padding:7px 11px;font-size:14px}
+.transport .primary{background:var(--ink);color:white;border-color:var(--ink)}
+.transport .primary:hover{color:var(--cool)}
+#steps{display:flex;overflow-x:auto;gap:6px;align-items:stretch;padding:15px 2px 8px;scrollbar-width:thin;scrollbar-color:#aec1b9 #edf1eb}
+#steps button{min-width:76px;border-radius:9px;text-align:left;padding:7px 11px;font-size:14px;line-height:1.6;font-weight:580}
+#steps button small{display:block;color:var(--soft);font-weight:450}
+#steps button.me{border-color:#cdab77;background:#fbf3df}
+#steps button[aria-current=step]{background:var(--ok);color:white;border-color:var(--ok)}
+#steps button[aria-current=step] small{color:#cfede5}
+.divider{display:flex;align-items:center;color:var(--soft);min-width:45px;justify-content:center;font-size:12px}
+.foot{padding-top:9px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+details{margin-top:14px;color:var(--soft);font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin-top:10px;max-width:980px}
+code{overflow-wrap:anywhere}
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .table{max-width:780px;min-height:365px}
+  .side{padding:18px}
+  .nav .note{font-size:12px}
+  .quick{order:3}
+}
+@media(max-width:660px){
+  main{width:95%;padding-top:16px}
+  .title{gap:10px;margin-bottom:13px}
+  .nav{width:94%;gap:8px;min-height:50px;font-size:13px}
+  .nav b{font-size:16px}
+  .nav .note{font-size:11px}
+  .layout{gap:10px;margin:11px auto}
+  .tools{gap:9px;padding-top:10px}
+  .views{width:100%;gap:6px}
+  .views .selects{flex:1;min-width:0}
+  .selects select:first-child{flex:1;max-width:48%}
+  .views button,.selects select{font-size:13px;padding:8px 6px}
+  .switch{gap:1px}
+  .switch button{font-size:13px;padding:8px 10px}
+  .score{gap:18px}
+  .score strong{font-size:16px}
+  .score div{min-width:74px}
+  .quick button{font-size:12px;padding:7px 8px}
+  .arena{padding:13px 9px}
+  .table{width:100%;min-height:352px;aspect-ratio:1.22}
+  .place{padding:5px 1px;width:21.2%;border-radius:8px}
+  .place .name{font-size:10px}
+  .place .pos{font-size:10px}
+  .place b{font-size:14px}
+  .felt{inset:15% 9%;border-width:3px}
+  .center{width:58%}
+  .chips{font-size:15px}
+  .board{gap:3px;margin:6px 0}
+  .board .card{font-size:clamp(14px,4.65cqw,21px)}
+  .hole{gap:8px;padding:10px 3px 0}
+  .pocket .card{font-size:20px}
+  .hole .info b{font-size:15px}
+  .hole .pay{font-size:15px}
+  .timeline{padding:13px}
+  .transport{gap:5px}
+  .transport button{font-size:13px;padding:7px 9px}
+  h2{font-size:17px}
+  .timeline .spread{gap:10px}
+}
+@media(max-width:370px){
+  .nav{gap:4px}
+  .nav b{font-size:14px}
+  .nav .note{font-size:10px}
+  .views button,.selects select{font-size:12px;padding:8px 4px}
+  .switch button{padding:7px 8px}
+  .hole .muted{font-size:11px}
+  .hole .info b,.hole .pay{font-size:13px}
+  .place .name{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="nav"><span class="suit">♠</span><b>WPK9</b><span>牌局复盘</span><div class="note" id="header"></div></div></header>
+<main>
+  <div class="title"><div><h1>同一手牌，两种打法</h1><p id="intro"></p></div><div class="switch" id="tables"></div></div>
+  <div class="tools">
+    <div class="views">
+      <button id="back" aria-label="上一手">←</button>
+      <div class="selects"><select id="filter" aria-label="筛选手牌"></select><select id="hand" aria-label="选择手牌"></select></div>
+      <button id="forth" aria-label="下一手">→</button>
+    </div>
+    <div class="quick switch" id="agents"></div>
+    <div class="score" id="score"></div>
+  </div>
+  <div class="layout">
+    <section class="arena">
+      <div class="spread"><span class="stage" id="street"></span><span class="muted" id="live"></span></div>
+      <div class="table" id="table"></div>
+      <div class="hole" id="hole"></div>
+    </section>
+    <section class="side" id="side" aria-live="polite"></section>
+  </div>
+  <section class="timeline">
+    <div class="spread"><div><h2>行动记录</h2><div class="muted" id="line"></div></div><div class="transport">
+      <button id="start">开局</button><button id="previous">上一步</button><button id="next" class="primary">下一步</button><button id="jump">本席决策</button><button id="end">结算</button>
+    </div></div>
+    <div id="steps"></div>
+    <div class="muted foot"><span>点击行动可回到出牌前。键盘 ← → 逐步查看，↑ ↓ 切换手牌。</span><span>金额单位为筹码。6 筹码等于 1 BB。</span></div>
+  </section>
+  <details><summary>牌局来源与读法</summary><div id="method"></div></details>
+</main>
+<script type="application/json" id="data">__HANDS__</script>
+<script>
+
+'use strict'
+const data=JSON.parse(document.getElementById('data').textContent)
+const $=s=>document.getElementById(s)
+const hero=data.hero,old=data.baseline==='normal'?'旧版搜索':'旧版轻量',ante=data.room<3?3:6
+const agentName={after:'WPK9 v2',before:old}
+const labels={B:'标准混合桌',Fresh:'新阵容',Challenge:'压力桌',R:'规则风格桌',E:'短码混合桌'}
+const aliases={tag:'紧凶',lag:'松凶',fit:'中牌继续',nit:'紧手',maniac:'极凶',passive:'被动',station:'跟注站',short:'短码',squeeze:'挤压',odd:'非标下注',guide:'翻前指南',guide_draw:'听牌风格',gtopen:'GTOpen',gtopen_draw:'GTOpen+',cfr_wide:'宽树 CFR',cfr_narrow:'窄树 CFR',adaptive:'适应型',adaptive_hu:'单对手调整',trap:'设陷阱',pressure:'施压',switch:'中途换风格',clone:'模仿者',wardenA:'考官 1A',wardenB:'考官 1B',eNet:'考官 2A',eWide:'考官 2B',equity_tight:'股权 · 紧',equity_loose:'股权 · 松'}
+const streets=['翻前','翻牌','转牌','河牌']
+const suit={c:'♣',s:'♠',h:'♥',d:'♦'}
+const plus=n=>(n>0?'+':'')+n
+const sign=n=>n>0?'up':n<0?'down':''
+const bb=n=>plus(+(n/6).toFixed(1))+' BB'
+const short=(a,c,bet=false)=>a==='f'?'弃牌':a==='x'?'过牌':a==='c'?'跟 '+c:(bet?'下注 ':'加到 ')+a.slice(1)
+const displayHole=h=>h.match(/../g).map(x=>x[0]+suit[x[1]]).join(' ')
+function cards(h,n){
+  return Array.from({length:n},(_,j)=>{
+    const rank=h[j*2],s=h[j*2+1]
+    return rank?'<div class="card '+(s==='h'||s==='d'?'red':'')+'">'+(rank==='T'?'10':rank)+'<span>'+suit[s]+'</span></div>':'<div class="card blank"></div>'
+  }).join('')
+}
+const queries=[
+  ['连续 100 手',h=>true],
+  ['翻后有决策',h=>h.after.frames.some(f=>f.seat===hero&&f.street>0)],
+  ['多人翻后',h=>h.after.frames.some((f,i)=>f.seat===hero&&f.street>0&&alive(h.after.frames,i)>=3)],
+  ['面对再加注',h=>h.after.frames.some((f,i)=>f.seat===hero&&f.street===0&&h.after.frames.slice(0,i).filter(x=>x.action[0]==='r').length>=2)],
+  ['河牌决策',h=>h.after.frames.some(f=>f.seat===hero&&f.street===3)],
+  ['摊牌',h=>!!h.after.show[hero]],['大底池 ≥ 50 BB',h=>h.after.pot>=300],
+  ['本席净赢',h=>h.after.net[hero]>0],['本席净亏',h=>h.after.net[hero]<0],
+  ['两版动作不同',h=>h.after.frames.filter(x=>x.seat===hero).map(x=>x.action).join()!==h.before.frames.filter(x=>x.seat===hero).map(x=>x.action).join()]
+]
+function alive(frames,i){return 9-frames.slice(0,i).filter(x=>x.action==='f').length}
+let panel=data.panels[0],hand=panel.hands[0],mode='after',step=0,choice=0,subset=[]
+const seats=[0,1,2,3,4,5,6,7,8]
+function tabs(id,items,selected,change){
+  $(id).replaceChildren(...items.map(([k,text])=>{
+    const b=document.createElement('button');b.textContent=text
+    b.setAttribute('aria-pressed',String(k===selected));b.onclick=()=>change(k)
+    return b
+  }))
+}
+function selectHand(h,focus=true){
+  hand=h
+  $('hand').value=String(h.seq)
+  const frames=hand[mode].frames
+  const i=frames.findIndex(f=>f.seat===hero&&(choice===4?f.street===3:[1,2].includes(choice)?f.street>0:true))
+  step=focus?Math.max(0,i):0
+  draw()
+}
+function refresh(keep=false){
+  const groups=queries.map(([,filter])=>panel.hands.filter(filter))
+  if(!groups[choice].length)choice=0
+  subset=groups[choice]
+  $('filter').replaceChildren(...queries.map(([k],i)=>{
+    const opt=new Option(i?k+' · '+groups[i].length:k,i)
+    opt.disabled=!groups[i].length
+    return opt
+  }))
+  $('filter').value=String(choice)
+  $('hand').replaceChildren(...subset.map(h=>new Option('#'+String(h.seq).padStart(3,'0')+'  '+displayHole(h.hole),h.seq)))
+  tabs('tables',data.panels.map(p=>[p.label,labels[p.label]]),panel.label,k=>{
+    const seq=hand.seq
+    panel=data.panels.find(p=>p.label===k)
+    hand=panel.hands[seq-1]
+    refresh(true)
+  })
+  selectHand(keep&&subset.includes(hand)?hand:subset[0])
+}
+function draw(){
+  const row=hand[mode],list=row.frames
+  step=Math.max(0,Math.min(step,list.length))
+  const active=list[step],done=!active
+  const street=active?.street??(row.board.length?row.board.length/2-2:0)
+  const prior=list.slice(0,step)
+  const showBoard=done?row.board:row.board.slice(0,street?2*(street+2):0)
+  const paid=seats.map(i=>ante+(hand.positions[i]==='SB'?3:hand.positions[i]==='BB'?6:0))
+  const last=[]
+  for(const f of prior){paid[f.seat]+=f.price;last[f.seat]=f}
+  tabs('agents',Object.entries(agentName),mode,m=>{
+    if(mode===m)return
+    mode=m
+    if(done){step=hand[m].frames.length;draw()}
+    else selectHand(hand)
+  })
+  $('score').innerHTML=Object.entries(agentName).map(([key,name])=>{
+    const n=panel.hands.slice(0,hand.seq-1+Number(done)).reduce((a,h)=>a+h[key].net[hero],0)
+    return '<div><span class="note">'+name+' 累计</span><strong class="'+sign(n)+'">'+bb(n)+'</strong></div>'
+  }).join('')
+  $('back').disabled=subset.indexOf(hand)===0
+  $('forth').disabled=subset.indexOf(hand)===subset.length-1
+  $('street').textContent='#'+String(hand.seq).padStart(3,'0')+' · '+(done?'结算':streets[street])
+  $('live').textContent=(done?row.live.length:alive(list,step))+' 人在局  ·  庄位 '+(hand.button+1)+' 号'
+  const coords=[[50,86],[24.5,81],[11.5,56],[14,27],[36,13],[64,13],[86,27],[88.5,56],[75.5,81]]
+  $('table').innerHTML='<div class="felt"></div>'+
+    '<div class="center"><div class="chips">'+(done?'结算池 ':'底池 ')+(done?row.pot:active.pot)+'</div><div class="board">'+cards(showBoard,5)+'</div><div class="price">'+
+    (done?'费用 '+row.fee+' · 已退回 '+row.returned.reduce((a,b)=>a+b,0):active.call?'跟注需付 '+active.call:'可以过牌')+'</div></div>'+
+    seats.map(i=>{
+      const [x,y]=coords[(i+9-hero)%9],a=last[i],folded=a?.action==='f',isTurn=active?.seat===i
+      const winner=done&&row.pots.some(p=>p.winners.includes(i))
+      const current=done?row.stack[i]+row.net[i]:row.stack[i]-paid[i]
+      const role=i===hero?'本席':aliases[panel.seats[i]]
+      const note=done&&row.show[i]?displayHole(row.show[i]):winner?'赢池':isTurn?'行动中':folded?'弃牌':!done&&a?.street===street?short(a.action,a.price,a.street>0&&!a.call):''
+      return '<div class="place '+(i===hero?'mine ':'')+(folded?'folded ':'')+(isTurn?'acting ':'')+(winner?'winner':'')+'" style="left:'+x+'%;top:'+y+'%"><div class="pos">'+(i+1)+' · '+hand.positions[i]+'</div><div class="name">'+role+'</div><b>'+current+'</b>'+(note?'<div class="last '+(y>=70?'top':'')+'">'+note+'</div>':'')+'</div>'
+    }).join('')
+  $('hole').innerHTML='<div class="pocket">'+cards(hand.hole,2)+'</div><div class="info"><b>'+agentName[mode]+' · '+hand.positions[hero]+'</b><div class="muted">开局 '+row.stack[hero]+(row.topup?'，含补码 '+row.topup:'')+'</div></div><div class="pay">'+
+    (done?'本手 '+plus(row.net[hero]):'已投入 '+paid[hero])+'</div>'
+  $('side').innerHTML=side(row,active,paid,prior)
+  $('line').textContent=done?'结算完成，共 '+list.length+' 次行动':'第 '+(step+1)+' / '+list.length+' 次行动'
+  $('steps').innerHTML=list.map((f,i)=>{
+    const me=f.seat===hero
+    const streetTag=(!i||f.street!==list[i-1].street)?'<span class="divider">'+streets[f.street]+'</span>':''
+    return streetTag+'<button data-i="'+i+'" class="'+(me?'me':'')+'" aria-current="'+(step===i?'step':'false')+'"><small>'+(me?'本席':f.seat+1+' 号')+' · '+hand.positions[f.seat]+'</small>'+short(f.action,f.call,f.street>0&&!f.call)+'</button>'
+  }).join('')+'<button data-i="'+list.length+'" aria-current="'+(done?'step':'false')+'"><small>本手</small>结算</button>'
+  const focus=$('steps').querySelector('[aria-current=step]')
+  $('steps').scrollLeft=focus.offsetLeft-$('steps').getBoundingClientRect().left-($('steps').clientWidth-focus.clientWidth)/2
+  $('previous').disabled=$('start').disabled=!step
+  $('end').disabled=$('next').disabled=done
+  $('jump').disabled=!list.some(f=>f.seat===hero)
+}
+function stat(k,v){return '<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>'}
+function side(row,f,paid,prior){
+  if(!f){
+    return '<div class="eyebrow">同牌序对照 · 第 '+hand.seq+' 手</div><h2>本手结算</h2><div class="next">'+agentName[mode]+' 净收益<b class="'+sign(row.net[hero])+'">'+plus(row.net[hero])+' 筹码</b>'+bb(row.net[hero])+'</div>'+
+      stat('WPK9 v2 净筹码',plus(hand.after.net[hero]))+stat(old+' 净筹码',plus(hand.before.net[hero]))+
+      stat('两版相差',bb(hand.after.net[hero]-hand.before.net[hero]))+
+      '<div class="title2">当前版本的实际派彩</div>'+row.pots.map((p,i)=>stat((i?'边池 '+i:'主池')+' · '+p.winners.map(s=>s+1+' 号').join(' / '),p.gross-p.fee)).join('')+
+      '<p>每手按相同的牌序和座位开局。两版分别结转筹码，实际下注、跟注和摊牌人数可能不同。单手差值不能直接归因于某个动作。</p>'
+  }
+  const me=f.seat===hero
+  const name=me?agentName[mode]:aliases[panel.seats[f.seat]]
+  const p=f.policy
+  let text='<div class="eyebrow">'+streets[f.street]+' · '+hand.positions[f.seat]+' · '+(f.seat+1)+' 号</div><h2>'+name+(me?' 的决策':' 行动')+'</h2>'+
+    '<div class="next">实际出牌<b>'+short(f.action,f.call,f.street>0&&!f.call)+(row.stack[f.seat]===paid[f.seat]+f.price&&f.price?' · 全押':'')+'</b></div>'
+  if(!p){
+    const left=row.frames.slice(step+1).find(f=>f.seat===hero)
+    return text+stat('行动前底池',f.pot)+stat('需跟注',f.call)+stat('本次放入',f.price)+stat('行动后剩余',row.stack[f.seat]-paid[f.seat]-f.price)+
+      '<p>'+(me?'旧版仅保留实际出牌。切换至 WPK9 v2，可查看新版在自己到达的局面中如何分配概率。':'这里只展示公开行动。只有参与摊牌的对手才会在结算时亮牌。')+'</p><p>'+(left?'下一次本席决策在'+streets[left.street]+'。':'本席在这手牌中没有后续决策。')+'</p>'
+  }
+  text+='<div class="dist muted"><span>动作</span><span>选取概率</span><span class="right">评分（筹码）</span></div>'+
+    p.moves.map((a,i)=>{
+      const rate=p.prob[i]*100
+      return '<div class="dist '+(a===f.action?'chosen':'')+'"><span>'+short(a,f.call,f.street>0&&!f.call)+'</span><div class="group"><div class="rail"><div class="fill" style="width:'+rate+'%"></div></div><span>'+(rate>0&&rate<.05?'&lt;0.1':rate.toFixed(1))+'%</span></div><span class="right">'+plus(+p.scores[i].toFixed(1))+'</span></div>'
+    }).join('')
+  const title=p.exact?'枚举兼容底牌':p.search==='skip'?'直接采用价值网络':'同牌模拟续局'
+  return text+'<div class="labels"><span>'+title+'</span>'+(p.trials?'<span>'+p.trials+(p.exact?' 组':' 次')+'</span><span>混合权重 '+(100*p.weight).toFixed(0)+'%</span>':'')+'</div>'+
+    '<p>'+(p.changed?'搜索改变了本次抽样对应的动作。':'')+'绿色行是实际选择。评分包含风险修正，用于生成混合概率，不能当作保证收益。</p>'
+}
+$('header').textContent='3 / 6 · 前注 '+ante+' · '+['见翻牌收费','每手收费','满 100 收 100'][data.room%3]
+$('intro').textContent='九人合成现金桌 · 三组相同牌序 · 每桌连续 100 手'
+$('method').innerHTML='<p>从'+(data.phase==='holdout'?'独立验收批次':'演示批次')+'的第一组牌序中固定取第一次座位轮换。三张桌共享同一组发牌，版本内逐手结转，到下一手不够缴纳强制注时补码。累计盈亏只计已经结算的手，补码单独列出。筛选仅影响浏览，不改变累计范围。</p>'+
+  '<p>出牌前只显示本席手牌与已翻出的公共牌。对手席显示风格和下注后的余额。亮牌、派彩、无人跟注退回和费用在结算步展示。混合桌的 GTOpen 席在查表未覆盖时采用预设规则，外部 CFR 采用抽象状态。</p>'+
+  '<p>所有 '+data.decisions+' 次新版决策均用当时的个人信息、相同的动作随机数和已冻结的权重复算，与原记录一致。评分相对弃牌计算，不含此前已经投入的筹码。精确枚举只对假设范围与受限动作树成立。</p><p>本席模型 <code>'+data.model+'</code>。批次摘要 <code>'+data.records+'</code>。</p>'
+$('filter').onchange=e=>{choice=Number(e.target.value);refresh()}
+$('hand').onchange=e=>selectHand(panel.hands[Number(e.target.value)-1])
+function advance(dir){const h=subset[subset.indexOf(hand)+dir];if(h)selectHand(h)}
+$('back').onclick=()=>advance(-1)
+$('forth').onclick=()=>advance(1)
+$('start').onclick=()=>{step=0;draw()}
+$('end').onclick=()=>{step=hand[mode].frames.length;draw()}
+$('next').onclick=()=>{step++;draw()}
+$('previous').onclick=()=>{step--;draw()}
+$('jump').onclick=()=>{
+  const list=hand[mode].frames,match=f=>f.seat===hero
+  let i=list.findIndex((f,j)=>j>step&&match(f))
+  if(i<0)i=list.findIndex(match)
+  if(i>=0){step=i;draw()}
+}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){step=Number(b.dataset.i);draw()}}
+window.addEventListener('keydown',e=>{
+  if(e.target.matches('select,input')||e.metaKey||e.altKey||e.ctrlKey)return
+  const fn={ArrowRight:()=>$('next').click(),ArrowLeft:()=>$('previous').click(),ArrowUp:()=>advance(-1),ArrowDown:()=>advance(1)}[e.key]
+  if(typeof fn==='function'){e.preventDefault();fn()}
+})
+refresh()
+</script>
+</body>
+</html>

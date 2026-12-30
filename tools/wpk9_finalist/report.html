@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>WPK9 · 自博弈验收与跨场记忆</title>
+<style>
+:root{--ink:#102e29;--deep:#0d302a;--green:#10644f;--soft:#e5f1e9;--paper:#f2f3ed;--card:#fffefa;--mute:#4d675f;--line:#d9e2da;--clay:#a3482b;--gold:#f3cc84}
+*{box-sizing:border-box}
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);margin:0}
+main,header>div,footer{width:min(1120px,94vw);margin:auto}
+header{background:var(--deep);color:white;padding:24px 0 34px}
+nav,.spread{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+a{color:var(--green);text-underline-offset:3px}
+header a,.tag{color:var(--gold);font-size:14px}
+nav strong{font-size:13px;letter-spacing:.2em}nav b{font-size:18px;display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);width:29px;height:36px;border-radius:5px;rotate:-7deg;margin-right:10px;padding-left:3px}
+h1{font-size:clamp(27px,4.2vw,44px);line-height:1.22;letter-spacing:-.02em;margin:22px 0 7px}
+h2{font-size:21px;line-height:1.42;margin:0}
+p{margin:8px 0;color:var(--mute)}header p{color:#d8e9e0}
+.tag{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 25px}
+section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:23px 26px;margin:18px 0}
+button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #b77930;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pick{text-align:left;padding:15px 14px;border-radius:10px;border:1px solid var(--line);background:#fbfbf6;min-width:0}
+.pick b{font-size:15px}.pick strong{display:block;font-size:26px;white-space:nowrap;margin:2px 0}.pick[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:white}
+.pick[aria-pressed="true"] small{color:#e0e9df}.pick[aria-pressed="true"] strong{color:var(--gold)}
+small{display:block;font-size:13px;color:var(--mute)}
+select{border:1px solid #cad8ce;border-radius:7px;padding:8px;background:var(--card);margin-left:8px}
+.band{border-left:3px solid var(--green);background:#eff4ed;padding:11px 14px;margin:14px 0;color:var(--ink)}
+.plot{display:grid;grid-template-columns:150px 1fr 94px 170px;align-items:center;gap:8px;padding:11px 10px;border-bottom:1px solid var(--line)}
+.plot.head{color:var(--mute);font-size:13px;padding-bottom:6px}
+.plot .num,.interval{text-align:right}.num{font-size:17px}.interval{font-size:14px}
+.plot.total{background:var(--soft);border-radius:8px;border-bottom:none}
+.pos{color:var(--green)}.neg{color:var(--clay)}
+.rail{height:25px;position:relative}.rail::before{content:"";display:block;position:absolute;inset:0 auto 0 50%;width:1px;background:#97aca2}
+.rail i,.rail em,.rail span{position:absolute;display:block;top:50%;transform:translateY(-50%);background:currentColor;border-radius:8px;height:2px;opacity:.46}
+.rail em{height:6px;opacity:.64}.rail span{height:11px;width:11px;transform:translate(-50%,-50%);border:1px solid var(--card);opacity:1}
+.legend{font-size:13px;display:flex;gap:7px 18px;flex-wrap:wrap;color:var(--mute);margin-top:11px}.legend i{display:inline-block;width:23px;background:var(--green);opacity:.72;border-radius:5px;margin-right:6px;vertical-align:middle}
+.grid{overflow:auto;margin:14px 0 10px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line)}thead{font-size:13px;color:var(--mute)}
+tbody th,thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card);box-shadow:1px 0 var(--line)}
+tr.chosen,tr.chosen th{background:var(--soft)}
+.note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:16px}
+.note div{border-top:1px solid var(--line);padding-top:12px}.note b{font-size:16px}
+details{margin-top:15px}summary{font-weight:600;cursor:pointer}footer{padding:3px 0 36px}
+@media(max-width:850px){
+ .plot{grid-template-columns:119px 1fr 70px 132px;font-size:14px}.cards{grid-template-columns:1fr 1fr}.pick strong{font-size:24px}
+ .interval{font-size:13px}.pick b{font-size:14px}section{padding:20px}
+}
+@media(max-width:610px){
+ body{font-size:14px}section{padding:15px 13px;border-radius:13px}header{padding-bottom:21px}
+ h2{font-size:18px}.tag{font-size:13px;gap:3px 13px}.cards{gap:7px}.pick{padding:9px 10px}.pick strong{font-size:22px}.pick small{font-size:12px}
+ .plot{grid-template-columns:minmax(0,1fr) auto;gap:2px 3px;padding:9px 6px}.rail,.scale{grid-row:2;grid-column:1/-1}.scale{display:none}
+ .plot .num,.plot .key{grid-row:1;grid-column:2}.interval{grid-column:1/-1;text-align:right;font-size:12px}.plot.head .interval{display:none}
+ .note{grid-template-columns:1fr}.plot.head{padding-top:3px}.legend{font-size:12px}
+ header a{font-size:13px}nav strong{font-size:12px}nav b{width:25px;height:31px}
+}
+.good{color:var(--green);background:var(--soft)}.uncertain{color:var(--clay);background:#fbf1df}.stamp{display:inline-block;border-radius:6px;padding:4px 9px;font-weight:600;font-size:14px}.pick strong{font-size:21px}.pick small{line-height:1.55}.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.explain div{padding-left:14px;border-left:2px solid var(--line)}.explain b{font-size:17px}.explain strong{font-size:24px;display:block}h3{font-size:17px;margin:22px 0 4px}summary{cursor:pointer;font-weight:600}details{margin:16px 0}footer a{display:inline-block;margin:4px 14px 4px 0}.compact{font-size:13px}.metric{font-size:14px;font-weight:400;color:var(--mute)}.rail{min-width:0}.plot.head .num{font-size:13px}th button{border:0;background:none;padding:0}.pick:hover{border-color:var(--green)}.rowset{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.toggle{border:1px solid var(--line);background:var(--card);padding:6px 15px;border-radius:18px}.toggle[aria-pressed=true]{color:#fff;background:var(--green)}#cause{min-width:0;width:min(100%,300px);margin-left:0}.minor{color:var(--mute);font-size:13px}#causeWrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.note div{min-width:0}@media(max-width:730px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.explain{grid-template-columns:auto;gap:11px}.explain strong{display:inline;font-size:19px;margin-right:12px}.explain div{padding-left:10px}.pick strong{font-size:18px}.pick b{font-size:14px}.toggle{padding:5px 11px}}@media(max-width:390px){.pick{padding:8px 7px}.pick b{font-size:13px}.pick small{font-size:11px}}
+.grid{border-right:1px solid transparent}.grid[data-overflow=true]{border-right-color:var(--line)}
+.grid[data-overflow=true]:before{content:'向左滑动表格查看更多 ›';font-size:12px;position:sticky;left:4px;display:inline-block;margin:2px 0 5px;color:var(--green)}
+</style>
+</head>
+<body>
+<header><div>
+<nav><strong><b>♠</b>WPK9　v2</strong><a href="wpk9-v2.html">返回九人桌实测报告</a></nav>
+<h1>读懂对手之后，<span style="display:inline-block">能多赢多少？</span></h1>
+<p id="intro"></p>
+<div class="tag"><span>九人现金桌模拟</span><span>盲注 3 / 6　每人前注 3</span><span>100 BB 开局</span><span>见翻牌收 3%　封顶 3 BB</span><span>无平台连接</span></div>
+</div></header>
+<main>
+<section>
+<div class="spread"><h2>第三轮独立验收</h2><span id="decision" class="stamp"></span></div>
+<p>每组重新发牌，两版各打 86.4 万手。选一个对照，查看相同对手、牌序和座次下的扣费后收益差。</p>
+<div id="cards" class="cards" role="group" aria-label="选择对照策略"></div>
+<div id="match" aria-live="polite">
+<div class="spread"><h2 id="pair"></h2><span class="metric">净收益差 · BB/100</span></div>
+<div id="delta"></div>
+<div id="issues" class="band"></div>
+<div id="pay" class="grid" tabindex="0" aria-label="收益与差场损失"></div>
+<div id="speed" class="explain"></div>
+</div>
+<details><summary>哪些情况不会换版？</summary>
+<p>四组对照都要通过。每组含 320 个独立牌序块，每块九轮，每轮 100 手。每桌每版共 288,000 手。按 72 项校正后，标准桌和新阵容的收益差下界需大于零，压力桌需大于 −2 BB/100。每桌净收益下界还要大于零。最差 5% 百手场次的平均损失为 ES₅。取整块重采样和逐块剔除两种方法中较高的差值上界，最多增加 5 BB。</p>
+<p>每次决策用时需少于 3 秒，进程树内存采样峰值不超过 2 GiB。入选者不能超时、耗尽搜索预算、回退、停用观察或在局部求解中出错。压力桌还要通过对手强度校准和抽象牌表命中检查。全押补牌列只解释发牌波动，下一手仍依照实际结算余额开局。</p>
+<p>标准桌有两席外部 CFR、两席 GTOpen 与规则翻后、两席翻前指南风格、一席松凶与一席跟注站。新阵容包括设陷阱、施压、观察、模仿和变招。压力桌有四席另训的考官、两席外部 CFR、两席股权估计。前三轮会重复遇到这些类型的考官，牌序全部分开。</p>
+</details>
+</section>
+<section id="league">
+<div class="spread"><h2>三代模型同时坐满一桌</h2><span class="metric">21.6 万手实际发牌 · 194.4 万个座位手次</span></div>
+<p>每代各坐三席，分别用静态策略、带保护的逐席学习、逐席学习加单挑河牌防守。九席都用完整预算，互相不知道版本。选一个参照，看相同场次的差距。</p>
+<div class="spread"><label for="benchmark">与<select id="benchmark"></select>比较</label><span id="rake" class="metric"></span></div>
+<div id="leagueNote" class="band" aria-live="polite"></div>
+<div class="grid" id="ranking" tabindex="0" aria-label="九席净收益排名与差异"></div>
+<details><summary>这张桌能回答什么？</summary>
+<p>九席每手净筹码之和等于当手收费的相反数。每块重新排座，轮换九次，使每个版本拿到每副手牌一次。累计 240 个独立牌序块，区间同时校正 36 个配对。盈利场次是 100 手扣费后净值为正的比例。ES₅ 为最差 5% 场次的平均损失。</p>
+<p>同桌时各策略的决定相互影响。换一个版本可能影响所有对手的成绩。排名适用于这九席的组合，不计入练习桌默认选择。在本机“换桌”选“三代对抗桌”，可指定一席替打，使用同一组策略和新牌序。</p>
+</details>
+</section>
+<section id="resume">
+<div class="spread"><h2>再次遇上同一批对手</h2><span class="metric">两场共 151.2 万手回放</span></div>
+<p>先一起打 100 手。第二场双方都补到 100 BB，重新洗牌，再打 100 手。只有本席过去看到的公开行动可以带到下一场。试试把历史给对人、给错人或停止学习。</p>
+<div class="rowset" id="groups" role="group" aria-label="第二场安排"></div>
+<div id="situation" class="band"></div>
+<div class="grid" id="comparison" tabindex="0" aria-label="第二场对照"></div>
+<p class="minor">每行的百手净收益和盈利率分别按本行所有开局统计。信任度是开局时给八位对手的平均历史权重依据。重置数是每场累计重新学习的席次数。最后一手只有结算，在下一次决策前不会触发更新。</p>
+<h3>按阶段看第二场的变化</h3>
+<div id="causeWrap"><label for="cause">对照</label><select id="cause"></select></div>
+<p class="band" id="effect" aria-live="polite"></p>
+<div id="windows"></div>
+<p class="minor">短窗口折算为每百手，波动较大。窗口承接之前实际发生的盈亏，只展示节奏。整场效果对 24 个差值一起校正。区间跨零表示还不能判断方向。</p>
+<details><summary>第一场的读牌收益和各项对照</summary>
+<div class="grid" id="causal" tabindex="0" aria-label="首场与第二场整场的收益差及校正区间"></div>
+<p>每桌 80 个独立块，九轮换座以整块为一个统计单位。三桌平均先在同一块内等权合并，再计算区间。第一场“关掉观察”沿用同代估值和防守网络，只去除历史影响。第二场所有带历史的分支都从第一场正常学习版的相同公开记录起步。每次试验独立结算，版本间不会互相传入自己未来的行动。</p>
+<p>“保持最初判断”整场只用这份旧记录，“错配且不改”则固定错人的记录。错配后是否继续更新，可以衡量纠错带来的收益变化。差值同时包含选择改变后对手的反应、筹码变化和后续路径。</p>
+</details>
+</section>
+<section>
+<h2>该怎么使用这个结果</h2>
+<div class="note">
+<div><b>本地练习</b><p id="where"></p></div>
+<div><b>判断可用范围</b><p>这里没有真人对战记录，模拟对手可能存在共同弱点。九人桌的全局均衡没有得到证明。不能据此测定职业等级，或推算具体平台的赢率。</p></div>
+<div><b>平衡与针对性</b><p id="model"></p></div>
+<div><b>观察和修正</b><p>每席分别比较长、中、短三个时间尺度的预测误差。记录越稳定，能针对的幅度越大。预计对方变招时先降低信任，连续两次触发才重建观察期。换成新人时，应主动清空不属于他的历史。</p></div>
+</div>
+</section>
+</main>
+<footer><a href="wpk9-v2.html">全部测试</a><a href="wpk9-v2-pool.html">两代自博弈</a><a href="wpk9-v2-fusion.html">观察与防守</a><a href="wpk9-v2.csv" download>下载明细 CSV</a><p>WPK9　/　九人桌本地实验</p></footer>
+<script>
+'use strict'
+const d=__FINALIST_DATA__
+const $=id=>document.getElementById(id)
+const styles={static:'静态',heads:'单挑观察',field:'全桌观察',fusion:'渐进组合',population:'自博弈组合',guarded:'自博弈防守'}
+const title={normal:'旧版搜索',current:'旧版轻量',plain:'静态',fusion:'渐进组合'}
+const grade={reject:'未通过',pass:'通过',insufficient:'证据不足'}
+const labels={B:'标准桌',Fresh:'新阵容',Challenge:'压力桌'}
+const groups={Same:'原座继续',Move:'八席换座',Change:'四席变招'}
+const situations=[
+  '所有对手保持原座和打法。错配分支故意把每人的旧记录换成另一人的，检验读对人是否有用。',
+  '八位对手各移动三个对手席位。正确对应会跟着原对手移动，错配分支直接沿用原座记录。只用预设的模拟席位关系。',
+  '四位对手从第二场第一手起改变打法，另四位保持原样。有的突然更激进，有的开始收紧。即使找对了人，也仍要修正历史。'
+]
+const names={blind:'关掉观察',live:'正常学习',empty:'清空后学习',aligned:'正确对应并更新',mismatch:'错配后更新',frozen:'保持最初判断',stale:'错配且不改'}
+const questions=['带上记录能多赢吗？','正确认人有帮助吗？','继续更新有帮助吗？','错配后更新能挽回多少？','错配跟清空相比怎样？']
+const fmt=(n,k=1)=>n==null?'—':n.toFixed(k)
+const signed=n=>n==null?'—':(n>0?'+':'')+fmt(n)
+const split=n=>Number(n).toLocaleString('en-US')
+const pct=n=>fmt(n*100)+'%'
+const range=v=>'['+signed(v.lower)+', '+signed(v.upper)+']'
+const result=v=>v.lower>0?'校正后仍有提升':v.upper<0?'校正后仍有下降':'校正区间跨零，方向还不确定'
+const name=styles[d.id.startsWith('river')?'guarded':'population']+' · 第 '+d.id.at(-1)+' 代'
+const row=(headers,rows,active=-1)=>'<table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map((r,i)=>'<tr'+(i===active?' class="chosen"':'')+'><th scope="row">'+r[0]+'</th>'+r.slice(1).map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function bars(list,show){
+  const limit=Math.max(10,...list.flatMap(r=>[Math.abs(r.x),Math.abs(r.a??0),Math.abs(r.b??0)]))
+  const bound=Math.ceil(limit/10)*10
+  const pos=x=>50+x/bound*48
+  return '<div class="plot head"><span>'+ (show?'阵容':'手数')+'</span><span class="scale spread"><span>−'+bound+'</span><span>0</span><span>+'+bound+'</span></span><span class="key" style="text-align:right">收益差</span><span class="interval">'+(show?'校正区间':'两版各自收益')+'</span></div>'+
+   list.map(v=>{
+     const lo=show?v.a:Math.min(0,v.x),hi=show?v.b:Math.max(0,v.x)
+     return '<div class="plot"><b>'+v.key+'</b><div class="rail '+(v.x>=0?'pos':'neg')+'" aria-hidden="true"><em style="left:'+pos(lo)+'%;width:'+(pos(hi)-pos(lo))+'%"></em><span style="left:'+pos(v.x)+'%"></span></div><b class="num '+(v.x>=0?'pos':'neg')+'">'+signed(v.x)+'</b><span class="interval">'+v.note+'</span></div>'
+   }).join('')
+}
+const scoreLabel=a=>a.result==='pass'&&a.valid&&a.positive?'通过':a.result==='reject'||!a.valid?'未通过':'证据不足'
+const verdict=d.third?'通过第三轮':d.approved?'沿用已通过版本':'保留研究状态'
+$('intro').textContent=name+'进入第三轮，分别对照四个版本。当前默认打开「'+styles[d.style]+'」'+(d.approved?'，已通过对应的离线验收。':'研究桌，没有策略通过全部条件。')
+$('decision').textContent=verdict
+$('decision').classList.add(d.third?'good':'uncertain')
+$('cards').innerHTML=d.tests.map(({k,grade:g,trials},i)=>'<button class="pick" data-set="'+i+'"><b>对'+title[k]+'</b><strong>'+scoreLabel(g)+'</strong><small>压力桌差值 '+signed(trials[2].paired.mean)+'</small></button>').join('')
+const failures={budget:'搜索受限',timing:'用时',coverage:'有效决策',baseline:'对照运行',rivals:'考官覆盖率',tail:'差场损失上界',improved:'标准桌收益差下界',fresh:'新阵容收益差下界',strong:'收益差下界',calibrated:'考官校准',peak:'内存',blind:'留出条件',controls:'对照设置',ledger:'结算复核'}
+function setMatch(i){
+  document.querySelectorAll('[data-set]').forEach((e,j)=>e.setAttribute('aria-pressed',i===j))
+  const a=d.tests[i],tr=a.trials
+  $('pair').textContent=name+'  对  '+title[a.k]
+  $('delta').innerHTML=bars(tr.map(r=>({key:labels[r.id],x:r.paired.mean,a:r.paired.lower,b:r.paired.upper,note:range(r.paired)})),true)
+  const failed=a.uncertain.map(([key,val])=>{
+    const [id,table]=key.split('/')
+    return (table?labels[table]:'')+failures[id]+(val===false?'未通过':'证据不足')
+  })
+  if(!a.grade.positive)failed.push('尚未证实三桌净收益下界都为正')
+  if(!a.grade.valid)failed.push('运行检查未通过')
+  if(!d.clean)failed.push('筛选时出现运行异常')
+  $('issues').textContent=failed.length?failed.join('。')+'。':d.third?'四组独立比较均通过。':'本组条件通过。还需要同时通过其他三组独立比较。'
+  $('pay').innerHTML=row(['阵容','入选者净值','对照净值','入选者净值下界','百手盈利','补牌后差值','入选者 ES₅','对照 ES₅','损失增量上界'],
+    tr.map(p=>[labels[p.id],signed(p.a.net),signed(p.b.net),signed(p.netLower),pct(p.a.win),signed(p.corrected),fmt(p.a.tail),fmt(p.b.tail),signed(p.cost)]))
+  const sum=k=>tr.reduce((s,p)=>s+p.a[k],0)
+  const block=(head,value,note)=>'<div><b>'+head+'</b><strong>'+value+'</strong><span class="minor">'+note+'</span></div>'
+  const delays=k=>fmt(Math.max(...tr.map(r=>r.a.seconds[k])))+' 毫秒'
+  $('speed').innerHTML=block('本席决策',split(sum('decisions'))+' 次','三桌中最高 P95 为 '+delays('p95'))+
+    block('最长响应',delays('max'),'进程树峰值 '+fmt(a.peak,0)+' MiB')+
+    block('本席搜索受限',sum('limited')+' 次','回退 '+sum('fallbacks')+' 次，超时 '+sum('timeouts')+' 次')
+}
+document.querySelectorAll('[data-set]').forEach((e,i)=>e.onclick=()=>setMatch(i))
+setMatch(3)
+const peer=k=>['初版','第一代','第二代'][+k.at(-1)]+' · '+({fixed:'静态',memory:'学习',river:'学习加防守'})[k.slice(0,-1)]
+const league=d.table
+$('benchmark').innerHTML=league.ranking.map(k=>'<option value="'+k+'">'+peer(k)+'</option>').join('')
+$('benchmark').value=d.id
+$('rake').textContent='每席平均分摊费用 '+fmt(league.fees*100/(league.rankedPlayerHands*6))+' BB/100'
+function vs(){
+  const base=$('benchmark').value
+  const rows=league.ranking.map((k,i)=>{
+    const z=league.players[k],pair=z.pairs[base].simultaneous
+    return [i+1+'　'+peer(k),signed(z.absolute.mean),k===base?'参照':signed(pair.mean),
+      k===base?'—':range(pair),pct(z.positive),fmt(z.es5),pct(z.vpip),pct(z.pfr),fmt(z.p95,0),
+      z.limited,z.failed]
+  })
+  $('ranking').innerHTML=row(['版本','净 BB/100','相对差值','校正区间','盈利场次','ES₅','主动入池','翻前加注','P95 毫秒','受限','回退'],
+    rows,league.ranking.indexOf(base))
+  const best=league.ranking[0]
+  const v=league.players[base]
+  const ahead=Object.values(v.pairs).filter(p=>p.simultaneous.lower>0).length
+  const below=Object.values(v.pairs).filter(p=>p.simultaneous.upper<0).length
+  $('leagueNote').textContent=peer(best)+'在本轮得分最高。'+peer(base)+'排名第 '+(1+league.ranking.indexOf(base))+
+    '，相对其他八席，校正后领先 '+ahead+' 席、落后 '+below+' 席，其余 '+(8-ahead-below)+' 席还不能判断。'
+}
+$('benchmark').onchange=vs
+vs()
+let table=0
+$('groups').innerHTML=Object.values(groups).map((t,i)=>'<button class="toggle" data-table="'+i+'">'+t+'</button>').join('')
+$('cause').innerHTML=questions.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')
+const desc=r=>names[r.id]+' − '+names[r.base]
+function change(){
+  const r=d.resume.effects[+$('cause').value],g=d.resume.cells[table],arming=g.arms
+  const a=arming[r.id],b=arming[r.base],v=r.tables[g.label].corrected
+  $('effect').textContent=desc(r)+'，整场差 '+signed(v.mean)+' BB/100，校正区间 '+range(v)+'。'+result(v)+'。'
+  $('windows').innerHTML=bars(['第 1–10 手','第 11–25 手','第 26–50 手','第 51–100 手'].map((key,i)=>
+    ({key,x:a.steps[i]-b.steps[i],note:signed(a.steps[i])+' / '+signed(b.steps[i])})),false)
+}
+function choose(i){
+  document.querySelectorAll('[data-table]').forEach((e,j)=>e.setAttribute('aria-pressed',i===j))
+  table=i
+  $('situation').textContent=situations[i]
+  const g=d.resume.cells[i]
+  $('comparison').innerHTML=row(['历史策略','净 BB/100','百手盈利','ES₅','开局信任度','每场重置','P95 毫秒'],
+    Object.entries(g.arms).map(([id,z])=>[names[id],signed(z.net),pct(z.win),fmt(z.tail),pct(z.confidence),fmt(z.react,2),fmt(z.seconds.p95)]),1)
+  change()
+}
+$('cause').onchange=change
+document.querySelectorAll('[data-table]').forEach((e,i)=>e.onclick=()=>choose(i))
+choose(0)
+const label=v=>signed(v.mean)+'　'+range(v)
+$('causal').innerHTML=row(['每百手收益差','三桌平均',...Object.values(groups)],[...d.prior.effects,...d.resume.effects].map(e=>
+  [desc(e),label(e.all.corrected),...Object.keys(groups).map(k=>label(e.tables[k].corrected))]))
+$('where').textContent='打开 WPK9.command，默认是「'+styles[d.style]+'」。试这一轮的候选，可选「换桌」→「'+
+ styles[d.id.startsWith('river')?'guarded':'population']+'」。续练只应载入与本桌匹配的历史，换人后重新开桌。'
+$('model').textContent='第 '+d.id.at(-1)+' 代应对策略先按本手搜索，再按过往预测效果限制动作偏离。'+
+ (d.id.startsWith('river')?'单挑河牌有加注空间时，还会用局部 CFR+ 估计防守成本。':'这个版本用动作概率与估值偏差限制针对力度。单挑河牌局部 CFR+ 另见自博弈防守版。')
+const fit=new ResizeObserver(entries=>{
+  for(const {target:g} of entries)g.dataset.overflow=g.clientWidth>0&&g.scrollWidth>g.clientWidth+2
+})
+for(const grid of document.querySelectorAll('.grid'))fit.observe(grid)
+</script>
+</body></html>

@@ -1,0 +1,73 @@
+{
+  "format": "wpk9-practice-1",
+  "plan": "4d16ea7c3d31fccacb723458b053c24f6597ca00b79e66867ff47690c0ed7778",
+  "weights": "050556fa94bf56dd96086bd714c13625160b60d3a17270f651316c6b1765ddb0",
+  "mode": "full",
+  "style": "static",
+  "accepted": [],
+  "verdicts": {
+    "main": "insufficient",
+    "room0": "insufficient",
+    "session": "reject",
+    "plain": "reject",
+    "heads": "insufficient"
+  },
+  "receipts": {
+    "main": {
+      "file": "evidence/main",
+      "sha256": "763a62a22a019eb9416f16e13d2befbedf762510298423f1a27f40aae4408c8e",
+      "records": "e9a1b6cf6fb17a8171650f989cdee7b4bf187bf2bd478e9022e4ff16e86cd39e",
+      "replayed": 1944000,
+      "failed": [],
+      "uncertain": [
+        "tail/Fresh"
+      ]
+    },
+    "room0": {
+      "file": "evidence/room0",
+      "sha256": "5e32564e9a7956d6225b7ad2c00eeecef8ff6b200c39e35c47d965eb1764cbbe",
+      "records": "4f47ecdc2a630711f061c4fecec93bc45ee9b72bdfadba8de22b7529119594fa",
+      "replayed": 1728000,
+      "failed": [],
+      "uncertain": [
+        "tail/Fresh"
+      ]
+    },
+    "session": {
+      "file": "session/session",
+      "sha256": "bdce9bb5b517d226e332392787602b4dc9c2d4fa0a9ef5c03e52986e3ee0dda0",
+      "records": "ae60f69c82e8cefa40eedbcaecd2cea83ecf09dc3d382baf54085ab17fdf777b",
+      "replayed": 1728000,
+      "failed": [
+        "budget/B"
+      ],
+      "uncertain": [
+        "strong/Challenge",
+        "tail/Challenge"
+      ]
+    },
+    "plain": {
+      "file": "combined/plain",
+      "sha256": "4b155c676afa5b0cc9765f75eba8d8c148bd07df023505090f1724eec6baa2db",
+      "records": "d47ace99787bb8cbde8d0d70b241c65c095d548b2bff3f7e2672be13ec869701",
+      "replayed": 1728000,
+      "failed": [
+        "budget/B"
+      ],
+      "uncertain": [
+        "strong/Challenge"
+      ]
+    },
+    "heads": {
+      "file": "combined/heads",
+      "sha256": "cbcfb1d37b5c650b1fdd1b204554f3012083f3b8d769d7b0a17efc3076d4b480",
+      "records": "0f5137b83d0d91c28201a61520dc03085913903f49102649b666839b5fc673d6",
+      "replayed": 1728000,
+      "failed": [],
+      "uncertain": [
+        "fresh",
+        "tail/Fresh"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seed": 389172022,
+  "parts": 80,
+  "episodes": 320,
+  "hands": 128,
+  "population": [
+    "s47",
+    "s6",
+    "s7",
+    "s5",
+    "s7p",
+    "s47p",
+    "sh7p",
+    "sh",
+    "sh47",
+    "s7mix",
+    "res",
+    "s7res",
+    "mix7r",
+    "s7duo",
+    "sh7duo",
+    "f19",
+    "fblend",
+    "fe2",
+    "fmix"
+  ],
+  "fit": {
+    "source": "actor3",
+    "seed": 302811044,
+    "field": 0.55,
+    "batch": 8192,
+    "lr": 0.008,
+    "epochs": 12
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "seed":523912,"seed_training":71017,"deals":8192,"open_to":18,"population":2,
+  "max_generations":4,"room_ids":[0],
+  "train":["R"],"validation":["R"],"holdout":["R","T"],"primary":"R","strong":["T"],
+  "train_size":[2,15,2],"validation_size":[2,20,2],"holdout_size":[2,25,2],"jobs":2
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一手牌，观察对手后会怎么打 · WPK9</title>
+<style>
+:root{--green:#146450;--ink:#112f2b;--mint:#c8dfd6;--soft:#586c65;--line:#d5dfd8;--paper:#f4f5ef;--old:#b0692a;--accent:#ffda88}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+main,header>div,footer{width:min(1160px,92%);margin:auto}
+header{color:white;background:#103731;padding:23px 0 27px}
+.eyebrow,.line,h2,.legend,.tokens,.pair,.selects,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:13px;color:#e7eada;letter-spacing:.07em}
+.eyebrow strong{color:var(--accent);font-size:16px}
+h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.03em;margin:18px 0 13px;line-height:1.26}
+h2{font-size:19px;margin:0 0 16px;line-height:1.4}
+p{margin:6px 0 0}
+.cards,.suit,.moves,.mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cards{gap:27px}
+.suit small{color:#d0e1d8;font-size:14px;margin-right:2px}
+.card{display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:#fffdf8;width:42px;height:55px;font-size:21px;font-weight:720;color:#102c29;letter-spacing:-.05em;box-shadow:0 2px 5px #0f221d44}
+.card.red{color:#a83538}.card.blue{color:#285da9}.card.club{color:#18715b}
+.moves{font-size:13px;margin-top:13px;color:#d7e6df;gap:10px}.moves b{color:#fff}.moves .arrow{color:#86aa9c}
+section,.box{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,24px);min-width:0}
+main{padding:18px 0 5px;display:grid;gap:16px}
+.pick{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(380px,1fr);gap:4%;align-items:center}
+label{font-weight:650;font-size:17px}
+output{font-size:20px;font-weight:700;color:var(--green)}
+button,input,a,select{font:inherit;cursor:pointer}
+#which{border:1px solid #c0d0c8;border-radius:7px;padding:7px;color:#123c30;background:#fffefa;max-width:100%;font-weight:500;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--green);margin:0;display:block;min-height:30px}
+button{border:1px solid var(--line);border-radius:25px;padding:6px 14px;background:white;min-height:35px;font-size:13px;color:var(--ink)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:hover{border-color:#106044}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d09343;outline-offset:3px}
+.choice{display:grid;grid-template-columns:1fr 18px 1fr;gap:15px}
+.choice div{letter-spacing:.01em}
+.choice b{font-size:clamp(20px,2.1vw,28px);display:block;line-height:1.28}
+.choice small,.label,.sub,summary,footer{font-size:13px;color:var(--soft)}
+.choice .arrow{font-size:21px;opacity:.58}
+.choice #now{color:var(--green)}
+.choice #old{color:#965619}
+#message{color:var(--soft);font-size:14px;margin-top:12px}
+.dashboard{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.legend{font-weight:400;justify-content:start;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;background:var(--old)}
+.legend .new,.value.now i{background:var(--green)}
+.value{height:15px;line-height:15px;display:grid;grid-template-columns:1fr 58px;gap:8px;align-items:center;text-align:right;font-size:13px;font-weight:580}
+.value span{height:9px;background:#eef0ec;border-radius:3px;overflow:hidden}
+.value i{display:block;height:100%;background:var(--old);border-radius:3px}
+.compare{display:grid;grid-template-columns:84px 1fr;gap:12px;border-top:1px solid #e1e6e1;padding:10px 0;align-items:center;font-size:14px}
+.compare>div{display:grid;gap:5px}
+#rates{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#rates b{font-size:23px;display:block}
+#rates small{color:var(--soft);font-size:12px}
+#records{margin-top:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.turn{border:1px solid #bcd3c7;border-radius:6px;color:#154034;text-align:center;line-height:1.35;background:#e4f2ea;font-size:13px;padding:6px 0 5px}
+.turn small{display:block;font-size:10px;margin-bottom:3px}
+.turn.out{background:#f6f7f4;color:#778981;border-color:#e3e7dd}
+.turn.raise{background:#176351;color:white;border-color:#176351}
+.turn:not(.included){background:#fcfbf5;color:#9b9c94;border-color:#d8dbd0;border-style:dashed}
+#records+div{margin-top:10px}
+.scroll{overflow:auto}
+table{width:100%;white-space:nowrap;font-size:14px;border-collapse:collapse;text-align:right}
+th,td{padding:10px;border-bottom:1px solid #e5e9e2}
+th{font-size:13px;color:var(--soft);font-weight:550}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+summary{cursor:pointer;padding:10px 0 0}
+#trials{display:grid;gap:16px;min-width:0}
+#trials[hidden],a[hidden]{display:none}
+a{color:var(--accent);text-underline-offset:4px}
+footer{padding:0 0 35px}
+.positive{color:var(--green)}.negative{color:#a73d31}
+@media(max-width:870px){.pick,.dashboard{grid-template-columns:1fr;gap:18px}.choice{gap:10px}.pick{gap:15px}#records{max-width:510px}.cards{gap:16px}}
+@media(max-width:520px){body{font-size:14px}.cards{gap:12px}.suit{gap:4px}.card{width:34px;height:46px;font-size:18px}.suit small{font-size:12px}h2{font-size:17px}.compare{grid-template-columns:68px 1fr;gap:6px}.value{grid-template-columns:1fr 47px;font-size:12px}.moves{gap:4px;font-size:12px}.selects{gap:5px}button{padding:6px 10px}#records{gap:4px}.turn{font-size:12px}#rates b{font-size:20px}.choice small{font-size:12px}.choice b{font-size:19px}.eyebrow{gap:5px}.eyebrow strong{font-size:14px}.choice{grid-template-columns:1fr 12px 1.2fr}}
+</style>
+<header><div>
+ <div class="eyebrow"><strong>♠　WPK9　/　v2</strong><span>九人桌　·　模拟房规 0　·　翻牌圈</span><a id="back" hidden href="wpk9-v2.html">返回总成绩 ↗</a></div>
+ <h1>同一手牌，观察对手后会怎么打</h1>
+ <div class="cards"><div id="hero" class="suit"></div><div id="board" class="suit"></div><div id="stakes" class="suit"></div></div>
+ <div class="moves" id="past"></div>
+</div></header>
+<main>
+ <section class="pick">
+   <div>
+     <div class="line"><label for="remember">可用的历史牌局</label><output id="amount" for="remember"></output></div>
+     <input id="remember" type="range" min="0" max="14" value="14">
+     <div class="selects"><button data-n="0">无历史</button><button data-n="9">近 9 手</button><button data-n="10">近 10 手</button><button data-n="14">全部 14 手</button></div>
+   </div>
+   <div><div class="choice" aria-live="polite"><div><small>静态版</small><b id="old"></b></div><span class="arrow">→</span><div><small>使用所选历史</small><b id="now"></b></div></div>
+     <p id="message"></p>
+   </div>
+ </section>
+ <div class="dashboard">
+   <section>
+     <h2>当前动作概率<span class="legend"><span><i></i>静态版</span><span><i class="new"></i>当前选择</span></span></h2>
+     <div id="bars"></div>
+     <p class="sub">每一档都由本地模型重新计算。当前牌面、筹码、行动记录和抽取动作的随机数保持相同。条形越长，采取这个动作的概率越高。</p>
+   </section>
+   <section>
+     <h2>按钮位对手的公开行动</h2>
+     <div id="rates"></div>
+     <div id="records"></div>
+     <div class="sub">每格为一手牌的首次翻前行动。虚线代表这次未使用的历史。上方是简单频率，模型还会对旧观察降权，并对小样本做修正。</div>
+     <details><summary>查看完整公开行动</summary><div id="details" class="scroll"></div></details>
+   </section>
+ </div>
+ <div id="trials" hidden>
+  <section>
+   <h2>换到新牌序，能否多赢<span id="decision"></span></h2>
+   <p class="sub">两版各打相同牌序，开局 100 BB，座位轮换九次。每个阵容有 320 个独立块，费用已扣。下表以每百手净大盲衡量收益。</p>
+   <div class="scroll"><table id="net"></table></div>
+   <p id="verdict" class="sub"></p>
+   <details><summary>查看风险、调整次数与实测耗时</summary><div class="scroll"><table id="ops"></table></div></details>
+  </section>
+  <section>
+   <h2>打到第几手，差距开始变化
+     <select id="which" aria-label="选择时段对照">
+      <option value="session">单挑观察相对静态版</option>
+      <option value="plain">全桌观察相对静态版</option>
+      <option value="heads">全桌观察相对单挑观察</option>
+      <option value="sessions">250 手长场复测</option>
+     </select>
+   </h2>
+   <p class="sub" id="timeNote"></p>
+   <div class="scroll"><table id="timeline"></table></div>
+   <p class="sub" id="cold"></p>
+   <p class="sub">所有场次按手号分段，增益仍按每百手净大盲换算。方括号表示未做多重校正的 95% 区间。沿用两版各自的真实余额和对局路径。短时段容易受大底池影响，单段变化不能证明对手识别需要固定手数。</p>
+  </section>
+  <section>
+   <h2>换错对手的记录，效果还在吗</h2>
+   <p class="sub">保留相同的激活条件，只替换用于估计行为的公开统计。数值为使用正确记录的版本相对三种对照的增益与未校正的 95% 区间，单位为 BB/100。</p>
+   <div class="scroll"><table id="controls"></table></div>
+   <p id="controlsNote" class="sub"></p>
+  </section>
+ </div>
+</main>
+<footer>
+ <p>上方取自本地模拟桌，为演示调整效果特意挑选了一个动作改变的局面。这一手不参与下方正式统计。没有读取对手私牌、真实身份或后续牌面。</p>
+ <p>盲注 3 / 6，每人前注 3，见翻牌后收取 3%，向下取整且封顶 18。没有保险。实际平台的规则、对手和收益可能不同。</p>
+</footer>
+<script>
+const data=__SESSION_EXAMPLE__
+const get=id=>document.getElementById(id)
+const sign=x=>(x>0?'+':'')+x.toFixed(1)
+const pct=x=>x>0&&x<.0005?'&lt;0.1%':(100*x).toFixed(1)+'%'
+const names={x:'过牌',c:'跟注',f:'弃牌'}
+const nameOf=(a,bet=false)=>names[a]||(bet?(Number(a.slice(1))===data.stack-3-73?'全押 ':'下注 '):'加到 ')+a.slice(1)
+function cardRow(id,text,cards){
+  const suits={s:['♠',''],c:['♣','club'],h:['♥','red'],d:['♦','blue']}
+  get(id).innerHTML='<small>'+text+'</small>'+cards.match(/../g).map(([r,s])=>
+    '<span class="card '+suits[s][1]+'">'+(r==='T'?10:r)+suits[s][0]+'</span>').join('')
+}
+cardRow('hero','我方 HJ',data.hole)
+cardRow('board','翻牌',data.board)
+get('stakes').innerHTML='<small>底池</small><b>'+data.pot+'</b>　<small>我方余码</small><b>'+(data.stack-3-73)+'</b>'
+get('past').innerHTML='翻前 <b>我方加到 37</b><span class="arrow">→</span><b>按钮位加到 73</b><span class="arrow">→</span>我方跟注，其他七人弃牌'
+get('old').textContent=nameOf(data.action,true)
+const body=(keys,rows)=>'<thead><tr>'+keys.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+const bar=(v,cls)=>'<div class="value '+cls+'"><span><i style="width:'+100*v+'%"></i></span>'+pct(v)+'</div>'
+function update(){
+ const n=Number(get('remember').value),r=data.states[n]
+ const prior=data.past.slice(data.past.length-n)
+ get('amount').textContent=n?'最近 '+n+' 手':'无历史'
+ get('now').textContent=nameOf(r.move,true)
+ get('message').textContent=r.adapted?'已根据该座位的公开记录更新对手范围，再计算本手的行动概率。':
+   n<10?'观察不足 10 手，沿用原策略。':'该座位的有效观察仍然不足，沿用原策略。'
+ for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',n===Number(b.dataset.n))
+ get('bars').innerHTML=data.menu.map((a,j)=>'<div class="compare"><b>'+nameOf(a,true)+'</b><div>'+
+   bar(data.before[j],'')+bar(r.prob[j],'now')+'</div></div>').join('')
+ get('rates').innerHTML=['首次投入','首次加注','翻后遇注弃牌'].map((label,i)=>{
+   const k=[0,1,7][i]*2
+   const count=prior.reduce((s,p)=>s+p.counts[k],0),hits=prior.reduce((s,p)=>s+p.counts[k+1],0)
+   return '<div><small>'+label+'</small><b>'+(count?pct(hits/count):'—')+'</b><small>'+hits+' / '+count+' 次</small></div>'
+ }).join('')
+ get('records').innerHTML=data.past.map(item=>{
+   const a=item.moves[0]?.[1]
+   const label=({x:'过',c:'跟',f:'弃'})[a]||(a?'加':'—')
+   return '<div class="turn '+(a==='f'?'out':label==='加'?'raise':'')+(prior.includes(item)?' included':'')+'"><small>'+item.hand+'</small>'+label+'</div>'
+ }).join('')
+ get('details').innerHTML='<table>'+body(['手数','翻前','翻牌','转牌','河牌'],data.past.map(item=>[item.hand,...[0,1,2,3].map(k=>
+     item.moves.filter(([s])=>s===k).map(([,a])=>nameOf(a)).join(' → ')||'—')]))+'</table>'
+}
+get('remember').oninput=update
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{get('remember').value=b.dataset.n;update()}
+update()
+if(data.scores){
+ get('trials').hidden=false;get('back').hidden=false
+ const d=data.scores
+ const labels={B:'标准混合桌',Fresh:'新阵容',Challenge:'压力桌',R:'风格混合',Switches:'中途换风格',
+               Peers:'同源网络',Strong:'含完整搜索',Same:'八席同策略'}
+ const verdict={pass:'通过',reject:'未通过',insufficient:'证据不足'}
+ const color=x=>'<b class="'+(x>0?'positive':'negative')+'">'+sign(x)+'</b>'
+ const ci=q=>q.lower==null?sign(q.mean):color(q.mean)+'　['+sign(q.lower)+', '+sign(q.upper)+']'
+ Object.assign(labels,{Loose:'松桌',Tight:'紧桌',Shifts:'中途换风格'})
+ const timeline=()=>{
+   const key=get('which').value,group=d.timeline[key],long=key==='sessions'
+   get('timeNote').textContent=long?'长场为单挑观察版相对静态版。28 个独立牌序块。换风格桌的四个座位从第 101 手起由紧转为频繁主动下注。':'每组 320 个独立牌序块。新阵容中有一席从第 51 手起改变风格。'
+   get('timeline').innerHTML=body(['手号',...group.map(p=>labels[p.label])],group[0].parts.map((r,i)=>
+     [r.first+'–'+r.last,...group.map(p=>ci(p.parts[i].diff))]))
+   const first=group.map(p=>p.parts[0])
+   const total=first.reduce((x,r)=>x+r.count,0),changed=first.reduce((x,r)=>x+r.changedPaths,0)
+   get('cold').textContent='每场前十手共有 '+total.toLocaleString()+' 对同牌序牌局，其中 '+changed.toLocaleString()+' 对公开行动序列有差异。单挑和多人搜索的历史调整从第十一手起才可能启用。可选翻前网络另有触发条件。'
+ }
+ get('which').onchange=timeline
+ timeline()
+ get('decision').textContent=verdict[d.decision]
+ get('net').innerHTML=body(['对手','静态版','连续桌版','增益与 95% 区间','校正后增益下界','百手盈利率'],d.panels.map(r=>
+   [labels[r.k],color(r.base),color(r.net),ci(r.ordinary),sign(r.delta.lower),pct(r.profit)]))
+ get('ops').innerHTML=body(['对手','调整次数','改变出牌','尾部损失差上界','回退 / 受限','p95 / 最长毫秒'],d.panels.map(r=>
+   [labels[r.k],r.applied.toLocaleString(),r.changed.toLocaleString(),sign(r.tail),r.failed+' / '+r.limited,r.time.p95.toFixed(1)+' / '+r.time.max.toFixed(1)]))
+ get('verdict').textContent='这项独立试验共 '+d.replayed.toLocaleString()+' 手回放，按 18 项比较校正。标准桌和新阵容的增益下界均须超过 0，压力桌超过 −2。最差 5% 场次的平均损失增加上界须不超过 5 BB。另检查耗时、计算回退、对手覆盖和内存。'
+ get('controls').innerHTML=body(['阵容','相对静态版','相对全桌平均记录','相对错位记录'],d.controls.map(k=>
+   [labels[k.label],ci(k.pairs.plain),ci(k.pairs.pooled),ci(k.pairs.permuted)]))
+ get('controlsNote').textContent='每组 '+d.controlBlocks+' 个独立牌序块，共 '+d.controlHands.toLocaleString()+' 手回放。区间包含零时，这组数据仍有可能由随机波动解释。'
+}else document.querySelector('footer p').textContent='取自本地模拟桌。为演示调整效果，特意选择了一个建议改变的局面。行动差异不能证明胜率提升。所有历史均来自此前已结束的模拟牌局。'
+</script>
+</html>

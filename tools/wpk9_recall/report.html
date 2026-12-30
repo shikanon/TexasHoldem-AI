@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>WPK9 · 九人桌记忆如何修正</title>
+<style>
+:root{--ink:#12352b;--muted:#536960;--line:#d9e4da;--paper:#f0f3ed;--teal:#16775b;--dark:#0d302a;--blue:#749dc2;--gold:#efb96d;--loss:#a64831}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,49px);letter-spacing:-.03em;line-height:1.24;margin:30px 0 14px}
+h2{font-size:clamp(22px,2.6vw,31px);line-height:1.36;letter-spacing:-.02em}
+h3{font-size:18px;margin:0 0 7px}
+header{background:var(--dark);color:white}
+header>div,main,footer{margin:auto;width:min(1160px,93%)}
+header>div{padding:24px 0 34px}
+header a,header b{color:#ffdc9f}header p{max-width:820px;color:#c6dad3}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.13em}
+.brand span{color:var(--dark);display:grid;place-items:center;width:28px;height:36px;transform:rotate(-9deg);font-size:22px;background:#f5d098;border-radius:5px}
+main{padding:32px 0 18px}
+section{padding:32px 0 22px;border-top:1px solid #bfccbe}
+section:first-child{border:none;padding-top:0}
+.pair,.three,.numbers{display:grid;gap:18px;margin:18px 0}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three,.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.numbers{margin:26px 0 0}
+.numbers>div{border-left:1px solid #487161;padding-left:17px}
+.numbers b,.big{display:block;font-size:clamp(23px,2.8vw,32px);font-weight:650;line-height:1.35;letter-spacing:-.025em}
+.numbers small{color:#c7dcd0;font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--teal);margin-bottom:6px}
+.lead{max-width:860px;margin-top:9px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.panel{background:#fffefa;border:1px solid var(--line);padding:clamp(14px,2.3vw,25px);border-radius:17px;min-width:0}
+.top,.control,.legend,.key,.bandLabels,.bounds{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.control{margin:18px 0 13px}
+.control label{display:flex;gap:9px;align-items:center}
+button,select{font:inherit;color:inherit;background:#fffefa;border:1px solid #c3d3c9;border-radius:9px;padding:9px 15px;cursor:pointer;min-height:42px;max-width:100%}
+label{font-size:14px;font-weight:600;max-width:100%}
+button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da994b;outline-offset:3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}button:hover{border-color:var(--teal)}
+#hand{font-weight:700;font-size:21px}
+.legend{justify-content:flex-start;gap:18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.long{background:var(--teal)}.medium{background:var(--blue)}.short{background:var(--gold)}
+.session{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(260px,1fr);gap:24px;align-items:center}
+.session>div{min-width:0}
+.chart{width:100%;display:block;height:142px;margin:16px 0 6px;background:#f3f5ec;border-radius:8px;overflow:hidden}
+.bounds,.bandLabels{font-size:12px;color:var(--muted)}
+.bounds{display:grid;grid-template-columns:1fr 4fr 1fr;margin:0 0 5px}
+.bounds span:nth-child(2){text-align:center}.bounds span:last-child{text-align:right}
+input[type=range]{accent-color:var(--dark);width:100%;margin:0;min-height:28px;cursor:pointer}
+.mini{display:flex;border-radius:4px;overflow:hidden;background:var(--paper);margin:5px 0 3px;height:12px}
+.band{padding:6px 0}
+.band b{font-size:14px}
+.bandLabels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;font-size:13px}
+.bandLabels span:nth-child(2){text-align:center}.bandLabels span:last-child{text-align:right}
+.reading{background:#e7f1e9;border-radius:10px;padding:12px 16px;font-size:14px;margin-top:12px}
+.best{border-color:#9bb7a6;box-shadow:inset 0 3px 0 var(--teal)}
+.positive{color:#116748}.negative{color:var(--loss)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--muted);font-weight:500}
+tbody tr:last-child>*,tfoot th,tfoot td{border-bottom:0}
+.intervals{display:grid;gap:16px}
+.intervals p{margin-top:6px}strong{font-weight:680}
+.tag{display:inline-block;font-size:13px;background:#e5eee5;border-radius:20px;padding:4px 11px;color:var(--teal)}
+#notice{color:var(--gold);font-size:15px}
+svg text{font-family:inherit}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{font-size:13px;color:var(--muted);border-top:1px solid #bfccbe;padding:17px 0 42px}
+footer a{margin-right:14px;display:inline-block}
+@media(max-width:880px){
+ .session,.pair{grid-template-columns:minmax(0,1fr)}
+ .session{gap:12px}
+ .three{gap:8px}
+ .legend{gap:10px}
+}
+@media(max-width:640px){
+ .numbers{grid-template-columns:1fr;gap:11px}
+ .numbers>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .numbers b{font-size:22px}.numbers small{font-size:13px}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .three h3{margin-bottom:3px}
+ .top h3{margin:0}
+ main{padding-top:22px}
+ header>div{padding:18px 0 24px}
+ h1{margin-top:22px;text-wrap:balance}
+ h1 span{display:inline-block}
+ .chart{height:114px}
+ section{padding:25px 0}
+ .control label{flex-wrap:wrap}
+ .tabs button,select{font-size:14px;padding:8px 11px}
+ table,thead th{font-size:12px}
+ th,td{padding:10px 3px}
+ #winTable th{width:27%}
+ .bounds,.bandLabels{font-size:12px}
+ #detailTable td:first-child{font-size:13px}
+ .wide table,.wide thead,.wide tbody,.wide tr,.wide th,.wide td{display:block}
+ .wide thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+ .wide tr{border-bottom:1px solid var(--line);padding-bottom:12px}
+ .wide tr:last-child{border-bottom:0;padding-bottom:0}
+ .wide tbody th{font-size:15px;border:0;padding:14px 0 4px}
+ .wide td{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;padding:4px 0;border:0}
+ .wide td:before{content:attr(data-label);color:var(--muted);text-align:left;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+ <div class="nav"><div class="brand"><span>♠</span>WPK9　/　学习与防守</div><a href="wpk9-v2.html">回到总看板 ↗</a></div>
+ <div id="notice"></div>
+ <h1><span>对手变招，</span><span>旧印象还能信多少？</span></h1>
+ <p>八位对手各有一份记录。同一个人可能翻前很紧，翻后却频繁加注。这里把两阶段分开，观察模型怎样分配长期、中期和近期记忆，再用同牌对战衡量代价。</p>
+ <div class="numbers"><div><b>2,198</b><small>新增的记忆权重参数</small></div>
+ <div><b id="publicCount"></b><small>修订版的真实历史预测</small></div>
+ <div><b id="total"></b><small>三种记忆方式的模拟回放</small></div></div>
+</div></header>
+<main>
+<section id="timeline">
+ <div class="eyebrow">01　观察一桌的变化</div>
+ <h2>第 151 手，四席从紧变松</h2>
+ <p class="lead">选一席，拖动手数。两个观察器依次读取同一条已结算的公开行动路径。图中颜色代表记录的比例，虚线标出换打法的位置。即使模型刚更新了记忆，也要有足够证据才会调整自己的下一个动作。</p>
+ <div class="control">
+  <label>跟踪座位<select id="seat"></select></label>
+  <div id="periods" class="tabs"><button data-t="10">刚开局</button><button data-t="150">变招前</button><button data-t="170">变招后 20 手</button><button data-t="300">结束</button></div>
+ </div>
+ <div class="panel session">
+   <div>
+    <div class="top"><output id="hand" for="cursor"></output><div class="legend"><span><i class="long"></i>长期</span><span><i class="medium"></i>中期</span><span><i class="short"></i>近期</span></div></div>
+    <div class="control tabs" id="phases"><button data-lane="3">翻前</button><button data-lane="6">翻后</button><button data-lane="9">原组合</button></div>
+    <svg class="chart" id="history" viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="300 手的三种记忆权重"></svg>
+    <div class="bounds"><span>第 1 手</span><span>151 手起变招</span><span>300 手</span></div>
+    <input id="cursor" aria-label="已结束手数" type="range" min="1" max="300" value="170">
+    <div id="diagnosis" class="reading" aria-live="polite"></div>
+   </div>
+   <div><h3>这一席的记忆配比</h3><div id="mixes"></div>
+     <p class="note">长期约 346 手、中期约 29 手、近期约 7 手衰减一半。信任程度为零时，保留基础策略。三种时间权重都不代表牌力。</p>
+   </div>
+ </div>
+ <p class="note">取变招桌第一个牌序块、第一次轮换的原组合路径。座位编号和变招脚本来自赛后裁判。观察器只读截至所选手数的公开行动。</p>
+</section>
+<section id="matches">
+ <div class="eyebrow">02　独立发牌的三方比较</div>
+ <h2>把读牌差异换算成实际净大盲</h2>
+ <p id="overview" class="lead"></p>
+ <div class="control"><div class="tabs" id="rooms"></div><span class="tag" id="seatCount"></span></div>
+ <div id="net" class="three"></div>
+ <div class="pair">
+  <div class="panel intervals" id="matchEffects"></div>
+  <div class="panel"><h3>每个阶段的净值</h3>
+   <table id="winTable"><thead><tr><th>手号</th><th>原组合</th><th>固定中期</th><th>分街记忆</th></tr></thead><tbody id="phasesNet"></tbody></table>
+   <p class="note">单位为 BB/100。阶段净值受此前实际策略和筹码路径影响。早期领先或输牌无法单独证明记忆有效。</p>
+  </div>
+ </div>
+ <p class="note" id="safety"></p>
+</section>
+<section id="validation">
+ <div class="eyebrow">03　先学预测，再打整场</div>
+ <h2>一次失败，一次独立复测</h2>
+ <p class="lead">第一版在稳定牌局中预测更准，却在换打法后的前 20 手和新历史样本上退步。修订版提高这些转折期样本的训练权重，刚开局时多参考中期记录。两次测试按各自的新牌序比较。</p>
+ <div class="control"><div class="tabs" id="versions"><button data-v="0">第一版</button><button data-v="1">修订版</button></div>
+ <span class="tag" id="hypothesis"></span></div>
+ <div class="panel wide">
+  <div class="top"><h3>模拟牌局的联合预测损失</h3><p class="note">单位为纳特，越低越好</p></div>
+  <table id="detailTable"><thead><tr><th>观察范围</th><th>样本数</th><th>原组合</th><th>固定中期</th><th>分街记忆</th><th>比原组合降低</th></tr></thead><tbody id="metrics"></tbody></table>
+  <p class="note" id="criteria"></p>
+ </div>
+ <div class="control"><h3>公开牌谱复测</h3>
+  <label>历史长度<select id="sample"><option value="overall">全部匹配</option><option value="early">此前 10 到 24 手</option><option value="late">此前至少 25 手</option></select></label></div>
+ <div class="panel wide">
+  <table><thead><tr><th>观察器</th><th>首次翻前选择</th><th>联合预测损失</th></tr></thead><tbody id="population"></tbody></table>
+  <p class="note" id="external"></p>
+ </div>
+ <p class="note">每一条都先做预测，再读取当前公开行动。错配组在同一桌选取相同历史长度的其他座位。这里没有使用对手底牌、姓名或输赢标签。牌谱来自 2009 年的无前注牌桌，日期与玩家可能重复，不能据此推断目前平台的玩家水平。</p>
+</section>
+</main>
+<footer>
+ <p>数据来源为 Juho Kim 的 <a href="https://doi.org/10.5281/zenodo.24632964">A Dataset of Poker Hand Histories</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。对 HandHQ 分段做筛选、公开下注重放和分组统计，无作者背书。</p>
+ <p>本机研究 · 默认版本另按独立验收选择 · 没有连接平台或使用真实资金。</p>
+ <p><a href="wpk9-v2-finalist.html">第三轮验收与换座实验</a><a href="wpk9-v2-fusion.html">渐进组合与长期观察</a><a href="wpk9-v2.html">总看板</a></p>
+</footer>
+<script>
+const data=__STUDY__
+const $=id=>document.getElementById(id)
+const text=(id,t)=>{$(id).textContent=t}
+const html=(id,s)=>{$(id).innerHTML=s}
+const names={original:'原组合',medium:'固定中期',learned:'分街记忆',permuted:'分街记忆 · 错配'}
+const titles=['等权合计','规则混合','中途变招','历代网络','历史模仿']
+const types={switch:'中途变招',squeeze:'频繁挤压',trap:'慢打',lag:'松凶',tag:'紧凶'}
+const fmt=n=>n.toLocaleString('zh-Hans')
+const pct=x=>(100*x).toFixed(1)+'%'
+const signed=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d)
+const tint=n=>n>0?'positive':n<0?'negative':''
+const band=(v,d=2)=>Number.isFinite(v?.lower)?'［'+signed(v.lower,d)+'，'+signed(v.upper,d)+'］':'样本数不足'
+const mark=(selector,key,value)=>document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',+b.dataset[key]===value))
+const row=(k,v)=>`<td data-label="${k}">${v}</td>`
+if(data.preview)text('notice','开发预览 · 仅测试显示和交互')
+text('publicCount',fmt(data.sets[1].real.overall.n))
+text('total',fmt(data.hands))
+const tr=data.trace
+let index=tr.roles.indexOf('switch'),method=3,room=0,edition=1
+html('seat',tr.seats.map((x,i)=>`<option value="${i}">座位 ${x} · ${types[tr.roles[i]]}</option>`).join(''))
+$('seat').value=index
+function chart(){
+ const keys=['#16775b','#749dc2','#efb96d']
+ const y=(r,j)=>140*(1-r.slice(method,method+j).reduce((a,b)=>a+b,0))
+ let fill=''
+ for(let i=0;i<3;i++){
+   const vertices=tr.readings.map((day,j)=>[2*j+1,y(day[index],i)])
+   const end=tr.readings.map((day,j)=>[2*j+1,y(day[index],i+1)]).reverse()
+   fill+=`<polygon points="${[...vertices,...end].map(x=>x.join(',')).join(' ')}" fill="${keys[i]}"/>`
+ }
+ html('history',fill+'<line x1="300" y1="0" x2="300" y2="140" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><line id="marker" y1="0" y2="140" stroke="#092c22" stroke-width="3"/>')
+ mark('[data-lane]','lane',method)
+ view()
+}
+function view(){
+ const n=+$('cursor').value,r=tr.readings[n-1][index],spot=tr.seats[index]
+ mark('[data-t]','t',n)
+ text('hand','已结算 '+n+' 手')
+ const marker=$('marker')
+ marker.setAttribute('x1',n*2-1);marker.setAttribute('x2',n*2-1)
+ html('mixes',['分街记忆 · 翻前','分街记忆 · 翻后','原组合 · 所有街'].map((name,k)=>{
+  const w=r.slice(3+3*k,6+3*k)
+  return `<div class="band"><b>${name}</b><div class="mini">${w.map((x,i)=>`<i class="${['long','medium','short'][i]}" style="width:${100*x}%"></i>`).join('')}</div><div class="bandLabels">${w.map(z=>`<span>${pct(z)}</span>`).join('')}</div></div>`
+ }).join(''))
+ const last=tr.events.slice(Math.max(n-20,0),n)
+ const count=j=>last.reduce((a,e)=>a+e[index][j],0)
+ const label=tr.roles[index]==='switch'?(n>150?'已变招 '+(n-150)+' 手':'仍在紧打'):'策略未替换'
+ html('diagnosis',`<b>座位 ${spot} · ${label}</b><br>最近 ${last.length} 手中，${count(0)} 次翻前首次行动有 ${count(1)} 次主动入池，含 ${count(3)} 次加注。<br>信任程度 <strong>${pct(r[2])}</strong>，共重置 ${r[1]} 次，目前已连续观察 ${r[0]} 手。`)
+}
+$('cursor').oninput=view
+$('seat').onchange=()=>{index=+$('seat').value;chart()}
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{$('cursor').value=b.dataset.t;view()}
+for(const b of document.querySelectorAll('[data-lane]'))b.onclick=()=>{method=+b.dataset.lane;chart()}
+chart()
+const d=data.duel
+const ids=['original','medium','learned']
+text('overview','三种观察方式都用第 '+data.model.at(-1)+' 代自博弈防守，按相同顺序轮换座位，共用下注模型、信任门槛和河牌计算。'
+  +(d.clear?'分街记忆在等权合计中超过两个对照，差值经多重校正后仍为正，运行检查通过。':'没有满足同时超过两个对照且通过运行检查的要求。预测更准并不保证盈利更多。'))
+const health=d.stats.learned
+text('safety','分街记忆共做 '+fmt(health.decisions)+' 次决策。四桌中最高的 P95 为 '+health.p95.toFixed(1)+' 毫秒，单次最长 '+health.max.toFixed(1)+' 毫秒。计算受限 '+health.limited+' 次，回退 '+health.fallback+' 次，观察中断 '+health.disabled+' 次，河牌求解失败 '+health.failed+' 次。')
+html('rooms',titles.map((name,i)=>`<button data-room="${i}">${name}</button>`).join(''))
+function match(){
+ mark('[data-room]','room',room)
+ const point=room?d.byTable[room-1].all:d.all
+ text('seatCount','每种策略 '+fmt(point.n)+' 手')
+ const best=Math.max(...Object.values(point.net))
+ html('net',ids.map(k=>`<div class="panel ${point.net[k]===best?'best':''}"><h3>${names[k]}</h3>
+   <b class="big ${tint(point.net[k])}">${signed(point.net[k])}</b><span class="note">BB/100 · 扣费后</span></div>`).join(''))
+ html('matchEffects','<h3>分街记忆多赢了多少</h3>'+point.differences.map(x=>`<div><b>相对${names[x.id]}</b>
+   <span class="big ${tint(x.ordinary.mean)}">${signed(x.ordinary.mean)}</span>
+   <p class="note">普通 95% 区间 ${band(x.ordinary)}<br>同时校正区间 ${band(x.simultaneous)}</p></div>`).join('')+
+   '<p class="note">按独立牌序块比较。四桌和等权平均，分别对两种基准做十次比较校正。校正区间跨零时，差异还不确定。</p>')
+ html('phasesNet',d.byTable[0].windows.map((w,i)=>{
+   const list=room?[d.byTable[room-1]]:d.byTable
+   const value=k=>list.reduce((n,t)=>n+t.windows[i].net[k],0)/list.length
+   return `<tr><th>${w.start}–${w.end}</th>${ids.map(k=>`<td>${signed(value(k),1)}</td>`).join('')}</tr>`
+ }).join(''))
+}
+for(const b of document.querySelectorAll('[data-room]'))b.onclick=()=>{room=+b.dataset.room;match()}
+match()
+const labels={combined:'全部模拟记录',lateStable:'稳定座位 · 100 手后',changes20:'变招后前 20 手',early:'此前 10 到 24 手',mid:'此前 25 到 99 手',late:'此前至少 100 手',switch:'随机换人 · 全段',abrupt:'突然反转 · 全段',gradual:'逐渐变招 · 全段',return:'恢复原风格 · 全段'}
+function scores(){
+ mark('[data-v]','v',edition)
+ const info=data.sets[edition],s=info.simulated,m=info.real
+ text('hypothesis',info.early?'模拟预测三项通过':'变招后前 20 手未通过')
+ html('metrics',Object.entries(labels).map(([k,tag])=>{
+  const q=s[k],effect=q.corrected??q.paired
+  return `<tr><th>${tag}</th>${row('样本数',fmt(q.n))}
+  ${ids.map(id=>row(names[id],q[id].toFixed(5))).join('')}
+  ${row('比原组合降低',`<span class="${tint(effect.mean)}">${signed(effect.mean,5)}</span>`)}</tr>`
+ }).join(''))
+ text('criteria','前 3 项是预定判据。经同时校正，降低量下界依次为 '+
+   ['combined','lateStable','changes20'].map(k=>signed(s[k].corrected.lower,5)).join('、')+
+   '。全体要求大于零，稳定桌和变招初期要求大于 −0.001。其余各行仅作诊断。')
+ const r=m[$('sample').value]
+ html('population',[...ids,'permuted'].map(k=>`<tr><th>${names[k]}</th>${row('首次翻前选择',r[k][0].toFixed(5))}${row('联合预测损失',r[k][1].toFixed(5))}</tr>`).join(''))
+ text('external','抽取 '+fmt(info.files)+' 个新增文件，完整重放 '+fmt(m.reviewed)+' 手。所选分组包含 '+fmt(r.n)+' 次同桌、同历史长度的匹配观察。分街记忆的联合预测损失比原组合'+
+  (r.learned[1]<r.original[1]?'低 ':'高 ')+Math.abs(r.original[1]-r.learned[1]).toFixed(5)+'。')
+}
+$('sample').onchange=scores
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{edition=+b.dataset.v;scores()}
+scores()
+</script>
+</body></html>

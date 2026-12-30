@@ -1,0 +1,57 @@
+{
+  "seed": 523920,
+  "seed_training": 71029,
+  "deals": 65536,
+  "open_to": 18,
+  "population": 4,
+  "max_generations": 4,
+  "room_ids": [
+    0
+  ],
+  "train": [
+    "R",
+    "B",
+    "E"
+  ],
+  "validation": [
+    "B",
+    "P",
+    "C1",
+    "C2",
+    "F"
+  ],
+  "holdout": [
+    "B",
+    "J"
+  ],
+  "primary": "B",
+  "strong": [
+    "J"
+  ],
+  "variants": [
+    {
+      "kind": "adaptive"
+    }
+  ],
+  "train_size": [
+    3,
+    50,
+    3
+  ],
+  "validation_size": [
+    4,
+    100,
+    3
+  ],
+  "holdout_size": [
+    40,
+    100,
+    9
+  ],
+  "jobs": 4,
+  "calibration_size": [
+    40,
+    100,
+    9
+  ]
+}

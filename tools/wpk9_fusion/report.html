@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>渐进组合 · 九人桌独立验收</title>
+<style>
+:root{--bg:#f3f4ef;--fg:#102f2a;--muted:#526861;--line:#dde4dd;--sea:#086850;--gold:#b36d14;--rust:#a23825;--dim:#eaf1ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #b97622;outline-offset:3px}
+header{background:#103b31;color:#fffefa}
+header>div,main,footer{margin:auto;width:min(1160px,94%)}
+header>div{padding:25px 0 33px}
+header .row{color:#c3dcd2;letter-spacing:.05em;font-size:14px}
+header a{color:#e5c38b}
+header p{color:#d0ddd7;max-width:75ch;margin-top:7px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(29px,3.4vw,44px);line-height:1.3;margin-top:24px;letter-spacing:.015em}
+h2{font-size:clamp(19px,2vw,25px);line-height:1.35}
+h3{font-size:17px}
+a{color:var(--sea);text-underline-offset:4px}
+header b{color:#f8d997}
+.topics{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.note,figcaption,footer{color:var(--muted);font-size:13px}
+section{padding:24px;margin:20px 0;background:#fffefa;border-radius:14px;border:1px solid var(--line)}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.summary>div{background:#fffefa;border:1px solid var(--line);padding:15px 18px;border-radius:12px}
+.summary strong{display:block;line-height:1.35;font-size:clamp(20px,2.1vw,27px);margin:3px 0;word-break:break-word}
+.note{margin-top:9px}
+.trace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;margin:18px 0}
+.trace>div,.trace>aside{min-width:0}
+aside{background:#f0f4f1;border:1px solid #dce5df;border-radius:12px;padding:18px}
+.label{color:var(--sea);letter-spacing:.04em;font-weight:650;font-size:13px}
+#figure{height:244px;width:100%;display:block;touch-action:pan-y;cursor:crosshair;margin:7px 0}
+svg text{font-size:12px;fill:var(--muted)}
+input[type=range]{display:block;accent-color:var(--sea);width:100%;margin:6px 0 10px;min-height:24px;cursor:pointer}
+button,select{appearance:none;background:#fffefa;border:1px solid #cad4cd;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;line-height:1.4;border-radius:9px;padding:8px 12px;margin:0}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+button:disabled{opacity:.55;cursor:default}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.buttons button{min-height:38px}
+#moment{font-size:20px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px}
+.key{display:inline-block;width:13px;height:4px;border-radius:8px;margin:0 6px 3px 0;background:var(--sea)}
+.key.alt{background:var(--gold)}
+.key.change{background:var(--rust);height:11px;width:2px;margin:0 6px -1px 2px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.metrics>div{padding:10px;border-left:2px solid #8eb7a6}
+.metrics b{display:block;font-size:18px}
+.cards{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;line-height:1}
+.card{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:white;border-radius:6px;width:41px;height:51px;border:1px solid #d7deda;font-size:19px;font-weight:650;box-shadow:0 2px 2px #174d3810}
+.spade{color:#192e36}.heart{color:#b43240}.club{color:#167051}.diamond{color:#225a99}
+#holes button{font-size:15px;white-space:nowrap;padding:8px 10px}
+#holes button[aria-pressed=true] span{color:white}
+.chartline{margin-top:12px;display:grid;grid-template-columns:76px 1fr 60px;gap:9px;align-items:center}
+.chartline b:last-child{text-align:right}
+.track{background:#d7e3da;border-radius:8px;height:8px;position:relative}
+.track i{display:block;height:100%;border-radius:8px;background:var(--sea)}
+.track em{position:absolute;top:-3px;width:2px;height:14px;background:var(--gold)}
+.plotnote{margin:11px 0 0;font-size:13px;color:var(--muted)}
+.wrap{overflow:auto;border-radius:7px;margin-top:10px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px 12px}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#f0f4f0}
+th:first-child,td:first-child{text-align:left;padding-left:10px;position:sticky;z-index:1;left:0;background:#fffefa}
+th:first-child{background:#f0f4f0}
+tr.focus td{background:#e4f2eb;font-weight:650}
+tr:hover td{background:#eef5f0}
+.good{color:#056347}.bad{color:var(--rust)}
+.tag{display:inline-block;border-radius:7px;padding:4px 9px;font-size:13px;background:var(--dim);color:var(--sea);font-weight:650}
+.tag.caution{background:#f8ebd4;color:#8b5214}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:9px}
+#reason{margin:14px 0 0;border-left:3px solid #bf8130;background:#fff8ec;padding:12px;font-size:14px}
+#reason.good{border-color:var(--sea);background:#e9f4ed}
+.explain{background:var(--dim);border-radius:12px;margin:15px 0 4px;padding:16px 18px}
+.explain select{appearance:auto;max-width:100%;font-size:15px}
+.explain b{font-size:16px}
+.explain p{margin-top:8px}
+footer{padding:0 0 32px}
+@media(max-width:910px){.trace{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header>div,main,footer{width:94%}section{padding:16px 12px;margin:14px 0}aside{padding:13px}.summary{gap:8px}.summary>div{padding:12px 10px}.summary strong{font-size:20px}.summary small,.note,small{font-size:12px}.metrics>div{padding:6px}.metrics b{font-size:16px}.buttons button{font-size:13px;padding:8px}.trace{gap:15px}h1{margin-top:19px}.row{gap:8px}#figure{height:222px}.topics{gap:8px 18px}th,td{font-size:13px;padding:10px}.legend{font-size:12px}#holes button{padding:7px}.plotnote{font-size:12px}header p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="row"><strong>WPK9　/　九人现金桌</strong><a href="wpk9-v2.html">返回第一轮验收</a></div>
+  <h1>对手变招后，AI 怎么调整</h1>
+  <p>先用基础策略打牌。每手结算后，模型比较不同时长的记录，看哪种更能预测下一手公开行动。对某一席有把握时增加针对性，判断其变招后重新观察。</p>
+  <nav class="topics"><a href="#change">400 手变化</a><a href="#tests">独立验收</a><a href="#people">公开牌谱</a><a href="#long">长桌表现</a><a href="#defense">河牌防守</a><a href="#rank">轮换赛</a><a href="#plan">选择规则</a></nav>
+</div></header>
+<main>
+ <div class="summary" id="summary"></div>
+ <section id="change">
+  <div class="row"><h2>同一副牌，不同的历史</h2><span class="tag">固定局面重算</span></div>
+  <p class="note">图中这名模拟对手从第 201 手起由紧转为激进。拖动滑块，将同一个河牌问题交给不同时间点的 AI。</p>
+  <div class="trace"><div>
+   <div class="row"><b id="moment"></b><span class="legend"><span><i class="key"></i>信任程度</span><span><i class="key alt"></i>针对性权重</span><span><i class="key change"></i>判断变招</span></span></div>
+   <svg id="figure" role="img" aria-label="在四百手观察中，信任程度与实际采用针对性策略的权重"></svg>
+   <input id="cursor" type="range" min="0" max="400" value="200" aria-label="已结算手数">
+   <div class="buttons" id="jumps"></div>
+   <div class="metrics" id="signal"></div>
+   <p class="note" id="mix"></p>
+  </div>
+  <aside>
+    <p class="label">重算大盲位的河牌决策</p>
+    <div class="cards" id="board"></div>
+    <p class="note">对手下注 192 后，底池 434。选择手牌，查看模型会怎样分配动作概率。</p>
+    <div class="buttons" id="holes"></div>
+    <h3 id="response"></h3>
+    <div id="bars"></div>
+    <div class="plotnote">绿条是最终概率，金线是基础策略。</div>
+    <p id="limit" class="note"></p>
+  </aside></div>
+  <h3>换 32 组牌序，变招能被发现吗</h3>
+  <div class="wrap"><table id="detection"></table></div>
+  <p class="note">各取变招桌第一个物理座次，每组四名变招者与四名稳定对手。以第 201 手为界。统计窗口内至少一次重置的席位，稳定席的重置属于误报。相同桌上的席位互相影响，不能按独立样本计算误差。</p>
+  <details><summary>这张图怎么读</summary>
+    <p>曲线使用事先指定的第一个牌序块、首轮第 4 号模拟对手的记录。曲线起点没有历史。每个点使用之前已经结算的公开行动，不向学习程序提供其他人的底牌、后续牌面或输赢。测试的河牌局面单独构造，没有反馈给观察程序。</p>
+    <p>翻前对手开到 18，大盲跟注，其他位置弃牌。翻牌和转牌，大盲都先过牌，再分别跟注 24 和 64。河牌大盲过牌，对手下注 192。起始筹码均为 600。图中的权重不表示赢牌概率。</p>
+  </details>
+ </section>
+ <section id="tests">
+   <div class="row"><h2>五组独立验收</h2><span id="stamp" class="tag"></span></div>
+   <p class="note">小盲 3、大盲 6，每人前注 3。见翻牌收 3%，向下取整、封顶 18。初始 100 BB，余额结转。每项对照按独立的 320 个牌序块、每块九种座次、每场 100 手进行。表内净值与增益单位为 BB/100。</p>
+   <div class="buttons" id="compare"></div>
+   <div class="wrap"><table id="gates"></table></div>
+   <p id="reason"></p>
+   <div class="wrap"><table id="runtime"></table></div>
+   <p class="note">收益列给出普通双侧 95% 配对区间。晋级使用另列的多重校正下界与差场上界。差场指最差 5% 百手场次的平均损失，正差代表风险增加。补牌增益只将全押锁定后的随机公共牌取平均，不参与晋级。</p>
+ </section>
+ <section id="people">
+   <div class="row"><h2>在真人牌谱上，认对座位有帮助吗</h2><span class="tag">观察器单测 · 未参加下注</span></div>
+   <p class="note">在 62,694 手留出牌谱上，对每名已观察至少十手的玩家，先预测、再读取其下一手动作。把同桌、同手、相同观察时长的其他玩家历史依次代入，平均其预测误差作为错配对照。表内显示负对数似然，越低越好。</p>
+   <div class="buttons" id="task"></div>
+   <div class="wrap"><table id="forecast"></table></div>
+   <p class="note" id="historyText"></p>
+   <details><summary>这项结果能说明什么</summary>
+    <p>本人历史在四个样本中都比错配更准。单独使用固定中期记录也很有竞争力。第二项任务额外计算翻后非受迫行动、面对下注时的行动和加注大小。两种任务的数值尺度不同。这里评价的是观察器给历史打分时的预测，不能从中推算 AI 对这些人的胜率。</p>
+    <p>按桌与日期分组，每次去掉一组，计算配对差的近似 95% 区间。同一人可能出现在不同组。相同座位换人、按钮没有正常轮转、超过 180 秒、跨桌或跨日都重新观察。总体模型只从 PS 早期的公开行动计数估计。</p>
+    <p>牌谱来自 Juho Kim 的 <a href="https://doi.org/10.5281/zenodo.24632964" rel="noreferrer">A Dataset of Poker Hand Histories</a>，HandHQ 子集，<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>。我们筛选和重放了 2009 年 7 月的九人无前注牌局，只公开聚合数据。没有职业水平标签。</p>
+   </details>
+ </section>
+ <section id="long">
+   <div class="row"><h2>连续打 400 手时，提升能否保持</h2><span class="tag">独立牌序 · 补充测试</span></div>
+   <div class="buttons" id="pop"></div>
+   <div class="wrap"><table id="stages"></table></div>
+   <p class="note">每种阵容 32 个牌序块，轮换九席。三个策略从相同筹码开始，各自结转。固定观察采用第一轮选出的策略。前十手逐手比对，渐进组合与静态版行动和结算一致。不同区间的牌局受此前筹码路径影响，不能把阶段差异全归因于学习。</p>
+ </section>
+ <section id="defense">
+   <div class="row"><h2>遇到专门针对弱点的对手</h2><span class="tag">80 个河牌局面 · 86,480 种决策</span></div>
+   <p class="note">从九人桌打到只剩两人的河牌局面，为所有可能的 1,081 副手牌分别计算基础、针对、组合三种行动分布。每种策略只固定第一步，允许后续重新求解。比较相同范围下的最佳应对结果，单位为每个局面的大盲。</p>
+   <div class="buttons" id="adversary"></div>
+   <p id="attackSummary"></p>
+   <div class="wrap"><table id="exposure"></table></div>
+   <p class="note">各列为前一种策略减后一种。正值代表前者更好。上下界来自有限河牌博弈，范围完全位于零以上或以下时才能判定方向。末两列统计组合相对基础的改善和退步局面数。</p>
+   <div class="explain">
+     <div class="row"><b>逐个查看局面</b><select id="case" aria-label="河牌局面"></select></div>
+     <div class="cards" id="caseBoard"></div>
+     <p id="caseInfo"></p><p id="caseStats"></p><p id="solvedInfo"></p>
+   </div>
+   <details><summary>可利用程度的解释范围</summary>
+     <p>对手可以专门最小化本席净收益。另一种检验先以各半概率决定对手是这种对抗者或固定行为模型，本席看不到其类型。所有版本使用相同的估计范围和费用，局面中最多再下注或加注两次。求解器进行 192 轮交替更新。</p>
+     <p>首步固定后，后续最优应对与真实程序的后续行动可能不同。局面来自开发牌序中的静态版，同一局面按估计手牌概率加权。差值区间只对给定的局部模型成立，无法衡量完整九人桌的最坏损失。这里的结果不计入默认策略选择。</p>
+   </details>
+ </section>
+ <section id="balance">
+   <div class="row"><h2>把河牌防守加入实际决策</h2><span class="tag">另开 1,036,800 手 · 研究版</span></div>
+   <p id="localChange"></p>
+   <p class="note">上面的 80 个局面用于发现问题，只解释局部变化。下面换一批新牌打完整对局，比较渐进组合、单挑河牌采用纯防守、单挑河牌同时防守和学习三种策略。其他街使用相同的渐进组合。此试验不改变默认版本。</p>
+   <div class="wrap"><table id="riverPlay"></table></div>
+   <p id="riverTiming"></p>
+   <details><summary>如何把防守和针对性结合</summary>
+    <p>纯防守求出面对最不利应对仍能保住的平均收益。另一个方案根据对手此前的习惯求解。按照信任程度设定混合上限，再用每副手牌对应的完整行动树，检查对手改变应对后能拿走多少。超出允许值就降低针对性。后续仍然轮到本席时，根据自己的前序行动调整这两套打法各自的概率。</p>
+    <p id="cost"></p>
+    <p>表格显示成对净增益和普通 95% 区间，单位为 BB/100。每组 48 个牌序块，九次轮换，三种策略各 43,200 手。总计按同一块中的八组增益平均后计算。逐项区间没有做多重校正。允许的损失仅对所算的两人河牌行动树成立，树外加注回到原有渐进组合。</p>
+   </details>
+ </section>
+ <section id="three">
+   <div class="row"><h2>三人底池，前两席都过牌</h2><span class="tag">56 个河牌局面 · 60,536 种决策</span></div>
+   <p>本席可以过牌或下注。下注后，另外两席只能跟注或弃牌。先让两人按行为模型回应，再每次只换一席，让它为自己的收益做最优选择。表内金额均从此刻起算，单位为大盲。</p>
+   <div class="row"><b>比较三种首步策略</b><select id="triple" aria-label="三人河牌局面"><option value="">全部局面平均</option></select></div>
+   <div class="cards" id="tripleBoard"></div>
+   <p class="note" id="tripleInfo"></p>
+   <div class="wrap"><table id="tripleResponse"></table></div>
+   <p id="tripleResult"></p>
+   <details><summary>如何判断别人能否利用这个弱点</summary>
+     <p>「两种应对中较低值」取第一席单独改变、第二席单独改变时本席收益中较低的一项，再逐局面平均。对手以增加自己收入为目标，因此本席也可能受益。后面三列为各席单独改变策略可多赚的金额，越小说明在这棵受限的行动树里，单方调整的空间越少。</p>
+     <p>根据此前公开行动估计三席范围，去掉所有重复的牌，对每个局面中的 966,381,570 种有序分牌按概率求和。对手只能根据自己手牌和已见行动做决定。这里使用开发牌局，未覆盖反加、更多在局玩家、前面几街的策略或其他到达范围。不能将金额折算为整桌每百手盈利。</p>
+   </details>
+ </section>
+ <section id="rank">
+   <div class="row"><h2>十个版本轮流打九人桌</h2><span class="tag">162,000 手同桌</span></div>
+   <p class="note" id="aboutRank"></p>
+   <div class="wrap"><table id="circuit"></table></div>
+   <p class="note">各版平均净值包括自己参加的 162 个牌序块。两两差只看同时出场的 144 块。最后一列对全部 45 个配对同时校正。区间横跨零时无法断言强弱。同桌成绩受阵容和收费影响，不能代替五组独立验收。</p>
+ </section>
+ <section id="plan">
+   <h2>哪一种组合进入了考试</h2>
+   <div class="wrap"><table id="pilot"></table></div>
+   <p class="note">开发阶段比较三种设置，¹ 差场增加均值只计各阵容超过静态版的损失，下降记零。综合分等于 70% 的五阵容平均增益，加 30% 的最弱阵容增益，再扣除差场增加均值的 15%。五场独立考试使用另一批牌。基础保留率是每个动作至少保留的静态概率比例。</p>
+   <details open><summary>默认练习桌的选择</summary><p id="choice"></p></details>
+   <details><summary>验证边界</summary><p>桌上均为模拟对手。模型保留基础混合策略的部分概率，限制动作分布的改变量和基础模型估计的局部效用损失。这些限制没有证明全局博弈均衡，也没有证明九人桌最坏情形下的损失上界。当前没有用实名职业玩家或真实平台盈利记录校准等级。</p></details>
+ </section>
+</main>
+<footer class="row"><span>本机模拟 · 不含真实账号、资金或玩家身份</span><a href="wpk9-v2.csv">查看各版本逐阵容明细</a></footer>
+<script type="application/json" id="db">__FUSION_JSON__</script>
+<script>
+'use strict'
+
+const $=id=>document.getElementById(id)
+const {winner,policy,shortlist,studies,trace,windows,circuit,steady,forecast,defense,three,balance}=JSON.parse($('db').textContent)
+const {design,trace:historyRows,summary}=trace
+const {challenge}=winner
+const on=(el,value)=>el.setAttribute('aria-pressed',String(value))
+const n=(x,p=1)=>Number.isFinite(x)?x.toFixed(p).replace(/^-0(?=\.0+$|$)/,'0'):'—'
+const signed=(x,p=1)=>(x>=.5*10**(-p)?'+':'')+n(x,p)
+const percent=(x,p=1)=>Number.isFinite(x)?n(x*100,p)+'%':'—'
+const number=x=>x.toLocaleString('en-US')
+const range=v=>v&&Number.isFinite(v.lower)&&Number.isFinite(v.upper)?'['+signed(v.lower)+', '+signed(v.upper)+']':'—'
+const nz=v=>v.lower>0?'good':v.upper<0?'bad':''
+const est=v=>`<b class="${nz(v)}">${signed(v.mean)}</b>　${range(v)}`
+const sum=(xs,fn)=>xs.reduce((a,b)=>a+fn(b),0)
+const ver={plain:'静态版',static:'静态版',heads:'单挑观察',field:'全桌观察',full:'全桌加翻前',fusion:'渐进组合',
+  joint:'联合训练',jointFull:'联合加翻前',aggressive:'激进版',deep:'加深搜索',counter:'针对性训练',
+  normal:'旧版搜索',current:'旧版轻量',balanced:'稳健型',active:'主动型',search:'翻后调整型'}
+ver.combined=ver[steady]+'（固定）'
+const pool={B:'混合对手',Challenge:'强对手',Fresh:'新阵容',R:'风格混合',Moves:'中途变招',Network:'神经网络',PoolMix:'牌谱模仿混合'}
+const status={pass:'通过',insufficient:'证据不足',reject:'未通过'}
+const safe=(yes,no='未通过')=>yes?'通过':no
+const label=(id,rows)=>$(id).innerHTML=rows.map(a=>`<div><small>${a[0]}</small><strong>${a[1]}</strong><small>${a[2]}</small></div>`).join('')
+const table=(id,columns,rows,focus=-1)=>{
+  const cell=(tag,html)=>'<'+tag+'>'+html+'</'+tag+'>'
+  $(id).innerHTML='<thead><tr>'+columns.map(k=>'<th scope="col">'+k+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map((r,i)=>`<tr${focus===i?' class="focus"':''}>`+r.map(z=>cell('td',z)).join('')+'</tr>').join('')+'</tbody>'
+}
+function menu(id,values,initial,fn) {
+  const node=$(id)
+  const list=values.map(([key,text])=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.innerHTML=text
+    b.dataset.key=key
+    b.onclick=()=>set(key)
+    node.appendChild(b)
+    return [key,b]
+  })
+  function set(value){
+    for(const [key,b] of list)on(b,key===value)
+    fn(value)
+  }
+  set(initial)
+}
+const amount=sum(studies,s=>s.replayed)
+const allStudies=studies.flatMap(s=>s.panels)
+const clean=Object.values(challenge.decisions).every(e=>e.clean)
+const passed=studies.filter(s=>s.decision.result==='pass').length
+const accepted=winner.accepted.includes(winner.style)
+label('summary',[
+  ['默认练习策略',ver[winner.style],accepted?'通过对应验收':'研究版，证据未达门槛'],
+  ['本轮独立验收',passed+' / '+studies.length+' 通过',number(amount)+' 手，含对照'],
+  ['渐进组合最慢决策',n(Math.max(...allStudies.map(p=>p.max)),1)+' ms',clean?'零超时、限时、回退或停用':'部分运行检查未通过'],
+  ['变招后 40 手内重置',percent(summary.changed.hit/summary.changed.cases),'稳定对手同期误报 '+percent(summary.steady.hit/summary.steady.cases)]])
+const suit={s:['♠','spade'],h:['♥','heart'],d:['♦','diamond'],c:['♣','club']}
+function cards(v,large=false){
+  return v.match(/../g).map(([rank,pattern])=>{
+    const [icon,cls]=suit[pattern]
+    return `<span class="${large?'card ':''}${cls}">${rank==='T'?'10':rank}${icon}</span>`
+  }).join(large?'':' ')
+}
+$('board').innerHTML=cards(design.board,true)
+const boundaries=historyRows.filter((t,j)=>j&&t.resets>historyRows[j-1].resets).map(t=>t.n)
+const first=boundaries.find(x=>x>200)
+const cursor=$('cursor'),chart=$('figure')
+let hole=design.hands[0],now=+cursor.value
+const actions={c:'跟 192',r384:'加至 384',r491:'全押 491',f:'弃牌'}
+function draw(){
+  const width=Math.max(238,chart.clientWidth),height=chart.clientHeight
+  const left=34,right=17,top=26,bottom=height-26
+  const x=k=>left+(width-left-right)*k/400
+  const y=v=>bottom-(bottom-top)*v
+  const vline=(i,color,dash='')=>`<path d="M${x(i)} ${top}V${bottom}" stroke="${color}" stroke-width="1.4" stroke-dasharray="${dash}"/>`
+  const graph=(fn,color)=>`<polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" points="${historyRows.map(t=>n(x(t.n),2)+','+n(y(fn(t)),2)).join(' ')}"/><circle cx="${x(now)}" cy="${y(fn(historyRows[now]))}" fill="${color}" stroke="#fffefa" stroke-width="1.5" r="5"/>`
+  chart.setAttribute('viewBox',`0 0 ${width} ${height}`)
+  chart.innerHTML=`<rect x="${x(200.5)}" width="${x(400)-x(200.5)}" y="${top}" height="${bottom-top}" fill="#eff4ee"/>`+
+    [1,.75,.5,.25,0].map(k=>`<path d="M${left} ${y(k)}H${x(400)}" stroke="#dae3db"/><text x="${left-4}" y="${y(k)+4}" text-anchor="end">${k*100}%</text>`).join('')+
+    [0,100,200,300,400].map(k=>`<text x="${x(k)}" y="${bottom+19}" text-anchor="middle">${k}</text>`).join('')+
+    `<text x="${x(100)}" y="16" text-anchor="middle">紧手阶段</text><text x="${x(300)}" y="16" text-anchor="middle">激进阶段</text>`+
+    vline(200.5,'#557064','4 3')+boundaries.map(k=>vline(k,'#ad4738','2 2')).join('')+
+    vline(now,'#263e33')+graph(t=>t.trust,'#086850')+graph(t=>t.rows[hole].weight,'#b36d14')
+}
+function choose(at){
+  now=Math.max(0,Math.min(400,Math.round(at)))
+  cursor.value=now
+  cursor.setAttribute('aria-valuetext',now+' 手后')
+  const t=historyRows[now],m=t.rows[hole]
+  $('moment').textContent=now?'第 '+now+' 手后':'开局'
+  for(const b of $('jumps').children)on(b,Number(b.dataset.key)===now)
+  $('signal').innerHTML=[['信任程度',percent(t.trust)],['针对性权重',percent(m.weight)],['累计重置',t.resets+' 次']].map(([name,value])=>`<div><small>${name}</small><b>${value}</b></div>`).join('')
+  const explain=now===0?'尚无已结算行动。':boundaries.includes(now)?'刚判断这名对手变招，暂时退回基础策略。':
+    t.age<10?'观察手数还不够，继续使用基础策略。':t.resets?'上次重置后已观察 '+t.age+' 手。':'目前尚未重置。'
+  $('mix').textContent=explain+'长期、中期、近期记录各占 '+t.weights.map(v=>percent(v,0)).join('、')+'。截至此手，翻前主动入池 '+t.calls+' / '+t.seen+' 次。'
+  $('response').textContent='行动概率'
+  $('bars').innerHTML=m.actions.map((a,j)=>`<div class="chartline" title="基础 ${percent(m.reference[j],2)}，最终 ${percent(m.prob[j],2)}"><span>${actions[a]}</span><div class="track"><i style="width:${percent(m.prob[j],5)}"></i><em style="left:${percent(m.reference[j],5)}"></em></div><b>${percent(m.prob[j])}</b></div>`).join('')
+  $('limit').textContent=(m.capped?'触及保护限制，已下调权重。':m.weight>0?'未触及额外保护限制。':'本手沿用基础分布。')+'相对基础策略重新分配了 '+percent(m.tv)+' 的概率。'
+  draw()
+}
+const points=[[0,'开局'],[100,'100 手'],[200,'变招前'],[201,'变招首手']]
+if(first&&first!==201&&first!==400)points.push([first,'变招后重置 · '+first])
+points.push([400,'400 手'])
+menu('jumps',points,200,choose)
+menu('holes',design.hands.map(v=>[v,cards(v)]),hole,h=>{hole=h;choose(now)})
+cursor.oninput=()=>choose(+cursor.value)
+function clickAt(e){
+  const r=chart.getBoundingClientRect()
+  choose((e.clientX-r.left-34)/(r.width-51)*400)
+}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);clickAt(e)}
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId)&&e.buttons)clickAt(e)}
+new ResizeObserver(draw).observe(chart)
+table('detection',['对手','观察席位','变招前 40 手','变招后 20 手','变招后 40 手','重置耗时中位数¹'],
+  ['changed','steady'].map(k=>{
+    const a=summary[k],rate=z=>z+'（'+percent(z/a.cases)+'）'
+    return [k==='changed'?'变招席':'稳定席',a.cases,rate(a.early),rate(a.in20),rate(a.hit),a.median==null?'—':a.median+' 手']
+  }))
+$('detection').parentElement.insertAdjacentHTML('afterend','<p class="note">¹ 只统计变招后 40 手内至少重置一次的席位，按首次重置的等待手数取下中位数。</p>')
+
+
+$('stamp').textContent='渐进组合 · '+ver[policy]
+const checkText={improved:'混合对手增益',fresh:'新阵容增益',strong:'强阵容非劣性',tail:'差场保护',timing:'行动时限',coverage:'策略可用性',
+  blind:'独立牌序',baseline:'对照完整性',rivals:'考官覆盖率',controls:'强阵容设置',budget:'计算预算',calibrated:'考官校准',ledger:'结算复核',peak:'内存'}
+function reasonList(checks,v) {
+  return Object.entries(checks).filter(([,b])=>b===v).map(([id])=>{
+    const [k,s]=id.split('/')
+    return (s?pool[s]+'·':'')+(checkText[k]??k)
+  }).join('、')
+}
+function examine(k){
+  const d=studies.find(s=>s.k===k),check=d.decision
+  table('gates',['阵容','组合净值','对照净值','增益及 95% 区间','校正下界','差场上界','补牌增益','百手盈利率'],d.panels.map(p=>{
+    const good=check.checks[{B:'improved',Fresh:'fresh',Challenge:'strong/Challenge'}[p.name]]
+    const tail=check.checks['tail/'+p.name]
+    const key=v=>v?'good':v===false?'bad':''
+    return [pool[p.name],signed(p.hero),signed(p.base),est(p.delta),`<b class="${key(good)}">${signed(p.low,2)}</b>`,
+      `<b class="${key(tail)}">${signed(p.risk,2)}</b>`,signed(p.adjusted.mean),percent(p.cash)]
+  }))
+  const bad=reasonList(check.checks,false),maybe=reasonList(check.checks,null)
+  $('reason').classList.toggle('good',check.result==='pass')
+  $('reason').textContent=`与${ver[k]}比较，${status[check.result]}。${bad?'未达标的项目有'+bad+'。':''}${maybe?'仍不确定的项目有'+maybe+'。':''}${challenge.required.includes(k)?'这是晋级必需的对照。':'本组只对运行质量设置硬性要求。'}`
+  table('runtime',['阵容','决策次数','P95 时延','最长时延','启用历史','平均针对性权重','保护限幅','实际换动作','超时 / 限时 / 回退'],d.panels.map(p=>{
+    const a=p.search,o=p.observation,s=o.signals
+    return [pool[p.name],number(a.decisions),n(p.p95,2)+' ms',n(p.max,1)+' ms',percent(s.count/a.decisions),percent(s.weight/s.count),
+      percent(s.capped/s.count),percent(s.changed/s.count),[a.timeouts,a.limited,a.fallbacks].join(' / ')]
+  }))
+  $('runtimeNote').textContent='组合策略运行时，进程树峰值为 '+n(d.peak,0)+' MiB。启用历史占全部决策的比例。权重、限幅和换动作以进入组合计算的决策为分母。'
+}
+$('runtime').parentElement.insertAdjacentHTML('afterend','<p class="note" id="runtimeNote"></p>')
+menu('compare',studies.map(d=>[d.k,ver[d.k]+' · '+status[d.decision.result]]),'plain',examine)
+menu('task',[['pre','翻前首次行动'],['whole','每手公开行为']],'pre',k=>{
+  const a=forecast.total[k],h=a.change.permuted
+  const rows=[['全部',a],...['PS 200','PS 400','FTP 25','FTP 400'].map((name,i)=>
+    [name,forecast.sources[['ps2_late','ps4_late','ftp25','ftp400'][i]][k]]),
+    ['已观察 10–24 手',forecast.first[k]],['已观察 ≥25 手',forecast.later[k]]]
+  table('forecast',['人群或阶段','配对次数','本人组合','错配历史','固定中期','总体模型','原始先验','错配减本人 · 95% 区间'],
+    rows.map(([name,row])=>{
+      const m=row.means,t=row.change.permuted
+      return [name,number(row.n),n(m.real,4),n(m.permuted,4),n(m.fixed,4),n(m.pooled,4),n(m.prior,4),
+        signed(t.mean,4)+'　['+signed(t.lower,4)+', '+signed(t.upper,4)+']']
+    }),0)
+  $('historyText').textContent='共 '+number(a.n)+' 次配对，分属 '+a.tables+' 个桌日。本人组合比错配平均减少 '+n(h.mean,5)+
+    '，比固定中期记忆多 '+n(-a.change.fixed.mean,5)+'。末两行按连续观察长度拆分，与前四行重合。'
+})
+menu('pop',windows.map(v=>[v.label,pool[v.label]]),'Moves',key=>{
+  const w=windows.find(e=>e.label===key)
+  const rows=[w.all,...w.parts]
+  table('stages',['手数区间','各版样本','组合净值','静态净值','固定观察净值','相对静态及 95% 区间','相对固定观察及 95% 区间'],
+    rows.map(v=>[v.first+'–'+v.last,number(v.n),signed(v.fusion),signed(v.plain),signed(v.combined),est(v.vsStatic),est(v.vsFixed)]),0)
+})
+const defenseGroup={all:'全部',R:'风格混合',Swaps:'变招',Peers:'同代网络',Past:'牌谱模仿',Attack:'高施压'}
+const bracket=t=>'['+signed(t.lower,3)+', '+signed(t.upper,3)+']'
+const pairValue=(a,b)=>bracket({lower:(a.lower-b.upper)/6,upper:(a.upper-b.lower)/6})
+const seatNames=['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO']
+for(const [index,q] of defense.rows.entries()){
+  const text=(index+1)+' · '+defenseGroup[q.label]+' · '+n(q.out.pot/6)+' BB'
+  $('case').add(new Option(text,String(index)))
+}
+function showCase(key){
+  const q=defense.rows[Number($('case').value)]
+  const out=q.out,a=out.cases[key]
+  $('caseBoard').innerHTML=cards(q.board,true)
+  $('caseInfo').textContent='本席在 '+seatNames[(q.seat+9-q.button)%9]+' 位，已观察 '+q.completed+' 手。底池 '+n(out.pot/6)+' BB。按可能手牌加权，针对性权重为 '+percent(out.weight)+'。相比基础策略，组合重新分配了 '+percent(out.protectedTv)+' 的概率，完全采用针对策略时为 '+percent(out.rawTv)+'。'
+  const original=pairValue(a.protected,a.base)
+  const alternate=pairValue(a.protected,a.raw)
+  $('caseStats').textContent='组合相对基础的价值差为 '+original+' BB，相对针对策略的价值差为 '+alternate+' BB。'
+  const f=balance.certificates[Number($('case').value)]
+  const estimate=key==='pressure'?f.worst:(f.worst+f.model)/2
+  $('solvedInfo').textContent='用下面的河牌防守组合重新求解，相比原组合即使后续采用最优应对，收益差仍在 '+
+    bracket({lower:(estimate-a.protected.upper)/6,upper:(estimate-a.protected.lower)/6})+
+    ' BB。针对性权重为 '+percent(f.weight)+'，允许让出的防守收益为 '+n(f.budget/6,3)+' BB。'
+}
+menu('adversary',[['pressure','专门针对'],['mixture','各半概率针对或照常行动']],'pressure',key=>{
+  const root=defense.summary.all,box=root[key]
+  $('attackSummary').textContent='与基础策略相比，组合在 '+box.vsBase.better+' 个局面有明确改善，'+box.vsBase.worse+' 个有明确退步，其余 '+(root.roots-box.vsBase.better-box.vsBase.worse)+' 个无法判断方向。'
+  table('exposure',['抽样阵容','局面数','针对减基础','组合减基础','组合减针对','改善数','退步数'],
+    Object.entries(defense.summary).map(([k,v])=>{
+      const z=v[key]
+      return [defenseGroup[k],v.roots,bracket(z.rawVsBase),bracket(z.vsBase),bracket(z.vsRaw),z.vsBase.better,z.vsBase.worse]
+    }),0)
+  $('case').onchange=()=>showCase(key)
+  showCase(key)
+})
+$('aboutRank').textContent='每桌九个座位同时计分，每个版本轮休 18 个牌序块。全桌平均每席每百手收费 '+n(circuit.feePerSeat)+' BB。末两列用渐进组合减去该行对手，正数表示渐进组合领先。'
+table('circuit',['名次和版本','净值及 95% 区间','补牌净值','差场损失','主动入池','翻前加注','P95 时延','组合领先','校正后区间'],
+  circuit.ranking.map((k,i)=>{
+    const p=circuit.players[k],r=circuit.players.fusion.against.find(x=>x.opponent===k)
+    return [i+1+'　'+ver[k],est(p.absolute),signed(p.adjusted.mean),n(p.es5),percent(p.vpip),percent(p.pfr),n(p.p95,2)+' ms',
+      r?signed(r.raw.mean):'—',r?`<span class="${nz(r.joint)}">${range(r.joint)}</span>`:'—']
+  }),circuit.ranking.indexOf('fusion'))
+const rerun=balance.trial,local=balance.summary,combat=rerun.stats.balance
+const mapRiver={B:'混合对手',J:'压力对手',Field:'含同源模型',...defenseGroup}
+$('localChange').textContent='单挑河牌复测中，防守组合相对原组合的局部收益差在专门针对下为 '+bracket(local.pressure)+' BB，在各半概率针对下为 '+bracket(local.mixture)+' BB。'+local.capped+' 个局面下调了针对性权重。'
+table('riverPlay',['阵容','防守组合减原组合','纯防守减原组合','防守组合减纯防守'],
+  ['all',...Object.keys(rerun.change.byTable)].map(k=>[mapRiver[k],...['change','protect','learn'].map(
+    id=>est(k==='all'?rerun[id].overall:rerun[id].byTable[k]))]),0)
+$('riverTiming').textContent='防守组合完成 '+number(combat.decisions)+' 次决策，'+number(combat.solved)+' 次使用河牌求解，最长 '+n(combat.max)+' 毫秒。超时 '+combat.timeouts+' 次，回退 '+combat.fallback+' 次，预算耗尽 '+combat.limited+' 次。'
+$('cost').textContent='实际打到的 '+number(combat.first)+' 个单挑河牌求解起点中，平均给针对策略 '+percent(combat.averages.movement)+' 的权重，允许平均让出 '+n(combat.averages.allowance,3)+' BB。面对局部最优应对，组合相较纯防守的平均变化是 '+signed(combat.averages.securityChange,3)+' BB。'
+for(const [i,q] of three.rows.entries()){
+  $('triple').add(new Option((i+1)+' · '+defenseGroup[q.label]+' · '+n(q.out.pot/6)+' BB',String(i)))
+}
+function showTriple(){
+  const index=$('triple').value
+  const q=index===''?null:three.rows[Number(index)]
+  const rows=['base','raw','protected'].map((k,i)=>{
+    const a=q?q.out.policies[k]:three.summary[k]
+    const bet=percent(a.bet)
+    const pay=q?a.expected[0]/6:a.pay
+    const against=q?Math.min(...a.against)/6:a.against
+    const gains=q?a.gain.map(x=>x/6):a.gains
+    return [['只用基础策略','完全采用针对策略','渐进组合'][i],bet,signed(pay,3),signed(against,3),...gains.map(v=>n(v,3))]
+  })
+  table('tripleResponse',['策略','下注率','对模型收益','两种应对中较低值','本席可增收','第一席可增收','第二席可增收'],rows,2)
+  $('tripleBoard').innerHTML=q?cards(q.board,true):''
+  const a=q?q.out:three.summary
+  const context=q?'本席在 '+seatNames[(q.seat+9-q.button)%9]+' 位，已观察 '+q.completed+' 手。底池 '+n(q.out.pot/6)+' BB。':'按 56 个局面等权统计。'
+  $('tripleInfo').textContent=context+'组合相比基础改变 '+percent(a.tv)+' 的概率，完全采用针对策略时为 '+percent(a.rawTv)+'。'
+  const change=q?(Math.min(...a.policies.protected.against)-Math.min(...a.policies.base.against))/6:a.protected.change
+  const outcomes=q?'':'其中 '+a.protected.better+' 个局面升高，'+a.protected.worse+' 个降低。'
+  $('tripleResult').textContent='比较两种单方应对中的较低值，渐进组合相对基础策略的变化为 '+signed(change,4)+' BB。'+outcomes
+}
+$('triple').onchange=showTriple
+showTriple()
+const keep={balanced:18,active:7,search:10}
+table('pilot',['开发设置','基础保留率','额外翻前估值','平均增益及 95% 区间','最弱阵容增益','差场增加均值¹','运行检查','综合分'],
+  shortlist.candidates.map(d=>[ver[d.policy]+(d.policy===policy?' · 入选':''),keep[d.policy]+'%',d.policy==='search'?'关闭':'开启',est(d.avg),signed(d.weakest),n(d.downside),safe(d.clean),signed(d.quality,2)]),
+  shortlist.candidates.findIndex(d=>d.policy===policy))
+$('choice').textContent=`渐进组合需通过${challenge.required.map(k=>ver[k]).join('、')}的对照，所有组均不得出现超时、限时中断、回退或观察器停用。混合与新阵容的增益校正下界须大于零，强阵容须大于 −2 BB/100。每个阵容都要满足差场损失增量的两种校正上界均不超过 5 BB。${challenge.promote?'本轮达到要求。':'本轮尚未达到全部要求。'}本机练习桌默认使用${ver[winner.style]}${accepted?'。':'研究版，尚无版本通过完整的晋级条件。'}其他版本可在练习设置内手动选择。`
+</script>
+</body>
+</html>

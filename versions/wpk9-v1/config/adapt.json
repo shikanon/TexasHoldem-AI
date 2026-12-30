@@ -1,0 +1,29 @@
+{
+  "phase": "validation",
+  "seed": 291251208,
+  "blocks": 8,
+  "hands": 200,
+  "rotations": 9,
+  "jobs": 4,
+  "primary": "F",
+  "room_ids": [
+    0
+  ],
+  "lineups": [
+    "Fbase",
+    "F",
+    "Fadapt"
+  ],
+  "baseline": "current",
+  "arms": {
+    "current": {
+      "kind": "blueprint"
+    },
+    "adaptive": {
+      "kind": "adaptive"
+    },
+    "hu": {
+      "kind": "adaptive_hu"
+    }
+  }
+}

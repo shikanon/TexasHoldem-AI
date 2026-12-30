@@ -1,0 +1,34 @@
+{
+  "phase": "validation",
+  "seed": 291251209,
+  "blocks": 40,
+  "hands": 100,
+  "rotations": 9,
+  "jobs": 4,
+  "primary": "B",
+  "room_ids": [
+    0
+  ],
+  "lineups": [
+    "B",
+    "C"
+  ],
+  "baseline": "current",
+  "arms": {
+    "current": {
+      "kind": "blueprint"
+    },
+    "fine": {
+      "kind": "blueprint",
+      "weights": ".local/wpk9-search/v07-524288-71001.json"
+    },
+    "special": {
+      "kind": "blueprint",
+      "weights": ".local/wpk9-search/v07-r18-524288-71001.json"
+    }
+  },
+  "engine": "build/wpk9_search",
+  "strong": [
+    "C"
+  ]
+}

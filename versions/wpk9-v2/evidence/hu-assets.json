@@ -1,0 +1,86 @@
+{
+  "purpose": "local heads-up assets only; never a nine-seat policy",
+  "source": "dberweger2017/CFR-NLHE-6max",
+  "version": "v0.5.3",
+  "seats": 2,
+  "bundle": [
+    {
+      "file": "INSTALL.md",
+      "sha256": "697e5d77578a33eea8b32ecff33aedaaa29173ca694a7e347b0b7e7a5025b5b8",
+      "bytes": 2570
+    },
+    {
+      "file": "MODEL_CARD.md",
+      "sha256": "a63ea023144a552aa1ba4ea439c2fd9d1beaea9d72e0952a022d4243079807f7",
+      "bytes": 4420
+    },
+    {
+      "file": "O5B-HU100-K50-menu-v2-frozen-average-seed-2026100601.jsonl.gz.part-001",
+      "sha256": "3a0a95117efe3fafc1c99a93563683de57f976ec776ee0b755daf682af5a66c7",
+      "bytes": 1073741824
+    },
+    {
+      "file": "O5B-HU100-K50-menu-v2-frozen-average-seed-2026100601.jsonl.gz.part-002",
+      "sha256": "9ef0c480cc7ffea65a22c01d986b4ad6522060445d855a5e73734fcec3160592",
+      "bytes": 1073741824
+    },
+    {
+      "file": "O5B-HU100-K50-menu-v2-frozen-average-seed-2026100601.jsonl.gz.part-003",
+      "sha256": "f4171fa4309ada3df445cf0f70ff333296f4be4ff285eec88c1f51e49089f0e6",
+      "bytes": 1048807903
+    },
+    {
+      "file": "RELEASE_NOTES.md",
+      "sha256": "f4337ffa4daa3d7cf17142a89502a87cc3c3990710bae5df0a086d6615c30c33",
+      "bytes": 2757
+    },
+    {
+      "file": "flop-k50.bin",
+      "sha256": "084e243ded9fe93ad03cd59601f22f16c3210592f51e1e3646a60983b572c111",
+      "bytes": 12867944
+    },
+    {
+      "file": "release-manifest.json",
+      "sha256": "86a6cd999db08b1af5ccf1551b12db4b4fb7e80f1ab23917c3b397c940b707db",
+      "bytes": 3676
+    },
+    {
+      "file": "river-k50.bin",
+      "sha256": "70c1cb5ecf4cd292e4c89dc2200f7c8381100be3b0288ceeb0a12a3e83977629",
+      "bytes": 1231562564
+    },
+    {
+      "file": "turn-k50.bin",
+      "sha256": "c0bc6a8aa0535553118109d18a32d3b4dc6880e937c263cdc87472b1ae9f168f",
+      "bytes": 139600524
+    },
+    {
+      "file": "verify_hu100_bundle.py",
+      "sha256": "e43e44e1a6fe1264ddfd74646eaf0ff4a31e94d318fe70ce62086dd4851717d7",
+      "bytes": 19347
+    },
+    {
+      "file": "SHA256SUMS",
+      "sha256": "7600feb9be20b9f67ce5a72be619aeaf7d55ebab0b68f0553384cf341198df12",
+      "bytes": 1066
+    }
+  ],
+  "bytes": 4580356419,
+  "combined": {
+    "file": "O5B-HU100-K50-menu-v2-frozen-average-seed-2026100601.jsonl.gz",
+    "sha256": "c3a8edc4cc78098f07ac3e4ecbbb3dacae298a266b9fcd5fc788d0e2b6fcfc8e",
+    "bytes": 3196291551
+  },
+  "river": [
+    {
+      "file": "river-compact.onnx",
+      "sha256": "a6237917115b194655b1ea31ed61ed0c05b3c62169fb44fdedec770d793a32cf",
+      "bytes": 43525451
+    },
+    {
+      "file": "river.onnx",
+      "sha256": "6477e8e723ae38543c3f6135b77e55a8742da15f7e855ba187c792bb7ca98ad5",
+      "bytes": 43525026
+    }
+  ]
+}

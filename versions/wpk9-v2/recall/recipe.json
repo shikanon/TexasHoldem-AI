@@ -1,0 +1,70 @@
+{
+  "format": "wpk2-recall-1",
+  "training": {
+    "seed": 1572509411,
+    "chunks": 32,
+    "episodes": 192,
+    "hands": 320,
+    "players": [
+      "sparring/base",
+      "sparring/student",
+      "sparring/seeker"
+    ]
+  },
+  "test": {
+    "seed": 1572606703,
+    "chunks": 40,
+    "episodes": 144,
+    "hands": 416,
+    "players": [
+      "snapshots/n5",
+      "snapshots/n6",
+      "snapshots/n7",
+      "pool/seeker2",
+      "pool/student2"
+    ]
+  },
+  "fit": {
+    "train": 30,
+    "dev": 30,
+    "parity": 31,
+    "epochs": 12,
+    "lr": 0.002,
+    "batch": 4096,
+    "seed": 1682076173
+  },
+  "arch": [
+    48,
+    32,
+    16,
+    6
+  ],
+  "weights": {
+    "uniform": 0.06,
+    "objectives": [
+      1,
+      1
+    ]
+  },
+  "verify": {
+    "public": [
+      {
+        "name": "combined",
+        "minLower": 0
+      },
+      {
+        "name": "lateStable",
+        "minLower": -0.001
+      },
+      {
+        "name": "changes20",
+        "minLower": -0.001
+      }
+    ],
+    "family": 3,
+    "early": 20,
+    "threshold": 100,
+    "retrospective": "new files only, held out, descriptive",
+    "cannotPromote": true
+  }
+}

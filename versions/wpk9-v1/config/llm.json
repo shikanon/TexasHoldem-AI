@@ -1,0 +1,10 @@
+{
+  "phase":"pilot","seed":291251204,"blocks":1,"hands":8,"rotations":1,
+  "primary":"G","room_ids":[0],"lineups":["G","remember","priorLLM"],"history":"ledger",
+  "custom":{
+    "remember":["gtopen","cfr_wide","guide_draw","cfr_narrow","guide","gtopen_draw","lag","llm_memory"],
+    "priorLLM":["gtopen","cfr_wide","guide_draw","cfr_narrow","guide","gtopen_draw","lag","llm_prior"]
+  },
+  "llm":{"endpoint":"http://127.0.0.1:18979/v1/chat/completions","model":"qwen-local","maxCalls":150,"maxUsd":0,"timeoutMs":6500},
+  "baseline":"current","arms":{"current":{"kind":"blueprint"},"prior":{"kind":"prior"}}
+}

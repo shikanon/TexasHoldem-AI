@@ -28,7 +28,7 @@ function describe(times, reasons, limited, enumerations) {
 
 // A caller may supply a separate replay domain and a policy consuming only
 // Trainer's actor-scoped DecisionView. The caller owns the sequential worker.
-export async function openMatches(trainerDir, input, worker, {domain,opponent,planner,bench}={}) {
+export async function openMatches(trainerDir, input, worker, {domain,opponent,planner,bench,depths,balance='carry'}={}) {
   check(input && typeof input==='object' && !Array.isArray(input) &&
     Object.keys(input).every(k=>Object.hasOwn(base,k)), 'unknown option')
   check((domain === undefined && opponent === undefined) ||
@@ -36,6 +36,9 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
   const config = {...base,...input}
   const {seed,hands,rotations,ante,mode,iterations,budget_ms,depth_bb,continuation} = config
   const initial = depth_bb*bb
+  check(['carry','reset','no_rebuy'].includes(balance),'invalid balance policy')
+  check(depths===undefined || (Array.isArray(depths) && depths.length===9 &&
+    Array.from(depths).every(d=>Number.isSafeInteger(d)&&d>=2&&d<=2000)),'invalid per-player depths')
   check([seed,hands,rotations,ante,iterations,budget_ms,depth_bb].every(Number.isSafeInteger) &&
     ['checkdown','rollout','multiway','research','blueprint','prior'].includes(continuation) && seed>=0 && hands>0 && rotations>=1 && rotations<=9 && [3,6].includes(ante) &&
     ['fixed100','flop_only','every_hand'].includes(mode) && iterations>0 && iterations<=1000000 &&
@@ -97,15 +100,25 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
     const times = [], reasons = {}
     let limited = 0, enumerations = 0
     const result = {hero_net_chips:0,table_fee_chips:0,topups:0,topup_chips:0,hero_topup_chips:0}
-    let stack = seats.map(()=>initial)
+    const start = seats.map(s=>depths ? depths[(s+9-rotation)%9]*bb : initial)
+    let stack = [...start], removed = 0, heroRemoved = 0
     try {
       for (let sequence=1; sequence<=hands; sequence++) {
         const sb = (sequence-1)%9
         const order = seats.map(i=>(i+sb)%9)
+        if (balance==='reset' && sequence>1) {
+          removed += sum(stack)-sum(start)
+          heroRemoved += stack[hero]-start[hero]
+          stack = [...start]
+        }
         const adjustments = seats.map(s => {
           const forced = ante+(s===sb ? bb/2 : s===order[1] ? bb : 0)
-          return stack[s]<forced ? initial-stack[s] : 0
+          return stack[s]<forced ? start[s]-stack[s] : 0
         })
+        if (balance==='no_rebuy' && adjustments.some(Boolean)) {
+          result.ended_after=sequence-1
+          break
+        }
         result.topups += adjustments.filter(Boolean).length
         result.topup_chips += sum(adjustments)
         result.hero_topup_chips += adjustments[hero]
@@ -131,7 +144,7 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
             const crowded = game.seats.filter(s=>!s.folded).length>2
             if (crowded) multiway[street]++
             const q = hand.decide(params(key))
-            const reply = bench ? await bench.decide({q,legal:hand.legal(),players,hero}) :
+            const reply = bench ? await bench.decide({q,legal:hand.legal(),players,hero,sequence}) :
               planner ? await planner.decide(hand,q) : await worker.decide(q,hand.legal())
             hand.apply(q,reply)
             const ms = performance.now()-t
@@ -163,14 +176,14 @@ export async function openMatches(trainerDir, input, worker, {domain,opponent,pl
         }
         planner?.cancel()
         const request = hand.settle()
-        const receipt = bench ? await bench.settle({request,players,hero,sequence}) : await db.commit(worker,{source:'synthetic',session_id:'pair-'+rotation+'-'+(ai || 'rules'),
+        const receipt = bench ? await bench.settle({request,players,hero,sequence,adjustments}) : await db.commit(worker,{source:'synthetic',session_id:'pair-'+rotation+'-'+(ai || 'rules'),
           hand_id:String(sequence),sequence,hero,players,adjustments,request})
         stack = hand.balances(receipt)
         playHash?.update(JSON.stringify([request.actions,receipt.total_net,receipt.fee]))
         result.hero_net_chips += receipt.total_net[hero]
         result.table_fee_chips += receipt.fee
-        check(sum(stack)+result.table_fee_chips===9*initial+result.topup_chips &&
-          stack[hero]===initial+result.hero_net_chips+result.hero_topup_chips,'carry mismatch')
+        check(sum(stack)+removed+result.table_fee_chips===sum(start)+result.topup_chips &&
+          stack[hero]+heroRemoved===start[hero]+result.hero_net_chips+result.hero_topup_chips,'carry mismatch')
       }
       if (domain) result.audit = {cards:cardsHash.digest('hex'), actions:playHash.digest('hex'),
         byStreet, multiway, multiwayAdopted}

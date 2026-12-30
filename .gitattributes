@@ -1,2 +1,9 @@
 # Preserve third-party notices byte for byte.
 third_party/*.txt -whitespace
+# Keep the byte-exact spreadsheet export and model artifacts across checkouts.
+reports/wpk9-v2.csv -text whitespace=cr-at-eol
+*.wpk binary
+*.wph binary
+*.wpm binary
+*.wpo binary
+*.wpt binary

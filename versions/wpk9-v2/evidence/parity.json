@@ -1,0 +1,49 @@
+{
+  "format": "wpk2-equivalence-1",
+  "binary": "24bae3c3c538c62ddf360597ff732d32e7f9c7ff60db3f4aec09c48ad60b0104",
+  "prior": "f566d998c68b0b469cba19431c989cdc9113112c28d25bbb85a6df7868bfd252",
+  "rooms": [
+    {
+      "room": 0,
+      "model": "t7pd",
+      "weights": "050556fa94bf56dd96086bd714c13625160b60d3a17270f651316c6b1765ddb0",
+      "n": 2510,
+      "replies": "d4b5dba556c87c159d545c286ccd442dd162443ebe9649a8d85f87820f8a3ec2"
+    },
+    {
+      "room": 1,
+      "model": "t7px",
+      "weights": "48a3c6470f889831d3a95e090a4eacc2cb40f907ceb30e57df71010b7f76869c",
+      "n": 2510,
+      "replies": "4d935dbdb18c0ea7782f26776ea4e7a8f74a24646f8e087afcef1c1aa1fcabaf"
+    },
+    {
+      "room": 2,
+      "model": "ffmid",
+      "weights": "9ab988e388a3c34f6c32ee7475b6d589caf8503e88e62c2ee28d9dda005afd30",
+      "n": 2510,
+      "replies": "04acab704393513980f1572673bd98d5d7221e534e92271959d39b754f54f639"
+    },
+    {
+      "room": 3,
+      "model": "tnewd",
+      "weights": "0463895d79a1cdae158f6cfba48a4eb31f1f46f98383beb1a47d3111f6fd5391",
+      "n": 2510,
+      "replies": "9f5c69c75b49f5e98e7d4c8f0da2b1d4c12fac07d5178360d4703078962f5ec8"
+    },
+    {
+      "room": 4,
+      "model": "t7px",
+      "weights": "48a3c6470f889831d3a95e090a4eacc2cb40f907ceb30e57df71010b7f76869c",
+      "n": 2510,
+      "replies": "156b483d66e413f910d4bbb8effbf067f119fe7f98de3a9c6a1e93a69778c23f"
+    },
+    {
+      "room": 5,
+      "model": "ffwide",
+      "weights": "3387d62340661c20318b92cf9bbe31c612c47784693a5a3cbc987417a294103d",
+      "n": 2510,
+      "replies": "e634b2f32efc6048fca045965befe9ca25490d930c56c732d5e157be3c3800e0"
+    }
+  ]
+}

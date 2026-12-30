@@ -1,0 +1,27 @@
+{
+  "phase": "validation",
+  "engine": "build/wpk9_search",
+  "seed": 291251211,
+  "blocks": 8,
+  "hands": 400,
+  "rotations": 9,
+  "jobs": 3,
+  "lineups": [
+    "Fbase",
+    "F",
+    "Fadapt"
+  ],
+  "primary": "F",
+  "switch_at": 150,
+  "arms": {
+    "current": {
+      "kind": "blueprint"
+    },
+    "adaptive": {
+      "kind": "adaptive"
+    },
+    "hu": {
+      "kind": "adaptive_hu"
+    }
+  }
+}

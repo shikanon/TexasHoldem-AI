@@ -1,0 +1,1 @@
+{"format":"drift-guard-1","seed":1398700850,"groups":32,"episodes":192,"hands":192,"hazard":0.012,"cap":96,"recent":24,"warm":40,"high":0.7,"retain":0.08,"prior":"versions/wpk9-v2/drift/evaluation.json","advance":{"allLower":0,"allMin":0.001,"steadyLower":-0.003,"change20Lower":0,"swap20Mean":0}}

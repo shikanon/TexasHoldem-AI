@@ -1,0 +1,49 @@
+{
+  "format": "wpk9-practice-selection-1",
+  "room": 0,
+  "depth": 100,
+  "priority": [
+    "field",
+    "heads",
+    "static"
+  ],
+  "gates": {
+    "static": [
+      "main",
+      "room0"
+    ],
+    "heads": [
+      "main",
+      "room0",
+      "session"
+    ],
+    "field": [
+      "main",
+      "room0",
+      "plain",
+      "heads"
+    ]
+  },
+  "ids": [
+    "main",
+    "room0",
+    "session",
+    "plain",
+    "heads"
+  ],
+  "baselines": [
+    "normal",
+    "current",
+    "plain",
+    "plain",
+    "heads"
+  ],
+  "fallback": {
+    "style": "static",
+    "status": "research"
+  },
+  "source": "f61df6ffeff66c65233b15668d05f6451a080dc824ae7d61c64b94f3b9a06b4d",
+  "staticProtocol": "6711c0dc7119c8feceae7b168e715c7c9ea175308a75825aff9b0c9bef16898e",
+  "observationProtocol": "870f795ea0478a7988cb45ebb9f1fb0414172a8b7340470bf5a0771dc4236eec",
+  "combinedDesign": "4a4fbfb5bb454b3967f8198e9cbab0df2f2b6e10c7f764f3ff6ab8d5a9301858"
+}

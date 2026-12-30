@@ -1,0 +1,77 @@
+{
+  "value": {
+    "seed": 431012712,
+    "per": 35000,
+    "parts": 64,
+    "share": 77,
+    "flags": [
+      "--balanced",
+      "--fee=0",
+      "--ante=3",
+      "--repeat=3"
+    ],
+    "inputs": [
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "s7p",
+      "s7res",
+      "s7duo",
+      "mix7r",
+      "s47p",
+      "student"
+    ],
+    "fit": {
+      "seed": 11152021,
+      "warm": "n7",
+      "epochs": 11,
+      "batch": 8192,
+      "lr": 0.00145
+    }
+  },
+  "actor": {
+    "seed": 431012715,
+    "per": 32000,
+    "parts": 60,
+    "share": null,
+    "flags": [
+      "--balanced"
+    ],
+    "inputs": [
+      "student",
+      "student",
+      "student",
+      "student",
+      "student",
+      "s7p",
+      "s7res",
+      "s7duo",
+      "mix7r",
+      "s47p",
+      "s5",
+      "sh47",
+      "s7",
+      "s6",
+      "seeker",
+      "seeker",
+      "seeker"
+    ],
+    "fit": {
+      "seed": 11152024,
+      "warm": "actor3",
+      "epochs": 10,
+      "batch": 8192,
+      "lr": 0.00115
+    }
+  },
+  "control": "steady",
+  "mode": "room0",
+  "seed_held_for_test": 91981232
+}

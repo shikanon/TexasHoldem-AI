@@ -1,0 +1,30 @@
+{
+  "room": 0,
+  "seed": 416233389,
+  "per": 15000,
+  "parts": 72,
+  "population": [
+    "s5",
+    "s6",
+    "s7",
+    "n7",
+    "s7p",
+    "s47p",
+    "sh7p",
+    "sh47",
+    "sh",
+    "s7mix",
+    "res",
+    "s7res",
+    "s47res",
+    "s7duo",
+    "mix7r"
+  ],
+  "fit": {
+    "seed": 7130092,
+    "epochs": 38,
+    "batch": 2048,
+    "lr": 0.0018,
+    "warm": "n7"
+  }
+}

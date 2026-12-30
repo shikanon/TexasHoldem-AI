@@ -1,5 +1,19 @@
 # TexasHoldem AI · 按牌局规则管理策略
 
+**[WPK9 v2 九人桌本地 AI](versions/wpk9-v2/README.md)** 用历代自博弈策略训练估值和对手行为网络，在关键局面做多人续局搜索。渐进组合根据每个座位的公开历史修正判断，限制针对性调整的幅度。大模型、外部 CFR 和指南策略只作陪练。涵盖六套模拟房规，未连接真实平台。主场暂未有版本通过全部条件，默认静态研究桌。
+
+**[九人桌实验总报告](reports/wpk9-experiments.md)** 记录从 v1 到 v2 的研究过程，汇总 32 组 v2 对照，其中 17 组为正式比较。附逐组统计记录、阵容敏感性分析与未完成项。运行 `make wpk2-checkpoint-verify` 复核当前阶段。
+
+[主场实测](reports/wpk9-v2.md) · [350 行数据 CSV](reports/wpk9-v2.csv) · [训练与复现](docs/wpk9-v2.md)
+
+克隆后可在本地打开 HTML 查看[交互看板](reports/wpk9-v2.html)、[第三轮阶段成绩](reports/wpk9-v2.html#latest)、[渐进组合与 400 手变招](reports/wpk9-v2-fusion.html)、[九种策略同桌赛](reports/wpk9-v2-round.html)和[逐手复盘](reports/wpk9-v2-hands.html)。
+
+用 `make wpk2-play` [和八席 AI 同桌](docs/wpk9-v2-offline.md#和八席模型同桌)，结算后可让 AI 从同一副牌、同一位置替打并查看首次分歧。房规 0 里点「换桌」可选渐进组合、自博弈防守、分街记忆防守、稳健防守、按桌调整、三代对抗等策略。用 `node tools/wpk9_play/graduation.mjs` 查看默认策略和三轮验收。用 `make wpk2-demo` 看六个静态示例，`make wpk2-fusion-demo` 查看渐进组合的读牌与权重，`make wpk2-match WPK2_ROOM=0` 在本地 Trainer 跑短赛。
+
+**[九人桌方舟实测](reports/wpk9-ark.md)** 已接入 DeepSeek V4.1 Flash 和 Kimi K3.2 Flash。首批同牌序对照共 24 手回放，33 次决策全部合法。默认训练不请求方舟。[交互看板](reports/wpk9-ark.html) · [接入、限额与密钥轮换](docs/wpk9-ark.md)
+
+**[九人桌 WPK9 v1.0 离线实验室](docs/wpk9-lab.md)** 支持有断点的翻前训练、外部 CFR 和 GTOpen 陪练、多人续局、公开历史适应、本地语言模型和六档房规联赛。用 `make wpk9-smoke` 检查环境，用 `make wpk9-cycle UNTIL=2` 连跑两代。当前研究候选均未晋级。[实验看板](reports/wpk9-v1.html) · [对战结果](reports/wpk9-v1.md) · [各阶段实现](versions/wpk9-v1/README.md)
+
 [视觉训练房](vision/README.md)支持本地 Trainer 九人模拟房的后台浏览器和 macOS 原生窗口截图识别、WPK9 决策、受控输入、离线回放与独立评分。默认只读。[后台浏览器验收报告](reports/vision-trainer-v1.md)记录了 10,800 手独立留出。[macOS 原生验收](reports/vision-macos-v1.md)单列只读、单步和连续自动对局。
 
 正式版本支持双人单挑 100 BB。[微扑克九人桌 v0.4.1](docs/wepoker9-v0.4.0.md)可在独立研究分支进行满桌求解、提前计算、五类陪练和历史回归，提供[本地天梯看板](reports/wepoker9-v0.4.0-arena.html)、[人群对照](reports/wepoker9-v0.4.0.md)与[最新求解诊断](reports/wepoker9-v0.4.1.md)，尚未启用为正式策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。

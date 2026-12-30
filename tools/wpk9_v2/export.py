@@ -1,0 +1,395 @@
+"""Make and re-test an allow-listed, local-only copy of the tested engine."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import stat
+import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[2]
+V = 'versions/wpk9-v2/'
+ENTRY = 'tools/wpk9_v2/engine.mjs'
+WORKER = 'build/wpk2e'
+SEQUENCE = 'tools/wpk9_session/cli.mjs'
+COMBINED = 'tools/wpk9_combined/cli.mjs'
+ADAPTIVE = 'build/wpk2_combined'
+FUSION = 'tools/wpk9_fusion/runtime.mjs'
+BALANCE = 'tools/wpk9_balance/play.mjs'
+EXECUTABLES = (WORKER,ADAPTIVE,'build/wpk2_memory','build/wpk2_fusion','build/wpk2_balance',
+               'build/wpk2_history','build/wpk2_public','build/wpk2_referee',
+               'build/wpk2_retry_fusion','build/wpk2_recall','build/wpk2_envelope','WPK9.command')
+NAME = 'WPK9-v2'
+
+
+def need(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def inventory(preview, sessions=False):
+    release = json.loads((ROOT/V/'release.json').read_bytes())
+    protocol = json.loads((ROOT/V/'evidence/protocol.json').read_bytes())
+    need(platform.system() == 'Darwin' and platform.machine() == 'arm64', 'expected Apple Silicon')
+    need([r['id'] for r in release['rooms']] == list(range(6)), 'missing room')
+    need([v['binary'] for v in protocol['tests'].values()] == [digest((ROOT/WORKER).read_bytes())]*7,
+         'this target packages the measured executable only')
+    paths = [ENTRY, WORKER, 'tools/wepoker9_worker.mjs', V+'examples/public.jsonl',
+             'build/wpk2_referee','WPK9.command']
+    paths.extend('tools/wpk9_play/'+name for name in
+                 ['server.mjs','match.mjs','notebook.mjs','population.mjs','lineup.mjs','contenders.mjs','defaults.mjs',
+                  'selection.mjs','graduation.mjs','index.html','style.css','app.mjs'])
+    paths.extend(['tools/wpk9_pool/controller.mjs','tools/wpk9_generations/seat.mjs',
+                  'tools/wpk9_recall/controller.mjs','tools/wpk9_envelope/controller.mjs',
+                  'tools/wpk9_selector/reader.mjs','tools/wpk9_selector/controller.mjs'])
+    if not preview or (ROOT/V/'pool/selected.json').is_file():
+        paths.extend(['tools/wpk9_selector/play.mjs',V+'selector/weights.json',V+'examples/selector.jsonl'])
+        subprocess.run(['node','tools/wpk9_selector/fit.mjs','verify'],cwd=ROOT,check=True)
+        paths.extend(['tools/wpk9_pool/play.mjs','build/wpk2_retry_fusion',V+'sparring/counter.json'])
+        paths.extend(['tools/wpk9_recall/play.mjs','build/wpk2_recall',
+                      V+'recall/calibrated.wpm',V+'recall/revised.json'])
+        subprocess.run(['node', 'tools/wpk9_recall/retest.mjs', 'verify'], cwd=ROOT, check=True)
+        paths.extend(['tools/wpk9_envelope/play.mjs','build/wpk2_envelope',V+'envelope/plan.json'])
+        subprocess.run(['node','tools/wpk9_envelope/study.mjs','verify','development'],cwd=ROOT,check=True)
+        safe=json.loads((ROOT/V/'envelope/development.json').read_bytes())['binary']
+        need(all(digest((ROOT/k).read_bytes())==h for k,h in safe.items()),'river assessment binary changed')
+        paths.extend(V+'pool/'+k for k in ['selected.json','design.json','snapshots.json',
+                                          'first.wph','second.wph','both2.wpk'])
+        candidate=json.loads((ROOT/V/'pool/screen.json').read_bytes())
+        need(all(digest((ROOT/'build'/k).read_bytes())==v for k,v in candidate['inputs']['binary'].items()),
+             'population binary mismatch')
+        subprocess.run(['node', 'tools/wpk9_pool/trial.mjs', 'verify', 'screen'], cwd=ROOT, check=True)
+    paths.extend([FUSION,'tools/wpk9_fusion/controller.mjs','build/wpk2_memory','build/wpk2_fusion',
+                  'tools/wpk9_session/cli.mjs',V+'examples/session.jsonl'])
+    paths.extend([BALANCE,'tools/wpk9_balance/controller.mjs','build/wpk2_balance',V+'examples/balance.jsonl'])
+    defense=json.loads((ROOT/V/'balance/plan.json').read_bytes())['inputs']
+    need(all(digest((ROOT/k).read_bytes())==h for k,h in defense['binary'].items()) and
+         digest((ROOT/'tools/wpk9_balance/controller.mjs').read_bytes())==
+         defense['source']['tools/wpk9_balance/controller.mjs'],'changed river defense')
+    fusion=json.loads((ROOT/V/'fusion/pilot.plan.json').read_bytes())
+    need(all(digest((ROOT/k).read_bytes())==h for k,h in fusion['inputs']['binary'].items()),
+         'changed mixture or observation engine')
+    roster=json.loads((ROOT/V/'round/plan.json').read_bytes())
+    measured=['models/t7pd.wpk','history/history.wph','table/table.wpt','table/paired.json',
+              'joint/history.wph','joint/joint.wpk','joint/fit.json','session/policy.json',
+              'models/t7px.wpk','sparring/deep.wpk','sparring/both.wpk']
+    need(roster['settings']['format']=='mixed-cash-v1' and
+         roster['sources']['networks']=={k:digest((ROOT/V/k).read_bytes()) for k in measured},
+         'same-table policy hashes changed')
+    paths.extend([V+'round/plan.json','tools/wpk9_joint/agent.mjs',*(V+k for k in measured)])
+    paths.extend([ADAPTIVE,'tools/wpk9_combined/controller.mjs',
+                  'tools/wpk9_session/controller.mjs','tools/wepoker9_stats.mjs',
+                  'build/wpk2_public',V+'history/history.wph',V+'session/policy.json'])
+    # The fusion host imports the sequential CLI, so keep that CLI usable
+    # in the minimal archive too, even before any final scores exist.
+    if sessions or not preview or SEQUENCE in paths:
+        p = json.loads((ROOT/V/'session/protocol.json').read_bytes())
+        for f in [WORKER,'build/wpk2_history']:
+            need(digest((ROOT/f).read_bytes())==p['executables'][f],'session engine changed')
+        need(digest((ROOT/V/'history/history.wph').read_bytes())==p['policy']['history'] and
+             p['policy']==json.loads((ROOT/V/'session/policy.json').read_bytes()),'changed observation layer')
+        paths.extend([SEQUENCE,'tools/wpk9_session/controller.mjs','tools/wepoker9_stats.mjs',
+                      'build/wpk2_public','build/wpk2_history', V+'examples/session.jsonl',
+                      V+'history/history.wph',V+'session/policy.json'])
+    if preview:
+        for f in ['combined/policy.json','fusion/protocol.json']:
+            if (ROOT/V/f).is_file():
+                paths.append(V+f)
+    if not preview:
+        paths.extend(['reports/wpk9-v2.html','reports/wpk9-v2-hands.html','reports/wpk9-v2-session.html',
+                      'reports/wpk9-v2-round.html','reports/wpk9-v2-fusion.html','reports/wpk9-v2-pool.html',
+                      'reports/wpk9-v2-finalist.html','reports/wpk9-v2-recall.html','reports/wpk9-v2.csv'])
+        subprocess.run(['node', 'tools/wpk9_pool/trial.mjs', 'verify', 'exam'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_recall/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_recall/trace.mjs', 'replay'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_envelope/study.mjs', 'verify', 'holdout'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_envelope/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        active=json.loads((ROOT/V/'envelope/match.json').read_bytes())['inputs']['binary']
+        need(all(digest((ROOT/k).read_bytes())==h for k,h in active.items()),'stress test binary changed')
+        paths.append('reports/wpk9-v2-envelope.html')
+        subprocess.run(['node','tools/wpk9_selector/trial.mjs','verify'],cwd=ROOT,check=True)
+        active=json.loads((ROOT/V/'selector/match.json').read_bytes())['inputs']['binary']
+        need(all(digest((ROOT/k).read_bytes())==h for k,h in active.items()),'selector worker changed')
+        paths.append('reports/wpk9-v2-selector.html')
+        temporal=json.loads((ROOT/V/'recall/duel.json').read_bytes())['inputs']['binary']
+        need(all(digest((ROOT/k).read_bytes())==h for k,h in temporal.items()),'temporal binary changed')
+        paths.extend([COMBINED,V+'combined/policy.json',V+'examples/combined.jsonl',
+                      V+'config/practice.json',V+'practice.json',V+'fusion/design.json',
+                      V+'fusion/protocol.json',V+'fusion/release.json',V+'finalist/release.json',
+                      V+'finalist/design.json',V+'finalist/protocol.json'])
+        candidate=json.loads((ROOT/V/'finalist/protocol.json').read_bytes())
+        need(all(digest((ROOT/k).read_bytes())==h for k,h in candidate['binary'].items()),
+             'finalist binary mismatch')
+        spec=json.loads((ROOT/V/'combined/protocol.json').read_bytes())
+        need(spec['binary']==digest((ROOT/ADAPTIVE).read_bytes()) and
+             spec['policy']==json.loads((ROOT/V/'combined/policy.json').read_bytes()),
+             'combined runtime changed')
+        if spec['policy']['mode']=='full':
+            paths.extend([V+'table/table.wpt',V+'table/paired.json'])
+        subprocess.run(['node', 'tools/wpk9_v2/release.mjs', 'check'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_v2/checks.mjs', '--session'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_combined/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_play/defaults.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_fusion/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_fusion/release.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_finalist/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_transfer/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_generations/study.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_balance/measure.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_balance/trial.mjs', 'verify'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_round/study.mjs', 'verify'], cwd=ROOT, check=True)
+    for r in release['rooms']:
+        p = Path(r['file'])
+        need(p.name == r['file'] and p.suffix == '.wpk' and r['engine'] == 'wpk2e',
+             'unrecognized model path')
+        path = V+'models/'+p.name
+        need(digest((ROOT/path).read_bytes()) == r['sha256'] and all(
+            protocol['tests'][k]['weights'] == r['sha256'] for k in r['experiments']), 'weight digest mismatch')
+        if preview:
+            r['status'] = 'research'
+        paths.append(path)
+    files = {name: (ROOT/name).read_bytes() for name in sorted(set(paths))}
+    if COMBINED in files:
+        states = {}
+        for key in ('plain','heads'):
+            bench = json.loads((ROOT/V/('combined/'+key+'.json')).read_bytes())
+            states[key] = {k:bench[k] for k in ('decision','replayed','records')}
+        files[V+'combined/status.json'] = (json.dumps(states,ensure_ascii=False,indent=2)+'\n').encode()
+    if SEQUENCE in files and not preview:
+        outcomes=json.loads((ROOT/V/'session/session.json').read_bytes())
+        statement=outcomes['decision']['result']
+        need(statement in ('pass','reject','insufficient'),'unknown session result')
+        files[V+'session/status.json']=(json.dumps({
+            'experiment':'session','result':statement,'checks':outcomes['decision']['checks'],
+            'replayed':outcomes['replayed'],'records':outcomes['records']
+        },ensure_ascii=False,indent=2)+'\n').encode()
+    files[V+'release.json'] = (json.dumps(release, ensure_ascii=False, indent=2)+'\n').encode()
+    preamble = '# 考试中使用的预览版\n\n本包未附成绩，全部房规按研究状态处理。\n\n' if preview else ''
+    files['README.md'] = (preamble+(ROOT/'docs/wpk9-v2-offline.md').read_text()).encode()
+    files['SHA256SUMS'] = ''.join(digest(data)+'  '+name+'\n' for name,data in sorted(files.items())).encode()
+    return files
+
+
+def checkpoint_files():
+    """Export the two completed decision stages without claiming graduation."""
+    files = inventory(True)
+    need(not (ROOT/V/'finalist/release.json').exists(), 'use full export for a finished trial')
+    checks = [
+        'wpk9_v2/release.mjs check', 'wpk9_play/defaults.mjs verify',
+        'wpk9_fusion/trial.mjs verify', 'wpk9_fusion/release.mjs verify',
+        'wpk9_pool/trial.mjs verify exam', 'wpk9_combined/trial.mjs verify',
+        'wpk9_finalist/trial.mjs verify versions/wpk9-v2/finalist normal',
+        'wpk9_finalist/trial.mjs verify versions/wpk9-v2/finalist fusion',
+        'wpk9_v2/summary.mjs reports/wpk9-v2.csv --available --check'
+    ]
+    for test in checks:
+        subprocess.run(['node', *('tools/'+test).split()], cwd=ROOT, check=True)
+    for name in ['release','config/practice','practice','fusion/design','fusion/protocol','fusion/release',
+                 'finalist/protocol','finalist/design']:
+        path = V+name+'.json'
+        files[path] = (ROOT/path).read_bytes()
+    candidate = json.loads(files[V+'finalist/protocol.json'])
+    need(all(digest((ROOT/k).read_bytes())==h for k,h in candidate['binary'].items()),
+         'wrong finalist binary')
+    need(json.loads((ROOT/V/'finalist/fusion.json').read_bytes())['decision']['result']=='reject',
+         'unexpected third round state')
+    for name in ['.html','.md','.csv','-fusion.html','-pool.html','-round.html','-hands.html','-session.html']:
+        path = 'reports/wpk9-v2'+name
+        files[path] = (ROOT/path).read_bytes()
+    files[COMBINED] = (ROOT/COMBINED).read_bytes()
+    files[V+'examples/combined.jsonl'] = (ROOT/V/'examples/combined.jsonl').read_bytes()
+    files['README.md'] = ('# WPK9 v2 阶段实测包\n\n打开 WPK9.command 练习，打开 reports/wpk9-v2.html 查阅成绩。'
+        '第三轮已完成四项中的两项，其中一项未通过，默认保留静态研究桌。包内只附已完成的报告。'
+        '下方完整版说明中提到的另外几项长测不在本包内。\n\n'+(ROOT/'docs/wpk9-v2-offline.md').read_text()).encode()
+    files.pop('SHA256SUMS')
+    files['SHA256SUMS'] = ''.join(digest(data)+'  '+name+'\n' for name,data in sorted(files.items())).encode()
+    return files
+
+
+def package(files, target, checkpoint=False):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    need(not target.exists(), 'specify a new archive')
+    with TemporaryDirectory(dir=target.parent) as temp:
+        output = Path(temp)/target.name
+        with ZipFile(output,'x') as z:
+            for name,data in sorted(files.items()):
+                info = ZipInfo(NAME+'/'+name, (2026,12,29,0,0,0))
+                info.create_system = 3
+                info.external_attr = (stat.S_IFREG | (0o755 if name in EXECUTABLES else 0o644)) << 16
+                z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+        env = {k: os.environ[k] for k in ('PATH','LANG','TMPDIR') if k in os.environ}
+        subprocess.run(['/usr/bin/unzip','-q',str(output.resolve())], cwd=temp, env=env, check=True)
+        cwd = Path(temp)/NAME
+        with ZipFile(output) as z:
+            need(sorted(z.namelist()) == sorted(NAME+'/'+k for k in files), 'unexpected member')
+        for f,b in files.items():
+            need((cwd/f).read_bytes() == b,'round trip mismatch')
+            need(os.access(cwd/f,os.X_OK) == (f in EXECUTABLES), 'bad executable flag for '+f)
+        def run(args, buf=b''):
+            step = subprocess.run(args, input=buf, cwd=cwd, env=env, stdout=subprocess.PIPE)
+            if step.returncode:
+                last = step.stdout.decode('utf-8', errors='replace').strip().splitlines()
+                tail = last[-1][:250] if last else 'no response'
+                raise RuntimeError(f'Package check failed for {args}, exit {step.returncode}, {tail}')
+            return step.stdout
+        run(['/usr/bin/shasum','-a','256','-c','SHA256SUMS'])
+        specs = [json.loads(x) for x in run(['node',ENTRY,'--list']).splitlines()]
+        need(specs == json.loads(files[V+'release.json'])['rooms'], 'incorrect models')
+        data = files[V+'examples/public.jsonl']
+        sample = json.loads(data.splitlines()[0])
+        for room in specs:
+            q = dict(sample, profile=room['profile'], mode=room['mode'])
+            data += (json.dumps(q)+'\n').encode()
+        results = [json.loads(x) for x in run(['node',ENTRY], data).splitlines()]
+        need(len(results)==len(data.splitlines()) and [r['panel'] for r in results[-6:]]==list(range(6)),
+             'room routing')
+        need(all(r['action'] in r['actions'] and not r['limited'] and not r.get('fallback')
+                 and r['version']==specs[r['panel']]['file'] for r in results), 'engine verification')
+        if 'build/wpk2_history' in files:
+            session=[json.loads(x) for x in run(['node',SEQUENCE],files[V+'examples/session.jsonl']).splitlines()]
+            need(len(session)==16 and session[-1]['adapted'] and session[-1]['historyHands']==14 and
+                 session[-1]['action']=='x' and session[-1]['baseAction']=='r116' and
+                 all(r['completed'] and r['hand']==i+1 for i,r in enumerate(session[1:-1])),
+                 'sequential replay failed')
+            results.append(session[-1])
+        dynamic=[json.loads(x) for x in run(['node',FUSION],files[V+'examples/session.jsonl']).splitlines()]
+        test=dynamic[-1]
+        limits=test['fusion']
+        need(len(dynamic)==16 and test['historyHands']==limits['observed']==14 and
+             test['action'] in test['actions'] and not test['limited'] and limits['considered']
+             and 0<limits['weight']<1 and limits['tv']<=limits['tvBudget']+1e-6
+             and limits['cost']<=limits['costBudget']+1e-5,'unprotected adaptive decision')
+        results.append(test)
+        protect = [json.loads(x) for x in run(['node',BALANCE],files[V+'examples/balance.jsonl']).splitlines()]
+        decision = protect[-1]
+        cert = decision['balance']
+        need(len(protect)==16 and decision['historyHands']==cert['observed']==14 and
+             decision['action'] in decision['actions'] and not decision.get('fallback') and
+             not decision['limited'] and cert['hands']==1081 and cert['steps']==160 and
+             cert['worst']>=cert['lower']-cert['budget']-1e-6 and cert['worst']<=cert['upper']+1e-6,
+             'river strategy replay failed')
+        results.append(decision)
+        if 'tools/wpk9_pool/play.mjs' in files:
+            trained = json.loads(files[V+'pool/selected.json'])['ids']
+            for mode in ['fixed','memory','river']:
+                key = 'balance' if mode=='river' else 'session'
+                table = run(['node','tools/wpk9_pool/play.mjs',mode],files[V+'examples/'+key+'.jsonl'])
+                sample = json.loads(table.splitlines()[-1])
+                need(sample['mode']==trained[mode] and sample['historyHands']==14 and
+                     sample['action'] in sample['actions'] and not sample.get('fallback') and
+                     not sample['limited'],'self-play decision failed')
+                if mode=='river':
+                    need(sample['balance']['hands']==1081,'self-play river solve failed')
+                results.append(sample)
+            event = run(['node','tools/wpk9_selector/play.mjs'],files[V+'examples/selector.jsonl'])
+            chosen = json.loads(event.splitlines()[-1])
+            need(chosen['mode']=='selector' and chosen['fusion']['selector']['hands']==28 and
+                 chosen['fusion']['selector']['expert']=='memory1' and chosen['action']=='r39' and
+                 chosen['action'] in chosen['actions'] and not chosen.get('fallback') and
+                 not chosen['limited'],'table selector example failed')
+            results.append(chosen)
+            for strategy in ['recall','envelope']:
+                executable = 'tools/wpk9_'+strategy+'/play.mjs'
+                table = run(['node',executable],files[V+'examples/balance.jsonl'])
+                sample = json.loads(table.splitlines()[-1])
+                need(sample['mode']==trained['river'] and sample['historyHands']==14 and
+                     sample['action'] in sample['actions'] and not sample.get('fallback') and
+                     not sample['limited'] and sample['balance']['hands']==1081,'new defense example failed')
+                if strategy=='envelope':
+                    e = sample['balance']['envelope']
+                    need('proof' not in e and e['after']['bound']<=sample['balance']['budget']+1e-6,
+                         'unexpected range risk')
+                results.append(sample)
+        if COMBINED in files:
+            rounds = [json.loads(x) for x in run(['node',COMBINED],files[V+'examples/combined.jsonl']).splitlines()]
+            need(len(rounds)>=12 and rounds[-1]['route']=='multi' and rounds[-1]['known']>0 and
+                 not rounds[-1]['limited'] and rounds[-1]['action'] in rounds[-1]['actions'] and
+                 rounds[-1]['historyHands']==len(rounds)-2,'combined decision example failed')
+            results.append(rounds[-1])
+        play_script = b"""
+import {Practice} from './tools/wpk9_play/match.mjs'
+const g = new Practice()
+try {
+  const first = await g.accept({revision:0,op:'start',room:0,depth:100,style:'mixed'})
+  const end = await g.accept({revision:first.revision,op:'watch'})
+  if(end.observed!==1||end.final.invalid||end.final.first)throw Error('bad mixed practice table')
+  const start = await g.accept({revision:end.revision,op:'start',room:0,depth:100,
+    style:'round',substitute:'jointFull'})
+  const last = await g.accept({revision:start.revision,op:'watch'})
+  if(last.observed!==1||last.final.invalid||last.final.first||last.lineup[0]!=='jointFull'||
+     new Set(last.lineup).size!==9)throw Error('bad nine-policy practice table')
+  const dynamic = await g.accept({revision:last.revision,op:'start',style:'fusion',room:0,depth:100})
+  const played = await g.accept({revision:dynamic.revision,op:'play',action:'f'})
+  const book = g.notebook()
+  if(book.rows.length!==1||!played.done||played.final.invalid)throw Error('invalid practice save')
+  const reset = await g.resume({revision:played.revision,op:'resume',notebook:book})
+  const check = await g.accept({revision:reset.revision,op:'watch'})
+  if(check.final.invalid||check.carried!==1||check.observed!==2||check.remembered!==1||
+     check.final.reviews[0].fusion.observed!==1)throw Error('invalid practice resume')
+  let cursor=check
+  if(cursor.pool){
+    for(const style of ['population','guarded','calibrated','envelope','selector']){
+      const table=await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})
+      const hand=await g.accept({revision:table.revision,op:'play',action:'f'})
+      const notebook=g.notebook()
+      if(table.model!==table.pool[style]||hand.final.invalid||notebook.rows.length!==1)
+        throw Error('bad self-play practice table '+style)
+      const restored=await g.resume({revision:hand.revision,op:'resume',notebook})
+      cursor=await g.accept({revision:restored.revision,op:'watch'})
+      if(cursor.final.invalid||cursor.carried!==1||cursor.observed!==2||cursor.style!==style||
+         cursor.status!=='research'||cursor.final.reviews[0].fusion.observed!==1)
+        throw Error('bad self-play practice resume '+style)
+      if(['calibrated','envelope'].includes(style)&&cursor.final.reviews[0].fusion.seats.some(s=>s.postWeights?.length!==3))
+        throw Error('missing preflop or postflop memory')
+      if(style==='selector'&&cursor.final.reviews[0].fusion.selector.expert!=='origin')
+        throw Error('unexpected early strategy change')
+    }
+    const table=await g.accept({revision:cursor.revision,op:'start',style:'generations',
+      room:0,depth:100,substitute:'river2'})
+    const result=await g.accept({revision:table.revision,op:'watch'})
+    if(!result.done||result.final.invalid||result.observed!==1||result.lineup[0]!=='river2'||
+       new Set(result.lineup).size!==9)throw Error('invalid three-generation match')
+  }
+} finally {g.close()}
+"""
+        run(['node','--input-type=module'],play_script)
+        sample_run=run(['./WPK9.command','--check'])
+        need(sample_run.startswith(b'PASS practice replay '),'unable to play duplicate hand')
+        choice=json.loads(run(['node','tools/wpk9_play/selection.mjs']))
+        final=json.loads(run(['node','tools/wpk9_play/graduation.mjs']))
+        if V+'practice.json' in files:
+            approved=json.loads(files[V+'fusion/release.json'])
+            need(choice==approved['selection'] and test['mode']==approved['policy'],'default changed')
+            if checkpoint:
+                need(choice==final and not final['accepted'] and final['style']=='static' and
+                     V+'finalist/release.json' not in files,'checkpoint promoted')
+            else:
+                last=json.loads(files[V+'finalist/release.json'])['choice']
+                need(last==final['third'] and final['style']==(last['style'] if last['promote'] else choice['style']),
+                     'graduation mismatch')
+        else:
+            need(choice==final==dict(style='static',accepted=[],verdicts=None),'preview promoted')
+        status='validated_offline' if final['accepted'] else 'research'
+        need(sample_run.decode().strip().endswith(' '+final['style']+' '+status),'wrong default table')
+        print(sample_run.decode().strip())
+        os.link(output,target)
+    print('PASS',target,target.stat().st_size,'bytes',len(results),'decisions',digest(target.read_bytes()))
+
+
+if __name__ == '__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('output',type=Path)
+    modes=ap.add_mutually_exclusive_group()
+    modes.add_argument('--preview',action='store_true',help='weights and examples only, always marked research')
+    modes.add_argument('--checkpoint',action='store_true',help='two completed stages and partial third-round evidence')
+    ap.add_argument('--sessions',action='store_true',help='compatibility option, the demo is now always included')
+    args=ap.parse_args()
+    package(checkpoint_files() if args.checkpoint else inventory(args.preview,args.sessions),
+            args.output.resolve(),args.checkpoint)

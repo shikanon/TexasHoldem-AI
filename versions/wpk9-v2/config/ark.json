@@ -1,0 +1,13 @@
+{
+  "seed": 59127972,
+  "room": 0,
+  "blocks": 2,
+  "hands": 3,
+  "rotations": 1,
+  "timeoutMs": 20000,
+  "maxTokens": 64,
+  "maxCalls": 32,
+  "maxTotalTokens": 20000,
+  "role": "neutral",
+  "mode": "llm"
+}

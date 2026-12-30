@@ -1,0 +1,1 @@
+{"version":"wpk2-drift-1","seed":1469930195,"groups":24,"episodes":192,"hands":160,"cap":96,"hazard":0.012,"model":"versions/wpk9-v2/models/t7pd.wpk","layer":"versions/wpk9-v2/history/history.wph","policies":["versions/wpk9-v2/sparring/base.wpk","versions/wpk9-v2/sparring/student.wpk","versions/wpk9-v2/sparring/seeker.wpk"]}

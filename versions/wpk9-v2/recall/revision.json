@@ -1,0 +1,57 @@
+{
+  "format": "wpk2-recall-revision-1",
+  "holdout": {
+    "seed": 1572720443,
+    "chunks": 48,
+    "episodes": 128,
+    "hands": 480,
+    "players": [
+      "sparring/base",
+      "snapshots/n4",
+      "snapshots/n6",
+      "snapshots/n7",
+      "pool/seeker2",
+      "pool/value2"
+    ]
+  },
+  "training": {
+    "seed": 1682671140,
+    "factors": [
+      2,
+      5,
+      10
+    ],
+    "regularizer": 0.06,
+    "start": 32,
+    "end": 60,
+    "epochs": 12,
+    "choice": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "targets": [
+      "combined",
+      "changes20",
+      "lateStable"
+    ]
+  },
+  "tests": {
+    "public": [
+      "combined",
+      "lateStable",
+      "changes20"
+    ],
+    "thresholds": [
+      0,
+      -0.001,
+      -0.001
+    ],
+    "family": 3,
+    "external": {
+      "betterThanOriginal": true,
+      "marginVsMedium": 0.0005
+    },
+    "changeDefault": false
+  }
+}
