@@ -2,6 +2,95 @@
 
 **[WPK9 v2 九人桌本地 AI](versions/wpk9-v2/README.md)** 用历代自博弈策略训练估值和对手行为网络，在关键局面做多人续局搜索。渐进组合根据每个座位的公开历史修正判断，限制针对性调整的幅度。大模型、外部 CFR 和指南策略只作陪练。涵盖六套模拟房规，未连接真实平台。主场暂未有版本通过全部条件，默认静态研究桌。
 
+## 九人桌 AI 决策链路
+
+[架构与对战分析](reports/wpk9-architecture.md) · [查看高清总图](reports/wpk9-architecture.svg) · [交互决策图](reports/wpk9-architecture.html)
+
+静态版只用当前手的信息。全桌观察会用已经结算的公开行动修正对手模型。渐进组合先计算基础打法，历史证据充足时再计算针对性打法，按预测的可靠程度调整两者的比例。
+
+![九人桌 AI 从当手信息、逐席历史到动作选择与结算反馈的三种路径](reports/wpk9-architecture.svg)
+
+<details>
+<summary><strong>一手牌如何决策</strong> · 范围推断、续局搜索、历史修正与动作抽样</summary>
+
+渐进组合和第一代自博弈组合共用这套流程。个人记忆按座位更新。按桌调整只在两手之间选择模型，最早第 12 手切换。证据不足或针对性搜索未被采用时，保留基础概率。
+
+```mermaid
+flowchart TB
+  H["前序手牌结算 · 仅公开行动"] --> P["分开记录八席 · 12 类机会与命中"]
+  P --> I["个人信任度 · 短中长记忆 · 变招重置"]
+  P --> K["可选整桌识别 · 仅在两手之间切换"]
+  K --> A["本手固定采用一种模型与历史条件层"]
+  X["己方底牌 · 公共牌 · 行动顺序 · 余额 · 房规"] --> B["合法动作与网络估值"]
+  A --> B
+  B --> Q{"该局面需要续局搜索吗"}
+  Q -->|需要| S["按下注推断范围 · 同牌推演各动作"]
+  Q -->|无需| N["直接使用网络分布"]
+  S --> R["基础概率 P"]
+  N --> R
+  S -->|有证据且预算充足| T["按席修正范围 · 第二次续局"]
+  N -->|符合多人翻前条件| U["全桌翻前增量估值"]
+  I --> T
+  I --> U
+  T --> C["针对性概率 Q"]
+  U --> C
+  C --> G["按信任度混合 · 限概率偏移与局部损失"]
+  R --> G
+  I --> G
+  G --> D["合法性校验 · 按概率选动作"]
+  D -->|下一决策| X
+  D -->|本手结束| H
+```
+
+[逐席记忆](include/wpk9_fusion/memory.hpp) · [概率混合与保护](include/wpk9_fusion/protect.hpp) · [整桌切换规则](tools/wpk9_selector/reader.mjs)
+
+</details>
+
+<details>
+<summary><strong>策略如何训练和晋级</strong> · 自博弈、独立考官与同牌轮座对照</summary>
+
+主模型使用本地模拟数据训练。外部 CFR、规则策略和大模型负责陪练。每轮按预设条件综合评估扣费后收益、最差 5% 百手场的平均损失和响应时间。
+
+```mermaid
+flowchart TB
+  subgraph Learn["离线训练"]
+    A["本地模拟牌局 · 历代策略互打"] --> B["估值网络 · 行为网络"]
+    A --> C["公开行为训练样本"]
+    B --> D["主场基线 t7pd"]
+    B --> E["针对早期模型训练的 both"]
+    C --> F["历史条件层 · 翻前全桌估值"]
+  end
+  subgraph Run["九人桌候选"]
+    D --> S["静态 · 单挑观察 · 全桌观察"]
+    D --> G["渐进组合 origin"]
+    E --> M["第一代组合 memory1"]
+    F -->|观察版| S
+    F --> G
+    F --> M
+    G --> R["按桌调整 · 每手选择一套"]
+    M --> R
+    M --> H["可选河牌防守 river1"]
+  end
+  O["受限 CFR · 规则风格 · 独立考官 · 变招对手"] --> T["同牌序轮座对照"]
+  S --> T
+  G --> T
+  M --> T
+  H -->|复测| T
+  R -. 收益待测 .-> T
+  T --> V["分阵容净收益 · 差场损失 · 响应时间"]
+  V --> W["三轮预设晋级规则"]
+  W --> X["主场保留静态研究版"]
+  L["DeepSeek · Kimi · Qwen"] --> Y["单列的陪练与接入检查"]
+```
+
+[训练配方](versions/wpk9-v2/config/training.json) · [晋级规则](tools/wpk9_play/graduation.mjs) · [独立验收结果](reports/wpk9-experiments.md)
+
+</details>
+
+要比较不同版本，下载后在浏览器打开 [`reports/wpk9-architecture.html`](reports/wpk9-architecture.html)。可切换 7 种策略，查看各自的决策路径、同牌收益和区间。按桌调整只完成了功能检查，收益对照待测。
+
+## 九人桌实验与复现
+
 **[九人桌实验总报告](reports/wpk9-experiments.md)** 记录从 v1 到 v2 的研究过程，汇总 32 组 v2 对照，其中 17 组为正式比较。附逐组统计记录、阵容敏感性分析与未完成项。运行 `make wpk2-checkpoint-verify` 复核当前阶段。
 
 [主场实测](reports/wpk9-v2.md) · [350 行数据 CSV](reports/wpk9-v2.csv) · [训练与复现](docs/wpk9-v2.md)
@@ -15,6 +104,8 @@
 **[九人桌 WPK9 v1.0 离线实验室](docs/wpk9-lab.md)** 支持有断点的翻前训练、外部 CFR 和 GTOpen 陪练、多人续局、公开历史适应、本地语言模型和六档房规联赛。用 `make wpk9-smoke` 检查环境，用 `make wpk9-cycle UNTIL=2` 连跑两代。当前研究候选均未晋级。[实验看板](reports/wpk9-v1.html) · [对战结果](reports/wpk9-v1.md) · [各阶段实现](versions/wpk9-v1/README.md)
 
 [视觉训练房](vision/README.md)支持本地 Trainer 九人模拟房的后台浏览器和 macOS 原生窗口截图识别、WPK9 决策、受控输入、离线回放与独立评分。默认只读。[后台浏览器验收报告](reports/vision-trainer-v1.md)记录了 10,800 手独立留出。[macOS 原生验收](reports/vision-macos-v1.md)单列只读、单步和连续自动对局。
+
+## 其他版本与永久基准
 
 正式版本支持双人单挑 100 BB。[微扑克九人桌 v0.4.1](docs/wepoker9-v0.4.0.md)可在独立研究分支进行满桌求解、提前计算、五类陪练和历史回归，提供[本地天梯看板](reports/wepoker9-v0.4.0-arena.html)、[人群对照](reports/wepoker9-v0.4.0.md)与[最新求解诊断](reports/wepoker9-v0.4.1.md)，尚未启用为正式策略。根据开局人数和完整规则选择，不会因某一街只剩两人而切换成单挑模型。见[场景与版本目录](versions/README.md)。
 
