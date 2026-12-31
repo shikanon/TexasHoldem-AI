@@ -15,6 +15,9 @@ if [[ ! -x build/wpk2e || ! -x build/wpk2_referee || ! -x build/wpk2_public || !
     printf '%s\n' '缺少可运行的本机引擎。请解压完整包，或在源码目录运行 make wpk2-play。'
     exit 1
 fi
+# Let macOS perform its first launch checks before the 250 ms history
+# deadline. EOF creates no observations and the process exits immediately.
+./build/wpk2_memory </dev/null
 if [[ "$1" == "--check" ]]; then
     exec node tools/wpk9_play/server.mjs --check
 fi
