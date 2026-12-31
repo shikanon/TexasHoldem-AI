@@ -340,13 +340,13 @@ def checkpoint_files():
     for key, extras, runtime, label in [
         ('response', ['path','branch'], ['tools/wpk9_response/controller.mjs','tools/wpk9_response/model.json'],
          'V5 翻前应对'),
-        ('focus', ['calibration','shadow'], ['tools/wpk9_focus/controller.mjs','tools/wpk9_focus/tail.mjs',
+        ('focus', ['calibration','shadow','runouts'], ['tools/wpk9_focus/controller.mjs','tools/wpk9_focus/tail.mjs',
          'tools/wpk9_focus/model.json','build/wpk2_focus'], 'V6 重点复核')
     ]:
         prefix = 'reports/wpk9-'+key
         if not (ROOT/(prefix+'-match.json')).exists():
             continue
-        for tool in ['report','tables']+(['path'] if key=='response' else ['calibrate','shadow']):
+        for tool in ['report','tables']+(['path'] if key=='response' else ['calibrate','shadow','runouts']):
             subprocess.run(['node','tools/wpk9_'+key+'/'+tool+'.mjs','check'],cwd=ROOT,check=True)
         for suffix in ['.md','-match.json']+['-'+x+'.json' for x in extras]:
             path = prefix+suffix

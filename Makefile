@@ -228,6 +228,12 @@ wpk2-focus-check: wpk2-focus-build build/wpk2_referee build/wpk2e
 	node tests/wpk2_focus_policy.mjs
 	node tests/wpk2_focus_trial.mjs
 	node tests/wpk2_focus_play.mjs
+	node tests/wpk2_focus_shadow.mjs
+	node tools/wpk9_focus/report.mjs check
+	node tests/wpk2_focus_report.mjs
+	node tools/wpk9_focus/shadow.mjs check
+	node tools/wpk9_focus/runouts.mjs check
+	node tools/wpk9_focus/tables.mjs check
 .PHONY: wpk2-guard-build
 wpk2-guard-build: wpk2-context-build build/wpk2_guard4
 build/wpk2_guard_ablation: tools/wpk9_guard/ablation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)
