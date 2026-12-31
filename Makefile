@@ -230,6 +230,11 @@ wpk2-guard-check: wpk2-guard-build build/wpk2_referee build/wpk2e build/wpk2_gua
 	node tests/wpk2_guard_play.mjs
 	node tests/wpk2_guard_ablation.mjs
 	node tools/wpk9_guard/ablation.mjs check
+	node tests/wpk2_guard_diagnose.mjs
+	node tools/wpk9_guard/diagnose.mjs check
+	node tools/wpk9_guard/report.mjs check
+	node tests/wpk2_guard_report.mjs
+	node tools/wpk9_guard/tables.mjs check
 wpk2-play wpk2-package wpk2-play-check: build/wpk2_guard4
 build/wpk2_context: tools/wpk9_context/worker.cpp tools/wpk9_context/continuation.hpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@

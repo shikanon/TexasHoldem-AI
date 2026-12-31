@@ -333,7 +333,9 @@ def audit(folder):
             def deltas(label):
                 s = scores['panels'][label]
                 return (s[k] if k in s else s['windows'][k])['delta'][arm]['diffs']
-            compare([x-y for x,y in zip(deltas('Gradual'),deltas('Abrupt'))],
+            # JS serializes exact zero and whole-valued rates as integers,
+            # while paired() uses floating-point BB/100 for every block.
+            compare([float(x-y) for x,y in zip(deltas('Gradual'),deltas('Abrupt'))],
                     speed[k][arm]['diffs'],'paired change-speed effect')
     for label in PANELS:
         compare(first[label],saved['guard'][label],label+' first')

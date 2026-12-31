@@ -321,6 +321,19 @@ def checkpoint_files():
                  for k in files if k.startswith('tools/wpk9_context/')),
              'practice context policy differs from the evaluated version')
         context = ' [V1、V2、V3 独立长局验收](reports/wpk9-context.md)包含同起点复测及多人底池结果。'
+    if (ROOT/'reports/wpk9-guard-match.json').exists():
+        for tool in ('report','tables','ablation'):
+            subprocess.run(['node', 'tools/wpk9_guard/'+tool+'.mjs', 'check'], cwd=ROOT, check=True)
+        for suffix in ['.md','-match.json','-drift.json','-ablation.json','-ablation.md']:
+            path = 'reports/wpk9-guard'+suffix
+            files[path] = (ROOT/path).read_bytes()
+        trial = json.loads(files['reports/wpk9-guard-match.json'])['plan']
+        hashes = {**trial['inputs']['sources'],**trial['extension']['code']}
+        need(all(digest(files[k]) == h for k,h in hashes.items() if k in files) and
+             all(k in hashes for k in files if k.startswith('tools/wpk9_guard/')) and
+             all('build/'+k in hashes for k in ['wpk2_guard4','wpk2_context','wpk2_fusion','wpk2_memory']),
+             'V4 package mismatch')
+        context += ' [V4 变招应对](reports/wpk9-guard.md)包含突变与渐变对照和首次改变动作的收益拆分。'
     files['README.md'] = ('# WPK9 v2 阶段实测包\n\n打开 WPK9.command 练习，打开 reports/wpk9-v2.html 查阅成绩。'+context+
         '可选研究桌见 [全量历史训练](reports/wpk9-full.md)、[后台学习](reports/wpk9-offline.md)、[概率校准](reports/wpk9-recalibrated.md)、[渐进贝叶斯](reports/wpk9-hybrid.md)、[动态贝叶斯](reports/wpk9-adaptive.md) 和 [分阶段贝叶斯](reports/wpk9-bayes.md)。'
         '第三轮已完成四项中的两项，其中一项未通过，默认保留静态研究桌。包内只附已完成的报告。'

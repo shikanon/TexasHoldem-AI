@@ -4,6 +4,8 @@
 
 ## 九人桌 AI 决策链路
 
+**[V4 独立验收](reports/wpk9-guard.md)**　40 组新牌序、每场 500 手，共 24 万次结算。V4 与原渐进组合只有一场出现动作分歧，尚无稳定超过原版的证据。[多人搜索拆分](reports/wpk9-guard-ablation.md) 另列采样和风险惩罚各自的影响。
+
 [架构与对战分析](reports/wpk9-architecture.md) · [查看高清总图](reports/wpk9-architecture.svg) · [交互决策图](reports/wpk9-architecture.html)
 
 静态版只用当前手的信息。全桌观察会用已经结算的公开行动修正对手模型。渐进组合先计算基础打法，历史证据充足时再计算针对性打法，按预测的可靠程度调整两者的比例。
