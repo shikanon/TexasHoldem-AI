@@ -219,13 +219,17 @@ build/wpk2_guard4: tools/wpk9_guard/worker.cpp build/common.o $(WPK9_CORE) $(for
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
 .PHONY: wpk2-guard-build
 wpk2-guard-build: wpk2-context-build build/wpk2_guard4
+build/wpk2_guard_ablation: tools/wpk9_guard/ablation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
 .PHONY: wpk2-guard-check
-wpk2-guard-check: wpk2-guard-build build/wpk2_referee build/wpk2e
+wpk2-guard-check: wpk2-guard-build build/wpk2_referee build/wpk2e build/wpk2_guard_ablation
 	node tests/wpk2_guard_drift.mjs
 	node tests/wpk2_guard_edge.mjs
 	node tests/wpk2_guard_trial.mjs
 	node tests/wpk2_guard_policy.mjs
 	node tests/wpk2_guard_play.mjs
+	node tests/wpk2_guard_ablation.mjs
+	node tools/wpk9_guard/ablation.mjs check
 wpk2-play wpk2-package wpk2-play-check: build/wpk2_guard4
 build/wpk2_context: tools/wpk9_context/worker.cpp tools/wpk9_context/continuation.hpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@

@@ -29,7 +29,9 @@ flowchart TD
 
 **[V1、V2、V3 与原渐进组合的独立长局验收](reports/wpk9-context.md)**　64 组新牌序，每组 500 手，四套阵容五版共 64 万手。V2 变招后领先 33.22 BB/100，六项同时 95% 区间 [−12.11, +78.55]，全程多人底池贡献低 1.74，稳定桌低 51.37。三版均未通过验收。报告包含同筹码、同历史续打 300 手的复测。
 
-在练习桌「换桌」选房规 0，可以分别试用以下三版。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
+**[V3 多人翻牌推演拆分](reports/wpk9-guard-ablation.md)**　在 24 组相同的手牌和翻牌上，分别比较三人和四人底池。改变续局采样平均移动 1.232 个百分点的动作概率，额外压力扣分移动 0.160 个百分点。这组固定局面尚未显示稳定收益提升。
+
+在练习桌「换桌」选房规 0，可以分别试用各版本。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
 
 ```mermaid
 flowchart TD
