@@ -193,6 +193,21 @@ def check_series(totals,counts,metric,hands,main=False):
             compare(paired(d,hands,protect),r,arm+' contrasts')
 
 
+def speed_contrast(rows,n):
+    """Within-block difference-in-differences, on the same 200-hand history
+    within each arm. This is descriptive and does not change the two tests.
+    Positive values mean a larger advantage under gradual than abrupt change.
+    """
+    result = {}
+    for arm in ARMS[1:]:
+        a,g = rows
+        columns = [g[arm],g['active'],a[arm],a['active']]
+        check(all(len(x)==40 for x in columns),'incomplete speed comparison')
+        differences = [(x-y)-(u-v) for x,y,u,v in zip(*columns)]
+        result[arm] = paired(differences,n)
+    return result
+
+
 def audit(folder):
     c, saved = manifest(folder)
     check(c['lineups']==PANELS and list(c['arms'])==ARMS and c['blocks']==40 and
@@ -310,6 +325,16 @@ def audit(folder):
                         out['delta'][arm] = paired([x-y for x,y in zip(values,by_arm['active'])],n)
     for (k,arm),ts in times.items():
         compare(latency(ts,c['budget_ms']),scores[k][arm],k+' '+arm)
+    speed = {}
+    for k in ('post','postMulti','early','mid','late'):
+        lo,hi = WINDOWS[k]
+        speed[k] = speed_contrast([cells['Abrupt',k],cells['Gradual',k]],hi-lo)
+        for arm in ARMS[1:]:
+            def deltas(label):
+                s = scores['panels'][label]
+                return (s[k] if k in s else s['windows'][k])['delta'][arm]['diffs']
+            compare([x-y for x,y in zip(deltas('Gradual'),deltas('Abrupt'))],
+                    speed[k][arm]['diffs'],'paired change-speed effect')
     for label in PANELS:
         compare(first[label],saved['guard'][label],label+' first')
         compare(dict(stages[label]),saved['guard'][label]['stages'],label+' stages')
@@ -318,7 +343,7 @@ def audit(folder):
     return dict(planHash=saved['planHash'],controlsHash=control_hash,verified=verified,
                 pairedChecks=paired_checks,panelChecks=panel_checks,matchedPrefixHands=prefix,
                 deals=len(used)-previous,prior=prior,overlap=0,firstChange=first,
-                contributions=contributions)
+                contributions=contributions,speed=speed)
 
 
 def pilot(folder):
@@ -341,6 +366,10 @@ def pilot(folder):
             if arm=='v4':
                 check_guard(row['ledger'],meta['trace'],meta['stages'],defaultdict(Counter))
     check(abs(cutoff(39)-2.331)<.01,'two-test critical value')
+    abrupt = {'active':[3]*40,'v2':[6]*40,'v4':[9]*40}
+    gradual = {'active':[6]*40,'v2':[6]*40,'v4':[18]*40}
+    speed = speed_contrast([abrupt,gradual],100)
+    check(speed['v4']['mean']==1 and speed['v2']['mean']==-.5,'speed sign or normalization')
     print('PASS independent guard pilot, key paths and simultaneous threshold')
 
 
