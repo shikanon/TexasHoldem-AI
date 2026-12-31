@@ -1,0 +1,7 @@
+{
+  "format": "wpk9-response-v5",
+  "origin": "Fixed prior for preflop opportunities in a fixed simulated roster. No exam fit.",
+  "retention": 0.94,
+  "maxMix": 0.65,
+  "maxTV": 0.12
+}
