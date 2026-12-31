@@ -6,6 +6,8 @@
 
 **[V5 独立验收](reports/wpk9-response.md)**　24 组全新牌序、96 场长局配对。V5 在翻前保留个人变招证据，实际改变了 780 次动作。相对原渐进组合，多人贡献低 6.97 BB/100，变招后低 0.33 BB/100，两项均未通过升级条件。默认策略保持不变。[模型参数](tools/wpk9_response/model.json) · [决策代码](tools/wpk9_response/controller.mjs) · `make wpk2-response-check`
 
+在追加的[同起点复测](reports/wpk9-response.md#两边第-201-手的筹码和历史相同时会怎样)中，V5 先观察原版 200 手再接手。变招后高 23.27 BB/100，普通 95% 区间为 [−22.24, +68.77]。复用原来的牌序，仅作诊断。
+
 ```mermaid
 flowchart TD
   A["V5 从原渐进组合出发"] --> B{"当前是翻前决策吗"}

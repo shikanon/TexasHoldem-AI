@@ -2,10 +2,13 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {read,root,check,sum} from '../wpk9/config.mjs'
 import {validate} from './report.mjs'
+import {blockMean,critical} from '../wepoker9_rating.mjs'
 
 const r=read(join(root,'reports/wpk9-response-match.json'))
 validate(r)
 const path=read(join(root,'reports/wpk9-response-path.json'))
+const branch=read(join(root,'reports/wpk9-response-branch.json'))
+check(branch.parent===r.evidenceHash&&branch.verified===72000,'wrong matched replay')
 const doc=join(root,'reports/wpk9-response.md')
 const op=process.argv[2]
 check(['write','check'].includes(op)&&r.evidenceHash===path.evidence,'write|check for matching records')
@@ -27,7 +30,18 @@ const totals=k=>Object.fromEntries(Object.keys(response.Stable.stages.pre).map(i
   [i,sum(lines.map(([l])=>response[l].stages[k][i]))]))
 const decision=(label,t)=>[label,...[t.decisions,t.attempted,t.accepted,t.moved,t.errors].map(n),
   t.accepted?f(t.mix/t.accepted*100)+'%':'—']
+function compare(label,screen,matched){
+  const a=screen.delta.v5,b=matched.delta.v5
+  const diff=blockMean(b.diffs.map((v,i)=>v-a.diffs[i]),critical(23,.025))
+  return [label,ci(a),ci(b),signs(b),ci(diff)]
+}
+const m=branch.scores
 const tables={
+  branch:table(['变招后','全程使用 V5','从原版第 201 手接手','接手胜 / 负 / 平组','接手减全程使用'],[
+    compare('三桌合计',s.post,m.post),compare('三桌多人贡献',s.postMulti,m.postMulti),
+    ...lines.slice(0,3).map(([k,l])=>compare(l,s.panels[k].post,m.panels[k].post)),
+    ...['early','mid','late'].map((k,i)=>compare(['第 201–250 手','第 251–350 手','第 351–500 手'][i],
+      s.windows[k],m.windows[k]))]),
   main:table(['范围','原渐进组合','V5','净差','区间','胜 / 负 / 平组','去掉任一组后的差值范围'],
     Object.entries(fields).map(([k,l])=>{
       const {arms,delta:{v5:x}}=s[k]

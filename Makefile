@@ -242,6 +242,7 @@ wpk2-response-check: wpk2-guard-build build/wpk2_referee build/wpk2e
 	node tests/wpk2_response_trial.mjs
 	node tools/wpk9_response/report.mjs check
 	node tests/wpk2_response_report.mjs
+	node tests/wpk2_response_branch.mjs
 	node tools/wpk9_response/path.mjs check
 	node tools/wpk9_response/tables.mjs check
 build/wpk2_context: tools/wpk9_context/worker.cpp tools/wpk9_context/continuation.hpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
