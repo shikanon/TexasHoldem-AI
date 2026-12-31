@@ -4,9 +4,9 @@ import {Worker} from '../tools/wepoker9_worker.mjs'
 import {guardSeat} from '../tools/wpk9_guard/controller.mjs'
 import {selectiveSeat} from '../tools/wpk9_selective/controller.mjs'
 import {developmentSeat} from '../tools/wpk9_selective/layers.mjs'
-import {read} from '../tools/wpk9/config.mjs'
+import {readFileSync} from 'node:fs'
 
-const {mode}=read(new URL('../tools/wpk9_selective/model.json',import.meta.url))
+const {mode}=JSON.parse(readFileSync(new URL('../tools/wpk9_selective/model.json',import.meta.url)))
 assert.throws(()=>selectiveSeat(-1))
 const stack=Array(9).fill(600)
 const q=(actions=[],board='',hole='AcJd',seed=3388444)=>snapshot({
