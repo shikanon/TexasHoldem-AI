@@ -217,6 +217,16 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
 build/wpk2_guard4: tools/wpk9_guard/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field history,$(wildcard include/wpk9_$(d)/*.hpp))
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_focus: tools/wpk9_focus/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field history,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2-focus-build wpk2-focus-check
+wpk2-focus-build: wpk2-guard-build build/wpk2_focus
+wpk2-focus-check: wpk2-focus-build build/wpk2_referee build/wpk2e
+	node tests/wpk2_focus_calibration.mjs
+	node tools/wpk9_focus/calibrate.mjs check
+	node tests/wpk2_focus_worker.mjs
+	node tests/wpk2_focus_policy.mjs
+	node tests/wpk2_focus_trial.mjs
 .PHONY: wpk2-guard-build
 wpk2-guard-build: wpk2-context-build build/wpk2_guard4
 build/wpk2_guard_ablation: tools/wpk9_guard/ablation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)
