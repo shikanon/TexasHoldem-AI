@@ -4,6 +4,26 @@
 
 ## 九人桌 AI 决策链路
 
+**[V7 选择性应对 · 变招与恢复](reports/wpk9-selective.md)**　24 组新牌序共 144,000 次结算。V7 相对原渐进组合的变招窗净收益高 10.75 BB/100，多人贡献低 1.48 BB/100，两项校正区间均跨零。稳定桌动作改动从 V5 的 135 次降至 25 次。统一前 200 手后，V7 相对 V5 的变招窗差值从 −32.61 变为 +0.96 BB/100。未通过升级条件。
+
+V7 对每位在局对手分别判断，少量可疑行为不会跨玩家累加。历史可信度按实际预测机会更新。翻前用最强信号直接控制混合比例，翻后保留多人底池的独立估值。开发时先按动作次数选择版本，再用另一批发牌检验收益。[开发集对照](reports/wpk9-selective-ablation.json) · [模型参数](tools/wpk9_selective/model.json) · [决策代码](tools/wpk9_selective/layers.mjs) · [本地练习](docs/wpk9-v2-offline.md#v7-选择性应对) · `make wpk2-selective-check`
+
+```mermaid
+flowchart TD
+  A["原渐进组合给出概率和动作"] --> B{"翻前已有历史调整吗"}
+  B -->|翻前证据不足| Z["沿用原动作"]
+  B -->|翻后| V["多人搜索按 V4 复核，其他局面沿用原动作"]
+  B -->|是| D["对每名在局对手计算变招信号 × 个人预测可信度"]
+  H["本手结算后，用公开行动逐人更新快慢统计"] -.下一手.-> D
+  D --> E{"最高分超过稳定桌八席最大值的第 90 百分位吗"}
+  E -->|否| Z
+  E -->|是| F["按分位强度直接混合 V2 和原渐进组合"]
+  F --> G["限制概率偏移和成本，按最终分布抽取动作"]
+  G --> H
+  Z --> H
+  V --> H
+```
+
 **[V6 重点复核 · 三版独立对战](reports/wpk9-focus.md)**　同批 24 组新牌序共 144,000 次结算。相对原渐进组合，V6 多人贡献高 3.81 BB/100，变招观察窗高 7.61 BB/100，两项区间均跨零。稳定桌翻前动作改动由 V5 的 172 次降到 V6 的 4 次，变招观察窗内 V5 的收益仍较高。V6 保留为研究选项。
 
 翻前先比较稳定桌的历史波动，再检查本次价格最相关的对手。候选动作还要经过单独模拟。原版和 V2 在相同发牌下估值，计入抽水和边池。每手结束后只用公开记录更新记忆。可查看[校准参数](tools/wpk9_focus/model.json)、[决策代码](tools/wpk9_focus/controller.mjs)和[练习说明](docs/wpk9-v2-offline.md#v5-翻前应对和-v6-重点复核)。运行 `make wpk2-focus-check` 检查决策、结算复盘和报告。
@@ -77,7 +97,7 @@ flowchart TD
 
 **[V3 多人翻牌推演拆分](reports/wpk9-guard-ablation.md)**　在 24 组相同的手牌和翻牌上，分别比较三人和四人底池。改变续局采样平均移动 1.232 个百分点的动作概率，额外压力扣分移动 0.160 个百分点。这组固定局面尚未显示稳定收益提升。
 
-在练习桌「换桌」选房规 0，可以分别试用 V1 至 V6。整手结束后可比较原动作、最终选择和额外复核结果。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
+在练习桌「换桌」选房规 0，可以分别试用 V1 至 V7。整手结束后可比较原动作、最终选择和额外复核结果。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
 
 ```mermaid
 flowchart TD

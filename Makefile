@@ -234,6 +234,24 @@ wpk2-focus-check: wpk2-focus-build build/wpk2_referee build/wpk2e
 	node tools/wpk9_focus/shadow.mjs check
 	node tools/wpk9_focus/runouts.mjs check
 	node tools/wpk9_focus/tables.mjs check
+.PHONY: wpk2-selective-check
+wpk2-selective-check: wpk2-focus-build build/wpk2_referee build/wpk2e
+	node tests/wpk2_selective_layers.mjs
+	node tools/wpk9_selective/ablation.mjs check
+	node tests/wpk2_selective_ablation.mjs
+	node tools/wpk9_selective/loss.mjs check
+	node tools/wpk9_selective/choose.mjs check
+	node tests/wpk2_selective_policy.mjs
+	node tests/wpk2_selective_trial.mjs
+	node tests/wpk2_selective_play.mjs
+	node tools/wpk9_selective/report.mjs check
+	node tests/wpk2_selective_report.mjs
+	node tools/wpk9_selective/recovery.mjs check
+	node tests/wpk2_selective_recovery.mjs
+	node tools/wpk9_selective/runouts.mjs check
+	node tools/wpk9_selective/branch.mjs check
+	node tests/wpk2_selective_branch.mjs
+	node tools/wpk9_selective/tables.mjs check
 .PHONY: wpk2-guard-build
 wpk2-guard-build: wpk2-context-build build/wpk2_guard4
 build/wpk2_guard_ablation: tools/wpk9_guard/ablation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)
