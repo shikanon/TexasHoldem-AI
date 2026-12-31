@@ -215,6 +215,18 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 # Standalone room research. No ONNX, HU100 strategy or scorecard dependency.
 .PHONY: wepoker9-test wepoker9-trainer-test wepoker9-check
 WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
+build/wpk2_guard4: tools/wpk9_guard/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field history,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2-guard-build
+wpk2-guard-build: wpk2-context-build build/wpk2_guard4
+.PHONY: wpk2-guard-check
+wpk2-guard-check: wpk2-guard-build build/wpk2_referee build/wpk2e
+	node tests/wpk2_guard_drift.mjs
+	node tests/wpk2_guard_edge.mjs
+	node tests/wpk2_guard_trial.mjs
+	node tests/wpk2_guard_policy.mjs
+	node tests/wpk2_guard_play.mjs
+wpk2-play wpk2-package wpk2-play-check: build/wpk2_guard4
 build/wpk2_context: tools/wpk9_context/worker.cpp tools/wpk9_context/continuation.hpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
 build/wpk2_context_continuation: tests/wpk2_context_continuation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)

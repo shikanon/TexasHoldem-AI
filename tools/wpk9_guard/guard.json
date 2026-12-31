@@ -1,0 +1,12 @@
+{
+  "format": "wpk9-guard-drift-v1",
+  "origin": "Fixed engineering priors per eligible public opportunity. No exam fit.",
+  "fastRetention": 0.84,
+  "slowRetention": 0.994,
+  "pseudoCount": 1,
+  "enter": 0.006,
+  "leave": 0.045,
+  "reliabilityRetention": 0.94,
+  "evidenceMass": 6,
+  "maxLogRatio": 2.5
+}

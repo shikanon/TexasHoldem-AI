@@ -10,6 +10,7 @@ fi
 if [[ ! -x build/wpk2e || ! -x build/wpk2_referee || ! -x build/wpk2_public || ! -x build/wpk2_combined ||
       ! -x build/wpk2_fusion || ! -x build/wpk2_balance || ! -x build/wpk2_memory || ! -x build/wpk2_adaptive || ! -x build/wpk2_hybrid || ! -x build/wpk2_recalibrated || ! -x build/wpk2_offline ||
       ! -x build/wpk2_context || ! -r tools/wpk9_context/fit.json ||
+      ! -x build/wpk2_guard4 || ! -r tools/wpk9_guard/guard.json ||
       ( -f versions/wpk9-v2/pool/selected.json && ( ! -x build/wpk2_retry_fusion || ! -x build/wpk2_recall || ! -x build/wpk2_envelope ) ) ]]; then
     printf '%s\n' '缺少可运行的本机引擎。请解压完整包，或在源码目录运行 make wpk2-play。'
     exit 1

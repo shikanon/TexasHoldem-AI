@@ -155,6 +155,9 @@ export class Practice {
         if(this.#engine.style==='adaptive'){
           out.fusion.adaptive=true
           out.fusion.support=r.fusion.support
+        }else if(this.#engine.style==='guard4'){
+          const {signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}=r.fusion.guard4
+          out.fusion.guard4={signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}
         }else if(this.#engine.style.startsWith('context')){
           // Only the hero's settled review receives these scalar diagnostics.
           // Simulated deals, identities and per-seat model state stay private.

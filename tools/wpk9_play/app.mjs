@@ -8,11 +8,12 @@ const rounds=['翻前','翻牌','转牌','河牌']
 const pos=['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO']
 const categories=['高牌','一对','两对','三条','顺子','同花','葫芦','四条','同花顺']
 const profiles=['见翻牌收费','每手收费','满 100 收 100']
-const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演'}
+const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演',guard4:'V4 变招应对'}
 const contextInfo={
   context1:'根据位置、跟注代价和前面的跟注与加注，估计相似局面下的常见应对。',
   context2:'在 V1 的局面预测上，根据各人的公开历史和变招迹象修正行动概率。',
-  context3:'在 V2 基础上，翻后多人底池还会推演对手偏弃、偏跟或偏加注时的风险。'}
+  context3:'在 V2 基础上，翻后多人底池还会推演对手偏弃、偏跟或偏加注时的风险。',
+  guard4:'沿用原渐进组合。翻后至少三人仍在局时，结合变招迹象、个人预测和独立推演的净增益决定是否混入 V2。'}
 const profileNames={bayes:'贝叶斯观察',adaptive:'动态贝叶斯',hybrid:'渐进贝叶斯',recalibrated:'概率校准',
   trained:'后台学习',offline:'后台学习＋动作限制',fulltrain:'全量后台学习',...contextNames}
 const personal=style=>Object.hasOwn(profileNames,style)
@@ -579,6 +580,15 @@ function memoryReview(f){
     <table><thead><tr><th>座位</th><th>翻前</th><th>翻后</th></tr></thead><tbody>${seats}</tbody></table></details>`
 }
 function contextReview(f){
+  if(f.guard4){
+    const g=f.guard4
+    const why=g.error?'复核未完成，保留原动作。':!g.attempted?'本次沿用原渐进组合。':
+      !g.samples?'两版分布一致。':!g.accepted?'收益证据不足，沿用原渐进组合。':
+      '混入 V2 的比例为 '+fmt(100*g.mix)+'%。'+(g.moved?'本次抽到的动作有变化。':'本次抽到的动作相同。')
+    const detail=g.samples?'另用 '+fmt(g.samples)+' 组发牌估值，扣除误差后的增益为 '+g.edge.toFixed(5)+' 个模型分值。':''
+    return '<p><b>V4 变招应对</b>　原渐进组合会选择'+wager(g.original)+'。'+why+'</p>'+
+      (g.attempted?'<p>变招信号 '+fmt(100*g.signal)+'%，翻后预测可信度 '+fmt(100*g.quality)+'%。'+detail+'</p>':'')
+  }
   if(!f.contextVersion)return ''
   const name=contextNames['context'+f.contextVersion]
   const applied=f.context?`按当前局面估计了 ${fmt(f.context)} 次对手应对。`:'本次没有额外的局面预测。'
@@ -606,7 +616,7 @@ function fusionReview(r){
   const f=r.fusion
   if(!f)return ''
   const learning=f.fulltrain?'fulltrain':f.trained?'trained':f.offline?'offline':null
-  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||learning
+  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||f.guard4||learning
   const trustLabel=f.recalibrated||f.offline?'风险调整前的各席信任':dynamic?'决策前各席的证据权重':'决策前各席通过证据检查的权重'
   const pct=x=>(100*x).toFixed(1)+'%'
   const why=f.considered?'基础策略 '+pct(1-f.weight)+'　针对性策略 '+pct(f.weight)+

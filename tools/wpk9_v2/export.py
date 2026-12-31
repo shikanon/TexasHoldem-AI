@@ -22,7 +22,7 @@ BALANCE = 'tools/wpk9_balance/play.mjs'
 EXECUTABLES = (WORKER,ADAPTIVE,'build/wpk2_memory','build/wpk2_fusion','build/wpk2_balance','build/wpk2_adaptive',
                'build/wpk2_history','build/wpk2_public','build/wpk2_referee','build/wpk2_hybrid','build/wpk2_recalibrated',
                'build/wpk2_retry_fusion','build/wpk2_recall','build/wpk2_envelope','build/wpk2_offline',
-               'build/wpk2_context','WPK9.command')
+               'build/wpk2_context','build/wpk2_guard4','WPK9.command')
 NAME = 'WPK9-v2'
 CONTEXT_NOTE = (
     '\n\n## 局面预测研究桌\n\n换桌时在房规 0 可选 V1 局面先验、V2 动态修正、V3 多人推演。'
@@ -64,6 +64,8 @@ def inventory(preview, sessions=False):
                   'tools/wpk9_hybrid/belief.mjs','tools/wpk9_hybrid/selection.json'])
     paths.extend(['build/wpk2_context','tools/wpk9_context/controller.mjs',
                   'tools/wpk9_context/fit.json','tools/wpk9_context/predict.mjs'])
+    paths.append('build/wpk2_guard4')
+    paths.extend('tools/wpk9_guard/'+f for f in ['controller.mjs','drift.mjs','edge.mjs','guard.json'])
     paths.append('build/wpk2_recalibrated')
     paths.extend('tools/wpk9_recalibrated/'+f for f in
                  ['controller.mjs','book.mjs','filter.mjs','fit.json','selection.json','mixture.mjs'])
@@ -534,6 +536,11 @@ try {
        f.contextVersion!==version||f.observed!==0||!Number.isFinite(f.context))
       throw Error('bad context practice table '+style)
   }
+  const guarded4=await g.accept({revision:cursor.revision,op:'start',style:'guard4',room:0,depth:100})
+  cursor=await g.accept({revision:guarded4.revision,op:'watch'})
+  if(guarded4.observed||cursor.observed!==1||cursor.final.invalid||cursor.status!=='research'||
+     !cursor.final.reviews[0].fusion.guard4||cursor.final.reviews[0].fusion.guard4.attempted)
+    throw Error('bad guarded V4 practice table')
   const calibrated = await g.accept({revision:cursor.revision,op:'start',style:'recalibrated',room:0,depth:100})
   cursor = await g.accept({revision:calibrated.revision,op:'watch'})
   if(calibrated.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
