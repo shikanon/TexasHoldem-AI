@@ -4,6 +4,25 @@
 
 ## 九人桌 AI 决策链路
 
+**[V5 独立验收](reports/wpk9-response.md)**　24 组全新牌序、96 场长局配对。V5 在翻前保留个人变招证据，实际改变了 780 次动作。相对原渐进组合，多人贡献低 6.97 BB/100，变招后低 0.33 BB/100，两项均未通过升级条件。默认策略保持不变。[模型参数](tools/wpk9_response/model.json) · [决策代码](tools/wpk9_response/controller.mjs) · `make wpk2-response-check`
+
+```mermaid
+flowchart TD
+  A["V5 从原渐进组合出发"] --> B{"当前是翻前决策吗"}
+  B -->|否| C["沿用 V4 翻后流程"]
+  B -->|是| D{"已有历史调整，且在局对手的翻前证据有效吗"}
+  H["每位玩家有翻前行动时更新一次保留值"] --> I["用最新翻前预测可靠性折减各自信号"]
+  I --> D
+  D -->|否| E["保留原动作"]
+  D -->|是| F["取 V2 同局面提案，检查动作、预算和基础分布"]
+  F -->|失败| E
+  F -->|通过| G["按证据混合，总变差距离最多 0.12"]
+  C --> J["整手结束后按公开动作更新"]
+  E --> J
+  G --> J
+  J -.下一手.-> H
+```
+
 **[V4 独立验收](reports/wpk9-guard.md)**　40 组新牌序、每场 500 手，共 24 万次结算。V4 与原渐进组合只有一场出现动作分歧，尚无稳定超过原版的证据。[多人搜索拆分](reports/wpk9-guard-ablation.md) 另列采样和风险惩罚各自的影响。
 
 [架构与对战分析](reports/wpk9-architecture.md) · [查看高清总图](reports/wpk9-architecture.svg) · [交互决策图](reports/wpk9-architecture.html)
@@ -33,7 +52,7 @@ flowchart TD
 
 **[V3 多人翻牌推演拆分](reports/wpk9-guard-ablation.md)**　在 24 组相同的手牌和翻牌上，分别比较三人和四人底池。改变续局采样平均移动 1.232 个百分点的动作概率，额外压力扣分移动 0.160 个百分点。这组固定局面尚未显示稳定收益提升。
 
-在练习桌「换桌」选房规 0，可以分别试用各版本。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
+在练习桌「换桌」选房规 0，可以分别试用 V1 至 V4。V5 仅供离线对战实验。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
 
 ```mermaid
 flowchart TD
