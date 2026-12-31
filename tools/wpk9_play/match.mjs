@@ -155,14 +155,17 @@ export class Practice {
         if(this.#engine.style==='adaptive'){
           out.fusion.adaptive=true
           out.fusion.support=r.fusion.support
-        }else if(['guard4','response5','focus6'].includes(this.#engine.style)){
+        }else if(['guard4','response5','focus6','selective7'].includes(this.#engine.style)){
           const style=this.#engine.style
           const {signal,quality,mix,edge,attempted,accepted,moved,error,samples,original,
-            priced,gain,margin}=r.fusion[style]
+            priced,gain,margin,strength}=r.fusion[style]
           // Settled hero reviews receive only scalar diagnostics. Never
           // expose the target identity, per-seat signals or engine errors.
           const trace={signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}
-          if(style==='focus6'){
+          if(style==='selective7'){
+            trace.priced=priced
+            if(!q.board&&Number.isFinite(strength))trace.strength=strength
+          }else if(style==='focus6'){
             trace.priced=priced
             if(priced&&!error&&!q.board)Object.assign(trace,{gain,margin})
           }

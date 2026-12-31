@@ -6,7 +6,10 @@ import {focusSeat} from './controller.mjs'
 
 export function practiceLineup(style){
   if(style!=='response5'&&style!=='focus6')throw Error('unknown practice version')
-  const build=style==='focus6'?focusSeat:responseSeat
+  return observedSeats(style==='focus6'?focusSeat:responseSeat)
+}
+
+export function observedSeats(build){
   const roster=Array.from({length:9},(_,i)=>'local-member-'+i)
   const book=new AdaptiveBook(),players=[]
   let view=book.begin({hand:1,roster}),closed=false

@@ -69,6 +69,7 @@ def inventory(preview, sessions=False):
     paths.append('build/wpk2_focus')
     paths.extend('tools/wpk9_response/'+f for f in ['controller.mjs','model.json'])
     paths.extend('tools/wpk9_focus/'+f for f in ['controller.mjs','model.json','practice.mjs','tail.mjs'])
+    paths.extend('tools/wpk9_selective/'+f for f in ['controller.mjs','model.json','practice.mjs','layers.mjs'])
     paths.append('build/wpk2_recalibrated')
     paths.extend('tools/wpk9_recalibrated/'+f for f in
                  ['controller.mjs','book.mjs','filter.mjs','fit.json','selection.json','mixture.mjs'])
@@ -341,12 +342,16 @@ def checkpoint_files():
         ('response', ['path','branch'], ['tools/wpk9_response/controller.mjs','tools/wpk9_response/model.json'],
          'V5 翻前应对'),
         ('focus', ['calibration','shadow','runouts'], ['tools/wpk9_focus/controller.mjs','tools/wpk9_focus/tail.mjs',
-         'tools/wpk9_focus/model.json','build/wpk2_focus'], 'V6 重点复核')
+         'tools/wpk9_focus/model.json','build/wpk2_focus'], 'V6 重点复核'),
+        ('selective', ['ablation','loss','recovery','runouts','branch'], ['tools/wpk9_selective/controller.mjs',
+         'tools/wpk9_selective/model.json','tools/wpk9_selective/layers.mjs','build/wpk2_guard4'], 'V7 选择性应对')
     ]:
         prefix = 'reports/wpk9-'+key
         if not (ROOT/(prefix+'-match.json')).exists():
             continue
-        for tool in ['report','tables']+(['path'] if key=='response' else ['calibrate','shadow','runouts']):
+        validators = {'response':['path'], 'focus':['calibrate','shadow','runouts'],
+                      'selective':['ablation','loss','choose','recovery','runouts','branch']}
+        for tool in ['report','tables']+validators[key]:
             subprocess.run(['node','tools/wpk9_'+key+'/'+tool+'.mjs','check'],cwd=ROOT,check=True)
         for suffix in ['.md','-match.json']+['-'+x+'.json' for x in extras]:
             path = prefix+suffix
@@ -576,7 +581,7 @@ try {
   if(guarded4.observed||cursor.observed!==1||cursor.final.invalid||cursor.status!=='research'||
      !cursor.final.reviews[0].fusion.guard4||cursor.final.reviews[0].fusion.guard4.attempted)
     throw Error('bad guarded V4 practice table')
-  for(const style of ['response5','focus6']){
+  for(const style of ['response5','focus6','selective7']){
     const table=await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})
     cursor=await g.accept({revision:table.revision,op:'watch'})
     const trace=cursor.final.reviews[0].fusion[style]

@@ -9,14 +9,15 @@ const pos=['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO']
 const categories=['高牌','一对','两对','三条','顺子','同花','葫芦','四条','同花顺']
 const profiles=['见翻牌收费','每手收费','满 100 收 100']
 const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演',
-  guard4:'V4 变招应对',response5:'V5 翻前应对',focus6:'V6 重点复核'}
+  guard4:'V4 变招应对',response5:'V5 翻前应对',focus6:'V6 重点复核',selective7:'V7 选择性应对'}
 const contextInfo={
   context1:'根据位置、跟注代价和前面的跟注与加注，估计相似局面下的常见应对。',
   context2:'在 V1 的局面预测上，根据各人的公开历史和变招迹象修正行动概率。',
   context3:'在 V2 基础上，翻后多人底池还会推演对手偏弃、偏跟或偏加注时的风险。',
   guard4:'沿用原渐进组合。翻后至少三人仍在局时，结合变招迹象、个人预测和独立推演的净增益决定是否混入 V2。',
   response5:'翻前按每人的实际行动机会保留变招信号，根据仍在局的对手及预测可信度混入 V2。翻后沿用 V4。',
-  focus6:'翻前对照稳定桌的历史分布，结合加注、跟注和筹码筛选最值得关注的对手。另做推演，扣除估计误差后仍有增益才调整。翻后沿用 V4。'}
+  focus6:'翻前对照稳定桌的历史分布，结合加注、跟注和筹码筛选最值得关注的对手。另做推演，扣除估计误差后仍有增益才调整。翻后沿用 V4。',
+  selective7:'翻前逐席对照稳定桌的历史分布。仍在局的对手中有人出现明显变招迹象时，根据最强信号直接调整 V2 的混合比例。翻后沿用 V4。'}
 const profileNames={bayes:'贝叶斯观察',adaptive:'动态贝叶斯',hybrid:'渐进贝叶斯',recalibrated:'概率校准',
   trained:'后台学习',offline:'后台学习＋动作限制',fulltrain:'全量后台学习',...contextNames}
 const personal=style=>Object.hasOwn(profileNames,style)
@@ -583,15 +584,17 @@ function memoryReview(f){
     <table><thead><tr><th>座位</th><th>翻前</th><th>翻后</th></tr></thead><tbody>${seats}</tbody></table></details>`
 }
 function contextReview(f,street){
-  const id=f.focus6?'focus6':f.response5?'response5':f.guard4?'guard4':null
+  const id=f.selective7?'selective7':f.focus6?'focus6':f.response5?'response5':f.guard4?'guard4':null
   if(id){
     const g=f[id]
     const pre=street===0
-    const direct=id==='response5'&&pre
-    const why=g.error?'复核未完成，保留原动作。':!g.attempted?'本次沿用原渐进组合。':
+    const direct=pre&&(id==='response5'||id==='selective7')
+    const why=g.error?(direct?'未完成策略调整，保留原动作。':'复核未完成，保留原动作。'):!g.attempted?'本次沿用原渐进组合。':
       g.accepted?'混入 V2 的比例为 '+fmt(100*g.mix)+'%。'+(g.moved?'本次抽到的动作有变化。':'本次抽到的动作相同。'):
       !g.samples?'两版分布一致。':'收益证据不足，沿用原渐进组合。'
-    const detail=g.error?'':direct?'本次翻前调整只使用行为证据。':
+    const detail=g.error?'':pre&&id==='selective7'?
+      (Number.isFinite(g.strength)?'筛选后的信号强度为 '+fmt(100*g.strength)+'%。':'')+
+      '翻前直接按信号调整，未额外推演收益。':direct?'本次翻前调整只使用行为证据。':
       g.samples?'另用 '+fmt(g.samples)+' 组发牌估值。'+
         (g.priced&&pre?'估计增益 '+g.gain.toFixed(5)+'，误差余量 '+g.margin.toFixed(5)+'。':'')+
         '扣除误差后的增益为 '+g.edge.toFixed(5)+' 个模型分值。':''
@@ -625,7 +628,7 @@ function fusionReview(r){
   const f=r.fusion
   if(!f)return ''
   const learning=f.fulltrain?'fulltrain':f.trained?'trained':f.offline?'offline':null
-  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||f.guard4||f.response5||f.focus6||learning
+  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||f.guard4||f.response5||f.focus6||f.selective7||learning
   const trustLabel=f.recalibrated||f.offline?'风险调整前的各席信任':dynamic?'决策前各席的证据权重':'决策前各席通过证据检查的权重'
   const pct=x=>(100*x).toFixed(1)+'%'
   const why=f.considered?'基础策略 '+pct(1-f.weight)+'　针对性策略 '+pct(f.weight)+
