@@ -155,9 +155,18 @@ export class Practice {
         if(this.#engine.style==='adaptive'){
           out.fusion.adaptive=true
           out.fusion.support=r.fusion.support
-        }else if(this.#engine.style==='guard4'){
-          const {signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}=r.fusion.guard4
-          out.fusion.guard4={signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}
+        }else if(['guard4','response5','focus6'].includes(this.#engine.style)){
+          const style=this.#engine.style
+          const {signal,quality,mix,edge,attempted,accepted,moved,error,samples,original,
+            priced,gain,margin}=r.fusion[style]
+          // Settled hero reviews receive only scalar diagnostics. Never
+          // expose the target identity, per-seat signals or engine errors.
+          const trace={signal,quality,mix,edge,attempted,accepted,moved,error,samples,original}
+          if(style==='focus6'){
+            trace.priced=priced
+            if(priced&&!error&&!q.board)Object.assign(trace,{gain,margin})
+          }
+          out.fusion[style]=trace
         }else if(this.#engine.style.startsWith('context')){
           // Only the hero's settled review receives these scalar diagnostics.
           // Simulated deals, identities and per-seat model state stay private.

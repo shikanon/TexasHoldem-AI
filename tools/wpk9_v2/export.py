@@ -22,7 +22,7 @@ BALANCE = 'tools/wpk9_balance/play.mjs'
 EXECUTABLES = (WORKER,ADAPTIVE,'build/wpk2_memory','build/wpk2_fusion','build/wpk2_balance','build/wpk2_adaptive',
                'build/wpk2_history','build/wpk2_public','build/wpk2_referee','build/wpk2_hybrid','build/wpk2_recalibrated',
                'build/wpk2_retry_fusion','build/wpk2_recall','build/wpk2_envelope','build/wpk2_offline',
-               'build/wpk2_context','build/wpk2_guard4','WPK9.command')
+               'build/wpk2_context','build/wpk2_guard4','build/wpk2_focus','WPK9.command')
 NAME = 'WPK9-v2'
 CONTEXT_NOTE = (
     '\n\n## 局面预测研究桌\n\n换桌时在房规 0 可选 V1 局面先验、V2 动态修正、V3 多人推演。'
@@ -66,6 +66,9 @@ def inventory(preview, sessions=False):
                   'tools/wpk9_context/fit.json','tools/wpk9_context/predict.mjs'])
     paths.append('build/wpk2_guard4')
     paths.extend('tools/wpk9_guard/'+f for f in ['controller.mjs','drift.mjs','edge.mjs','guard.json'])
+    paths.append('build/wpk2_focus')
+    paths.extend('tools/wpk9_response/'+f for f in ['controller.mjs','model.json'])
+    paths.extend('tools/wpk9_focus/'+f for f in ['controller.mjs','model.json','practice.mjs','tail.mjs'])
     paths.append('build/wpk2_recalibrated')
     paths.extend('tools/wpk9_recalibrated/'+f for f in
                  ['controller.mjs','book.mjs','filter.mjs','fit.json','selection.json','mixture.mjs'])
@@ -334,6 +337,25 @@ def checkpoint_files():
              all('build/'+k in hashes for k in ['wpk2_guard4','wpk2_context','wpk2_fusion','wpk2_memory']),
              'V4 package mismatch')
         context += ' [V4 变招应对](reports/wpk9-guard.md)包含突变与渐变对照和首次改变动作的收益拆分。'
+    for key, extras, runtime, label in [
+        ('response', ['path','branch'], ['tools/wpk9_response/controller.mjs','tools/wpk9_response/model.json'],
+         'V5 翻前应对'),
+        ('focus', ['calibration','shadow'], ['tools/wpk9_focus/controller.mjs','tools/wpk9_focus/tail.mjs',
+         'tools/wpk9_focus/model.json','build/wpk2_focus'], 'V6 重点复核')
+    ]:
+        prefix = 'reports/wpk9-'+key
+        if not (ROOT/(prefix+'-match.json')).exists():
+            continue
+        for tool in ['report','tables']+(['path'] if key=='response' else ['calibrate','shadow']):
+            subprocess.run(['node','tools/wpk9_'+key+'/'+tool+'.mjs','check'],cwd=ROOT,check=True)
+        for suffix in ['.md','-match.json']+['-'+x+'.json' for x in extras]:
+            path = prefix+suffix
+            files[path] = (ROOT/path).read_bytes()
+        trial = json.loads(files[prefix+'-match.json'])['plan']
+        hashes = {**trial['inputs']['sources'],**trial['extension']['code']}
+        need(all(digest(files[k]) == h for k,h in hashes.items() if k in files) and
+             all(k in hashes and k in files for k in runtime), key+' package mismatch')
+        context += ' ['+label+']('+prefix+'.md)可查看配对实验和风险检查。'
     files['README.md'] = ('# WPK9 v2 阶段实测包\n\n打开 WPK9.command 练习，打开 reports/wpk9-v2.html 查阅成绩。'+context+
         '可选研究桌见 [全量历史训练](reports/wpk9-full.md)、[后台学习](reports/wpk9-offline.md)、[概率校准](reports/wpk9-recalibrated.md)、[渐进贝叶斯](reports/wpk9-hybrid.md)、[动态贝叶斯](reports/wpk9-adaptive.md) 和 [分阶段贝叶斯](reports/wpk9-bayes.md)。'
         '第三轮已完成四项中的两项，其中一项未通过，默认保留静态研究桌。包内只附已完成的报告。'
@@ -554,6 +576,14 @@ try {
   if(guarded4.observed||cursor.observed!==1||cursor.final.invalid||cursor.status!=='research'||
      !cursor.final.reviews[0].fusion.guard4||cursor.final.reviews[0].fusion.guard4.attempted)
     throw Error('bad guarded V4 practice table')
+  for(const style of ['response5','focus6']){
+    const table=await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})
+    cursor=await g.accept({revision:table.revision,op:'watch'})
+    const trace=cursor.final.reviews[0].fusion[style]
+    if(table.observed||cursor.observed!==1||cursor.final.invalid||cursor.status!=='research'||
+       !trace||trace.error||trace.attempted||trace.accepted||trace.moved)
+      throw Error('bad preflop practice table '+style)
+  }
   const calibrated = await g.accept({revision:cursor.revision,op:'start',style:'recalibrated',room:0,depth:100})
   cursor = await g.accept({revision:calibrated.revision,op:'watch'})
   if(calibrated.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||

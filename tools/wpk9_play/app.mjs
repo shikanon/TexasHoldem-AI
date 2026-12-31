@@ -8,12 +8,15 @@ const rounds=['翻前','翻牌','转牌','河牌']
 const pos=['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO']
 const categories=['高牌','一对','两对','三条','顺子','同花','葫芦','四条','同花顺']
 const profiles=['见翻牌收费','每手收费','满 100 收 100']
-const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演',guard4:'V4 变招应对'}
+const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演',
+  guard4:'V4 变招应对',response5:'V5 翻前应对',focus6:'V6 重点复核'}
 const contextInfo={
   context1:'根据位置、跟注代价和前面的跟注与加注，估计相似局面下的常见应对。',
   context2:'在 V1 的局面预测上，根据各人的公开历史和变招迹象修正行动概率。',
   context3:'在 V2 基础上，翻后多人底池还会推演对手偏弃、偏跟或偏加注时的风险。',
-  guard4:'沿用原渐进组合。翻后至少三人仍在局时，结合变招迹象、个人预测和独立推演的净增益决定是否混入 V2。'}
+  guard4:'沿用原渐进组合。翻后至少三人仍在局时，结合变招迹象、个人预测和独立推演的净增益决定是否混入 V2。',
+  response5:'翻前按每人的实际行动机会保留变招信号，根据仍在局的对手及预测可信度混入 V2。翻后沿用 V4。',
+  focus6:'翻前对照稳定桌的历史分布，结合加注、跟注和筹码筛选最值得关注的对手。另做推演，扣除估计误差后仍有增益才调整。翻后沿用 V4。'}
 const profileNames={bayes:'贝叶斯观察',adaptive:'动态贝叶斯',hybrid:'渐进贝叶斯',recalibrated:'概率校准',
   trained:'后台学习',offline:'后台学习＋动作限制',fulltrain:'全量后台学习',...contextNames}
 const personal=style=>Object.hasOwn(profileNames,style)
@@ -425,7 +428,7 @@ $('guide').onclick=()=>dialog('怎么打同牌挑战',`<h3>一副牌，重打两
 <p>每项行为单独积累证据，随证据强弱调整策略，不设固定观察手数。「查看八席画像」以主动入池率为例，展示稳定、缓慢变化和快速变化三种模型的概率，以及最近两次有效观察之间的变招概率。换桌时清空记录，不支持续练。</p>
 <h3>渐进贝叶斯</h3>
 <p>先由渐进组合提出针对性打法，再结合每个人的行为证据和变招迹象，用动态贝叶斯概率修正估计。风险预算限制最终动作概率能偏离基础策略多远。复盘分别显示平均动态修正比例和实际采用的针对性策略权重。换桌时清空记录，不支持续练。</p>
-<h3>三种局面预测研究桌</h3>
+<h3>局面预测与变招应对研究桌</h3>
 ${Object.entries(contextNames).map(([id,name])=>`<p><b>${name}</b>　${contextInfo[id]}</p>`).join('')}
 <p>局面先验来自历史九人牌谱。复盘时可查看这次决策用到了多少次局面预测。推演次数不计入个人画像，换桌后重新观察。</p>
 <h3>概率校准</h3>
@@ -579,15 +582,21 @@ function memoryReview(f){
     <p>每组数字按长期、中期、近期排列。三组记录的权重分别约每 346、29、7 手减半。这里展示的是记忆的配比，实际针对力度还要看信任程度。</p>
     <table><thead><tr><th>座位</th><th>翻前</th><th>翻后</th></tr></thead><tbody>${seats}</tbody></table></details>`
 }
-function contextReview(f){
-  if(f.guard4){
-    const g=f.guard4
+function contextReview(f,street){
+  const id=f.focus6?'focus6':f.response5?'response5':f.guard4?'guard4':null
+  if(id){
+    const g=f[id]
+    const pre=street===0
+    const direct=id==='response5'&&pre
     const why=g.error?'复核未完成，保留原动作。':!g.attempted?'本次沿用原渐进组合。':
-      !g.samples?'两版分布一致。':!g.accepted?'收益证据不足，沿用原渐进组合。':
-      '混入 V2 的比例为 '+fmt(100*g.mix)+'%。'+(g.moved?'本次抽到的动作有变化。':'本次抽到的动作相同。')
-    const detail=g.samples?'另用 '+fmt(g.samples)+' 组发牌估值，扣除误差后的增益为 '+g.edge.toFixed(5)+' 个模型分值。':''
-    return '<p><b>V4 变招应对</b>　原渐进组合会选择'+wager(g.original)+'。'+why+'</p>'+
-      (g.attempted?'<p>变招信号 '+fmt(100*g.signal)+'%，翻后预测可信度 '+fmt(100*g.quality)+'%。'+detail+'</p>':'')
+      g.accepted?'混入 V2 的比例为 '+fmt(100*g.mix)+'%。'+(g.moved?'本次抽到的动作有变化。':'本次抽到的动作相同。'):
+      !g.samples?'两版分布一致。':'收益证据不足，沿用原渐进组合。'
+    const detail=g.error?'':direct?'本次翻前调整只使用行为证据。':
+      g.samples?'另用 '+fmt(g.samples)+' 组发牌估值。'+
+        (g.priced&&pre?'估计增益 '+g.gain.toFixed(5)+'，误差余量 '+g.margin.toFixed(5)+'。':'')+
+        '扣除误差后的增益为 '+g.edge.toFixed(5)+' 个模型分值。':''
+    return '<p><b>'+contextNames[id]+'</b>　原渐进组合会选择'+wager(g.original)+'。'+why+'</p>'+
+      (g.attempted?'<p>变招信号 '+fmt(100*g.signal)+'%，'+(pre?'翻前':'翻后')+'预测可信度 '+fmt(100*g.quality)+'%。'+detail+'</p>':'')
   }
   if(!f.contextVersion)return ''
   const name=contextNames['context'+f.contextVersion]
@@ -616,7 +625,7 @@ function fusionReview(r){
   const f=r.fusion
   if(!f)return ''
   const learning=f.fulltrain?'fulltrain':f.trained?'trained':f.offline?'offline':null
-  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||f.guard4||learning
+  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||f.guard4||f.response5||f.focus6||learning
   const trustLabel=f.recalibrated||f.offline?'风险调整前的各席信任':dynamic?'决策前各席的证据权重':'决策前各席通过证据检查的权重'
   const pct=x=>(100*x).toFixed(1)+'%'
   const why=f.considered?'基础策略 '+pct(1-f.weight)+'　针对性策略 '+pct(f.weight)+
@@ -627,7 +636,7 @@ function fusionReview(r){
   const rows=r.actions.map((a,i)=>`<tr><th>${wager(a)}</th><td>${pct(f.reference[i])}</td><td>${pct(f.response[i])}</td><td>${pct(r.prob[i])}</td></tr>`).join('')
   const seats=f.seats?.map((s,i)=>!i?'':`<tr><th>AI ${i}</th><td>${s.age}</td><td>${pct(f.trust[i])}</td><td>${s.resets}</td></tr>`).join('')
   return `<details class="fusion"><summary>${why}</summary>
-    ${contextReview(f)}
+    ${contextReview(f,r.street)}
     ${f.selector?`<p class="tableChoice"><b>本手采用${f.selector.expert==='origin'?'渐进组合':'第一代自博弈组合'}</b>　此前已完成 ${f.selector.hands} 手，累计切换 ${f.selector.switches} 次。${f.selector.hands<10?'仍在观察。':'与自博弈陪练的相似度为 '+pct(f.selector.score)+'，近期 '+pct(f.selector.short)+'，中期 '+pct(f.selector.long)+'。'+(f.selector.streak?'等待下一手确认。':'')}</p>`:''}
     ${f.adaptive?`<p>预计收益的可信权重约为 <b>${pct(f.support)}</b>。候选策略相对基础策略的估计收益增量不为正时，权重归零。这个近似值不代表胜率。</p>`:''}
     ${f.hybrid?`<p>八席平均动态修正比例 <b>${pct(f.correction)}</b>。短期和长期观察出现分歧且旧证据减弱时，渐进组合更看重近期行为。结合每席的动态贝叶斯估计和风险预算，最终采用的针对性策略权重为 <b>${pct(f.weight)}</b>。</p>`:''}

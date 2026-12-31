@@ -54,7 +54,7 @@ flowchart TD
 
 **[V3 多人翻牌推演拆分](reports/wpk9-guard-ablation.md)**　在 24 组相同的手牌和翻牌上，分别比较三人和四人底池。改变续局采样平均移动 1.232 个百分点的动作概率，额外压力扣分移动 0.160 个百分点。这组固定局面尚未显示稳定收益提升。
 
-在练习桌「换桌」选房规 0，可以分别试用 V1 至 V4。V5 仅供离线对战实验。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
+在练习桌「换桌」选房规 0，可以分别试用 V1 至 V6。整手结束后可比较原动作、最终选择和额外复核结果。[复盘说明](docs/wpk9-v2-offline.md) · [配对结果](reports/wpk9-context-match.json) · [真人牌谱回放](reports/wpk9-context-external.json) · `make wpk2-context-check`
 
 ```mermaid
 flowchart TD

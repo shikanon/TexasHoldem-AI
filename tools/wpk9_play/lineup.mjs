@@ -21,13 +21,14 @@ import {adaptiveLineup} from '../wpk9_bayes/adaptive_controller.mjs'
 import {hybridLineup} from '../wpk9_hybrid/controller.mjs'
 import {contextLineup} from '../wpk9_context/controller.mjs'
 import {guardLineup} from '../wpk9_guard/controller.mjs'
+import {practiceLineup} from '../wpk9_focus/practice.mjs'
 import {recalibratedLineup} from '../wpk9_recalibrated/controller.mjs'
 import {offlineLineup} from '../wpk9_offline/controller.mjs'
 import {fullLineup} from '../wpk9_full/controller.mjs'
 
 const profileTables={bayes:bayesLineup,adaptive:adaptiveLineup,hybrid:hybridLineup,
   context1:()=>contextLineup({version:1}),context2:()=>contextLineup({version:2}),context3:()=>contextLineup({version:3}),
-  guard4:()=>guardLineup(),
+  guard4:()=>guardLineup(),response5:()=>practiceLineup('response5'),focus6:()=>practiceLineup('focus6'),
   recalibrated:recalibratedLineup,trained:()=>offlineLineup({guard:false}),offline:offlineLineup,fulltrain:fullLineup}
 export const personal=style=>typeof style==='string'&&Object.hasOwn(profileTables,style)
 
