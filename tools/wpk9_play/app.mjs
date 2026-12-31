@@ -8,12 +8,21 @@ const rounds=['翻前','翻牌','转牌','河牌']
 const pos=['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO']
 const categories=['高牌','一对','两对','三条','顺子','同花','葫芦','四条','同花顺']
 const profiles=['见翻牌收费','每手收费','满 100 收 100']
-const lineups={static:'静态桌',heads:'单挑观察桌',field:'全桌观察桌',fusion:'渐进组合桌',balance:'河牌防守组合桌',mixed:'混合桌',round:'九种策略同桌',population:'自博弈组合桌',guarded:'自博弈防守桌',generations:'三代对抗桌',calibrated:'分街记忆防守桌',envelope:'稳健防守桌',selector:'按桌调整'}
+const contextNames={context1:'V1 局面先验',context2:'V2 动态修正',context3:'V3 多人推演'}
+const contextInfo={
+  context1:'根据位置、跟注代价和前面的跟注与加注，估计相似局面下的常见应对。',
+  context2:'在 V1 的局面预测上，根据各人的公开历史和变招迹象修正行动概率。',
+  context3:'在 V2 基础上，翻后多人底池还会推演对手偏弃、偏跟或偏加注时的风险。'}
+const profileNames={bayes:'贝叶斯观察',adaptive:'动态贝叶斯',hybrid:'渐进贝叶斯',recalibrated:'概率校准',
+  trained:'后台学习',offline:'后台学习＋动作限制',fulltrain:'全量后台学习',...contextNames}
+const personal=style=>Object.hasOwn(profileNames,style)
+const lineups={static:'静态桌',heads:'单挑观察桌',field:'全桌观察桌',fusion:'渐进组合桌',balance:'河牌防守组合桌',mixed:'混合桌',round:'九种策略同桌',population:'自博弈组合桌',guarded:'自博弈防守桌',generations:'三代对抗桌',calibrated:'分街记忆防守桌',envelope:'稳健防守桌',selector:'按桌调整',
+  ...Object.fromEntries(Object.entries(profileNames).map(([k,name])=>[k,name+'桌']))}
 const generations=Object.fromEntries(['初版','第一代','第二代'].flatMap((label,i)=>
   [['fixed','静态'],['memory','逐席学习'],['river','学习与河牌防守']].map(([id,mode])=>[id+i,label+' · '+mode])))
 const method={plain:'静态',heads:'单挑观察',field:'全桌观察',full:'全桌加翻前',fusion:'渐进组合',balance:'河牌防守组合',
   joint:'联合训练',jointFull:'联合加翻前',aggressive:'激进版',deep:'加深搜索',counter:'针对性训练',
-  population:'自博弈组合',guarded:'自博弈防守',calibrated:'分街记忆与防守',envelope:'稳健防守',selector:'按桌调整',...generations}
+  population:'自博弈组合',guarded:'自博弈防守',calibrated:'分街记忆与防守',envelope:'稳健防守',selector:'按桌调整',...profileNames,...generations}
 const glyph={c:'♣',d:'♦',h:'♥',s:'♠'}
 const seatName=i=>i===0?'你':'AI '+i
 const position=(i,b)=>pos[(i+9-b)%9]
@@ -88,6 +97,59 @@ function table(s){
     st.setProperty('--hue',ink[i]||'#a6eccb')
   })
 }
+function learningPhase(l){
+  if(l.training)return '本机后台训练中'
+  if(l.pendingThrough)return '验证中 · '+(l.validationHands??l.hands-l.pendingThrough)+' / '+l.prospective+' 手'
+  if(l.queuedThrough)return '等待后台训练'
+  return '距下次训练 '+(l.interval-l.hands%l.interval)+' 手'
+}
+function elapsedTraining(ms){
+  if(ms<1000)return fmt(ms)+' ms'
+  if(ms<60000)return fmt(ms/1000)+' 秒'
+  return Math.floor(ms/60000)+' 分 '+Math.floor(ms%60000/1000)+' 秒'
+}
+function fullProgress(l,observed){
+  const model=l.modelType==='gbdt'?'梯度提升树':'全量模型'
+  const active=l.activeThrough?'当前使用'+model+'，已学习累计前 '+fmt(l.activeThrough)+' 手。':'当前使用在线组合。'
+  return `<p>本桌已结算 <b>${fmt(observed)}</b> 手 · 本机累计 <b>${fmt(l.hands)}</b> 手，含 ${fmt(l.opportunities)} 次有效行动。</p>
+    <p>${active}
+    ${l.trainedThrough?'上次训练覆盖累计前 '+fmt(l.trainedThrough)+' 手，共 '+fmt(l.trainedRows)+' 条样本。':''}
+    ${l.trainingThrough?'正在训练累计前 '+fmt(l.trainingThrough)+' 手。':''}
+    ${l.queuedThrough?'已合并待训练记录至第 '+fmt(l.queuedThrough)+' 手。':''}
+    ${l.pendingThrough?'候选模型覆盖累计前 '+fmt(l.pendingThrough)+' 手。训练完成后已验证 '+l.validationHands+' / '+l.prospective+' 手。':''}</p>`
+}
+function learningDetails({learning:l,style,observed}){
+  const full=style==='fulltrain'
+  return `<h3>${profileNames[style]} · ${learningPhase(l)}</h3>
+    ${full?fullProgress(l,observed):`<p>${l.activeThrough?'当前模型在第 '+l.activeThrough+' 手结算后启动训练。':'当前使用在线组合。'}
+    ${l.pendingThrough?'候选模型在第 '+l.pendingThrough+' 手结算后启动训练，验证到第 '+(l.pendingThrough+l.prospective)+' 手。':''}</p>`}
+    <p>已训练 <b>${l.trained}</b> 次 · 通过 ${l.accepted} 次 · 未通过 ${l.rejected} 次 · 回退 ${l.rolledBack} 次
+    ${l.failures?'<br>运行失败 '+l.failures+' 次。'+(l.late?'其中 '+l.late+' 次未在验证结束前完成。':''):''}
+    ${l.lastMs==null?'':'<br>上次训练耗时 <b>'+elapsedTraining(l.lastMs)+'</b>'}</p>
+    <p>${full?`每新增 ${l.interval} 手，在本机用全部匿名训练记录按时间验证，再从头拟合该批次的全部样本。忙时合并排队任务，同时只训练一个模型。训练返回后再用 ${l.prospective} 手新记录验证，通过后下一手启用，否则沿用现有模型。`:
+      `本桌共用一个后台训练任务。每 ${l.interval} 手触发一次，最多使用最近 5,000 手的公开行动。按时间顺序取前 80% 训练，后 20% 测试，再用后续 ${l.prospective} 手验证。通过后只在两手之间切换，预测表现变差时可回退到在线组合。`}训练期间可以照常打牌。</p>`
+}
+function learningNote(l){
+  return learningPhase(l)+' · '+(l.lastMs==null?'在线组合':'上次 '+elapsedTraining(l.lastMs))
+}
+// Refresh only the progress text. A late reply cannot restore a prior
+// table, reset a wager or interrupt an open hand review.
+function pollTraining(s,attempt=0){
+  const full=s.style==='fulltrain'
+  if(!s.learning.training||(!full&&attempt>=14))return
+  setTimeout(async()=>{
+    if(current!==s||busy||document.querySelector('main').hidden)return
+    if(full&&document.hidden)return pollTraining(s,attempt+1)
+    try{
+      const state=await query('state')
+      if(current!==s||busy||s.revision!==state.revision||!state.learning)return
+      s.learning=state.learning
+      say('learningNote',learningNote(s.learning))
+      if($('learningDetails'))assign('learningDetails',learningDetails(s))
+      pollTraining(s,attempt+1)
+    }catch{/* The next action or refresh obtains a new snapshot. */}
+  },Math.min(300*2**Math.min(attempt,6),full?10000:3000))
+}
 function balance(s){
   const m=s.summary
   say('compared',m.compared+' 手有效对照')
@@ -97,9 +159,68 @@ function balance(s){
   const hint=length?'分歧 '+m.different+' 手 · 差额 '+signed(m.human-m.shadow,6)+' BB':'亲自行动后，对照同牌重打的结果'
   say('stat',hint)
   const label=s.style==='static'?s.model.slice(0,-4):lineups[s.style]
-  const history=s.style==='static'?'8 个 AI 席':'已观察 '+s.observed+' 手'+
+  const history=s.style==='fulltrain'?'本桌 '+fmt(s.observed)+' 手 · 累计 '+fmt(s.learning.hands)+' 手':
+    s.style==='static'?'8 个 AI 席':'已观察 '+s.observed+' 手'+
     (s.carried?'（含续练 '+s.carried+'）':'')
   assign('model',`WPK9 v2　·　${label}　·　${s.status==='research'?'研究版':'通过离线验收'}<br>${s.depth} BB 起始 · ${history} · 无资金`)
+  if(s.learning){
+    const note=document.createElement('div')
+    note.id='learningNote'
+    note.setAttribute('role','status')
+    note.textContent=learningNote(s.learning)
+    $('model').append(note)
+    pollTraining(s)
+  }
+  if(personal(s.style)){
+    const open=document.createElement('button')
+    open.id='opponents'
+    open.className='ghost'
+    open.textContent=s.learning?'查看八席画像与训练进度':'查看八席画像'
+    open.onclick=()=>opponentProfiles(s)
+    if(!s.learning)$('model').append(document.createElement('br'))
+    $('model').append(open)
+  }
+}
+function opponentProfiles(s){
+  const dynamic=s.style!=='bayes'
+  const speeds={stable:'稳定',slow:'缓慢变化',fast:'快速变化'}
+  const types={TAG:'紧凶',NIT:'超紧',LAG:'松凶',LoosePassive:'松弱',Maniac:'极端激进'}
+  const labels={vpip:'主动入池',pfr:'翻前加注',gap:'入池加注差',threeBet:'3-Bet',af:'激进因子',
+    wtsd:'进入摊牌',foldCbet:'对持续下注弃牌',fold3bet:'对 3-Bet 弃牌'}
+  const pct=x=>(100*x).toFixed(1)+'%'
+  const odds=x=>x>=1?'∞':fmt(x/(1-x))
+  const bars=(legend,values)=>Object.entries(legend).map(([k,label])=>
+    `<div class="vote"><strong>${label}</strong><div class="track"><span data-fill="${100*values[k]}"></span></div><span>${pct(values[k])}</span></div>`).join('')
+  const detail=(p,seat)=>{
+    if(!seat)return ''
+    const history=dynamic?
+      `<h4>主动入池率（VPIP）· 变化速度${p.metrics.vpip.observations?'后验':'先验'}概率</h4>${bars(speeds,p.speeds)}
+       <p>累计观察 ${p.metrics.vpip.observations} 次。最近两次有效观察之间的变招概率　<b>${p.metrics.vpip.observations>=2?pct(p.change):'等待两次有效观察'}</b></p>`:
+      `<p>本阶段 ${p.age} 手，已重置 ${p.resets} 次。${p.warning?'检测到可能变招，暂时降低信任。':''}</p>`
+    const rows=Object.entries(labels).map(([k,label])=>{
+      const x=p.metrics[k],display=k==='af'?odds:pct
+      const interval=x.n?`<br><small>${display(x.low)}–${display(x.high)}</small>`:'<br><small>先验</small>'
+      return `<tr><th scope="row">${label}</th><td>${display(x.mean)}${interval}</td><td>${fmt(x.n)}</td><td>${pct(x.weight)}</td></tr>`
+    }).join('')
+    return `<details class="fusion"><summary>AI ${seat} · ${p.hands} 手 · ${dynamic?'综合证据':'信任'} ${pct(p.trust)}</summary>
+      ${history}
+      <h4>牌风概率</h4>${bars(types,p.types)}
+      <table><thead><tr><th>行为</th><th>估计与区间</th><th>有效机会</th><th>信号强度</th></tr></thead>
+      <tbody>${rows}</tbody></table></details>`
+  }
+  dialog('八席画像 · 已结算 '+s.observed+' 手',`<p>从你的座位观察八个模拟对手。只读已结算的公开行动，替打重放不重复计入。换桌后清空个人画像。${s.style==='fulltrain'?'匿名训练特征保存在本机，换桌或重启后仍可用于训练。':''}</p>
+    ${s.learning?'<div id="learningDetails">'+learningDetails(s)+'</div>':''}
+    <p>有效机会按行为分别计算，旧记录和变招会降低权重。没有机会时显示先验。${dynamic?'区间为离散近似得到的 95% 等尾后验可信区间。':'区间是模型给出的 95% 可信区间。'}</p>
+    ${dynamic?`<p>综合证据汇总七项行为的信号强度，入池加注差只供参考。${contextInfo[s.style]??(s.learning?
+      '训练周期只决定何时更新预测模型，个人证据从第一手开始积累。':s.style==='recalibrated'?
+      '画像记录整手的主动入池率和翻前加注率。策略决策另用每人翻前首次行动的联合分布校准入池与加注概率，两种统计口径会有差异。':s.style==='hybrid'?
+      '渐进组合提出针对性打法，动态贝叶斯根据个人证据和变招迹象修正估计。最终调整受风险预算限制。':
+      '策略按证据强弱调整，没有固定手数门槛。')}本手实际调整比例请看复盘。</p>
+      <p>每种行为分别估计变化速度和变招概率。这里用主动入池率举例，三种速度的概率表示截至最近一次有效观察，记录对各模型的支持程度。变招概率只描述最近两次有效观察之间的入池倾向变化。</p>`:
+      '<p>前 30 手只观察。信任取各项信号强度的最大值，入池加注差除外。本手实际调整比例请看复盘。</p>'}
+    ${s.profiles.map(detail).join('')}
+    <p>入池加注差只比较有相同选择机会的手牌。激进因子按翻后下注和加注相对跟注的比值显示。牌风概率会随新行动更新。</p>`)
+  for(const el of $('content').querySelectorAll('[data-fill]'))el.style.width=el.dataset.fill+'%'
 }
 function events(list,button,board,model=false){
   let round=-1
@@ -193,7 +314,7 @@ async function move(op,args={}){
       document.querySelector('main').hidden=true
       document.querySelector('nav').hidden=true
       const p=document.createElement('p')
-      p.textContent='练习已结束。对局记录已从本机服务释放，可以关闭页面。'
+      p.textContent='练习已结束。本桌复盘已清空。'+(current.style==='fulltrain'?'匿名训练特征保留在本机。':'可以关闭页面。')
       document.body.append(p)
       return
     }
@@ -296,7 +417,23 @@ $('guide').onclick=()=>dialog('怎么打同牌挑战',`<h3>一副牌，重打两
 <h3>本桌对手 · ${lineups[current.style]}</h3>
 <p>${['round','generations'].includes(current.style)?current.lineup.map((k,i)=>(i?'AI '+i:'替打席')+' · '+method[k]).join('<br>'):
   current.style==='mixed'?'AI 1、4、7 用静态策略，AI 2、5、8 在单挑时使用历史，AI 3、6 和替打席可在多人局面使用历史。':'本桌各席使用同一套参数。替打策略为'+method[current.lineup[0]]+'。'}</p>
-<p>房规 0 可在换桌时开启观察。每手结算以后，只把实际路线的公开行动计入下一手。单挑与多人搜索至少观察 10 手才调整。换桌清空观察记录。</p>
+<p>房规 0 可在换桌时开启观察。每手结算以后，只把实际路线的公开行动计入下一手。换桌清空个人画像。</p>
+<h3>贝叶斯观察</h3>
+<p>从第一手结算起逐人学习。证据稀少时偏向基础策略，证据积累后才增大调整，变招后会降权。在成绩栏下方点「查看八席画像」可展开行为估计与牌风概率。此模式只在本桌有效，不提供跨桌续练。</p>
+<h3>动态贝叶斯</h3>
+<p>每项行为单独积累证据，随证据强弱调整策略，不设固定观察手数。「查看八席画像」以主动入池率为例，展示稳定、缓慢变化和快速变化三种模型的概率，以及最近两次有效观察之间的变招概率。换桌时清空记录，不支持续练。</p>
+<h3>渐进贝叶斯</h3>
+<p>先由渐进组合提出针对性打法，再结合每个人的行为证据和变招迹象，用动态贝叶斯概率修正估计。风险预算限制最终动作概率能偏离基础策略多远。复盘分别显示平均动态修正比例和实际采用的针对性策略权重。换桌时清空记录，不支持续练。</p>
+<h3>三种局面预测研究桌</h3>
+${Object.entries(contextNames).map(([id,name])=>`<p><b>${name}</b>　${contextInfo[id]}</p>`).join('')}
+<p>局面先验来自历史九人牌谱。复盘时可查看这次决策用到了多少次局面预测。推演次数不计入个人画像，换桌后重新观察。</p>
+<h3>概率校准</h3>
+<p>决策时用每人翻前首次行动的联合分布，同时校准入池和加注概率。八席画像仍按整手统计。启用风险调整时，底池大小、跟注代价和估计的不确定性会影响动作概率偏离基础策略的幅度。复盘分别展示风险调整前的各席信任、保留的风险预算比例和最终策略权重。换桌清空，不支持续练。</p>
+<h3>后台学习</h3>
+<p>先按人逐手更新预测。每 100 手启动一次后台训练，按时间留出一部分历史做测试，再用新牌局验证候选模型。通过后才在两手之间替换预测模型。在成绩栏点击「查看八席画像与训练进度」可查看耗时和当前版本。换桌清空，不支持续练。</p>
+<p>「后台学习」沿用在线组合的风险控制。「后台学习＋动作限制」还会根据候选动作的估计增益、估值误差和底池风险，进一步限制偏离基础打法的幅度。两桌的训练与验证规则相同。</p>
+<h3>全量后台学习</h3>
+<p>本机保存从公开行动提取的匿名训练特征，换桌或重启后继续累计。每新增 100 手，后台使用全部历史训练。任务繁忙时合并新记录。通过历史测试并用训练完成后的 50 手新记录验证后，下一手才启用新模型。沿用在线组合的风险控制。本桌个人画像和成绩仍在换桌时清空。</p>
 <h3>渐进组合怎么学习</h3>
 <p>前十手沿用静态策略。随后对每席分别比较短期、中期、长期记录预测下一次行动的表现。稳定的习惯对决策影响更大。确认打法变化后，该席重新积累证据。模型限制动作概率的改变量，给基础打法保留一定比例。复盘里可看每次混合的依据。信任程度不等同于胜率。</p>
 <h3>河牌防守组合</h3>
@@ -327,6 +464,14 @@ $('settings').onclick=()=>{
       <option value="heads">单挑观察 · 只剩一名对手时调整</option>
       <option value="field">全桌观察 · 多人仍在局时也调整</option>
       <option value="fusion">渐进组合 · 逐席学习和变招保护</option>
+      <option value="bayes">贝叶斯观察 · 逐人评估行为可信度</option>
+      <option value="adaptive">动态贝叶斯 · 按行为证据和变招概率调整</option>
+      <option value="hybrid">渐进贝叶斯 · 用动态概率修正渐进组合</option>
+      ${Object.entries(contextNames).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}
+      <option value="recalibrated">概率校准 · 联合估计入池与加注</option>
+      <option value="trained">后台学习 · 边打边训练，验证后切换</option>
+      <option value="fulltrain">全量后台学习 · 本机保存，跨桌训练</option>
+      <option value="offline">后台学习＋动作限制 · 额外检查动作价值</option>
       <option value="balance">河牌防守组合 · 单挑时计算防守底线</option>
       ${current.pool?`<option value="population">自博弈组合 · 第 ${current.pool.population.at(-1)} 代应对策略</option>
       <option value="guarded">自博弈防守 · 第 ${current.pool.guarded.at(-1)} 代加河牌求解</option>
@@ -355,7 +500,7 @@ $('settings').onclick=()=>{
   $('rules').value=current.room;$('depth').value=current.depth
   $('lineup').value=current.style
   $('lineup').querySelector('[value="'+current.selection.style+'"]').textContent+='（默认）'
-  const old=Object.keys(method).filter(k=>!Object.hasOwn(generations,k)&&
+  const old=Object.keys(method).filter(k=>!Object.hasOwn(generations,k)&&!personal(k)&&
     !['fusion','balance','population','guarded','calibrated','envelope','selector'].includes(k))
   const previous={round:'field',generations:current.selection.third?.id??current.pool?.guarded??'river2'}
   if(Object.hasOwn(previous,current.style))previous[current.style]=current.lineup[0]
@@ -365,6 +510,7 @@ $('settings').onclick=()=>{
     if(locked)$('lineup').value='static'
     $('lineup').disabled=locked
     const style=$('lineup').value
+    $('memoBox').hidden=personal(style)||personal(current.style)
     const nine=Object.hasOwn(previous,style)
     $('subBox').hidden=!nine
     if(nine){
@@ -376,6 +522,14 @@ $('settings').onclick=()=>{
       style==='generations'?'初版和两代自博弈模型各有三席。每代都用静态、逐席学习、学习加河牌防守。你坐所选版本的位置，另八种策略各占一席。':nine?
       '你坐在所选策略的位置，其他八种各占一席。对局结束后可比较你和它的选择。这一桌用于研究。':
       style==='mixed'?'混合桌由全桌观察版替打。该组合供练习。':
+      style==='bayes'?'每手结算后按人更新牌风和各行为的有效机会。可查看八席画像，换桌清空，不支持续练。研究版。':
+      style==='adaptive'?'根据各项行为证据调整，不设固定手数门槛。画像以主动入池率为例展示变化速度和变招概率。换桌清空，不支持续练。研究版。':
+      style==='hybrid'?'渐进组合提出针对性打法，再根据个人证据和变招迹象动态修正。最终调整受风险预算限制。换桌清空，不支持续练。研究版。':
+      contextInfo[style]?contextInfo[style]+'换桌清空个人画像，不支持续练。研究版。':
+      style==='recalibrated'?'根据翻前首次行动联合校准入池与加注概率。复盘可查看风险预算与实际策略权重。换桌清空，不支持续练。研究版。':
+      style==='trained'?'每 100 手在本机后台训练一次。新模型通过历史测试和后续牌局验证后才参与对战，沿用在线组合的风险控制。换桌清空，不支持续练。研究版。':
+      style==='fulltrain'?'选择此桌会在本机保存公开行动的匿名训练特征，换桌或重启后仍保留。每新增 100 手进行全量后台训练，验证后才切换模型。个人画像仅限本桌。研究版。':
+      style==='offline'?'每 100 手在本机后台训练一次，验证通过后才切换模型。额外检查动作价值和底池风险，限制偏离基础打法的幅度。换桌清空，不支持续练。研究版。':
       style==='balance'?'在渐进组合上增加单挑河牌防守。仍在研究，不参与默认选择。':
       current.selection.accepted.includes(style)?'此策略在房规 0、100 BB 通过离线验收。':
       style==='population'?'用前几代的打法训练对手，再学习如何应对。每席有独立记忆。研究版。':
@@ -395,7 +549,7 @@ $('settings').onclick=()=>{
 }
 $('stop').onclick=()=>{
   if(!current||busy)return
-  dialog('结束练习',`<p>关闭本机牌桌并清除对局记录。可先返回牌桌查看或下载需要的复盘。</p><button id="confirm">确认结束</button>`)
+  dialog('结束练习',`<p>关闭本机牌桌并清除本桌复盘和画像。${current.style==='fulltrain'?'已保存的匿名训练特征会保留在本机。':''}可先返回牌桌查看或下载需要的复盘。</p><button id="confirm">确认结束</button>`)
   $('confirm').onclick=()=>{$('dialog').close();move('stop')}
 }
 $('range').oninput=e=>amount(+e.target.value)
@@ -412,7 +566,7 @@ $('watch').onclick=()=>move('watch')
 for(const id of ['timeline','recents'])$(id).onclick=()=>{if(current){tab=id;records(current)}}
 
 function memoryReview(f){
-  if(!f.seats.some(s=>s.postWeights))return ''
+  if(!f.seats?.some(s=>s?.postWeights))return ''
   const bar=values=>{
     const label=values.map(x=>Math.round(100*x)+'%').join(' / ')
     return `<svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">${values.map((x,j)=>
@@ -423,6 +577,17 @@ function memoryReview(f){
   return `<details class="clocks"><summary>各席记忆权重</summary>
     <p>每组数字按长期、中期、近期排列。三组记录的权重分别约每 346、29、7 手减半。这里展示的是记忆的配比，实际针对力度还要看信任程度。</p>
     <table><thead><tr><th>座位</th><th>翻前</th><th>翻后</th></tr></thead><tbody>${seats}</tbody></table></details>`
+}
+function contextReview(f){
+  if(!f.contextVersion)return ''
+  const name=contextNames['context'+f.contextVersion]
+  const applied=f.context?`按当前局面估计了 ${fmt(f.context)} 次对手应对。`:'本次没有额外的局面预测。'
+  const correction=f.contextVersion>=2&&f.context?
+    `结合个人历史后，行动概率分布相对局面先验平均变化 ${fmt(100*f.personal/f.context)}%。`:''
+  const stress=f.contextVersion!==3?'':!f.worlds?'本次未触发多人推演。':
+    `用 ${fmt(f.worlds)} 组发牌比较候选动作，共模拟 ${fmt(f.replies)} 次对手应对，其中再加注 ${fmt(f.reraises)} 次。`+
+    (f.penalty>0?`最大风险折减为 ${f.penalty.toFixed(4)} 个模型分值。`:'本次没有额外风险折减。')
+  return `<p><b>${name}</b>　${applied}${correction}${stress}</p>`
 }
 function fusionReview(r){
   if(r.balance){
@@ -440,19 +605,35 @@ function fusionReview(r){
   }
   const f=r.fusion
   if(!f)return ''
+  const learning=f.fulltrain?'fulltrain':f.trained?'trained':f.offline?'offline':null
+  const dynamic=f.adaptive||f.hybrid||f.recalibrated||f.contextVersion||learning
+  const trustLabel=f.recalibrated||f.offline?'风险调整前的各席信任':dynamic?'决策前各席的证据权重':'决策前各席通过证据检查的权重'
   const pct=x=>(100*x).toFixed(1)+'%'
   const why=f.considered?'基础策略 '+pct(1-f.weight)+'　针对性策略 '+pct(f.weight)+
       (f.protected?' · 已限制偏离幅度':''):
+      dynamic?'已观察 '+f.observed+' 手，本次沿用基础策略':
+      f.bayes?(f.observed<=30?'个人证据积累中，已观察 '+f.observed+' 手，本次沿用基础策略':'本次沿用基础策略'):
       f.observed<10?'积累公开记录中，前十手使用基础策略':'本次沿用基础策略'
   const rows=r.actions.map((a,i)=>`<tr><th>${wager(a)}</th><td>${pct(f.reference[i])}</td><td>${pct(f.response[i])}</td><td>${pct(r.prob[i])}</td></tr>`).join('')
-  const seats=f.seats.map((s,i)=>!i?'':`<tr><th>AI ${i}</th><td>${s.age}</td><td>${pct(f.trust[i])}</td><td>${s.resets}</td></tr>`).join('')
+  const seats=f.seats?.map((s,i)=>!i?'':`<tr><th>AI ${i}</th><td>${s.age}</td><td>${pct(f.trust[i])}</td><td>${s.resets}</td></tr>`).join('')
   return `<details class="fusion"><summary>${why}</summary>
+    ${contextReview(f)}
     ${f.selector?`<p class="tableChoice"><b>本手采用${f.selector.expert==='origin'?'渐进组合':'第一代自博弈组合'}</b>　此前已完成 ${f.selector.hands} 手，累计切换 ${f.selector.switches} 次。${f.selector.hands<10?'仍在观察。':'与自博弈陪练的相似度为 '+pct(f.selector.score)+'，近期 '+pct(f.selector.short)+'，中期 '+pct(f.selector.long)+'。'+(f.selector.streak?'等待下一手确认。':'')}</p>`:''}
+    ${f.adaptive?`<p>预计收益的可信权重约为 <b>${pct(f.support)}</b>。候选策略相对基础策略的估计收益增量不为正时，权重归零。这个近似值不代表胜率。</p>`:''}
+    ${f.hybrid?`<p>八席平均动态修正比例 <b>${pct(f.correction)}</b>。短期和长期观察出现分歧且旧证据减弱时，渐进组合更看重近期行为。结合每席的动态贝叶斯估计和风险预算，最终采用的针对性策略权重为 <b>${pct(f.weight)}</b>。</p>`:''}
+    ${f.recalibrated?`<p>八席平均动态修正比例 <b>${pct(f.correction)}</b>。${f.riskScale<1?'考虑底池大小、跟注代价和估计的不确定性后，':'风险预算未下调，'}本次保留了 <b>${pct(f.riskScale)}</b> 的针对性风险预算。最终针对性策略权重为 <b>${pct(f.weight)}</b>。</p>`:''}
+    ${learning?`<p><b>${profileNames[learning]}</b>　${!f.modelThrough?'本手使用在线组合。':f.fulltrain?
+      '本手使用通过验证的全量模型，覆盖本机累计前 '+fmt(f.modelThrough)+' 手。':'本手使用第 '+f.modelThrough+' 手结算后训练并通过验证的模型。'}
+      ${!f.offline?'本手沿用在线组合的风险控制。':f.valueEdge==null?'本次未比较动作价值。':`候选打法相对基础打法的估计增益为 ${f.valueEdge.toFixed(3)} BB，
+        ${r.route==='table'?'三个网络的估值标准差':'采样标准误上界'}为 ${f.valueSpread.toFixed(3)} BB。以上仅供模型比较。
+        动作价值检查后保留 ${pct(f.valueScale)}，结合其他风险限制后共保留 ${pct(f.riskScale)} 的风险预算。`}
+      最终针对性策略权重为 <b>${pct(f.weight)}</b>。</p>`:''}
     <p>局面置信度 ${pct(f.confidence)} · 概率分布变化 ${pct(f.tv)}。只用当前手牌时会抽中${wager(f.base)}。</p>
     <table><thead><tr><th>动作</th><th>基础</th><th>针对</th><th>最终</th></tr></thead><tbody>${rows}</tbody></table>
     ${seats?'<h4>各席观察记录 · 出手之前</h4><table><thead><tr><th>座位</th><th>连续手数</th><th>信任程度</th><th>重置次数</th></tr></thead><tbody>'+seats+'</tbody></table>':''}
+    ${f.bayes?'<p>'+trustLabel+'<br>'+f.trust.slice(1).map((v,i)=>'AI '+(i+1)+'　'+pct(v)).join(' · ')+'</p>':''}
     ${memoryReview(f)}
-    <p>只统计此前已结算的公开行动。连续手数从最近一次确认变招后重新计数。置信度反映历史对决策的影响，不等于持牌胜率。</p>
+    <p>只统计此前已结算的公开行动。${dynamic?'按行为证据的强弱调整。':'连续手数从最近一次确认变招后重新计数。'}置信度反映历史对决策的影响，不等于持牌胜率。</p>
   </details>`
 }
 function votes(r,auto){

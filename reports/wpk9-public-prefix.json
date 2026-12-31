@@ -1,0 +1,105 @@
+{
+  "format": "phh-preflop-prefix-1",
+  "doi": "10.5281/zenodo.24632964",
+  "creator": "Juho Kim",
+  "license": "CC BY 4.0",
+  "script": "a7fd0bbd48d8304bd8409913b4deaff31c25ae90daf3c4a2d66875e2a3c25159",
+  "ranges": "4ce1ad3b847fd1345c9cc99334af2d6b26857ef867a37b6113b20a4a45a760c9",
+  "training": "PS2 + PS4, first 400 members each, 2009-07-01 through 2009-07-09",
+  "hands": 32552,
+  "opportunities": 290154,
+  "parameters": 144,
+  "columns": [
+    "population",
+    "position",
+    "position and prior raises/calls capped at two"
+  ],
+  "note": "One pseudo-observation per class. Diagnostic only. Third predictor sees the prefix at the first decision, not at start of hand.",
+  "scores": {
+    "all": {
+      "n": 296963,
+      "log": [
+        0.614187827219477,
+        0.6078273550336016,
+        0.5759773641491928
+      ],
+      "raiseBrier": [
+        0.08474819344454165,
+        0.08439349854369682,
+        0.08055080723275787
+      ]
+    },
+    "ftp": {
+      "n": 150557,
+      "log": [
+        0.6155985466030836,
+        0.6083624912686733,
+        0.575018504192743
+      ],
+      "raiseBrier": [
+        0.09017700377852543,
+        0.08977135805085519,
+        0.08514887498902571
+      ]
+    },
+    "ong": {
+      "n": 5045,
+      "log": [
+        0.6667257114485109,
+        0.6606758211101192,
+        0.618810247255814
+      ],
+      "raiseBrier": [
+        0.07661940643267835,
+        0.0762071450202183,
+        0.07262399346605128
+      ]
+    },
+    "ps4": {
+      "n": 94403,
+      "log": [
+        0.6269622727511454,
+        0.6218399332494373,
+        0.5908529162409529
+      ],
+      "raiseBrier": [
+        0.07876789267245472,
+        0.07850201672817803,
+        0.07542564462009621
+      ]
+    },
+    "pty": {
+      "n": 46958,
+      "log": [
+        0.5783389135862482,
+        0.5722632671452224,
+        0.5445444760159217
+      ],
+      "raiseBrier": [
+        0.08023826258959754,
+        0.07987455219956409,
+        0.07696356361958742
+      ]
+    }
+  },
+  "sensitivity": {
+    "columns": [
+      "position",
+      "position and prior raises/calls capped at two"
+    ],
+    "nonblind": {
+      "n": 233254,
+      "log": [
+        0.5915447603764293,
+        0.5708448513159596
+      ]
+    },
+    "tableDayEqual": {
+      "n": 454,
+      "log": [
+        0.6104037473629448,
+        0.5795063434831107
+      ]
+    }
+  }
+}

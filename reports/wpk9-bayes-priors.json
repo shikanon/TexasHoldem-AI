@@ -1,0 +1,1496 @@
+{
+  "format": "wpk9-bayes-priors-1",
+  "source": {
+    "directory": ".local/wpk2/fusionPilot",
+    "planSha256": "e9022c31c1f6d1365b097751964e47b6071c79c7d1d52f19495b82c21b5ea21e",
+    "phase": "pilot",
+    "blocks": [
+      0,
+      15
+    ],
+    "lineups": [
+      "R",
+      "Swaps",
+      "Peers",
+      "Past",
+      "Attack"
+    ],
+    "arm": "plain",
+    "rotation": 0,
+    "excludedSeat": 2,
+    "opponents": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      0,
+      1
+    ],
+    "sessions": 80,
+    "handsPerSession": 100,
+    "hands": 8000,
+    "opponentSeatHands": 64000,
+    "publicLinesSha256": "53447ab5ddd0275ee4feab40f1e9ec6b27a4ab2bc8710fa2ce8540336e648b8c"
+  },
+  "reproduce": {
+    "prerequisite": "Local fusionPilot plan.json and block-0.json through block-15.json",
+    "build": "make build/wpk2_public",
+    "write": "node tools/wpk9_bayes/priors.mjs --write",
+    "check": "node tools/wpk9_bayes/priors.mjs --check",
+    "order": "Block, lineup, then ledger order. Hash one JSON line per {op:complete,button,stack,actions} projection.",
+    "method": "Replay public actions with wpk2_public, then pool hits and opportunities across non-hero seats only."
+  },
+  "notes": [
+    "Development distribution, not observed human frequencies. Seat-hands are not independent players or prior strengths.",
+    "Each mean is hits / n. Null means no opportunity. Gap counts voluntary payments without a raise on shared VPIP/PFR opportunities.",
+    "AF mean is the aggressive fraction among postflop bets, raises and calls. aggressionFactor is (bets + raises) / calls.",
+    "Legacy rows follow countEvents order. Index 11 sums fractional min(1, size / 2) observations.",
+    "Examples use fixed simulator roles only. They are subsets of the pooled data, not independent validation sets."
+  ],
+  "overall": {
+    "seatHands": 64000,
+    "metrics": {
+      "vpip": {
+        "n": 63929,
+        "hits": 16567,
+        "mean": 0.25914686605452925
+      },
+      "pfr": {
+        "n": 63612,
+        "hits": 8756,
+        "mean": 0.13764698484562662
+      },
+      "threeBet": {
+        "n": 29198,
+        "hits": 2336,
+        "mean": 0.08000547982738544
+      },
+      "wtsd": {
+        "n": 11192,
+        "hits": 4493,
+        "mean": 0.4014474624731951
+      },
+      "foldCbet": {
+        "n": 1749,
+        "hits": 997,
+        "mean": 0.5700400228702116
+      },
+      "fold3bet": {
+        "n": 2046,
+        "hits": 1223,
+        "mean": 0.5977517106549365
+      },
+      "af": {
+        "n": 8974,
+        "hits": 5689,
+        "mean": 0.6339425005571652
+      },
+      "gap": {
+        "n": 63612,
+        "hits": 7739,
+        "mean": 0.12165943532666793
+      }
+    },
+    "legacy": [
+      {
+        "key": "preFirstPaid",
+        "n": 63929,
+        "hits": 16567,
+        "mean": 0.25914686605452925
+      },
+      {
+        "key": "preFirstRaised",
+        "n": 63929,
+        "hits": 8442,
+        "mean": 0.13205274601511052
+      },
+      {
+        "key": "preUnopenedRaise",
+        "n": 23977,
+        "hits": 4443,
+        "mean": 0.18530258164073904
+      },
+      {
+        "key": "preFacingRaiseFold",
+        "n": 39527,
+        "hits": 29301,
+        "mean": 0.7412907632757356
+      },
+      {
+        "key": "preFacingRaiseRaise",
+        "n": 39527,
+        "hits": 3316,
+        "mean": 0.08389202317403294
+      },
+      {
+        "key": "preAggressionAtLeast97Pct",
+        "n": 9337,
+        "hits": 895,
+        "mean": 0.09585519974295813
+      },
+      {
+        "key": "postNoCallBet",
+        "n": 14870,
+        "hits": 4435,
+        "mean": 0.29825151311365167
+      },
+      {
+        "key": "postFacingFold",
+        "n": 9302,
+        "hits": 4763,
+        "mean": 0.5120404214147495
+      },
+      {
+        "key": "postFacingRaise",
+        "n": 9302,
+        "hits": 1254,
+        "mean": 0.1348097183401419
+      },
+      {
+        "key": "postAggressionAtLeast97Pct",
+        "n": 5689,
+        "hits": 1737,
+        "mean": 0.3053260678502373
+      },
+      {
+        "key": "postAggressionAtMost40Pct",
+        "n": 5689,
+        "hits": 1615,
+        "mean": 0.2838811741958165
+      },
+      {
+        "key": "postHalfPotRatioCapped",
+        "n": 5689,
+        "hits": 2139.679201862737,
+        "mean": 0.3761081388403475
+      }
+    ],
+    "aggressionFactor": 1.7318112633181126
+  },
+  "panels": {
+    "R": {
+      "seatHands": 12800,
+      "metrics": {
+        "vpip": {
+          "n": 12785,
+          "hits": 3154,
+          "mean": 0.24669534610872115
+        },
+        "pfr": {
+          "n": 12716,
+          "hits": 1633,
+          "mean": 0.12842088707140611
+        },
+        "threeBet": {
+          "n": 5721,
+          "hits": 379,
+          "mean": 0.0662471595874847
+        },
+        "wtsd": {
+          "n": 2114,
+          "hits": 941,
+          "mean": 0.44512771996215705
+        },
+        "foldCbet": {
+          "n": 396,
+          "hits": 246,
+          "mean": 0.6212121212121212
+        },
+        "fold3bet": {
+          "n": 344,
+          "hits": 195,
+          "mean": 0.5668604651162791
+        },
+        "af": {
+          "n": 1521,
+          "hits": 877,
+          "mean": 0.576594345825115
+        },
+        "gap": {
+          "n": 12716,
+          "hits": 1508,
+          "mean": 0.11859075180874488
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 12785,
+          "hits": 3154,
+          "mean": 0.24669534610872115
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 12785,
+          "hits": 1609,
+          "mean": 0.12585060617911614
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 5031,
+          "hits": 826,
+          "mean": 0.16418207115881533
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 7392,
+          "hits": 5637,
+          "mean": 0.7625811688311688
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 7392,
+          "hits": 480,
+          "mean": 0.06493506493506493
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 1704,
+          "hits": 15,
+          "mean": 0.008802816901408451
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 3530,
+          "hits": 773,
+          "mean": 0.21898016997167138
+        },
+        {
+          "key": "postFacingFold",
+          "n": 1571,
+          "hits": 823,
+          "mean": 0.5238701464035647
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 1571,
+          "hits": 104,
+          "mean": 0.06619987269255251
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 877,
+          "hits": 345,
+          "mean": 0.3933865450399088
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 877,
+          "hits": 101,
+          "mean": 0.11516533637400228
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 877,
+          "hits": 386.93663063621506,
+          "mean": 0.4412048239865622
+        }
+      ],
+      "aggressionFactor": 1.3618012422360248
+    },
+    "Swaps": {
+      "seatHands": 12800,
+      "metrics": {
+        "vpip": {
+          "n": 12768,
+          "hits": 3148,
+          "mean": 0.24655388471177944
+        },
+        "pfr": {
+          "n": 12667,
+          "hits": 1753,
+          "mean": 0.13839109497118496
+        },
+        "threeBet": {
+          "n": 4910,
+          "hits": 531,
+          "mean": 0.10814663951120163
+        },
+        "wtsd": {
+          "n": 2031,
+          "hits": 1065,
+          "mean": 0.5243722304283605
+        },
+        "foldCbet": {
+          "n": 236,
+          "hits": 143,
+          "mean": 0.6059322033898306
+        },
+        "fold3bet": {
+          "n": 400,
+          "hits": 233,
+          "mean": 0.5825
+        },
+        "af": {
+          "n": 1222,
+          "hits": 698,
+          "mean": 0.5711947626841244
+        },
+        "gap": {
+          "n": 12667,
+          "hits": 1369,
+          "mean": 0.10807610326044051
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 12768,
+          "hits": 3148,
+          "mean": 0.24655388471177944
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 12768,
+          "hits": 1694,
+          "mean": 0.13267543859649122
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 5244,
+          "hits": 741,
+          "mean": 0.14130434782608695
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 7496,
+          "hits": 5473,
+          "mean": 0.7301227321237994
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 7496,
+          "hits": 879,
+          "mean": 0.11726254002134472
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 1930,
+          "hits": 23,
+          "mean": 0.011917098445595855
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 3091,
+          "hits": 615,
+          "mean": 0.19896473633128436
+        },
+        {
+          "key": "postFacingFold",
+          "n": 1309,
+          "hits": 702,
+          "mean": 0.5362872421695951
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 1309,
+          "hits": 83,
+          "mean": 0.06340718105423988
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 698,
+          "hits": 271,
+          "mean": 0.38825214899713467
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 698,
+          "hits": 41,
+          "mean": 0.05873925501432665
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 698,
+          "hits": 302.93598667625304,
+          "mean": 0.4340057115705631
+        }
+      ],
+      "aggressionFactor": 1.33206106870229
+    },
+    "Peers": {
+      "seatHands": 12800,
+      "metrics": {
+        "vpip": {
+          "n": 12795,
+          "hits": 4000,
+          "mean": 0.31262211801484957
+        },
+        "pfr": {
+          "n": 12769,
+          "hits": 1997,
+          "mean": 0.15639439266974706
+        },
+        "threeBet": {
+          "n": 7141,
+          "hits": 537,
+          "mean": 0.0751995518834897
+        },
+        "wtsd": {
+          "n": 2933,
+          "hits": 984,
+          "mean": 0.3354926696215479
+        },
+        "foldCbet": {
+          "n": 489,
+          "hits": 227,
+          "mean": 0.46421267893660534
+        },
+        "fold3bet": {
+          "n": 501,
+          "hits": 253,
+          "mean": 0.5049900199600799
+        },
+        "af": {
+          "n": 2983,
+          "hits": 2086,
+          "mean": 0.6992960107274556
+        },
+        "gap": {
+          "n": 12769,
+          "hits": 1993,
+          "mean": 0.15608113399639753
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 12795,
+          "hits": 4000,
+          "mean": 0.31262211801484957
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 12795,
+          "hits": 1889,
+          "mean": 0.1476357952325127
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 3851,
+          "hits": 1077,
+          "mean": 0.2796676188003116
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 9394,
+          "hits": 6520,
+          "mean": 0.6940600383223334
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 9394,
+          "hits": 754,
+          "mean": 0.08026399829678518
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 2140,
+          "hits": 456,
+          "mean": 0.2130841121495327
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 2845,
+          "hits": 1328,
+          "mean": 0.46678383128295253
+        },
+        {
+          "key": "postFacingFold",
+          "n": 3067,
+          "hits": 1412,
+          "mean": 0.4603847407890447
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 3067,
+          "hits": 758,
+          "mean": 0.24714704923377895
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 2086,
+          "hits": 598,
+          "mean": 0.286673058485139
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 2086,
+          "hits": 1194,
+          "mean": 0.5723873441994247
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 2086,
+          "hits": 663.9850103588597,
+          "mean": 0.3183053740934131
+        }
+      ],
+      "aggressionFactor": 2.3255295429208473
+    },
+    "Past": {
+      "seatHands": 12800,
+      "metrics": {
+        "vpip": {
+          "n": 12791,
+          "hits": 3666,
+          "mean": 0.286607771089047
+        },
+        "pfr": {
+          "n": 12736,
+          "hits": 1377,
+          "mean": 0.10811871859296482
+        },
+        "threeBet": {
+          "n": 5515,
+          "hits": 325,
+          "mean": 0.05893019038984588
+        },
+        "wtsd": {
+          "n": 2932,
+          "hits": 1101,
+          "mean": 0.37551159618008184
+        },
+        "foldCbet": {
+          "n": 451,
+          "hits": 273,
+          "mean": 0.6053215077605322
+        },
+        "fold3bet": {
+          "n": 290,
+          "hits": 179,
+          "mean": 0.6172413793103448
+        },
+        "af": {
+          "n": 2387,
+          "hits": 1436,
+          "mean": 0.6015919564306661
+        },
+        "gap": {
+          "n": 12736,
+          "hits": 2275,
+          "mean": 0.17862751256281406
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 12791,
+          "hits": 3666,
+          "mean": 0.286607771089047
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 12791,
+          "hits": 1277,
+          "mean": 0.09983582206238761
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 4684,
+          "hits": 548,
+          "mean": 0.11699402220324509
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 6921,
+          "hits": 4825,
+          "mean": 0.697153590521601
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 6921,
+          "hits": 443,
+          "mean": 0.06400809131628378
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 1455,
+          "hits": 391,
+          "mean": 0.26872852233676975
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 3919,
+          "hits": 1234,
+          "mean": 0.31487624393978053
+        },
+        {
+          "key": "postFacingFold",
+          "n": 2496,
+          "hits": 1343,
+          "mean": 0.5380608974358975
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 2496,
+          "hits": 202,
+          "mean": 0.08092948717948718
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 1436,
+          "hits": 224,
+          "mean": 0.15598885793871867
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 1436,
+          "hits": 248,
+          "mean": 0.17270194986072424
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 1436,
+          "hits": 482.5449820496511,
+          "mean": 0.3360341100624311
+        }
+      ],
+      "aggressionFactor": 1.5099894847528916
+    },
+    "Attack": {
+      "seatHands": 12800,
+      "metrics": {
+        "vpip": {
+          "n": 12790,
+          "hits": 2599,
+          "mean": 0.20320562939796716
+        },
+        "pfr": {
+          "n": 12724,
+          "hits": 1996,
+          "mean": 0.15686890914806664
+        },
+        "threeBet": {
+          "n": 5911,
+          "hits": 564,
+          "mean": 0.09541532735577736
+        },
+        "wtsd": {
+          "n": 1182,
+          "hits": 402,
+          "mean": 0.3401015228426396
+        },
+        "foldCbet": {
+          "n": 177,
+          "hits": 108,
+          "mean": 0.6101694915254238
+        },
+        "fold3bet": {
+          "n": 511,
+          "hits": 363,
+          "mean": 0.7103718199608611
+        },
+        "af": {
+          "n": 861,
+          "hits": 592,
+          "mean": 0.6875725900116144
+        },
+        "gap": {
+          "n": 12724,
+          "hits": 594,
+          "mean": 0.04668343288274128
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 12790,
+          "hits": 2599,
+          "mean": 0.20320562939796716
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 12790,
+          "hits": 1973,
+          "mean": 0.15426114151681
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 5167,
+          "hits": 1251,
+          "mean": 0.24211341203793305
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 8324,
+          "hits": 6846,
+          "mean": 0.8224411340701586
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 8324,
+          "hits": 760,
+          "mean": 0.0913022585295531
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 2108,
+          "hits": 10,
+          "mean": 0.004743833017077799
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 1485,
+          "hits": 485,
+          "mean": 0.3265993265993266
+        },
+        {
+          "key": "postFacingFold",
+          "n": 859,
+          "hits": 483,
+          "mean": 0.5622817229336438
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 859,
+          "hits": 107,
+          "mean": 0.12456344586728754
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 592,
+          "hits": 299,
+          "mean": 0.5050675675675675
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 592,
+          "hits": 31,
+          "mean": 0.052364864864864864
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 592,
+          "hits": 303.27659214175617,
+          "mean": 0.5122915407799935
+        }
+      ],
+      "aggressionFactor": 2.200743494423792
+    }
+  },
+  "examples": {
+    "tag": {
+      "seatHands": 3200,
+      "metrics": {
+        "vpip": {
+          "n": 3198,
+          "hits": 571,
+          "mean": 0.17854909318323953
+        },
+        "pfr": {
+          "n": 3187,
+          "hits": 431,
+          "mean": 0.1352368999058676
+        },
+        "threeBet": {
+          "n": 1260,
+          "hits": 56,
+          "mean": 0.044444444444444446
+        },
+        "wtsd": {
+          "n": 386,
+          "hits": 146,
+          "mean": 0.37823834196891193
+        },
+        "foldCbet": {
+          "n": 34,
+          "hits": 23,
+          "mean": 0.6764705882352942
+        },
+        "fold3bet": {
+          "n": 119,
+          "hits": 78,
+          "mean": 0.6554621848739496
+        },
+        "af": {
+          "n": 285,
+          "hits": 211,
+          "mean": 0.7403508771929824
+        },
+        "gap": {
+          "n": 3187,
+          "hits": 137,
+          "mean": 0.042987135236899905
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 3198,
+          "hits": 571,
+          "mean": 0.17854909318323953
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 3198,
+          "hits": 431,
+          "mean": 0.13477173233270795
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 1141,
+          "hits": 211,
+          "mean": 0.18492550394390886
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 1610,
+          "hits": 1411,
+          "mean": 0.8763975155279503
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 1610,
+          "hits": 82,
+          "mean": 0.05093167701863354
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 454,
+          "hits": 1,
+          "mean": 0.0022026431718061676
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 610,
+          "hits": 186,
+          "mean": 0.30491803278688523
+        },
+        {
+          "key": "postFacingFold",
+          "n": 265,
+          "hits": 166,
+          "mean": 0.6264150943396226
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 265,
+          "hits": 25,
+          "mean": 0.09433962264150944
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 211,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 211,
+          "hits": 17,
+          "mean": 0.08056872037914692
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 211,
+          "hits": 64.26202015100931,
+          "mean": 0.3045593372085749
+        }
+      ],
+      "aggressionFactor": 2.8513513513513513
+    },
+    "nit": {
+      "seatHands": 1600,
+      "metrics": {
+        "vpip": {
+          "n": 1599,
+          "hits": 172,
+          "mean": 0.10756722951844903
+        },
+        "pfr": {
+          "n": 1591,
+          "hits": 102,
+          "mean": 0.06411062225015714
+        },
+        "threeBet": {
+          "n": 624,
+          "hits": 25,
+          "mean": 0.04006410256410257
+        },
+        "wtsd": {
+          "n": 91,
+          "hits": 37,
+          "mean": 0.4065934065934066
+        },
+        "foldCbet": {
+          "n": 11,
+          "hits": 9,
+          "mean": 0.8181818181818182
+        },
+        "fold3bet": {
+          "n": 36,
+          "hits": 20,
+          "mean": 0.5555555555555556
+        },
+        "af": {
+          "n": 43,
+          "hits": 32,
+          "mean": 0.7441860465116279
+        },
+        "gap": {
+          "n": 1591,
+          "hits": 70,
+          "mean": 0.04399748585795098
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 1599,
+          "hits": 172,
+          "mean": 0.10756722951844903
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 1599,
+          "hits": 102,
+          "mean": 0.06378986866791744
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 660,
+          "hits": 46,
+          "mean": 0.0696969696969697
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 752,
+          "hits": 684,
+          "mean": 0.9095744680851063
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 752,
+          "hits": 30,
+          "mean": 0.0398936170212766
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 107,
+          "hits": 2,
+          "mean": 0.018691588785046728
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 153,
+          "hits": 28,
+          "mean": 0.1830065359477124
+        },
+        {
+          "key": "postFacingFold",
+          "n": 60,
+          "hits": 45,
+          "mean": 0.75
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 60,
+          "hits": 4,
+          "mean": 0.06666666666666667
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 32,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 32,
+          "hits": 2,
+          "mean": 0.0625
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 32,
+          "hits": 10.291254261288689,
+          "mean": 0.3216016956652715
+        }
+      ],
+      "aggressionFactor": 2.909090909090909
+    },
+    "lag": {
+      "seatHands": 3200,
+      "metrics": {
+        "vpip": {
+          "n": 3195,
+          "hits": 900,
+          "mean": 0.28169014084507044
+        },
+        "pfr": {
+          "n": 3174,
+          "hits": 707,
+          "mean": 0.22274732199117833
+        },
+        "threeBet": {
+          "n": 1264,
+          "hits": 80,
+          "mean": 0.06329113924050633
+        },
+        "wtsd": {
+          "n": 551,
+          "hits": 197,
+          "mean": 0.35753176043557167
+        },
+        "foldCbet": {
+          "n": 49,
+          "hits": 24,
+          "mean": 0.4897959183673469
+        },
+        "fold3bet": {
+          "n": 211,
+          "hits": 166,
+          "mean": 0.7867298578199052
+        },
+        "af": {
+          "n": 480,
+          "hits": 331,
+          "mean": 0.6895833333333333
+        },
+        "gap": {
+          "n": 3174,
+          "hits": 190,
+          "mean": 0.05986137366099559
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 3195,
+          "hits": 900,
+          "mean": 0.28169014084507044
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 3195,
+          "hits": 707,
+          "mean": 0.221283255086072
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 1251,
+          "hits": 405,
+          "mean": 0.3237410071942446
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 1750,
+          "hits": 1434,
+          "mean": 0.8194285714285714
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 1750,
+          "hits": 109,
+          "mean": 0.062285714285714285
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 728,
+          "hits": 2,
+          "mean": 0.0027472527472527475
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 759,
+          "hits": 259,
+          "mean": 0.3412384716732543
+        },
+        {
+          "key": "postFacingFold",
+          "n": 453,
+          "hits": 232,
+          "mean": 0.5121412803532008
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 453,
+          "hits": 72,
+          "mean": 0.15894039735099338
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 331,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 331,
+          "hits": 17,
+          "mean": 0.0513595166163142
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 331,
+          "hits": 132.61640359172665,
+          "mean": 0.4006537872861832
+        }
+      ],
+      "aggressionFactor": 2.221476510067114
+    },
+    "passive": {
+      "seatHands": 1600,
+      "metrics": {
+        "vpip": {
+          "n": 1599,
+          "hits": 344,
+          "mean": 0.21513445903689807
+        },
+        "pfr": {
+          "n": 1583,
+          "hits": 40,
+          "mean": 0.025268477574226154
+        },
+        "threeBet": {
+          "n": 850,
+          "hits": 19,
+          "mean": 0.02235294117647059
+        },
+        "wtsd": {
+          "n": 276,
+          "hits": 157,
+          "mean": 0.5688405797101449
+        },
+        "foldCbet": {
+          "n": 75,
+          "hits": 39,
+          "mean": 0.52
+        },
+        "fold3bet": {
+          "n": 3,
+          "hits": 0,
+          "mean": 0
+        },
+        "af": {
+          "n": 207,
+          "hits": 55,
+          "mean": 0.26570048309178745
+        },
+        "gap": {
+          "n": 1583,
+          "hits": 302,
+          "mean": 0.19077700568540745
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 1599,
+          "hits": 344,
+          "mean": 0.21513445903689807
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 1599,
+          "hits": 32,
+          "mean": 0.020012507817385866
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 595,
+          "hits": 17,
+          "mean": 0.02857142857142857
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 1100,
+          "hits": 834,
+          "mean": 0.7581818181818182
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 1100,
+          "hits": 21,
+          "mean": 0.019090909090909092
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 41,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 499,
+          "hits": 45,
+          "mean": 0.09018036072144289
+        },
+        {
+          "key": "postFacingFold",
+          "n": 270,
+          "hits": 108,
+          "mean": 0.4
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 270,
+          "hits": 10,
+          "mean": 0.037037037037037035
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 55,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 55,
+          "hits": 55,
+          "mean": 1
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 55,
+          "hits": 9.534619898670536,
+          "mean": 0.1733567254303734
+        }
+      ],
+      "aggressionFactor": 0.3618421052631579
+    },
+    "maniac": {
+      "seatHands": 3200,
+      "metrics": {
+        "vpip": {
+          "n": 3193,
+          "hits": 1541,
+          "mean": 0.4826182273723771
+        },
+        "pfr": {
+          "n": 3190,
+          "hits": 1351,
+          "mean": 0.42351097178683383
+        },
+        "threeBet": {
+          "n": 1364,
+          "hits": 419,
+          "mean": 0.30718475073313783
+        },
+        "wtsd": {
+          "n": 785,
+          "hits": 309,
+          "mean": 0.39363057324840767
+        },
+        "foldCbet": {
+          "n": 57,
+          "hits": 30,
+          "mean": 0.5263157894736842
+        },
+        "fold3bet": {
+          "n": 210,
+          "hits": 129,
+          "mean": 0.6142857142857143
+        },
+        "af": {
+          "n": 719,
+          "hits": 554,
+          "mean": 0.7705146036161336
+        },
+        "gap": {
+          "n": 3190,
+          "hits": 189,
+          "mean": 0.05924764890282132
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 3193,
+          "hits": 1541,
+          "mean": 0.4826182273723771
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 3193,
+          "hits": 1342,
+          "mean": 0.4202943939868462
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 1381,
+          "hits": 661,
+          "mean": 0.4786386676321506
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 1954,
+          "hits": 1146,
+          "mean": 0.586489252814739
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 1954,
+          "hits": 560,
+          "mean": 0.2865916069600819
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 1436,
+          "hits": 18,
+          "mean": 0.012534818941504178
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 1084,
+          "hits": 475,
+          "mean": 0.4381918819188192
+        },
+        {
+          "key": "postFacingFold",
+          "n": 433,
+          "hits": 189,
+          "mean": 0.43648960739030024
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 433,
+          "hits": 79,
+          "mean": 0.18244803695150116
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 554,
+          "hits": 489,
+          "mean": 0.8826714801444043
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 554,
+          "hits": 22,
+          "mean": 0.039711191335740074
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 554,
+          "hits": 350.4284823094078,
+          "mean": 0.6325423868400862
+        }
+      ],
+      "aggressionFactor": 3.3575757575757574
+    },
+    "station": {
+      "seatHands": 4800,
+      "metrics": {
+        "vpip": {
+          "n": 4798,
+          "hits": 1757,
+          "mean": 0.366194247603168
+        },
+        "pfr": {
+          "n": 4770,
+          "hits": 182,
+          "mean": 0.03815513626834382
+        },
+        "threeBet": {
+          "n": 2330,
+          "hits": 38,
+          "mean": 0.01630901287553648
+        },
+        "wtsd": {
+          "n": 1410,
+          "hits": 744,
+          "mean": 0.5276595744680851
+        },
+        "foldCbet": {
+          "n": 361,
+          "hits": 188,
+          "mean": 0.5207756232686981
+        },
+        "fold3bet": {
+          "n": 42,
+          "hits": 7,
+          "mean": 0.16666666666666666
+        },
+        "af": {
+          "n": 1075,
+          "hits": 230,
+          "mean": 0.21395348837209302
+        },
+        "gap": {
+          "n": 4770,
+          "hits": 1569,
+          "mean": 0.3289308176100629
+        }
+      },
+      "legacy": [
+        {
+          "key": "preFirstPaid",
+          "n": 4798,
+          "hits": 1757,
+          "mean": 0.366194247603168
+        },
+        {
+          "key": "preFirstRaised",
+          "n": 4798,
+          "hits": 164,
+          "mean": 0.03418090871196332
+        },
+        {
+          "key": "preUnopenedRaise",
+          "n": 1899,
+          "hits": 90,
+          "mean": 0.04739336492890995
+        },
+        {
+          "key": "preFacingRaiseFold",
+          "n": 3138,
+          "hits": 1928,
+          "mean": 0.6144040790312301
+        },
+        {
+          "key": "preFacingRaiseRaise",
+          "n": 3138,
+          "hits": 39,
+          "mean": 0.0124282982791587
+        },
+        {
+          "key": "preAggressionAtLeast97Pct",
+          "n": 183,
+          "hits": 1,
+          "mean": 0.00546448087431694
+        },
+        {
+          "key": "postNoCallBet",
+          "n": 2342,
+          "hits": 185,
+          "mean": 0.07899231426131512
+        },
+        {
+          "key": "postFacingFold",
+          "n": 1475,
+          "hits": 585,
+          "mean": 0.39661016949152544
+        },
+        {
+          "key": "postFacingRaise",
+          "n": 1475,
+          "hits": 45,
+          "mean": 0.030508474576271188
+        },
+        {
+          "key": "postAggressionAtLeast97Pct",
+          "n": 230,
+          "hits": 0,
+          "mean": 0
+        },
+        {
+          "key": "postAggressionAtMost40Pct",
+          "n": 230,
+          "hits": 9,
+          "mean": 0.0391304347826087
+        },
+        {
+          "key": "postHalfPotRatioCapped",
+          "n": 230,
+          "hits": 47.395113197911705,
+          "mean": 0.20606570955613784
+        }
+      ],
+      "aggressionFactor": 0.27218934911242604
+    }
+  }
+}

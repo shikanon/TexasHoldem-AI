@@ -1,0 +1,135 @@
+{
+  "format": "wpk9-adaptive-priors-1",
+  "source": "53447ab5ddd0275ee4feab40f1e9ec6b27a4ab2bc8710fa2ce8540336e648b8c",
+  "hands": 8000,
+  "playerSessions": 640,
+  "metrics": {
+    "vpip": {
+      "mean": 0.259147,
+      "strength": 21.198,
+      "opportunities": 63929,
+      "sessions": 640
+    },
+    "pfr": {
+      "mean": 0.137647,
+      "strength": 16.215,
+      "opportunities": 63612,
+      "sessions": 640
+    },
+    "threeBet": {
+      "mean": 0.080005,
+      "strength": 22.066,
+      "opportunities": 29198,
+      "sessions": 640
+    },
+    "wtsd": {
+      "mean": 0.401447,
+      "strength": 32.372,
+      "opportunities": 11192,
+      "sessions": 639
+    },
+    "foldCbet": {
+      "mean": 0.57004,
+      "strength": 10.528,
+      "opportunities": 1749,
+      "sessions": 523
+    },
+    "fold3bet": {
+      "mean": 0.597752,
+      "strength": 22.014,
+      "opportunities": 2046,
+      "sessions": 538
+    },
+    "af": {
+      "mean": 0.633943,
+      "strength": 7.345,
+      "opportunities": 5812,
+      "sessions": 629
+    },
+    "gap": {
+      "mean": 0.121659,
+      "strength": 13.588,
+      "opportunities": 63612,
+      "sessions": 640
+    }
+  },
+  "features": [
+    {
+      "key": "preFirstPaid",
+      "mean": 0.259147,
+      "strength": 21.198,
+      "opportunities": 63929,
+      "sessions": 640
+    },
+    {
+      "key": "preFirstRaised",
+      "mean": 0.132053,
+      "strength": 15.184,
+      "opportunities": 63929,
+      "sessions": 640
+    },
+    {
+      "key": "preUnopenedRaise",
+      "mean": 0.185303,
+      "strength": 9.254,
+      "opportunities": 23977,
+      "sessions": 640
+    },
+    {
+      "key": "preFacingRaiseFold",
+      "mean": 0.741291,
+      "strength": 15.755,
+      "opportunities": 37613,
+      "sessions": 640
+    },
+    {
+      "key": "preFacingRaiseRaise",
+      "mean": 0.083892,
+      "strength": 19.281,
+      "opportunities": 37613,
+      "sessions": 640
+    },
+    {
+      "key": "preAggressionAtLeast97Pct",
+      "mean": 0.095855,
+      "strength": 1.921,
+      "opportunities": 8756,
+      "sessions": 639
+    },
+    {
+      "key": "postNoCallBet",
+      "mean": 0.298252,
+      "strength": 8.022,
+      "opportunities": 8370,
+      "sessions": 639
+    },
+    {
+      "key": "postFacingFold",
+      "mean": 0.51204,
+      "strength": 15.508,
+      "opportunities": 7541,
+      "sessions": 634
+    },
+    {
+      "key": "postFacingRaise",
+      "mean": 0.13481,
+      "strength": 16.425,
+      "opportunities": 7541,
+      "sessions": 634
+    },
+    {
+      "key": "postAggressionAtLeast97Pct",
+      "mean": 0.305326,
+      "strength": 1.409,
+      "opportunities": 4500,
+      "sessions": 617
+    },
+    {
+      "key": "postAggressionAtMost40Pct",
+      "mean": 0.283881,
+      "strength": 2.169,
+      "opportunities": 4500,
+      "sessions": 617
+    }
+  ]
+}

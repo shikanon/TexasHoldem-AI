@@ -16,13 +16,29 @@ import {arrange as three,host} from '../wpk9_generations/seat.mjs'
 import {seatPlayer as learned} from '../wpk9_recall/controller.mjs'
 import {engines as cautious} from '../wpk9_envelope/controller.mjs'
 import {experts,seatPlayer as routed} from '../wpk9_selector/controller.mjs'
+import {bayesLineup} from '../wpk9_bayes/controller.mjs'
+import {adaptiveLineup} from '../wpk9_bayes/adaptive_controller.mjs'
+import {hybridLineup} from '../wpk9_hybrid/controller.mjs'
+import {contextLineup} from '../wpk9_context/controller.mjs'
+import {recalibratedLineup} from '../wpk9_recalibrated/controller.mjs'
+import {offlineLineup} from '../wpk9_offline/controller.mjs'
+import {fullLineup} from '../wpk9_full/controller.mjs'
 
-export function observedLineup(style,substitute){
+const profileTables={bayes:bayesLineup,adaptive:adaptiveLineup,hybrid:hybridLineup,
+  context1:()=>contextLineup({version:1}),context2:()=>contextLineup({version:2}),context3:()=>contextLineup({version:3}),
+  recalibrated:recalibratedLineup,trained:()=>offlineLineup({guard:false}),offline:offlineLineup,fulltrain:fullLineup}
+export const personal=style=>typeof style==='string'&&Object.hasOwn(profileTables,style)
+
+export function observedLineup(style,substitute,fullDirectory){
   const choice=existsSync(new URL('../../versions/wpk9-v2/combined/policy.json',import.meta.url))?
     selected():'field'
   if(!['field','full'].includes(choice))throw Error('unknown combined model')
   const generationId=populationStyle(style)?populationSpec(style).id:null
-  const mode=generationId||['fusion','balance'].includes(style)?Array(9).fill(style):
+  // The nine local members belong to this table only. A new table always
+  // starts with an empty roster history, even at the same seats.
+  const options=style==='fulltrain'&&fullDirectory!==undefined?{directory:fullDirectory}:undefined
+  const bayes=personal(style)?profileTables[style](options):null
+  const mode=generationId||bayes||['fusion','balance'].includes(style)?Array(9).fill(style):
     style==='generations'?three(substitute):style==='round'?arrange(substitute):
     style==='mixed'?[choice,'plain','heads',choice,'plain','heads',choice,'plain','heads']:
     Array(9).fill(style==='heads'?'heads':choice)
@@ -30,7 +46,7 @@ export function observedLineup(style,substitute){
   const reader=new Worker({
     binary:fileURLToPath(new URL('../../build/wpk2_public',import.meta.url)),timeoutMs:1500,
     env:Object.fromEntries(Object.keys(process.env).map(k=>[k,undefined]))})
-  const players=mode.map((k,i)=>{
+  const players=bayes?.players??mode.map((k,i)=>{
     if(style==='generations'){
       const local=host(k)
       solver.set(k,local)
@@ -57,22 +73,29 @@ export function observedLineup(style,substitute){
     const item=solver.get(k)
     return item.fixed?item:seatAgent(i,item)
   })
-  let hands=0
+  let hands=0,lastProfiles
   return {
     spec:{file:generationId??(['round','generations'].includes(style)?mode[0]:style==='balance'?'balance-'+currentMode():
       style==='fusion'?currentMode():loadRoom(0).spec.file),status:'research'},
     style,mode,
     get observed(){return hands},
+    learning:bayes?.status?()=>bayes.status():undefined,
+    profiles:bayes?()=>(lastProfiles??=bayes.profiles(0)):undefined,
     decide(q,legal){return players[q.seat].decide(snapshot(q),legal)},
     async complete({button,stack,actions},hand){
       if(hand!==hands+1)throw Error('invalid completed hand')
       const facts=await reader.request({op:'complete',button,stack,actions})
-      for(const player of players)player.observe?.({...facts,sequence:hand})
+      if(bayes){
+        bayes.complete({...facts,sequence:hand})
+        lastProfiles=undefined
+      }
+      else for(const player of players)player.observe?.({...facts,sequence:hand})
       hands=hand
     },
     close(){
       reader.close()
-      for(const p of players)if(!p.fixed)p.close()
+      if(bayes)bayes.close()
+      else for(const p of players)if(!p.fixed)p.close()
       for(const w of solver.values())w.close()
     }
   }

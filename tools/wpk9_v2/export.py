@@ -19,10 +19,17 @@ COMBINED = 'tools/wpk9_combined/cli.mjs'
 ADAPTIVE = 'build/wpk2_combined'
 FUSION = 'tools/wpk9_fusion/runtime.mjs'
 BALANCE = 'tools/wpk9_balance/play.mjs'
-EXECUTABLES = (WORKER,ADAPTIVE,'build/wpk2_memory','build/wpk2_fusion','build/wpk2_balance',
-               'build/wpk2_history','build/wpk2_public','build/wpk2_referee',
-               'build/wpk2_retry_fusion','build/wpk2_recall','build/wpk2_envelope','WPK9.command')
+EXECUTABLES = (WORKER,ADAPTIVE,'build/wpk2_memory','build/wpk2_fusion','build/wpk2_balance','build/wpk2_adaptive',
+               'build/wpk2_history','build/wpk2_public','build/wpk2_referee','build/wpk2_hybrid','build/wpk2_recalibrated',
+               'build/wpk2_retry_fusion','build/wpk2_recall','build/wpk2_envelope','build/wpk2_offline',
+               'build/wpk2_context','WPK9.command')
 NAME = 'WPK9-v2'
+CONTEXT_NOTE = (
+    '\n\n## 局面预测研究桌\n\n换桌时在房规 0 可选 V1 局面先验、V2 动态修正、V3 多人推演。'
+    '三种模式都在本机运行，换桌时清空个人画像。\n\n'
+    '共享预测表由 Juho Kim 整理的 [HandHQ 牌谱](https://doi.org/10.5281/zenodo.24632964) '
+    '经筛选、重放与分类汇总生成，数据许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。\n'
+)
 
 
 def need(ok, msg):
@@ -49,6 +56,24 @@ def inventory(preview, sessions=False):
     paths.extend(['tools/wpk9_pool/controller.mjs','tools/wpk9_generations/seat.mjs',
                   'tools/wpk9_recall/controller.mjs','tools/wpk9_envelope/controller.mjs',
                   'tools/wpk9_selector/reader.mjs','tools/wpk9_selector/controller.mjs'])
+    paths.extend(['tools/wepoker9_roster.mjs','tools/wpk9_bayes/controller.mjs',
+                  'tools/wpk9_bayes/model.mjs','tools/wpk9_bayes/events.mjs'])
+    paths.extend(['build/wpk2_adaptive','tools/wpk9_bayes/adaptive.mjs',
+                  'tools/wpk9_bayes/adaptive_controller.mjs','tools/wpk9_bayes/adaptive_priors.json'])
+    paths.extend(['build/wpk2_hybrid','tools/wpk9_hybrid/controller.mjs',
+                  'tools/wpk9_hybrid/belief.mjs','tools/wpk9_hybrid/selection.json'])
+    paths.extend(['build/wpk2_context','tools/wpk9_context/controller.mjs',
+                  'tools/wpk9_context/fit.json','tools/wpk9_context/predict.mjs'])
+    paths.append('build/wpk2_recalibrated')
+    paths.extend('tools/wpk9_recalibrated/'+f for f in
+                 ['controller.mjs','book.mjs','filter.mjs','fit.json','selection.json','mixture.mjs'])
+    paths.append('build/wpk2_offline')
+    paths.extend('tools/wpk9_offline/'+f for f in
+                 ['controller.mjs','service.mjs','train.mjs','learn_worker.mjs'])
+    # The practice lineup imports this runtime even if the default is static.
+    # Never collect a database, fitted snapshot or history by walking a folder.
+    paths.extend('tools/wpk9_full/'+f for f in
+                 ['archive.mjs','model.mjs','controller.mjs','service.mjs','worker.mjs'])
     if not preview or (ROOT/V/'pool/selected.json').is_file():
         paths.extend(['tools/wpk9_selector/play.mjs',V+'selector/weights.json',V+'examples/selector.jsonl'])
         subprocess.run(['node','tools/wpk9_selector/fit.mjs','verify'],cwd=ROOT,check=True)
@@ -172,7 +197,7 @@ def inventory(preview, sessions=False):
         },ensure_ascii=False,indent=2)+'\n').encode()
     files[V+'release.json'] = (json.dumps(release, ensure_ascii=False, indent=2)+'\n').encode()
     preamble = '# 考试中使用的预览版\n\n本包未附成绩，全部房规按研究状态处理。\n\n' if preview else ''
-    files['README.md'] = (preamble+(ROOT/'docs/wpk9-v2-offline.md').read_text()).encode()
+    files['README.md'] = (preamble+(ROOT/'docs/wpk9-v2-offline.md').read_text()+CONTEXT_NOTE).encode()
     files['SHA256SUMS'] = ''.join(digest(data)+'  '+name+'\n' for name,data in sorted(files.items())).encode()
     return files
 
@@ -203,11 +228,101 @@ def checkpoint_files():
     for name in ['.html','.md','.csv','-fusion.html','-pool.html','-round.html','-hands.html','-session.html']:
         path = 'reports/wpk9-v2'+name
         files[path] = (ROOT/path).read_bytes()
+    for name in ['.md','-priors.json','-replay.json','-shift.json','-match.json']:
+        path = 'reports/wpk9-bayes'+name
+        files[path] = (ROOT/path).read_bytes()
+    for name in ['.md','-eval.json','-match.json']:
+        path = 'reports/wpk9-adaptive'+name
+        files[path] = (ROOT/path).read_bytes()
+    pilot = json.loads(files['reports/wpk9-adaptive-match.json'])
+    need(pilot['eligibleForPromotion'] is False and
+         pilot['policies']['adaptive'] == digest(files['build/wpk2_adaptive']) and
+         all(digest(files[k]) == h for k,h in pilot['programs'].items() if k in files),
+         'dynamic Bayesian study no longer matches the local engine')
+    for suffix in ['.md','-match.json','-reaction.json','-matched.json','-windows.json','-runouts.json']:
+        path = 'reports/wpk9-hybrid'+suffix
+        files[path] = (ROOT/path).read_bytes()
+    hybrid = json.loads(files['reports/wpk9-hybrid-match.json'])
+    plan = hybrid['test']['plan']
+    need(hybrid['decision']['eligibleForPromotion'] is False and
+         plan['extension']['selection'] == json.loads(files['tools/wpk9_hybrid/selection.json']) and
+         plan['inputs']['sources']['build/wpk2_hybrid'] == digest(files['build/wpk2_hybrid']) and
+         all(digest(files[k]) == h for k,h in plan['extension']['code'].items() if k in files),
+         'hybrid study no longer matches the local engine')
+    for suffix in ['.md','-match.json','-analysis.json','-forecast.json','-ablation.json','-transfer.json','-online.json']:
+        path = 'reports/wpk9-recalibrated'+suffix
+        files[path] = (ROOT/path).read_bytes()
+    # Include the sources referenced by the report for offline inspection.
+    # Replaying studies still needs the full research workspace.
+    for name in ['worker.cpp','fit.mjs','trial.mjs','transfer.mjs','mixture.mjs','online.mjs',
+                 'online_trial.mjs','online_forecast.mjs','ablation.mjs','forecast.mjs','analysis.mjs']:
+        path = 'tools/wpk9_recalibrated/'+name
+        files[path] = (ROOT/path).read_bytes()
+    followup = json.loads(files['reports/wpk9-recalibrated-online.json'])
+    need(followup['trial']['verified'] == 81000 and
+         followup['fresh']['mixture'] == digest(files['tools/wpk9_recalibrated/mixture.mjs']) and
+         all(digest(files[k]) == h for k,h in followup['trial']['plan']['extension']['code'].items() if k in files),
+         'online replication does not match the archived code')
+    study = json.loads(files['reports/wpk9-recalibrated-match.json'])
+    plan = study['test']['plan']
+    need(study['decision']['eligibleForPromotion'] is False and
+         plan['extension']['selection'] == json.loads(files['tools/wpk9_recalibrated/selection.json']) and
+         plan['inputs']['sources']['build/wpk2_recalibrated'] == digest(files['build/wpk2_recalibrated']) and
+         all(digest(files[k]) == h for k,h in plan['extension']['code'].items() if k in files),
+         'calibrated policy differs from measured engine')
+    for suffix in ['.md','-match.json','-forecast.json','-timing.json']:
+        path = 'reports/wpk9-offline'+suffix
+        files[path] = (ROOT/path).read_bytes()
+    for name in ['worker.cpp','value.hpp','trial.mjs','bench.mjs','analysis.mjs']:
+        path = 'tools/wpk9_offline/'+name
+        files[path] = (ROOT/path).read_bytes()
+    async_match = json.loads(files['reports/wpk9-offline-match.json'])
+    plan = async_match['plan']
+    need(async_match['verified'] == 135000 and async_match['eligibleForPromotion'] is False and
+         plan['inputs']['sources']['build/wpk2_offline'] == digest(files['build/wpk2_offline']) and
+         all(digest(files[k]) == h for k,h in plan['extension']['code'].items() if k in files),
+         'offline learner differs from measured engine')
+    for name in ['trial','dataset','bench','replay','report','stress']:
+        path = 'tools/wpk9_full/'+name+'.mjs'
+        files[path] = (ROOT/path).read_bytes()
+    for suffix in ['.md','-timing.json','-match.json','-replay.json']:
+        path = 'reports/wpk9-full'+suffix
+        files[path] = (ROOT/path).read_bytes()
+    full_match = json.loads(files['reports/wpk9-full-match.json'])
+    full_timing = json.loads(files['reports/wpk9-full-timing.json'])
+    full_replay = json.loads(files['reports/wpk9-full-replay.json'])
+    design = full_match['design']
+    stamp = full_match.get('plan')
+    need(isinstance(stamp, str) and len(stamp) == 64 and all(c in '0123456789abcdef' for c in stamp)
+         and full_match['verified'] == 43200 and full_match['eligibleForPromotion'] is False
+         and full_match['audit']['planHash'] == stamp
+         and design['extension']['seedHash'] == full_timing['timings']['11800']['seedHash']
+         and full_replay['runs'][-1]['seedHash'] == design['extension']['seedHash']
+         and full_replay['status']['trained'] == 118
+         and design['inputs']['sources']['build/wpk2_offline'] == digest(files['build/wpk2_offline'])
+         and all(digest(files[k]) == h for k,h in design['extension']['code'].items() if k in files)
+         and all(digest(files['tools/wpk9_full/'+k+'.mjs']) == h for k,h in full_timing['code'].items()),
+         'incomplete full history study or changed engine')
     files[COMBINED] = (ROOT/COMBINED).read_bytes()
     files[V+'examples/combined.jsonl'] = (ROOT/V/'examples/combined.jsonl').read_bytes()
-    files['README.md'] = ('# WPK9 v2 阶段实测包\n\n打开 WPK9.command 练习，打开 reports/wpk9-v2.html 查阅成绩。'
+    context = ''
+    if (ROOT/'reports/wpk9-context-match.json').exists():
+        subprocess.run(['node', 'tools/wpk9_context/report.mjs', 'check'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_context/tables.mjs', 'check'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/wpk9_context/external.mjs', 'check'], cwd=ROOT, check=True)
+        for suffix in ['.md','-match.json','-external.json']:
+            path = 'reports/wpk9-context'+suffix
+            files[path] = (ROOT/path).read_bytes()
+        study = json.loads(files['reports/wpk9-context-match.json'])
+        need(study['plan']['inputs']['sources']['build/wpk2_context'] == digest(files['build/wpk2_context']) and
+             all(study['plan']['extension']['code'][k] == digest(files[k])
+                 for k in files if k.startswith('tools/wpk9_context/')),
+             'practice context policy differs from the evaluated version')
+        context = ' [V1、V2、V3 独立长局验收](reports/wpk9-context.md)包含同起点复测及多人底池结果。'
+    files['README.md'] = ('# WPK9 v2 阶段实测包\n\n打开 WPK9.command 练习，打开 reports/wpk9-v2.html 查阅成绩。'+context+
+        '可选研究桌见 [全量历史训练](reports/wpk9-full.md)、[后台学习](reports/wpk9-offline.md)、[概率校准](reports/wpk9-recalibrated.md)、[渐进贝叶斯](reports/wpk9-hybrid.md)、[动态贝叶斯](reports/wpk9-adaptive.md) 和 [分阶段贝叶斯](reports/wpk9-bayes.md)。'
         '第三轮已完成四项中的两项，其中一项未通过，默认保留静态研究桌。包内只附已完成的报告。'
-        '下方完整版说明中提到的另外几项长测不在本包内。\n\n'+(ROOT/'docs/wpk9-v2-offline.md').read_text()).encode()
+        '下方完整版说明中提到的另外几项长测不在本包内。\n\n'+(ROOT/'docs/wpk9-v2-offline.md').read_text()+CONTEXT_NOTE).encode()
     files.pop('SHA256SUMS')
     files['SHA256SUMS'] = ''.join(digest(data)+'  '+name+'\n' for name,data in sorted(files.items())).encode()
     return files
@@ -225,6 +340,7 @@ def package(files, target, checkpoint=False):
                 info.external_attr = (stat.S_IFREG | (0o755 if name in EXECUTABLES else 0o644)) << 16
                 z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
         env = {k: os.environ[k] for k in ('PATH','LANG','TMPDIR') if k in os.environ}
+        env['HOME'] = str(Path(temp).resolve())
         subprocess.run(['/usr/bin/unzip','-q',str(output.resolve())], cwd=temp, env=env, check=True)
         cwd = Path(temp)/NAME
         with ZipFile(output) as z:
@@ -315,7 +431,63 @@ def package(files, target, checkpoint=False):
             results.append(rounds[-1])
         play_script = b"""
 import {Practice} from './tools/wpk9_play/match.mjs'
-const g = new Practice()
+import {TrainingService} from './tools/wpk9_offline/service.mjs'
+import {TrainingService as FullTrainer} from './tools/wpk9_full/service.mjs'
+import {example} from './tools/wpk9_offline/train.mjs'
+import {setTimeout as sleep} from 'node:timers/promises'
+import {join} from 'node:path'
+import {existsSync} from 'node:fs'
+const learner = new TrainingService()
+try {
+  const row=Float64Array.from(example({paid:.35,raise:.21,weights:[.25,.25,.25,.25]},2,2))
+  for(let i=0;i<100;i++)learner.commit(row)
+  const stop=performance.now()+10000
+  while(learner.status().training&&performance.now()<stop)await sleep(10)
+  if(learner.status().pendingThrough!==100||learner.status().activeThrough!==0)
+    throw Error('missing background trainer')
+  for(let i=0;i<50;i++)learner.commit(row)
+  if(learner.status().activeThrough!==100)throw Error('background promotion failed')
+} finally {learner.close()}
+// Both stores are temporary siblings of the unpacked package. They cannot
+// accidentally prime each other or become members of the archive.
+const directory=join(process.cwd(),'..','worker-data')
+const fullDirectory=join(process.cwd(),'..','practice-data')
+const full=new FullTrainer({directory})
+try {
+  const row=Float64Array.from(example({paid:.35,raise:.21,weights:[.25,.25,.25,.25]},2,2))
+  for(let i=0;i<100;i++)full.commit(row)
+  const stop=performance.now()+30000
+  while(full.status().trainedThrough!==100&&!full.status().failures&&performance.now()<stop)await sleep(20)
+  const s=full.status()
+  if(s.trainedThrough!==100||s.trainedRows!==100||s.failures||s.activeThrough!==0)
+    throw Error('missing full history worker')
+} finally {full.close()}
+let opportunities=0
+for(let n=0;n<2;n++){
+  const table=new Practice({fullDirectory})
+  try{
+    const s=await table.accept({revision:0,op:'start',style:'fulltrain',room:0,depth:100})
+    if(s.style!=='fulltrain'||s.status!=='research'||s.observed!==0||s.carried||s.remembered||
+       s.learning.hands!==n||s.learning.opportunities!==opportunities||s.learning.activeThrough!==0||
+       s.profiles.length!==9||s.profiles[0]!==null||s.profiles.slice(1).some(p=>p.hands!==0)||
+       s.last.length||JSON.stringify(s).includes(fullDirectory))
+      throw Error('full history restart did not isolate the new table')
+    if(n===0){
+      const end=await table.accept({revision:s.revision,op:'watch'})
+      opportunities=new Set(end.events.filter(e=>e.street===0).map(e=>e.seat)).size
+      if(!end.done||end.final.invalid||end.final.first||end.observed!==1||
+         !end.final.reviews[0].fusion.fulltrain||end.final.reviews[0].fusion.modelThrough!==0||
+         end.learning.hands!==1||!opportunities||end.learning.opportunities!==opportunities||
+         end.profiles.slice(1).some(p=>p.hands!==1)||!existsSync(join(fullDirectory,'public-v1.sqlite')))
+        throw Error('full history practice did not record exactly one public hand')
+      const fresh=await table.accept({revision:end.revision,op:'start',style:'fulltrain',room:0,depth:100})
+      if(fresh.observed||fresh.last.length||fresh.profiles.slice(1).some(p=>p.hands!==0)||
+         fresh.learning.hands!==1||fresh.learning.opportunities!==opportunities)
+        throw Error('full history table switch did not reset local profiles')
+    }
+  } finally {table.close()}
+}
+const g = new Practice({fullDirectory})
 try {
   const first = await g.accept({revision:0,op:'start',room:0,depth:100,style:'mixed'})
   const end = await g.accept({revision:first.revision,op:'watch'})
@@ -333,7 +505,49 @@ try {
   const check = await g.accept({revision:reset.revision,op:'watch'})
   if(check.final.invalid||check.carried!==1||check.observed!==2||check.remembered!==1||
      check.final.reviews[0].fusion.observed!==1)throw Error('invalid practice resume')
-  let cursor=check
+  const bayes = await g.accept({revision:check.revision,op:'start',style:'bayes',room:0,depth:100})
+  let cursor = await g.accept({revision:bayes.revision,op:'watch'})
+  if(bayes.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
+     cursor.status!=='research'||cursor.remembered||cursor.profiles.length!==9||
+     cursor.profiles[0]!==null||cursor.profiles.slice(1).some(p=>p.hands!==1))
+    throw Error('bad Bayesian practice table')
+  const adaptive = await g.accept({revision:cursor.revision,op:'start',style:'adaptive',room:0,depth:100})
+  cursor = await g.accept({revision:adaptive.revision,op:'watch'})
+  if(adaptive.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
+     cursor.status!=='research'||cursor.remembered||cursor.profiles.length!==9||
+     cursor.profiles[0]!==null||cursor.profiles.slice(1).some(p=>p.hands!==1||!p.speeds))
+    throw Error('bad dynamic Bayesian practice table')
+  const hybrid = await g.accept({revision:cursor.revision,op:'start',style:'hybrid',room:0,depth:100})
+  cursor = await g.accept({revision:hybrid.revision,op:'watch'})
+  if(hybrid.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
+     cursor.status!=='research'||cursor.remembered||cursor.profiles.length!==9||
+     cursor.profiles[0]!==null||cursor.profiles.slice(1).some(p=>p.hands!==1||!p.speeds)||
+     !cursor.final.reviews[0].fusion.hybrid||cursor.final.reviews[0].fusion.weight!==0)
+    throw Error('bad hybrid practice table')
+  for(const version of [1,2,3]){
+    const style='context'+version
+    const table=await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})
+    cursor=await g.accept({revision:table.revision,op:'watch'})
+    const f=cursor.final.reviews[0].fusion
+    if(table.observed||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
+       cursor.status!=='research'||cursor.remembered||cursor.profiles.slice(1).some(p=>p.hands!==1)||
+       f.contextVersion!==version||f.observed!==0||!Number.isFinite(f.context))
+      throw Error('bad context practice table '+style)
+  }
+  const calibrated = await g.accept({revision:cursor.revision,op:'start',style:'recalibrated',room:0,depth:100})
+  cursor = await g.accept({revision:calibrated.revision,op:'watch'})
+  if(calibrated.observed!==0||cursor.observed!==1||cursor.final.invalid||cursor.final.first||
+     cursor.status!=='research'||cursor.remembered||cursor.profiles.length!==9||
+     !cursor.final.reviews[0].fusion.recalibrated||cursor.final.reviews[0].fusion.weight!==0||
+     cursor.final.reviews[0].fusion.riskScale!==1)
+    throw Error('bad probability calibration table')
+  for(const style of ['trained','offline']){
+    const asyncTable = await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})
+    cursor = await g.accept({revision:asyncTable.revision,op:'watch'})
+    if(cursor.final.invalid||cursor.learning.hands!==1||cursor.learning.activeThrough!==0||
+       !cursor.final.reviews[0].fusion[style]||cursor.final.reviews[0].fusion.modelThrough!==0)
+      throw Error('bad offline training table '+style)
+  }
   if(cursor.pool){
     for(const style of ['population','guarded','calibrated','envelope','selector']){
       const table=await g.accept({revision:cursor.revision,op:'start',style,room:0,depth:100})

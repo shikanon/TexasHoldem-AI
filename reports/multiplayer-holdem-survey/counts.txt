@@ -1,0 +1,12 @@
+Pluribus 6p dealt 10000 ended preflop 4662
+flop {2: 4789, 3: 513, 4: 36} total 5338 3+ 549 5.49% of deals, 10.28% of street, 3+ acted 548 (5.48% of deals)
+turn {2: 3581, 3: 253, 4: 20} total 3854 3+ 273 2.73% of deals, 7.08% of street, 3+ acted 272 (2.72% of deals)
+river {2: 2627, 3: 115, 4: 6} total 2748 3+ 121 1.21% of deals, 4.40% of street, 3+ acted 120 (1.20% of deals)
+WPK9 synthetic R / active dealt 27000 ended preflop 10401
+flop {2: 10026, 3: 4758, 4: 1465, 5: 312, 6: 33, 7: 5} total 16599 3+ 6573 24.34% of deals, 39.60% of street, 3+ acted 6358 (23.55% of deals)
+turn {2: 8336, 3: 2670, 4: 693, 5: 141, 6: 13} total 11853 3+ 3517 13.03% of deals, 29.67% of street, 3+ acted 3248 (12.03% of deals)
+river {2: 7310, 3: 1735, 4: 348, 5: 56, 6: 4} total 9453 3+ 2143 7.94% of deals, 22.67% of street, 3+ acted 1772 (6.56% of deals)
+HandHQ 9p dealt 95246 ended preflop 46140
+flop {2: 33664, 3: 11143, 4: 3370, 5: 774, 6: 142, 7: 9, 8: 4} total 49106 3+ 15442 16.21% of deals, 31.45% of street, 3+ acted 15163 (15.92% of deals)
+turn {2: 25458, 3: 3993, 4: 863, 5: 167, 6: 28, 7: 1} total 30510 3+ 5052 5.30% of deals, 16.56% of street, 3+ acted 4704 (4.94% of deals)
+river {2: 20719, 3: 1717, 4: 249, 5: 33, 6: 6} total 22724 3+ 2005 2.11% of deals, 8.82% of street, 3+ acted 1664 (1.75% of deals)

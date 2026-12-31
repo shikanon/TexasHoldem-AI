@@ -215,6 +215,25 @@ robust-test: live-plan-test build/opening_guard_test build/river_stress
 # Standalone room research. No ONNX, HU100 strategy or scorecard dependency.
 .PHONY: wepoker9-test wepoker9-trainer-test wepoker9-check
 WPK9_CORE := build/multi_settlement.o build/multi_betting.o build/game.o
+build/wpk2_context: tools/wpk9_context/worker.cpp tools/wpk9_context/continuation.hpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_context_continuation: tests/wpk2_context_continuation.cpp tools/wpk9_context/continuation.hpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2-context-build wpk2-context-check
+wpk2-context-build: build/wpk2_context build/wpk2_fusion build/wpk2_memory build/wpk2_offline build/wpk9_search build/wepoker9 build/wpk2_public build/wpk2_public_study
+wpk2-play wpk2-package wpk2-play-check: build/wpk2_context
+wpk2-context-check: wpk2-context-build build/wpk2_context_continuation build/wpk2_referee build/wpk2e
+	build/wpk2_context_continuation
+	node tests/wpk2_context_predict.mjs
+	node tests/wpk2_context_stats.mjs
+	node tests/wpk2_context_external.mjs
+	node tools/wpk9_context/external.mjs check
+	node tests/wpk2_context_branch.mjs
+	node tests/wpk2_context.mjs
+	node tests/wpk2_context_play.mjs
+	node tools/wpk9_context/report.mjs check
+	node tests/wpk2_context_report.mjs
+	node tools/wpk9_context/tables.mjs check
 WPK2_RETRY := build/wpk2_retry_headers
 $(WPK2_RETRY)/%.hpp: include/%.hpp tools/wpk9_retry/overlay.py
 	python3 -B tools/wpk9_retry/overlay.py $*.hpp
@@ -256,6 +275,14 @@ wpk2-blockers-check: build/wpk2_blockers build/wpk2_blockers_test
 	build/wpk2_blockers_test
 build/wpk2_joint_audit: tools/wpk9_joint/audit.cpp $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_adaptive: tools/wpk9_bayes/adaptive.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_hybrid: tools/wpk9_hybrid/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_recalibrated: tools/wpk9_recalibrated/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
+build/wpk2_offline: tools/wpk9_offline/worker.cpp $(wildcard tools/wpk9_offline/*.hpp) build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
 build/wpk2_fusion: tools/wpk9_fusion/worker.cpp build/common.o $(WPK9_CORE) $(foreach d,v2 field table history fusion,$(wildcard include/wpk9_$(d)/*.hpp))
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $(filter %.cpp %.o,$^) -o $@
 build/wpk2_memory: tools/wpk9_fusion/update.cpp $(foreach d,v2 history drift fusion,$(wildcard include/wpk9_$(d)/*.hpp)) | build
@@ -305,6 +332,12 @@ build/wpk2_predict: tools/wpk9_phh/predict.cpp $(WPK9_CORE) $(foreach d,v2 histo
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
 build/wpk2_phh: tools/wpk9_phh/pool.cpp $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+build/wpk2_public_study: tools/wpk9_public_study/replay.cpp $(WPK9_CORE)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -o $@
+.PHONY: wpk2-public-study-check
+wpk2-public-study-check: build/wpk2_public_study
+	python3 -B tests/wpk2_public_study.py
+	node tools/wpk9_public_study/score.mjs check
 
 build/wpk2_sessions: tools/wpk9_history/sessions.cpp $(WPK9_CORE)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(filter %.cpp %.o,$^) -pthread -o $@
@@ -381,9 +414,63 @@ wpk2-pool-check: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance bu
 	node tests/wpk2_pool.mjs
 wpk2-pool-demo: build/wpk2_retry_fusion build/wpk2_memory build/wpk2_balance build/wpk2_public
 	node tools/wpk9_pool/play.mjs river < versions/wpk9-v2/examples/balance.jsonl
-wpk2-play: build/wpk2e build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+wpk2-play: build/wpk2e build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope build/wpk2_adaptive build/wpk2_hybrid build/wpk2_recalibrated build/wpk2_offline
 	node tools/wpk9_play/server.mjs --open
-wpk2-play-check: build/wpk2e build/wpk2_referee build/wepoker9 build/wpk2_combined build/wpk2_public wpk2-fusion-check wpk2-balance-check build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+.PHONY: wpk2-bayes-check
+wpk2-bayes-check: build/wpk2e build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope build/wpk2_adaptive build/wpk2_hybrid build/wpk2_recalibrated build/wpk2_offline
+	node tests/wpk2_bayes_events.mjs
+	node tests/wpk2_bayes.mjs
+	node tests/wpk2_bayes_play.mjs
+	node tests/wpk2_bayes_reports.mjs
+	node tests/wpk2_adaptive.mjs
+	node tests/wpk2_adaptive_play.mjs
+	node tests/wpk2_adaptive_reports.mjs
+	node tools/wpk9_bayes/adaptive_match.mjs check
+.PHONY: wpk2-hybrid-check wpk2-hybrid-build
+wpk2-hybrid-build: build/wpk2_hybrid build/wpk2_fusion build/wpk2_memory build/wpk2_public build/wpk2_referee build/wpk2e build/wpk9_search build/wepoker9 build/wpk2_runouts
+wpk2-hybrid-check: build/wpk2_hybrid build/wpk2_public build/wpk2_referee build/wpk2e
+	node tests/wpk2_hybrid.mjs
+	node tests/wpk2_hybrid_play.mjs
+	node tests/wpk2_hybrid_score.mjs verify
+	node tools/wpk9_hybrid/report.mjs check
+	node tests/wpk2_hybrid_reports.mjs
+.PHONY: wpk2-recalibrated-check wpk2-recalibrated-build
+wpk2-recalibrated-build: wpk2-hybrid-build build/wpk2_recalibrated
+wpk2-recalibrated-check: build/wpk2_recalibrated build/wpk2_public build/wpk2_referee build/wpk2e
+	node tools/wpk9_recalibrated/fit.mjs check
+	node tests/wpk2_recalibrated.mjs
+	node tests/wpk2_recalibrated_online.mjs
+	node tests/wpk2_recalibrated_play.mjs
+	node tests/wpk2_recalibrated_analysis.mjs reports/wpk9-recalibrated-analysis.json
+	node tools/wpk9_recalibrated/report.mjs check
+	node tools/wpk9_recalibrated/online_report.mjs check
+.PHONY: wpk2-offline-build wpk2-offline-check wpk2-offline-bench
+build/wpk2_offline_value_test: tests/wpk2_offline_value.cpp tools/wpk9_offline/value.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DWPK2_ENDGAME $< -o $@
+wpk2-offline-build: wpk2-recalibrated-build build/wpk2_offline
+wpk2-offline-check: wpk2-offline-build build/wpk2_offline_value_test
+	build/wpk2_offline_value_test
+	node tests/wpk2_offline_value.mjs
+	node tests/wpk2_offline_learning.mjs
+	node tests/wpk2_offline_play.mjs
+	node tools/wpk9_offline/report.mjs check
+wpk2-offline-bench: wpk2-offline-build
+	node tools/wpk9_offline/bench.mjs OnlineCal1 isolated
+.PHONY: wpk2-full-check wpk2-full-stress
+wpk2-full-check: wpk2-offline-build build/wpk2_referee build/wpk2_public build/wpk2e
+	node tests/wpk2_full_model.mjs
+	node tests/wpk2_full_learning.mjs
+	node tests/wpk2_full_roster.mjs
+	node tests/wpk2_full_play.mjs
+	node tools/wpk9_full/report.mjs check
+wpk2-full-stress: wpk2-offline-build build/wpk2_public
+	node tools/wpk9_full/stress.mjs
+.PHONY: wpk2-capacity-check
+wpk2-capacity-check:
+	node tests/wpk2_capacity_heads.mjs
+	node tests/wpk2_capacity_report.mjs
+wpk2-play-check: wpk2-full-check
+wpk2-play-check: wpk2-offline-check build/wpk2e build/wpk2_referee build/wepoker9 build/wpk2_combined build/wpk2_public wpk2-fusion-check wpk2-balance-check build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope wpk2-bayes-check wpk2-hybrid-check wpk2-recalibrated-check
 	node tests/wpk2_defaults.mjs
 	node tests/wpk2_play.mjs
 	node tests/wpk2_play_history.mjs
@@ -395,7 +482,7 @@ wpk2-field-check: build/wpk2e build/wpk2_history build/wpk2_field build/wpk2 bui
 wpk2-research-check: wpk2-table-check wpk2-session-check wpk2-river-check wpk2-precision-check wpk2-field-check wpk2-play-check wpk2-combined-check wpk2-blockers-check wpk2-drift-check wpk2-retry-check wpk2-pool-check build/wpk2_three
 	build/wpk2_three --check
 WPK2_OUT ?= dist/WPK9-v2-Mac.zip
-wpk2-package: build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_history build/wpk2e build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope
+wpk2-package: build/wpk2_referee build/wpk2_combined build/wpk2_public build/wpk2_history build/wpk2e build/wpk2_memory build/wpk2_fusion build/wpk2_balance build/wpk2_retry_fusion build/wpk2_recall build/wpk2_envelope build/wpk2_adaptive build/wpk2_hybrid build/wpk2_recalibrated build/wpk2_offline
 	python3 -B tools/wpk9_v2/export.py "$(WPK2_OUT)"
 wpk2-river-check: build/wpk2_river build/wpk2_river_test build/wpk2e
 	build/wpk2_river_test versions/wpk9-v2/models/t7pd.wpk

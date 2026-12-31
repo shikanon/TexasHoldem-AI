@@ -5,7 +5,8 @@ import {randomInt} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {Worker} from '../wepoker9_worker.mjs'
 import {NinePlayer,rules} from '../wpk9_v2/engine.mjs'
-import {observedLineup} from './lineup.mjs'
+import {observedLineup,personal} from './lineup.mjs'
+import {prospective} from '../wpk9_offline/service.mjs'
 import {choices} from './contenders.mjs'
 import {lineup as generations} from '../wpk9_generations/seat.mjs'
 import {selection} from './graduation.mjs'
@@ -50,6 +51,38 @@ function view(r){
   const {done,street,actor,live,stack,bets,paid,pot,returned,legal}=r
   return {done,street,actor,live,stack,bets,paid,pot,returned,legal}
 }
+// Expose only observer 0's aggregate estimates. Keep the local roster,
+// model internals and all other observers' histories inside the process.
+function publicProfiles(rows,style){
+  const dynamic=style!=='bayes'
+  const metrics=['vpip','pfr','gap','threeBet','af','wtsd','foldCbet','fold3bet']
+  const types=['TAG','NIT','LAG','LoosePassive','Maniac']
+  check(Array.isArray(rows)&&rows.length===9&&rows[0]===null,'invalid profile view')
+  return rows.map((p,seat)=>{
+    if(!seat)return null
+    const {hands,age,trust,resets,warning}=p
+    return {hands,age,trust,resets,warning,
+      ...(dynamic?{change:p.change,
+        speeds:{stable:p.speeds.stable,slow:p.speeds.slow,fast:p.speeds.fast}}:{}),
+      types:Object.fromEntries(types.map(key=>[key,p.types[key]])),
+      metrics:Object.fromEntries(metrics.map(key=>{
+        const {n,mean,prior,weight,low,high,observations}=p.metrics[key]
+        const item={n,mean,prior,weight,low,high}
+        if(dynamic&&key==='vpip')item.observations=observations
+        return [key,item]
+      }))}
+  })
+}
+// Do not export training records, model parameters or worker internals.
+function publicLearning(status,style){
+  const {hands,interval,training,trained,accepted,rejected,
+    activeThrough,pendingThrough,lastMs,failures,rolledBack,late}=status
+  const base={hands,interval,prospective,training,trained,accepted,rejected,
+    activeThrough,pendingThrough,lastMs,failures,rolledBack,late}
+  if(style!=='fulltrain')return base
+  const {opportunities,trainingThrough,trainedThrough,trainedRows,validationHands,queuedThrough,modelType}=status
+  return {...base,opportunities,trainingThrough,trainedThrough,trainedRows,validationHands,queuedThrough,modelType}
+}
 function fresh(){
   return {played:0,manual:0,auto:0,human:0,shadow:0,compared:0,different:0,
     decisions:0,longest:0,limited:0,fallbacks:0}
@@ -87,7 +120,11 @@ export class Practice {
   #auto=false
   #timing=fresh()
   #defaultDealer
-  constructor({makePack=pack}={}){this.#defaultDealer=makePack}
+  #fullDirectory
+  constructor({makePack=pack,fullDirectory}={}){
+    this.#defaultDealer=makePack
+    this.#fullDirectory=fullDirectory
+  }
   startDefault(){
     return this.accept({op:'start',revision:0,room:0,depth:100,style:this.#selection.style})
   }
@@ -112,7 +149,29 @@ export class Practice {
       out.actions=r.actions??[]
       out.prob=r.prob??[]
       out.iterations=r.iterations??0
-      if(r.fusion)out.fusion=r.fusion
+      if(r.fusion&&personal(this.#engine.style)){
+        const {considered,weight,protected:capped,reference,response,confidence,tv,base,observed,trust}=r.fusion
+        out.fusion={bayes:true,considered,weight,protected:capped,reference,response,confidence,tv,base,observed,trust}
+        if(this.#engine.style==='adaptive'){
+          out.fusion.adaptive=true
+          out.fusion.support=r.fusion.support
+        }else if(this.#engine.style.startsWith('context')){
+          // Only the hero's settled review receives these scalar diagnostics.
+          // Simulated deals, identities and per-seat model state stay private.
+          const {contextVersion,correction,context,personal:shift,worlds,replies,reraises,penalty}=r.fusion
+          check(this.#engine.style==='context'+contextVersion,'wrong context version')
+          Object.assign(out.fusion,{contextVersion,correction,context,personal:shift,worlds,replies,reraises,penalty})
+        }else if(this.#engine.learning){
+          const {modelThrough,correction,riskScale,valueScale,valueEdge,valueSpread}=r.fusion
+          Object.assign(out.fusion,{[this.#engine.style]:true,modelThrough,correction,riskScale,valueScale,valueEdge,valueSpread})
+        }else if(this.#engine.style==='hybrid'||this.#engine.style==='recalibrated'){
+          out.fusion.correction=r.fusion.correction
+          if(this.#engine.style==='recalibrated'){
+            out.fusion.recalibrated=true
+            out.fusion.riskScale=r.fusion.riskScale
+          }else out.fusion.hybrid=true
+        }
+      }else if(r.fusion)out.fusion=r.fusion
       if(r.balance){out.balance=r.balance;out.priorAction=r.priorAction}
       if(r.balanceSkip)out.balanceSkip=r.balanceSkip
       if(r.route){
@@ -236,6 +295,8 @@ export class Practice {
     return structuredClone({revision:this.#revision,hand:this.#hand,room:this.#room,
       model:this.#engine.spec.file,status:!this.#carried&&this.#depth===100&&eligible?'validated_offline':'research',
       style,selection:this.#selection,pool:this.#pool,lineup:this.#engine.mode??Array(9).fill('plain'),
+      ...(personal(style)?{profiles:publicProfiles(this.#engine.profiles(),style)}:{}),
+      ...(this.#engine.learning?{learning:publicLearning(this.#engine.learning(),style)}:{}),
       observed:this.#engine.observed??0,
       carried:this.#carried,remembered:this.#notebook?.length??0,
       depth:this.#depth,button:t.button,initial:t.stack,refill:this.#first,...view(t.z),
@@ -260,6 +321,7 @@ export class Practice {
     check(!this.#busy&&!this.#closed&&q?.op==='resume'&&q.revision===this.#revision,
       'expired practice turn')
     command(q,['op','revision','notebook'])
+    check(!personal(this.#engine?.style),'practice notebook lacks member identities')
     this.#busy=true
     let next
     try{
@@ -303,7 +365,7 @@ export class Practice {
         'unknown substitute')
       check(Number.isInteger(q.room)&&rules[q.room]&&[25,100,250].includes(q.depth),'unknown practice room')
       check(!Object.hasOwn(q,'style')||q.style==='static'||q.room===0&&
-        (['heads','field','mixed','round','fusion','balance'].includes(q.style)||
+        (['heads','field','mixed','round','fusion','balance'].includes(q.style)||personal(q.style)||
           this.#pool&&(q.style==='generations'||populationStyle(q.style))),'unavailable practice mode')
     }else{
       command(q,op==='play'?['op','revision','action']:['op','revision'])
@@ -314,7 +376,7 @@ export class Practice {
     this.#busy=true
     try{
       if(op==='start'){
-        const next=q.style&&q.style!=='static'?observedLineup(q.style,q.substitute):new NinePlayer(q.room)
+        const next=q.style&&q.style!=='static'?observedLineup(q.style,q.substitute,this.#fullDirectory):new NinePlayer(q.room)
         this.#engine?.close()
         this.#engine=next
         const remember=['fusion','balance'].includes(q.style)||populationStyle(q.style)

@@ -1,0 +1,2064 @@
+{
+  "format": "wpk9-adaptive-eval-1",
+  "primary": "synthetic.macro.brier.adaptiveMinusBook",
+  "settings": {
+    "seed": 783291047,
+    "replicates": 96,
+    "length": 400,
+    "target": 3,
+    "low": [
+      0.09,
+      0.2
+    ],
+    "high": [
+      0.33,
+      0.58
+    ],
+    "raiseGivenEntry": [
+      0.35,
+      0.75
+    ],
+    "showdownGivenLimp": 0.4,
+    "initialHigh": 0.5,
+    "abruptStart": [
+      91,
+      281
+    ],
+    "gradualStart": [
+      101,
+      211
+    ],
+    "gradualDuration": [
+      80,
+      116
+    ],
+    "rapidStart": [
+      71,
+      113
+    ],
+    "rapidDwell": [
+      20,
+      44
+    ],
+    "responseWindow": 20,
+    "matureFirst": 101,
+    "evidenceThreshold": 0.01,
+    "directionBand": 0.02
+  },
+  "prior": 0.259147,
+  "method": {
+    "target": "Pre-hand VPIP forecast before observing any part of that hand. Same public actions and eligible events for all arms. Profiles reset between sequences only. No cards or winnings used.",
+    "arms": "prior uses a fixed development frequency. book and adaptive are the original Book and AdaptiveBook. Predictions do not receive schedules, labels or latent rates.",
+    "metric": "Mean squared probability error (Brier) and natural log loss. Lower is better. Negative loss differences favor AdaptiveBook.",
+    "uncertainty": "Normalize within each sequence or reused ledger block, then average equally. Paired two-sided 95% Student t intervals on block differences. Only the macro Brier contrast against Book is primary. All other comparisons exploratory and unadjusted.",
+    "aggregation": "One synthetic macro block averages four independent 400-hand paths of the same replicate index, one per non-neutral scenario. Includes warm-up. Neutral is a separate false-signal control.",
+    "generator": "Independent Mulberry32 streams, seeded from the first 32 bits of SHA256(JSON.stringify([seed,scenario,zeroBasedReplicate,purpose])). Purposes schedule and actions. Continuous uniform rates, inclusive discrete uniform hand times.",
+    "setting": "Synthetic single tracked UTG with button at seat 0, nine 600 stacks, blinds 3/6 and ante 3. Public referee validates four templates. Fold, open to 18 and win unopposed, or limp against BB and fold to 12 on flop or check through. Conditional raise probability sampled once per sequence.",
+    "schedule": "Start high or low with equal probability. Stable holds the initial rate, neutral holds the exact prior, abrupt jumps once, gradual linearly interpolates to the other rate, rapid alternates between the same two rates while full response windows fit.",
+    "windows": "all includes every hand. mature starts at matureFirst. before is the preceding ten, first10 and next10 the first and second ten from the first hand on the new side of the prior. For gradual this is the latent crossover. A rapid window may overlap the next before window.",
+    "response": "Require two consecutive pre-action forecasts beyond directionBand on the new side of the prior. Evidence also requires both VPIP weights >= evidenceThreshold. Delay counts observations since the change before the second qualifying forecast, capped at 20 for misses. by10 and by20 are fractions succeeding within those windows. Average transitions within a path first.",
+    "signals": "weight is mean VPIP evidence weight, trust is mean player trust, active is the fraction with weight >= evidenceThreshold. wrong is the fraction active and on the wrong side of the prior, wrongWeight is mean weight on that side counting all other hands as zero, wrongDirection uses directionBand without a weight test. In neutral any side counts as wrong. These are forecast diagnostics, not frequencies of action changes.",
+    "speed": "Mean pre-action AdaptiveBook posteriors for stable, slow and fast. change is the mean posterior that the previous observation began a new state.",
+    "limits": "Synthetic behavioral prediction only. Does not measure human play, profitability, exploitability or action quality. Reused multi-seat simulator records are excluded from the primary comparison."
+  },
+  "code": {
+    "adaptive_eval.mjs": "4b092da0d040a5de49b2d7b32a575a55d20db0f0c870592bd6a87403ad3df175",
+    "model.mjs": "9f722b876e1b791ed5c7e8fec7a550e0b373591f632e3f97866eeff7e176ee3a",
+    "adaptive.mjs": "8551f5347520810f3ffe64fa145f62797e499cf5ab445c7840acf5ea2cd4bc1d",
+    "adaptive_priors.json": "d1c11bda838c8b5f4482db72bb9e6952eedb710baaac3f4f69f2afbe5427278c",
+    "events.mjs": "edb3275f45a76c355c01e728e5218a5f34a357377135f00ae8ba30351556dab2",
+    "../wepoker9_roster.mjs": "23efae0c65598c3d955c195ddca482ac8b1535bccfb36213e804daef8e398866",
+    "../wepoker9_stats.mjs": "e49b2836801ebf35dc6163001ef8828424df3ee504f343c6e60d17675efcc1ad",
+    "../wpk9_session/controller.mjs": "ddabf8f7591cc2f599946ef3c1d472ad1ce8260e695d72c599677d2be2680f77",
+    "../wpk9_session/public.cpp": "0a4e658f17ac01f7005e8d56be7670d7e1de6bba789c98ef6aad5386cb990928",
+    "../wpk9/config.mjs": "c7238f22904f00f90cd5ffc8cdf2f9f76b3c95cba073c96b9d42c373460f4122",
+    "../wpk9/opponents.mjs": "e60eb75157f975095fc743fe01b0749524f4a92309f9e604c6873ecf48ea99bf",
+    "../wepoker9_rating.mjs": "b19777c7c3aa4ed485d76d611fb621333d0b91db8865a5de4e44a348c14f5e13"
+  },
+  "workerDigest": "92c4ff3876fecdec9911420984abac6e73e9c01f05f68bf06ab85d10d224258b",
+  "synthetic": {
+    "groups": {
+      "stable": {
+        "all": {
+          "blocks": 96,
+          "events": 38400,
+          "hits": 11765,
+          "brier": {
+            "prior": 0.21474235224441543,
+            "book": 0.18752535848673582,
+            "adaptive": 0.18811433611951753,
+            "adaptiveMinusBook": {
+              "mean": 0.0005889776327816349,
+              "se": 0.00012223800011663383,
+              "lower": 0.00034630452038358374,
+              "upper": 0.000831650745179686
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.026628016124898,
+              "se": 0.0025737953179136397,
+              "lower": -0.031737645862603775,
+              "upper": -0.021518386387192223
+            }
+          },
+          "logLoss": {
+            "prior": 0.6217768949122398,
+            "book": 0.5550070576211025,
+            "adaptive": 0.5564531859303827,
+            "adaptiveMinusBook": {
+              "mean": 0.0014461283092803215,
+              "se": 0.000304419397037905,
+              "lower": 0.0008417793958242853,
+              "upper": 0.0020504772227363578
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.06532370898185741,
+              "se": 0.005691100249867383,
+              "lower": -0.07662197146395697,
+              "upper": -0.05402544649975786
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.1693305778714086,
+              "trust": 0.17506905002732212,
+              "active": 0.6610416666666667,
+              "wrong": 0,
+              "wrongWeight": 0,
+              "wrongDirection": 0.017864583333333333
+            },
+            "adaptive": {
+              "weight": 0.5969310631349799,
+              "trust": 0.5717398796643366,
+              "active": 0.9663802083333337,
+              "wrong": 0.015911458333333333,
+              "wrongWeight": 0.0012661202096300457,
+              "wrongDirection": 0.011666666666666664
+            }
+          },
+          "speed": {
+            "stable": 0.6124485933250445,
+            "slow": 0.28882090376712255,
+            "fast": 0.09873050290783288,
+            "change": 0.013076798696427791
+          }
+        },
+        "mature": {
+          "blocks": 96,
+          "events": 28800,
+          "hits": 8781,
+          "brier": {
+            "prior": 0.21402731990066592,
+            "book": 0.185201718019409,
+            "adaptive": 0.1854651595320395,
+            "adaptiveMinusBook": {
+              "mean": 0.0002634415126305482,
+              "se": 0.0001460866054010251,
+              "lower": -0.000026577067340546998,
+              "upper": 0.0005534600926016433
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.02856216036862642,
+              "se": 0.0027806531449654152,
+              "lower": -0.0340824548150697,
+              "upper": -0.02304186592218314
+            }
+          },
+          "logLoss": {
+            "prior": 0.6202176973826331,
+            "book": 0.5494253814236592,
+            "adaptive": 0.5500812548161976,
+            "adaptiveMinusBook": {
+              "mean": 0.0006558733925382283,
+              "se": 0.00037636144500515113,
+              "lower": -0.00009129854383902315,
+              "upper": 0.0014030453289154798
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.07013644256643546,
+              "se": 0.006107798481000282,
+              "lower": -0.08226195563005056,
+              "upper": -0.05801092950282036
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.2205940249749435,
+              "trust": 0.22803921782901804,
+              "active": 0.7879513888888887,
+              "wrong": 0,
+              "wrongWeight": 0,
+              "wrongDirection": 0.009826388888888888
+            },
+            "adaptive": {
+              "weight": 0.6923720401235194,
+              "trust": 0.6594316107915467,
+              "active": 0.9872569444444449,
+              "wrong": 0.007986111111111112,
+              "wrongWeight": 0.000757788945385421,
+              "wrongDirection": 0.004583333333333333
+            }
+          },
+          "speed": {
+            "stable": 0.6804068981359674,
+            "slow": 0.26489183443241704,
+            "fast": 0.05470126743161574,
+            "change": 0.008747589767302527
+          }
+        },
+        "response": null
+      },
+      "abrupt": {
+        "all": {
+          "blocks": 96,
+          "events": 38400,
+          "hits": 11435,
+          "brier": {
+            "prior": 0.2106026913069153,
+            "book": 0.19061022682762527,
+            "adaptive": 0.18929356669156827,
+            "adaptiveMinusBook": {
+              "mean": -0.0013166601360569007,
+              "se": 0.00040544129200025886,
+              "lower": -0.002121562867862976,
+              "upper": -0.0005117574042508255
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.021309124615347008,
+              "se": 0.00151578716703991,
+              "lower": -0.024318342609813727,
+              "upper": -0.01829990662088029
+            }
+          },
+          "logLoss": {
+            "prior": 0.6127499618460956,
+            "book": 0.563772113337236,
+            "adaptive": 0.5604012354441119,
+            "adaptiveMinusBook": {
+              "mean": -0.0033708778931237347,
+              "se": 0.0010025262599597665,
+              "lower": -0.005361144156749464,
+              "upper": -0.0013806116294980053
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.05234872640198356,
+              "se": 0.0034973147940552214,
+              "lower": -0.05929177410645628,
+              "upper": -0.045405678697510846
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.07539050809347621,
+              "trust": 0.0801122349613274,
+              "active": 0.5150260416666665,
+              "wrong": 0.037161458333333335,
+              "wrongWeight": 0.006355363787430349,
+              "wrongDirection": 0.09372395833333332
+            },
+            "adaptive": {
+              "weight": 0.479643596653961,
+              "trust": 0.46531847912793695,
+              "active": 0.9573177083333334,
+              "wrong": 0.06890625,
+              "wrongWeight": 0.02213502137716467,
+              "wrongDirection": 0.056796875000000024
+            }
+          },
+          "speed": {
+            "stable": 0.3997388629095167,
+            "slow": 0.49536899087855013,
+            "fast": 0.10489214621193328,
+            "change": 0.015472740598096056
+          }
+        },
+        "mature": {
+          "blocks": 96,
+          "events": 28800,
+          "hits": 8592,
+          "brier": {
+            "prior": 0.21086612427566565,
+            "book": 0.19199213201069165,
+            "adaptive": 0.18974947406347167,
+            "adaptiveMinusBook": {
+              "mean": -0.0022426579472200193,
+              "se": 0.0005292169615387578,
+              "lower": -0.003293286451186963,
+              "upper": -0.0011920294432530756
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.021116650212193975,
+              "se": 0.001705980416606314,
+              "lower": -0.02450344954622237,
+              "upper": -0.01772985087816558
+            }
+          },
+          "logLoss": {
+            "prior": 0.6133244030412138,
+            "book": 0.5672297881123725,
+            "adaptive": 0.5614993891230412,
+            "adaptiveMinusBook": {
+              "mean": -0.005730398989331437,
+              "se": 0.0013183452288883751,
+              "lower": -0.008347645177948755,
+              "upper": -0.0031131528007141197
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.05182501391817257,
+              "se": 0.0038755622390796206,
+              "lower": -0.059518977742453356,
+              "upper": -0.04413105009389178
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.09515935640699458,
+              "trust": 0.10103866688990186,
+              "active": 0.5867708333333332,
+              "wrong": 0.04913194444444446,
+              "wrongWeight": 0.008453271901237212,
+              "wrongDirection": 0.11597222222222224
+            },
+            "adaptive": {
+              "weight": 0.5293112780364838,
+              "trust": 0.5100941860745598,
+              "active": 0.9715972222222221,
+              "wrong": 0.08083333333333335,
+              "wrongWeight": 0.02872118323341329,
+              "wrongDirection": 0.06711805555555554
+            }
+          },
+          "speed": {
+            "stable": 0.39296780139464466,
+            "slow": 0.5388750625944378,
+            "fast": 0.0681571360109176,
+            "change": 0.012450688206939377
+          }
+        },
+        "before": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 273,
+          "brier": {
+            "prior": 0.20414231135900007,
+            "book": 0.18223637092838216,
+            "adaptive": 0.18172637603345573,
+            "adaptiveMinusBook": {
+              "mean": -0.0005099948949263139,
+              "se": 0.0009782165812183923,
+              "lower": -0.0024520003444358338,
+              "upper": 0.0014320105545832062
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.02241593532554423,
+              "se": 0.005217503761685789,
+              "lower": -0.032773989904224594,
+              "upper": -0.012057880746863862
+            }
+          },
+          "logLoss": {
+            "prior": 0.5986624753943827,
+            "book": 0.5443247950055015,
+            "adaptive": 0.5431951395785998,
+            "adaptiveMinusBook": {
+              "mean": -0.0011296554269014825,
+              "se": 0.0025665457211882475,
+              "lower": -0.006224892895433165,
+              "upper": 0.003965582041630201
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.055467335815783225,
+              "se": 0.012236047893985705,
+              "lower": -0.07975896217625955,
+              "upper": -0.031175709455306903
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.15207417697467676,
+              "trust": 0.15944689557339473,
+              "active": 0.7416666666666666,
+              "wrong": 0,
+              "wrongWeight": 0,
+              "wrongDirection": 0.017708333333333333
+            },
+            "adaptive": {
+              "weight": 0.652933991099388,
+              "trust": 0.6331421255074733,
+              "active": 0.9885416666666665,
+              "wrong": 0.013541666666666665,
+              "wrongWeight": 0.0007354666081931501,
+              "wrongDirection": 0.0062499999999999995
+            }
+          },
+          "speed": {
+            "stable": 0.628787747315062,
+            "slow": 0.3100271926807985,
+            "fast": 0.06118506000413953,
+            "change": 0.00986178750460026
+          }
+        },
+        "first10": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 280,
+          "brier": {
+            "prior": 0.2076547509423333,
+            "book": 0.2600616860214544,
+            "adaptive": 0.24812780919861308,
+            "adaptiveMinusBook": {
+              "mean": -0.011933876822841319,
+              "se": 0.0021612103390914114,
+              "lower": -0.016224421817308977,
+              "upper": -0.00764333182837366
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.04047305825627976,
+              "se": 0.004007887938337024,
+              "lower": 0.032516394704758644,
+              "upper": 0.04842972180780088
+            }
+          },
+          "logLoss": {
+            "prior": 0.6063216913292931,
+            "book": 0.7444905111462471,
+            "adaptive": 0.7111908658234496,
+            "adaptiveMinusBook": {
+              "mean": -0.033299645322797784,
+              "se": 0.0059441119410510584,
+              "lower": -0.04510019951871835,
+              "upper": -0.021499091126877222
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.10486917449415628,
+              "se": 0.009406343251195867,
+              "lower": 0.08619522211540262,
+              "upper": 0.12354312687290994
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.1264347476133634,
+              "trust": 0.13228794751741974,
+              "active": 0.6645833333333333,
+              "wrong": 0.6645833333333333,
+              "wrongWeight": 0.1264347476133634,
+              "wrongDirection": 0.9041666666666667
+            },
+            "adaptive": {
+              "weight": 0.49472341066403497,
+              "trust": 0.5125980706935473,
+              "active": 0.9427083333333334,
+              "wrong": 0.8864583333333335,
+              "wrongWeight": 0.4881372239363761,
+              "wrongDirection": 0.8447916666666667
+            }
+          },
+          "speed": {
+            "stable": 0.5750600334606946,
+            "slow": 0.3490519643150812,
+            "fast": 0.07588800222422425,
+            "change": 0.011999648312482932
+          }
+        },
+        "next10": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 287,
+          "brier": {
+            "prior": 0.21116719052566668,
+            "book": 0.22803786006386675,
+            "adaptive": 0.22095501490649636,
+            "adaptiveMinusBook": {
+              "mean": -0.007082845157370436,
+              "se": 0.002767794693005446,
+              "lower": -0.01257761234915666,
+              "upper": -0.0015880779655842127
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.009787824380829776,
+              "se": 0.004312323467693944,
+              "lower": 0.001226779889150112,
+              "upper": 0.01834886887250944
+            }
+          },
+          "logLoss": {
+            "prior": 0.6139809072642035,
+            "book": 0.6623148910300033,
+            "adaptive": 0.641080204826615,
+            "adaptiveMinusBook": {
+              "mean": -0.021234686203388285,
+              "se": 0.007356480654807646,
+              "lower": -0.03583914680561387,
+              "upper": -0.006630225601162703
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.027099297562411074,
+              "se": 0.010112689943591907,
+              "lower": 0.007023069703755394,
+              "upper": 0.047175525421066754
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.06072319688323618,
+              "trust": 0.0644776032784153,
+              "active": 0.3760416666666666,
+              "wrong": 0.3760416666666666,
+              "wrongWeight": 0.06072319688323618,
+              "wrongDirection": 0.6020833333333334
+            },
+            "adaptive": {
+              "weight": 0.2616462092263711,
+              "trust": 0.32457035534284623,
+              "active": 0.8906250000000003,
+              "wrong": 0.5708333333333332,
+              "wrongWeight": 0.2079811466155049,
+              "wrongDirection": 0.5260416666666664
+            }
+          },
+          "speed": {
+            "stable": 0.431317401756338,
+            "slow": 0.46398617976356954,
+            "fast": 0.10469641848009276,
+            "change": 0.015297574428259325
+          }
+        },
+        "response": {
+          "transitions": 96,
+          "direction": {
+            "book": {
+              "cappedDelay": 16.760416666666668,
+              "by10": 0.10416666666666667,
+              "by20": 0.3854166666666667
+            },
+            "adaptive": {
+              "cappedDelay": 17.291666666666668,
+              "by10": 0.08333333333333333,
+              "by20": 0.40625
+            },
+            "adaptiveMinusBook": {
+              "mean": 0.53125,
+              "se": 0.4554622495285576,
+              "lower": -0.37295688793543547,
+              "upper": 1.4354568879354355
+            }
+          },
+          "evidence": {
+            "book": {
+              "cappedDelay": 20,
+              "by10": 0,
+              "by20": 0
+            },
+            "adaptive": {
+              "cappedDelay": 17.291666666666668,
+              "by10": 0.08333333333333333,
+              "by20": 0.40625
+            },
+            "adaptiveMinusBook": {
+              "mean": -2.7083333333333335,
+              "se": 0.4294316589488973,
+              "lower": -3.560862965198658,
+              "upper": -1.8558037014680089
+            }
+          }
+        }
+      },
+      "gradual": {
+        "all": {
+          "blocks": 96,
+          "events": 38400,
+          "hits": 11731,
+          "brier": {
+            "prior": 0.21431584172358217,
+            "book": 0.19621717856497137,
+            "adaptive": 0.19416606110748227,
+            "adaptiveMinusBook": {
+              "mean": -0.0020511174574890044,
+              "se": 0.00048678109654644465,
+              "lower": -0.003017500117895335,
+              "upper": -0.0010847347970826737
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.020149780616099792,
+              "se": 0.0015557054641003485,
+              "lower": -0.023238246449863977,
+              "upper": -0.017061314782335607
+            }
+          },
+          "logLoss": {
+            "prior": 0.620846847263001,
+            "book": 0.5773247621686646,
+            "adaptive": 0.5722267188755922,
+            "adaptiveMinusBook": {
+              "mean": -0.005098043293072052,
+              "se": 0.0011379150339007585,
+              "lower": -0.007357090256027514,
+              "upper": -0.0028389963301165906
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.04862012838740857,
+              "se": 0.003502924835068537,
+              "lower": -0.055574313431432674,
+              "upper": -0.041665943343384464
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.06502254020812533,
+              "trust": 0.0687526943437626,
+              "active": 0.4311458333333335,
+              "wrong": 0.041223958333333345,
+              "wrongWeight": 0.008207201828471277,
+              "wrongDirection": 0.12312500000000005
+            },
+            "adaptive": {
+              "weight": 0.44126747398951477,
+              "trust": 0.43331116729967417,
+              "active": 0.9484895833333334,
+              "wrong": 0.10104166666666663,
+              "wrongWeight": 0.0304467227058995,
+              "wrongDirection": 0.08338541666666671
+            }
+          },
+          "speed": {
+            "stable": 0.38845224201834544,
+            "slow": 0.48317324454889304,
+            "fast": 0.12837451343276132,
+            "change": 0.01768008341572484
+          }
+        },
+        "mature": {
+          "blocks": 96,
+          "events": 28800,
+          "hits": 9110,
+          "brier": {
+            "prior": 0.2195301419145543,
+            "book": 0.2017578283162389,
+            "adaptive": 0.19857377572642032,
+            "adaptiveMinusBook": {
+              "mean": -0.0031840525898184694,
+              "se": 0.0006359778621393492,
+              "lower": -0.004446628278837887,
+              "upper": -0.001921476900799052
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.02095636618813415,
+              "se": 0.0018196452603069923,
+              "lower": -0.024568818767182612,
+              "upper": -0.01734391360908569
+            }
+          },
+          "logLoss": {
+            "prior": 0.6322171356806594,
+            "book": 0.5900543301481763,
+            "adaptive": 0.5820785395900915,
+            "adaptiveMinusBook": {
+              "mean": -0.007975790558085076,
+              "se": 0.00148540588139032,
+              "lower": -0.010924694074728162,
+              "upper": -0.005026887041441991
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.05013859609056783,
+              "se": 0.0040393859534413185,
+              "lower": -0.05815779110818318,
+              "upper": -0.042119401072952485
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.08221438701617172,
+              "trust": 0.0869375478248149,
+              "active": 0.4922916666666668,
+              "wrong": 0.05496527777777777,
+              "wrongWeight": 0.010942935771295037,
+              "wrongDirection": 0.1554513888888889
+            },
+            "adaptive": {
+              "weight": 0.489479040454926,
+              "trust": 0.4792030998633379,
+              "active": 0.9645138888888889,
+              "wrong": 0.12263888888888887,
+              "wrongWeight": 0.03993918799648618,
+              "wrongDirection": 0.10211805555555552
+            }
+          },
+          "speed": {
+            "stable": 0.3841427327217412,
+            "slow": 0.5252853437658371,
+            "fast": 0.09057192351242178,
+            "change": 0.014518101332936196
+          }
+        },
+        "before": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 241,
+          "brier": {
+            "prior": 0.18808544469233338,
+            "book": 0.1962546808400831,
+            "adaptive": 0.19166724604953544,
+            "adaptiveMinusBook": {
+              "mean": -0.004587434790547702,
+              "se": 0.0017151297710357478,
+              "lower": -0.007992397889638557,
+              "upper": -0.001182471691456848
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0035818013572020795,
+              "se": 0.00231014921602073,
+              "lower": -0.0010044246921504891,
+              "upper": 0.008168027406554649
+            }
+          },
+          "logLoss": {
+            "prior": 0.5636489168347926,
+            "book": 0.5850829897525722,
+            "adaptive": 0.5729983234349049,
+            "adaptiveMinusBook": {
+              "mean": -0.01208466631766734,
+              "se": 0.004462857210976976,
+              "lower": -0.02094455807426108,
+              "upper": -0.0032247745610735987
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.009349406600111835,
+              "se": 0.006299301443509245,
+              "lower": -0.0031562879119984583,
+              "upper": 0.02185510111222213
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.10663680687287229,
+              "trust": 0.11169853038524581,
+              "active": 0.5354166666666668,
+              "wrong": 0,
+              "wrongWeight": 0,
+              "wrongDirection": 0.05520833333333334
+            },
+            "adaptive": {
+              "weight": 0.4498739092968715,
+              "trust": 0.47149480268595195,
+              "active": 0.9583333333333336,
+              "wrong": 0.046875,
+              "wrongWeight": 0.004738757114073862,
+              "wrongDirection": 0.030208333333333337
+            }
+          },
+          "speed": {
+            "stable": 0.5364524991477913,
+            "slow": 0.36570827397950434,
+            "fast": 0.09783922687270452,
+            "change": 0.014135609708245817
+          }
+        },
+        "first10": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 246,
+          "brier": {
+            "prior": 0.19059433010900007,
+            "book": 0.19898313906486767,
+            "adaptive": 0.19579057875110314,
+            "adaptiveMinusBook": {
+              "mean": -0.0031925603137644976,
+              "se": 0.0013783585511662156,
+              "lower": -0.005928948010657596,
+              "upper": -0.0004561726168713985
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0051962486421031255,
+              "se": 0.002025191697352286,
+              "lower": 0.0011757347926435189,
+              "upper": 0.009216762491562731
+            }
+          },
+          "logLoss": {
+            "prior": 0.5691197853597286,
+            "book": 0.5918739263629039,
+            "adaptive": 0.5828296561117727,
+            "adaptiveMinusBook": {
+              "mean": -0.009044270251130778,
+              "se": 0.0035329406310583575,
+              "lower": -0.01605804418426469,
+              "upper": -0.0020304963179968646
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.013709870752043997,
+              "se": 0.005334493680702535,
+              "lower": 0.0031195618192356098,
+              "upper": 0.024300179684852385
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.099410717864851,
+              "trust": 0.1051621362828732,
+              "active": 0.46770833333333334,
+              "wrong": 0.46770833333333334,
+              "wrongWeight": 0.099410717864851,
+              "wrongDirection": 0.8416666666666667
+            },
+            "adaptive": {
+              "weight": 0.40455125199154224,
+              "trust": 0.43733805993867886,
+              "active": 0.9395833333333337,
+              "wrong": 0.8656249999999998,
+              "wrongWeight": 0.396972229867363,
+              "wrongDirection": 0.7937500000000001
+            }
+          },
+          "speed": {
+            "stable": 0.5133644834574304,
+            "slow": 0.38697794550594306,
+            "fast": 0.09965757103662648,
+            "change": 0.014508769912274289
+          }
+        },
+        "next10": {
+          "blocks": 96,
+          "events": 960,
+          "hits": 242,
+          "brier": {
+            "prior": 0.18858722177566667,
+            "book": 0.20471874160732562,
+            "adaptive": 0.19917574914759772,
+            "adaptiveMinusBook": {
+              "mean": -0.005542992459727883,
+              "se": 0.0015326134730876328,
+              "lower": -0.008585614895161136,
+              "upper": -0.0025003700242946306
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.010588527371931096,
+              "se": 0.0018167504395061708,
+              "lower": 0.0069818217387824354,
+              "upper": 0.014195233005079756
+            }
+          },
+          "logLoss": {
+            "prior": 0.5647430905397797,
+            "book": 0.6084909286417662,
+            "adaptive": 0.592985819279967,
+            "adaptiveMinusBook": {
+              "mean": -0.015505109361799404,
+              "se": 0.00415882015597243,
+              "lower": -0.023761411249842518,
+              "upper": -0.007248807473756291
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.028242728740186893,
+              "se": 0.004684539709854763,
+              "lower": 0.01894274158023642,
+              "upper": 0.037542715900137365
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.07849397430849538,
+              "trust": 0.08375696023446104,
+              "active": 0.37604166666666666,
+              "wrong": 0.37604166666666666,
+              "wrongWeight": 0.07849397430849538,
+              "wrongDirection": 0.7635416666666665
+            },
+            "adaptive": {
+              "weight": 0.3322403243959912,
+              "trust": 0.3891037763182243,
+              "active": 0.9333333333333332,
+              "wrong": 0.7833333333333332,
+              "wrongWeight": 0.3101376527091194,
+              "wrongDirection": 0.7364583333333333
+            }
+          },
+          "speed": {
+            "stable": 0.47119309658571346,
+            "slow": 0.4228756168091437,
+            "fast": 0.10593128660514288,
+            "change": 0.01540336979286367
+          }
+        },
+        "response": {
+          "transitions": 96,
+          "direction": {
+            "book": {
+              "cappedDelay": 17.520833333333332,
+              "by10": 0.10416666666666667,
+              "by20": 0.21875
+            },
+            "adaptive": {
+              "cappedDelay": 18.21875,
+              "by10": 0.0625,
+              "by20": 0.17708333333333334
+            },
+            "adaptiveMinusBook": {
+              "mean": 0.6979166666666666,
+              "se": 0.5864178708268933,
+              "lower": -0.4662699998659744,
+              "upper": 1.8621033331993075
+            }
+          },
+          "evidence": {
+            "book": {
+              "cappedDelay": 20,
+              "by10": 0,
+              "by20": 0
+            },
+            "adaptive": {
+              "cappedDelay": 18.21875,
+              "by10": 0.0625,
+              "by20": 0.17708333333333334
+            },
+            "adaptiveMinusBook": {
+              "mean": -1.78125,
+              "se": 0.47876007730679365,
+              "lower": -2.7317089239116767,
+              "upper": -0.8307910760883234
+            }
+          }
+        }
+      },
+      "rapid": {
+        "all": {
+          "blocks": 96,
+          "events": 38400,
+          "hits": 11390,
+          "brier": {
+            "prior": 0.21003819208816524,
+            "book": 0.2082204253315759,
+            "adaptive": 0.20239966584305488,
+            "adaptiveMinusBook": {
+              "mean": -0.0058207594885208045,
+              "se": 0.00047456084112667174,
+              "lower": -0.006762881874591937,
+              "upper": -0.004878637102449672
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.007638526245110226,
+              "se": 0.0006776394558476893,
+              "lower": -0.008983810654846764,
+              "upper": -0.006293241835373688
+            }
+          },
+          "logLoss": {
+            "prior": 0.611519016427985,
+            "book": 0.6077449130148266,
+            "adaptive": 0.5929013342107285,
+            "adaptiveMinusBook": {
+              "mean": -0.01484357880409787,
+              "se": 0.0011727512715078354,
+              "lower": -0.017171784442721136,
+              "upper": -0.012515373165474603
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.018617682217256366,
+              "se": 0.0015888988922680817,
+              "lower": -0.021772045337600333,
+              "upper": -0.0154633190969124
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.009798110390721605,
+              "trust": 0.014092066416649564,
+              "active": 0.11424479166666668,
+              "wrong": 0.039921875,
+              "wrongWeight": 0.00405237249442422,
+              "wrongDirection": 0.3074739583333333
+            },
+            "adaptive": {
+              "weight": 0.19825645078909393,
+              "trust": 0.2396762437717577,
+              "active": 0.8653906249999997,
+              "wrong": 0.22885416666666666,
+              "wrongWeight": 0.048720601148288634,
+              "wrongDirection": 0.18783854166666666
+            }
+          },
+          "speed": {
+            "stable": 0.20927960672921,
+            "slow": 0.33798760099523,
+            "fast": 0.4527327922755601,
+            "change": 0.04813951699797519
+          }
+        },
+        "mature": {
+          "blocks": 96,
+          "events": 28800,
+          "hits": 8526,
+          "brier": {
+            "prior": 0.20976221469233228,
+            "book": 0.21210738957428962,
+            "adaptive": 0.20420275522899325,
+            "adaptiveMinusBook": {
+              "mean": -0.007904634345296533,
+              "se": 0.0006315728063592204,
+              "lower": -0.009158464892907952,
+              "upper": -0.006650803797685114
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.005559459463339096,
+              "se": 0.0006085556697220661,
+              "lower": -0.006767595217343781,
+              "upper": -0.004351323709334411
+            }
+          },
+          "logLoss": {
+            "prior": 0.6109172208902419,
+            "book": 0.6174772210937135,
+            "adaptive": 0.5973919907856189,
+            "adaptiveMinusBook": {
+              "mean": -0.020085230308094296,
+              "se": 0.0015629971504113216,
+              "lower": -0.02318817196942459,
+              "upper": -0.016982288646764
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.01352523010462285,
+              "se": 0.0014518855952678727,
+              "lower": -0.016407587439603556,
+              "upper": -0.010642872769642143
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.00951218452901049,
+              "trust": 0.015125703511223788,
+              "active": 0.08034722222222222,
+              "wrong": 0.044756944444444446,
+              "wrongWeight": 0.004880526024532591,
+              "wrongDirection": 0.3731944444444444
+            },
+            "adaptive": {
+              "weight": 0.17131999150451585,
+              "trust": 0.2268655787425086,
+              "active": 0.8536458333333332,
+              "wrong": 0.2728819444444444,
+              "wrongWeight": 0.056558343412622815,
+              "wrongDirection": 0.22083333333333344
+            }
+          },
+          "speed": {
+            "stable": 0.14876709664567836,
+            "slow": 0.3294105798011376,
+            "fast": 0.5218223235531841,
+            "change": 0.054986063410496666
+          }
+        },
+        "before": {
+          "blocks": 96,
+          "events": 9280,
+          "hits": 2712,
+          "brier": {
+            "prior": 0.20844492313719865,
+            "book": 0.199879339627083,
+            "adaptive": 0.1943438216376855,
+            "adaptiveMinusBook": {
+              "mean": -0.005535517989397563,
+              "se": 0.0005866630818750986,
+              "lower": -0.006700191461409724,
+              "upper": -0.004370844517385402
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.014101101499513305,
+              "se": 0.0012581124111490849,
+              "lower": -0.016598770426269734,
+              "upper": -0.011603432572756877
+            }
+          },
+          "logLoss": {
+            "prior": 0.6080447386081577,
+            "book": 0.5868179700713195,
+            "adaptive": 0.573303653938041,
+            "adaptiveMinusBook": {
+              "mean": -0.013514316133278437,
+              "se": 0.0014228517166742364,
+              "lower": -0.01633903393164547,
+              "upper": -0.010689598334911404
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.034741084670116586,
+              "se": 0.0029447043935065973,
+              "lower": -0.04058706202235257,
+              "upper": -0.028895107317880597
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.012020649650596021,
+              "trust": 0.01710517827657054,
+              "active": 0.12036826599326596,
+              "wrong": 0.025444549663299662,
+              "wrongWeight": 0.0026484897810338925,
+              "wrongDirection": 0.2352206965488214
+            },
+            "adaptive": {
+              "weight": 0.22041004673514678,
+              "trust": 0.25892286309159357,
+              "active": 0.8903637941919192,
+              "wrong": 0.1275231481481481,
+              "wrongWeight": 0.022597005568479826,
+              "wrongDirection": 0.09243108164983165
+            }
+          },
+          "speed": {
+            "stable": 0.18027001023288217,
+            "slow": 0.3516317439416084,
+            "fast": 0.4680982458255092,
+            "change": 0.0494739777468138
+          }
+        },
+        "first10": {
+          "blocks": 96,
+          "events": 9280,
+          "hits": 2793,
+          "brier": {
+            "prior": 0.21229264104439574,
+            "book": 0.22745244137507317,
+            "adaptive": 0.22088014542901802,
+            "adaptiveMinusBook": {
+              "mean": -0.006572295946055107,
+              "se": 0.0008799730863044301,
+              "lower": -0.008319263398698798,
+              "upper": -0.004825328493411417
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.008587504384622418,
+              "se": 0.0008089000595505289,
+              "lower": 0.006981634729664082,
+              "upper": 0.010193374039580753
+            }
+          },
+          "logLoss": {
+            "prior": 0.6164350615186732,
+            "book": 0.655922385150901,
+            "adaptive": 0.638033543333713,
+            "adaptiveMinusBook": {
+              "mean": -0.01788884181718795,
+              "se": 0.0022789196703977273,
+              "lower": -0.02241306937975343,
+              "upper": -0.013364614254622466
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.02159848181503979,
+              "se": 0.0019501320107643849,
+              "lower": 0.01772698028370162,
+              "upper": 0.025469983346377956
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.011718296324508893,
+              "trust": 0.017379986359050078,
+              "active": 0.11060500841750837,
+              "wrong": 0.08880313552188547,
+              "wrongWeight": 0.008979226902781204,
+              "wrongDirection": 0.5540425084175084
+            },
+            "adaptive": {
+              "weight": 0.176759954977426,
+              "trust": 0.23576560684598805,
+              "active": 0.8356718223905725,
+              "wrong": 0.5485876999158249,
+              "wrongWeight": 0.1323788697801024,
+              "wrongDirection": 0.47766571969696964
+            }
+          },
+          "speed": {
+            "stable": 0.17300751443491177,
+            "slow": 0.34261952438101734,
+            "fast": 0.48437296118407097,
+            "change": 0.05254498692133295
+          }
+        },
+        "next10": {
+          "blocks": 96,
+          "events": 9280,
+          "hits": 2688,
+          "brier": {
+            "prior": 0.2068217502994463,
+            "book": 0.21093178004129035,
+            "adaptive": 0.20053143667239073,
+            "adaptiveMinusBook": {
+              "mean": -0.010400343368899617,
+              "se": 0.0008671045519203024,
+              "lower": -0.012121763550743573,
+              "upper": -0.00867892318705566
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.006290313627055475,
+              "se": 0.0009103369792283359,
+              "lower": -0.008097561028596682,
+              "upper": -0.004483066225514268
+            }
+          },
+          "logLoss": {
+            "prior": 0.6045052524564188,
+            "book": 0.6148856381757793,
+            "adaptive": 0.5888716551160632,
+            "adaptiveMinusBook": {
+              "mean": -0.026013983059716295,
+              "se": 0.002112630099562609,
+              "lower": -0.03020808408490886,
+              "upper": -0.02181988203452373
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.01563359734035567,
+              "se": 0.0022261524112331,
+              "lower": -0.02005306864871234,
+              "upper": -0.011214126031998999
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.009141968491533425,
+              "trust": 0.014130479344891873,
+              "active": 0.08153119739057238,
+              "wrong": 0.05165377735690233,
+              "wrongWeight": 0.004856671033122635,
+              "wrongDirection": 0.4086008522727274
+            },
+            "adaptive": {
+              "weight": 0.15356553835301953,
+              "trust": 0.21523809423501947,
+              "active": 0.8454761153198653,
+              "wrong": 0.22268229166666673,
+              "wrongWeight": 0.0451742780406478,
+              "wrongDirection": 0.17325073653198644
+            }
+          },
+          "speed": {
+            "stable": 0.15414925743356497,
+            "slow": 0.3236470141124176,
+            "fast": 0.5222037284540174,
+            "change": 0.05461057064772228
+          }
+        },
+        "response": {
+          "transitions": 928,
+          "direction": {
+            "book": {
+              "cappedDelay": 15.148266519360263,
+              "by10": 0.23773148148148135,
+              "by20": 0.3704729587542086
+            },
+            "adaptive": {
+              "cappedDelay": 12.162350063131312,
+              "by10": 0.39403146043771026,
+              "by20": 0.7321575126262624
+            },
+            "adaptiveMinusBook": {
+              "mean": -2.9859164562289564,
+              "se": 0.2765928941211176,
+              "lower": -3.535022776845392,
+              "upper": -2.4368101356125207
+            }
+          },
+          "evidence": {
+            "book": {
+              "cappedDelay": 19.49255839646465,
+              "by10": 0.026922874579124585,
+              "by20": 0.033214962121212124
+            },
+            "adaptive": {
+              "cappedDelay": 12.162350063131312,
+              "by10": 0.39403146043771026,
+              "by20": 0.7321575126262624
+            },
+            "adaptiveMinusBook": {
+              "mean": -7.330208333333336,
+              "se": 0.2261682528289876,
+              "lower": -7.779209084223166,
+              "upper": -6.881207582443506
+            }
+          }
+        }
+      },
+      "neutral": {
+        "all": {
+          "blocks": 96,
+          "events": 38400,
+          "hits": 10026,
+          "brier": {
+            "prior": 0.1929275935464987,
+            "book": 0.19431343886850608,
+            "adaptive": 0.19382882428820727,
+            "adaptiveMinusBook": {
+              "mean": -0.0004846145802987403,
+              "se": 0.00010671935823805804,
+              "lower": -0.0006964792933343066,
+              "upper": -0.000272749867263174
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0009012307417086803,
+              "se": 0.00009087062558124248,
+              "lower": 0.0007208297410843473,
+              "upper": 0.0010816317423330132
+            }
+          },
+          "logLoss": {
+            "prior": 0.5742076930879217,
+            "book": 0.5777963929523756,
+            "adaptive": 0.5765671690777082,
+            "adaptiveMinusBook": {
+              "mean": -0.0012292238746670428,
+              "se": 0.0002719827745272561,
+              "lower": -0.0017691779507334846,
+              "upper": -0.000689269798600601
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0023594759897867176,
+              "se": 0.00023627884711870044,
+              "lower": 0.001890403171437198,
+              "upper": 0.0028285488081362374
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.0000244109774109805,
+              "trust": 0.0031247835080067603,
+              "active": 0.0007812499999999999,
+              "wrong": 0.0007812499999999999,
+              "wrongWeight": 0.0000244109774109805,
+              "wrongDirection": 0.49830729166666665
+            },
+            "adaptive": {
+              "weight": 0.09182164103809519,
+              "trust": 0.17191703407033312,
+              "active": 0.7764322916666663,
+              "wrong": 0.7764322916666663,
+              "wrongWeight": 0.09182164103809519,
+              "wrongDirection": 0.4896875
+            }
+          },
+          "speed": {
+            "stable": 0.3078611026513068,
+            "slow": 0.2841019164285494,
+            "fast": 0.4080369809201438,
+            "change": 0.04393452345291606
+          }
+        },
+        "mature": {
+          "blocks": 96,
+          "events": 28800,
+          "hits": 7536,
+          "brier": {
+            "prior": 0.19320357094233223,
+            "book": 0.19437900936695665,
+            "adaptive": 0.1939949704750051,
+            "adaptiveMinusBook": {
+              "mean": -0.00038403889195153467,
+              "se": 0.00012762187988901767,
+              "lower": -0.0006374003570704637,
+              "upper": -0.0001306774268326056
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.000791399532672838,
+              "se": 0.00011193425806503754,
+              "lower": 0.0005691819345225802,
+              "upper": 0.001013617130823096
+            }
+          },
+          "logLoss": {
+            "prior": 0.5748094886256644,
+            "book": 0.5778359829064071,
+            "adaptive": 0.5768861284388352,
+            "adaptiveMinusBook": {
+              "mean": -0.0009498544675718782,
+              "se": 0.0003246974935472417,
+              "lower": -0.0015944604924722564,
+              "upper": -0.0003052484426715002
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0020766398131708643,
+              "se": 0.0002920449780983444,
+              "lower": 0.001496857227332388,
+              "upper": 0.0026564223990093406
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.000017255404134929985,
+              "trust": 0.00413320040174344,
+              "active": 0.0004166666666666667,
+              "wrong": 0.0004166666666666667,
+              "wrongWeight": 0.000017255404134929985,
+              "wrongDirection": 0.46430555555555547
+            },
+            "adaptive": {
+              "weight": 0.09625022731878012,
+              "trust": 0.19003855179410714,
+              "active": 0.786215277777778,
+              "wrong": 0.786215277777778,
+              "wrongWeight": 0.09625022731878012,
+              "wrongDirection": 0.46888888888888863
+            }
+          },
+          "speed": {
+            "stable": 0.30624533227930334,
+            "slow": 0.27206217309766406,
+            "fast": 0.4216924946230327,
+            "change": 0.0453634938273276
+          }
+        },
+        "response": null
+      }
+    },
+    "macro": {
+      "blocks": 96,
+      "events": 153600,
+      "brier": {
+        "prior": 0.21242476934076956,
+        "book": 0.19564329730272703,
+        "adaptive": 0.19349340744040575,
+        "adaptiveMinusBook": {
+          "mean": -0.0021498898623212685,
+          "se": 0.0002033221503094699,
+          "lower": -0.0025535353652580374,
+          "upper": -0.0017462443593845
+        },
+        "adaptiveMinusPrior": {
+          "mean": -0.018931361900363753,
+          "se": 0.0009370561554841677,
+          "lower": -0.02079165357337969,
+          "upper": -0.017071070227347815
+        }
+      },
+      "logLoss": {
+        "prior": 0.6167231801123304,
+        "book": 0.5759622115354573,
+        "adaptive": 0.570495618615204,
+        "adaptiveMinusBook": {
+          "mean": -0.005466592920253328,
+          "se": 0.0004913850179133964,
+          "lower": -0.00644211552017346,
+          "upper": -0.0044910703203331955
+        },
+        "adaptiveMinusPrior": {
+          "mean": -0.046227561497126486,
+          "se": 0.002116396467381488,
+          "lower": -0.05042913970781105,
+          "upper": -0.04202598328644192
+        }
+      }
+    },
+    "templateDigest": "9a478641084cd91120f260bd5ab374e7008e0c084b0d0197707ffaaa810cf779",
+    "sequenceDigest": "142694027a5b27479740b02c1c4561e6e9c8652a6f992c9a120ce42d655b0095"
+  },
+  "reused": {
+    "label": "Previously seen simulator data. Exploratory diagnostic only.",
+    "source": "poolExam",
+    "archive": "bce6af82f051ce26305d378c021c7124cd0bf3307dd5fd5efdde5190f8632c30",
+    "plan": "23d828a8852bb8964a71bc3fdd3f71fdf88d8f81a36f207e47267190194f0449",
+    "records": "9ccec1498deb0177203a2eedce555b5dd60b1ca68eddd2f9e59b656292419510",
+    "reference": "a47ac025f0529049b4f83f11f486498c56760df29397fadec1aa1b665b100e3f",
+    "lineup": "Changing",
+    "arm": "origin",
+    "rotation": 0,
+    "blocks": 48,
+    "hands": 4800,
+    "groups": {
+      "switch": "4 seats play nit 1–50, maniac 51–100",
+      "stable": "station, lag, squeeze, tag"
+    },
+    "windows": {
+      "pre": [
+        1,
+        50
+      ],
+      "post": [
+        51,
+        100
+      ],
+      "first10": [
+        51,
+        60
+      ],
+      "next10": [
+        61,
+        70
+      ],
+      "last30": [
+        71,
+        100
+      ]
+    },
+    "results": {
+      "switch": {
+        "pre": {
+          "blocks": 48,
+          "events": 9585,
+          "hits": 982,
+          "brier": {
+            "prior": 0.11650713350354029,
+            "book": 0.10009780102507139,
+            "adaptive": 0.10187686481835412,
+            "adaptiveMinusBook": {
+              "mean": 0.0017790637932827526,
+              "se": 0.00006430572720077613,
+              "lower": 0.0016496973566080973,
+              "upper": 0.001908430229957408
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.014630268685186147,
+              "se": 0.0005874185240943661,
+              "lower": -0.015812002328622128,
+              "upper": -0.013448535041750169
+            }
+          },
+          "logLoss": {
+            "prior": 0.4075654515838704,
+            "book": 0.35878689897891863,
+            "adaptive": 0.36479568348411956,
+            "adaptiveMinusBook": {
+              "mean": 0.006008784505200943,
+              "se": 0.00024183626464582773,
+              "lower": 0.005522272693923859,
+              "upper": 0.006495296316478027
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.04276976809975073,
+              "se": 0.0018224181031114136,
+              "lower": -0.0464360004307345,
+              "upper": -0.039103535768766955
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.0010843565316208483,
+              "trust": 0.00111259436346173,
+              "active": 0.04548474696715902
+            },
+            "adaptive": {
+              "weight": 0.21844723547144526,
+              "trust": 0.1982233925904063,
+              "active": 0.8839948321151211
+            }
+          },
+          "speed": {
+            "stable": 0.3739087581311338,
+            "slow": 0.35605223234540934,
+            "fast": 0.2700390095234572,
+            "change": 0.028926311729429735
+          }
+        },
+        "post": {
+          "blocks": 48,
+          "events": 9599,
+          "hits": 3954,
+          "brier": {
+            "prior": 0.26558050260062405,
+            "book": 0.26940005986870924,
+            "adaptive": 0.26523881725353166,
+            "adaptiveMinusBook": {
+              "mean": -0.004161242615177544,
+              "se": 0.0005634311944809638,
+              "lower": -0.005294719975814052,
+              "upper": -0.0030277652545410367
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.0003416853470923139,
+              "se": 0.0007378335464337157,
+              "lower": -0.0018260149848419295,
+              "upper": 0.0011426442906573018
+            }
+          },
+          "logLoss": {
+            "prior": 0.7326344234394956,
+            "book": 0.7520321414752656,
+            "adaptive": 0.7365273239794222,
+            "adaptiveMinusBook": {
+              "mean": -0.015504817495843445,
+              "se": 0.0014225595108065673,
+              "lower": -0.01836663809692461,
+              "upper": -0.012642996894762282
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0038929005399266914,
+              "se": 0.0018292474626511448,
+              "lower": 0.00021292930967401315,
+              "upper": 0.00757287177017937
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.002234465333251733,
+              "trust": 0.0025146462502284093,
+              "active": 0.08479323701842546
+            },
+            "adaptive": {
+              "weight": 0.17719618516906768,
+              "trust": 0.2278471254444726,
+              "active": 0.8796770309882747
+            }
+          },
+          "speed": {
+            "stable": 0.22409984507124447,
+            "slow": 0.39854201418804164,
+            "fast": 0.37735814074071383,
+            "change": 0.04159858965364804
+          }
+        },
+        "first10": {
+          "blocks": 48,
+          "events": 1920,
+          "hits": 795,
+          "brier": {
+            "prior": 0.266613558234,
+            "book": 0.3042897568632038,
+            "adaptive": 0.2908707463484516,
+            "adaptiveMinusBook": {
+              "mean": -0.013419010514752019,
+              "se": 0.0009784344623613075,
+              "lower": -0.01538736676271366,
+              "upper": -0.011450654266790379
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.024257188114451544,
+              "se": 0.0012646876177473756,
+              "lower": 0.02171296479661677,
+              "upper": 0.02680141143228632
+            }
+          },
+          "logLoss": {
+            "prior": 0.7348871016652887,
+            "book": 0.8564755618003485,
+            "adaptive": 0.8109453263079129,
+            "adaptiveMinusBook": {
+              "mean": -0.04553023549243551,
+              "se": 0.002974662002891825,
+              "lower": -0.05151448355830551,
+              "upper": -0.03954598742656551
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.07605822464262423,
+              "se": 0.003967262962898364,
+              "lower": 0.06807712101154201,
+              "upper": 0.08403932827370644
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.005894712099786956,
+              "trust": 0.005992721911317486,
+              "active": 0.2604166666666667
+            },
+            "adaptive": {
+              "weight": 0.27335388744385153,
+              "trust": 0.2535839928277321,
+              "active": 0.9130208333333334
+            }
+          },
+          "speed": {
+            "stable": 0.380446250095283,
+            "slow": 0.37575070624312273,
+            "fast": 0.24380304366159442,
+            "change": 0.02916281905191789
+          }
+        },
+        "next10": {
+          "blocks": 48,
+          "events": 1919,
+          "hits": 793,
+          "brier": {
+            "prior": 0.26622114282267534,
+            "book": 0.27591255450243696,
+            "adaptive": 0.2696005927525911,
+            "adaptiveMinusBook": {
+              "mean": -0.00631196174984599,
+              "se": 0.0013176795799687046,
+              "lower": -0.008962791144983448,
+              "upper": -0.0036611323547085304
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.0033794499299157495,
+              "se": 0.0013286771420254694,
+              "lower": 0.0007064962936364394,
+              "upper": 0.006052403566195059
+            }
+          },
+          "logLoss": {
+            "prior": 0.7340314017165168,
+            "book": 0.7688468185403177,
+            "adaptive": 0.7461473501548661,
+            "adaptiveMinusBook": {
+              "mean": -0.022699468385451466,
+              "se": 0.0035383527736604138,
+              "lower": -0.029817716012092196,
+              "upper": -0.015581220758810736
+            },
+            "adaptiveMinusPrior": {
+              "mean": 0.01211594843834919,
+              "se": 0.0034353945294406875,
+              "lower": 0.005204826082827766,
+              "upper": 0.019027070793870615
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.0020705224784264968,
+              "trust": 0.0020705224784264968,
+              "active": 0.07708333333333332
+            },
+            "adaptive": {
+              "weight": 0.12984229921712537,
+              "trust": 0.1705043129907351,
+              "active": 0.837940705128205
+            }
+          },
+          "speed": {
+            "stable": 0.26140574633667996,
+            "slow": 0.3717610714853523,
+            "fast": 0.3668331821779678,
+            "change": 0.04022239115848294
+          }
+        },
+        "last30": {
+          "blocks": 48,
+          "events": 5760,
+          "hits": 2366,
+          "brier": {
+            "prior": 0.26502459747011115,
+            "book": 0.255602598225814,
+            "adaptive": 0.25524374713743403,
+            "adaptiveMinusBook": {
+              "mean": -0.00035885108838005245,
+              "se": 0.0008458050980734365,
+              "lower": -0.0020603914708935593,
+              "upper": 0.0013426892941334546
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.009780850332677076,
+              "se": 0.0010731462767139138,
+              "lower": -0.011939742174700707,
+              "upper": -0.007621958490653445
+            }
+          },
+          "logLoss": {
+            "prior": 0.7314222182661642,
+            "book": 0.7116208533443483,
+            "adaptive": 0.7085211304511924,
+            "adaptiveMinusBook": {
+              "mean": -0.0030997228931560644,
+              "se": 0.002118655657962624,
+              "lower": -0.007361908314922262,
+              "upper": 0.001162462528610133
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.02290108781497127,
+              "se": 0.002535933591206568,
+              "lower": -0.028002728160529733,
+              "upper": -0.01779944746941281
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.0010689207375017325,
+              "trust": 0.001503169071304702,
+              "active": 0.028819444444444443
+            },
+            "adaptive": {
+              "weight": 0.16091731270800988,
+              "trust": 0.23837005823333093,
+              "active": 0.8824652777777778
+            }
+          },
+          "speed": {
+            "stable": 0.1595560135778977,
+            "slow": 0.4150614876761826,
+            "fast": 0.42538249874591977,
+            "change": 0.046202524861475504
+          }
+        }
+      },
+      "stable": {
+        "pre": {
+          "blocks": 48,
+          "events": 9570,
+          "hits": 2728,
+          "brier": {
+            "prior": 0.20446939992492474,
+            "book": 0.20130763379582828,
+            "adaptive": 0.2012524830115557,
+            "adaptiveMinusBook": {
+              "mean": -0.000055150784272488145,
+              "se": 0.0002112967547873961,
+              "lower": -0.000480225026297916,
+              "upper": 0.0003699234577529397
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.0032169169133690607,
+              "se": 0.0006989290967658879,
+              "lower": -0.004622980893557547,
+              "upper": -0.0018108529331805746
+            }
+          },
+          "logLoss": {
+            "prior": 0.5993757238067273,
+            "book": 0.5917721943667221,
+            "adaptive": 0.5914984068288437,
+            "adaptiveMinusBook": {
+              "mean": -0.0002737875378784199,
+              "se": 0.000513863674990901,
+              "lower": -0.0013075479113916788,
+              "upper": 0.0007599728356348389
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.007877316977883499,
+              "se": 0.0016868163751697664,
+              "lower": -0.0112707538190353,
+              "upper": -0.004483880136731697
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.00015688733125951987,
+              "trust": 0.0004336312600140683,
+              "active": 0.005744923058051199
+            },
+            "adaptive": {
+              "weight": 0.10631831345060067,
+              "trust": 0.14926255960947052,
+              "active": 0.7720621626651778
+            }
+          },
+          "speed": {
+            "stable": 0.334694834256835,
+            "slow": 0.33449387611910364,
+            "fast": 0.3308112896240613,
+            "change": 0.03537688538330556
+          }
+        },
+        "post": {
+          "blocks": 48,
+          "events": 9593,
+          "hits": 1610,
+          "brier": {
+            "prior": 0.14800429815338875,
+            "book": 0.14535972685677104,
+            "adaptive": 0.14360328946741396,
+            "adaptiveMinusBook": {
+              "mean": -0.0017564373893571546,
+              "se": 0.0003496580678866921,
+              "lower": -0.002459858690477285,
+              "upper": -0.0010530160882370244
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.004401008685974857,
+              "se": 0.0005067606931318282,
+              "lower": -0.005420479703113932,
+              "upper": -0.0033815376688357828
+            }
+          },
+          "logLoss": {
+            "prior": 0.4762480807557217,
+            "book": 0.4666983681673764,
+            "adaptive": 0.4629659747462948,
+            "adaptiveMinusBook": {
+              "mean": -0.003732393421081713,
+              "se": 0.0008837777404154139,
+              "lower": -0.005510324906607946,
+              "upper": -0.0019544619355554797
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.013282106009427086,
+              "se": 0.0014907994429133773,
+              "lower": -0.016281207646581686,
+              "upper": -0.010283004372272486
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.003870600834563129,
+              "trust": 0.009742733543911386,
+              "active": 0.08561662479061975
+            },
+            "adaptive": {
+              "weight": 0.21093050859114493,
+              "trust": 0.2807893535886558,
+              "active": 0.8816844639865998
+            }
+          },
+          "speed": {
+            "stable": 0.3198352482280493,
+            "slow": 0.34054913127434827,
+            "fast": 0.3396156204976024,
+            "change": 0.03745905927587647
+          }
+        },
+        "first10": {
+          "blocks": 48,
+          "events": 1920,
+          "hits": 329,
+          "brier": {
+            "prior": 0.14969949781733344,
+            "book": 0.1507576176020741,
+            "adaptive": 0.14875172869331357,
+            "adaptiveMinusBook": {
+              "mean": -0.002005888908760537,
+              "se": 0.00046656763894267766,
+              "lower": -0.0029445019304167614,
+              "upper": -0.0010672758871043122
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.0009477691240198927,
+              "se": 0.000987711909977669,
+              "lower": -0.002934789189215373,
+              "upper": 0.0010392509411755878
+            }
+          },
+          "logLoss": {
+            "prior": 0.4799446284032727,
+            "book": 0.4800058541196599,
+            "adaptive": 0.4757824677074,
+            "adaptiveMinusBook": {
+              "mean": -0.004223386412259933,
+              "se": 0.0011708324948045753,
+              "lower": -0.006578797576849588,
+              "upper": -0.001867975247670277
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.00416216069587266,
+              "se": 0.0026112514323846673,
+              "lower": -0.009415320993935768,
+              "upper": 0.001090999602190449
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.001197965220895657,
+              "trust": 0.0036974664352493556,
+              "active": 0.05260416666666667
+            },
+            "adaptive": {
+              "weight": 0.17802759434310136,
+              "trust": 0.24622932162532832,
+              "active": 0.8697916666666666
+            }
+          },
+          "speed": {
+            "stable": 0.3351328012309743,
+            "slow": 0.3355607686631146,
+            "fast": 0.32930643010591115,
+            "change": 0.036558978368864285
+          }
+        },
+        "next10": {
+          "blocks": 48,
+          "events": 1917,
+          "hits": 318,
+          "brier": {
+            "prior": 0.1470362194519488,
+            "book": 0.14733034454394198,
+            "adaptive": 0.1439914344302357,
+            "adaptiveMinusBook": {
+              "mean": -0.003338910113706252,
+              "se": 0.0008444136127682964,
+              "lower": -0.005037651188857149,
+              "upper": -0.0016401690385553548
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.0030447850217130887,
+              "se": 0.0010315112506411909,
+              "lower": -0.005119917994996028,
+              "upper": -0.0009696520484301497
+            }
+          },
+          "logLoss": {
+            "prior": 0.47413709104603297,
+            "book": 0.4723497402664796,
+            "adaptive": 0.4646662536784419,
+            "adaptiveMinusBook": {
+              "mean": -0.00768348658803764,
+              "se": 0.002044466364349167,
+              "lower": -0.011796422402156653,
+              "upper": -0.0035705507739186267
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.009470837367591087,
+              "se": 0.002872711309563542,
+              "lower": -0.015249987093289745,
+              "upper": -0.003691687641892429
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.0018410380877490328,
+              "trust": 0.005164514691858785,
+              "active": 0.06001602564102564
+            },
+            "adaptive": {
+              "weight": 0.1890206961794703,
+              "trust": 0.25573870741865823,
+              "active": 0.867508012820513
+            }
+          },
+          "speed": {
+            "stable": 0.3255138099075423,
+            "slow": 0.3355811672972453,
+            "fast": 0.33890502279521234,
+            "change": 0.03737658527489791
+          }
+        },
+        "last30": {
+          "blocks": 48,
+          "events": 5756,
+          "hits": 963,
+          "brier": {
+            "prior": 0.14775915254130645,
+            "book": 0.14290060501722637,
+            "adaptive": 0.14175338641002336,
+            "adaptiveMinusBook": {
+              "mean": -0.0011472186072029695,
+              "se": 0.00036668706479741427,
+              "lower": -0.0018848978313165785,
+              "upper": -0.0004095393830893607
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.0060057661312830765,
+              "se": 0.0006304270179655163,
+              "lower": -0.007274021704274146,
+              "upper": -0.004737510558292007
+            }
+          },
+          "logLoss": {
+            "prior": 0.4757135169194222,
+            "book": 0.4603730431548804,
+            "adaptive": 0.4581174626825129,
+            "adaptiveMinusBook": {
+              "mean": -0.0022555804723675492,
+              "se": 0.0009544036869342677,
+              "lower": -0.0041755930358262725,
+              "upper": -0.0003355679089088264
+            },
+            "adaptiveMinusPrior": {
+              "mean": -0.017596054236909273,
+              "se": 0.0018364156931531116,
+              "lower": -0.021290446086874512,
+              "upper": -0.013901662386944034
+            }
+          },
+          "signals": {
+            "book": {
+              "weight": 0.005437391470537362,
+              "trust": 0.013282605475007656,
+              "active": 0.10513246965452848
+            },
+            "adaptive": {
+              "weight": 0.22919519412582975,
+              "trust": 0.3006528531912558,
+              "active": 0.8903769841269839
+            }
+          },
+          "speed": {
+            "stable": 0.31283970580671083,
+            "slow": 0.3438661451769269,
+            "fast": 0.3432941490163623,
+            "change": 0.03778719609880574
+          }
+        }
+      }
+    }
+  }
+}

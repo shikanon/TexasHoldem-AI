@@ -1,0 +1,742 @@
+{
+  "format": "wpk9-adaptive-pilot-1",
+  "eligibleForPromotion": false,
+  "design": {
+    "seed": 1423907615,
+    "blocks": 6,
+    "rotations": 9,
+    "handsPerSession": 100,
+    "jobs": 4,
+    "distinctDeals": 600,
+    "budgetMs": 2400,
+    "searchIterations": 5408,
+    "totalReplays": 43200,
+    "room": "0 · 3/6 · 3 ante each · 100 BB · carry · 3% on flop capped at 18",
+    "policies": [
+      "plain",
+      "active",
+      "bayes",
+      "adaptive"
+    ],
+    "lineups": {
+      "R": [
+        "tag",
+        "guide_draw",
+        "fit",
+        "nit",
+        "maniac",
+        "squeeze",
+        "passive",
+        "station"
+      ],
+      "Swaps": [
+        "switch",
+        "switch",
+        "guide_draw",
+        "switch",
+        "trap",
+        "fit",
+        "station",
+        "switch"
+      ]
+    },
+    "switch": "Each switch seat plays nit through hand 50, maniac from hand 51. Each hundred-hand session starts with an empty memory and fixed seats.",
+    "comparison": "adaptive minus each of plain, active and bayes. Pair within block and rotation, then average over nine seats. Pool both lineups within each block.",
+    "intervals": "Two-sided t intervals on six independent blocks, ordinary 95% and Bonferroni simultaneous 95% across all nine paired contrasts. Pilot only.",
+    "risk": "Worst session and fractional worst 5% average loss in BB are descriptive. Tail uncertainty is not estimated.",
+    "activity": "mixed counts positive weights, moved counts nonzero probability changes (TV > 0), changed counts action differences from the same-state, same-draw reference. through10 and through50 count cumulative decisions. Latency covers decisions including host checks, excluding settlement.",
+    "family": 9
+  },
+  "plan": "86fa05e9651cf9cd50127afd16b2702a0133e6ef6c0f2cb021aee5e0674b4f97",
+  "records": "b9fd4a4151270aa1f1fbc7d7f8c804a3b402f86547a0983bcd2c6e530f43e699",
+  "verified": 43200,
+  "programs": {
+    "tools/wpk9_bayes/adaptive_match.mjs": "617ffe94fb753709fa05bf4a6b4def1daefbcd27114e9429265bf00b0b1009da",
+    "tools/wpk9_bayes/adaptive_controller.mjs": "83312bb31168d68576c6303082ee6b534afa7b6b1c991c5c36540515da6494c8",
+    "tools/wpk9_bayes/adaptive.mjs": "8551f5347520810f3ffe64fa145f62797e499cf5ab445c7840acf5ea2cd4bc1d",
+    "tools/wpk9_bayes/adaptive_priors.json": "d1c11bda838c8b5f4482db72bb9e6952eedb710baaac3f4f69f2afbe5427278c",
+    "tools/wpk9_bayes/adaptive.cpp": "f80bc8fbf9b9c2ff9c78def46797171279c1bc25ea923955e7fb5fa0b3d4fe2d",
+    "tools/wpk9_bayes/controller.mjs": "a8888bb633258335c897aeae1e7494f3ba3ecec2a5d779958bf4c031a3ffa72d",
+    "tools/wpk9_bayes/model.mjs": "9f722b876e1b791ed5c7e8fec7a550e0b373591f632e3f97866eeff7e176ee3a",
+    "tools/wpk9_bayes/events.mjs": "edb3275f45a76c355c01e728e5218a5f34a357377135f00ae8ba30351556dab2",
+    "tools/wpk9_session/controller.mjs": "ddabf8f7591cc2f599946ef3c1d472ad1ce8260e695d72c599677d2be2680f77",
+    "tools/wpk9_fusion/controller.mjs": "7ebb6f5d48870c2c22b3ac72dee39fdb5ea6c2b440a43d6b41e9beebed4989f6",
+    "tools/wpk9_combined/controller.mjs": "386e7529e6da76da4954974089b14de16acb401453685811a2e5867c45d59171",
+    "tools/wpk9_field/league.mjs": "ea9a3c80f16602878d5b7d1d222bded30c99ad7698836ef764f6521940724a9e",
+    "tools/wpk9_v2/engine.mjs": "d6fa6eac2f1bdd5ef6fcfaf0c085ca3053df9356132bb10bb42389c2fbc76bdc",
+    "tools/wpk9/ledger.mjs": "1eec46087bf11dfd8642e950ac980c869c77782c9e6f09533867176bf152508d",
+    "tools/wpk9/opponents.mjs": "e60eb75157f975095fc743fe01b0749524f4a92309f9e604c6873ecf48ea99bf",
+    "tools/wpk9/play.mjs": "a14ce3c8d09e76b3d6ce155e106b6f4c49db82d2ef34611b7f69b0da2bc5ad84",
+    "tools/wpk9/run.mjs": "6abb14cda46332e7d209beec34b086f0b417381759cccc936e02fc5cd4e6a946",
+    "tools/wepoker9_rating.mjs": "b19777c7c3aa4ed485d76d611fb621333d0b91db8865a5de4e44a348c14f5e13",
+    "build/wepoker9": "8689687bc2c956c7ebf75a9492866ba9c2fd4a98fd75f57093080eab1ffb02b1",
+    "build/wpk2_memory": "cf46207aa178b072c85165e6bd39b4018647a1dea3107993c7019fb95c80ba99",
+    "versions/wpk9-v2/history/history.wph": "644fce9c867e204bd02c7567bff231c9bcf216fc53511b8e5769b57270730aa1",
+    "versions/wpk9-v2/table/table.wpt": "4e2544aa2f8ca1baaca233c91841f65240440d55ceb72f60f33eed6ab11035f8",
+    "versions/wpk9-v2/table/paired.json": "6636c74b717a159c1581df7fb87854a6d2fe65110d90ac2b1012de6eee8489b2"
+  },
+  "policies": {
+    "plain": "37af0be4eb46196749e4735568c2207d5ea91726170b3e261eefd2904cc23cfc",
+    "active": "d48654c6354715878588b1d1f057baafc251a877a39dc494b1f818eb2c72391b",
+    "bayes": "d48654c6354715878588b1d1f057baafc251a877a39dc494b1f818eb2c72391b",
+    "adaptive": "497ff8655dc6bbab95ce18a84c8a656350fcab6013bb1e2b6a0d913d3112ead5"
+  },
+  "panels": [
+    {
+      "label": "R",
+      "arms": {
+        "plain": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 135.64506172839506,
+          "blockBB100": [
+            349.5925925925926,
+            141.7037037037037,
+            19.444444444444443,
+            161.37037037037035,
+            -14.94444444444445,
+            156.70370370370372
+          ],
+          "first50BB100": 99.00617283950615,
+          "last50BB100": 172.28395061728395,
+          "worstSessionBB": -290,
+          "descriptiveES5LossBB": 256.81481481481484,
+          "decisions": 8626,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 20.52,
+          "maxMs": 226.302,
+          "considered": 0,
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0,
+          "meanWeightWhenMixed": null,
+          "meanTvPerDecision": 0,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "firstMixedHand": null,
+          "sessionsMixed": 0,
+          "firstChangeHand": null
+        },
+        "active": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 199.3117283950617,
+          "blockBB100": [
+            224.38888888888886,
+            302.9259259259259,
+            85.05555555555554,
+            273.5185185185185,
+            87.66666666666667,
+            222.31481481481484
+          ],
+          "first50BB100": 134.9506172839506,
+          "last50BB100": 263.6728395061728,
+          "worstSessionBB": -246.33333333333334,
+          "descriptiveES5LossBB": 220.48765432098767,
+          "decisions": 8596,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 39.884,
+          "maxMs": 278.089,
+          "considered": 7623,
+          "mixed": 7623,
+          "moved": 7623,
+          "changed": 2114,
+          "meanWeightWhenMixed": 0.6319881183280314,
+          "meanTvPerDecision": 0.2019432569935415,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 3358,
+            "moved": 3358,
+            "changed": 688
+          },
+          "firstMixedHand": 11,
+          "sessionsMixed": 54,
+          "firstChangeHand": 11
+        },
+        "bayes": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 127.24074074074075,
+          "blockBB100": [
+            270.1481481481482,
+            126.77777777777777,
+            68.14814814814814,
+            148.0925925925926,
+            -41.57407407407408,
+            191.85185185185185
+          ],
+          "first50BB100": 97.74074074074072,
+          "last50BB100": 156.74074074074073,
+          "worstSessionBB": -290,
+          "descriptiveES5LossBB": 256.81481481481484,
+          "decisions": 8637,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 36.65,
+          "maxMs": 275.068,
+          "considered": 4881,
+          "mixed": 4881,
+          "moved": 4880,
+          "changed": 94,
+          "meanWeightWhenMixed": 0.029878981958493464,
+          "meanTvPerDecision": 0.005307337823484128,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 1085,
+            "moved": 1085,
+            "changed": 3
+          },
+          "firstMixedHand": 32,
+          "sessionsMixed": 54,
+          "firstChangeHand": 36
+        },
+        "adaptive": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 161.17283950617283,
+          "blockBB100": [
+            371.1111111111111,
+            77.94444444444444,
+            156.79629629629628,
+            240.20370370370372,
+            24.77777777777778,
+            96.2037037037037
+          ],
+          "first50BB100": 112.79012345679013,
+          "last50BB100": 209.55555555555551,
+          "worstSessionBB": -354.5,
+          "descriptiveES5LossBB": 273.78395061728395,
+          "decisions": 8566,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 40.817,
+          "maxMs": 290.009,
+          "considered": 8363,
+          "mixed": 6519,
+          "moved": 6519,
+          "changed": 734,
+          "meanWeightWhenMixed": 0.20104740484707928,
+          "meanTvPerDecision": 0.05153815183257472,
+          "through10": {
+            "mixed": 598,
+            "moved": 598,
+            "changed": 12
+          },
+          "through50": {
+            "mixed": 3183,
+            "moved": 3183,
+            "changed": 233
+          },
+          "firstMixedHand": 2,
+          "sessionsMixed": 54,
+          "firstChangeHand": 4
+        }
+      },
+      "adaptiveMinus": {
+        "plain": {
+          "ordinary95": {
+            "mean": 25.527777777777775,
+            "se": 32.11262251345035,
+            "lower": -57.02034634994345,
+            "upper": 108.075901905499
+          },
+          "simultaneous95": {
+            "mean": 25.527777777777775,
+            "se": 32.11262251345035,
+            "lower": -123.96603382150155,
+            "upper": 175.0215893770571
+          }
+        },
+        "active": {
+          "ordinary95": {
+            "mean": -38.13888888888888,
+            "se": 54.629742780799326,
+            "lower": -178.5691133666957,
+            "upper": 102.29133558891792
+          },
+          "simultaneous95": {
+            "mean": -38.13888888888888,
+            "se": 54.629742780799326,
+            "lower": -292.45659438208685,
+            "upper": 216.17881660430908
+          }
+        },
+        "bayes": {
+          "ordinary95": {
+            "mean": 33.93209876543208,
+            "se": 34.43059580445978,
+            "lower": -54.574565399648115,
+            "upper": 122.43876293051227
+          },
+          "simultaneous95": {
+            "mean": 33.93209876543208,
+            "se": 34.43059580445978,
+            "lower": -126.35256812176976,
+            "upper": 194.2167656526339
+          }
+        }
+      }
+    },
+    {
+      "label": "Swaps",
+      "arms": {
+        "plain": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 168.9074074074074,
+          "blockBB100": [
+            185.18518518518516,
+            362.66666666666663,
+            173.3148148148148,
+            121.83333333333333,
+            88.64814814814814,
+            81.79629629629629
+          ],
+          "first50BB100": 121.93827160493824,
+          "last50BB100": 215.87654320987647,
+          "worstSessionBB": -291,
+          "descriptiveES5LossBB": 259.0308641975309,
+          "decisions": 8223,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 22.661,
+          "maxMs": 75.165,
+          "considered": 0,
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0,
+          "meanWeightWhenMixed": null,
+          "meanTvPerDecision": 0,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "firstMixedHand": null,
+          "sessionsMixed": 0,
+          "firstChangeHand": null
+        },
+        "active": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 208.7561728395062,
+          "blockBB100": [
+            98.74074074074075,
+            290.8703703703703,
+            229.83333333333334,
+            80.5,
+            243.24074074074076,
+            309.3518518518519
+          ],
+          "first50BB100": 163.29629629629633,
+          "last50BB100": 254.2160493827161,
+          "worstSessionBB": -456.3333333333333,
+          "descriptiveES5LossBB": 396.03086419753083,
+          "decisions": 8304,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 46.547,
+          "maxMs": 119.379,
+          "considered": 7034,
+          "mixed": 7034,
+          "moved": 7033,
+          "changed": 1548,
+          "meanWeightWhenMixed": 0.5248218794885887,
+          "meanTvPerDecision": 0.1429830511801231,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 3613,
+            "moved": 3613,
+            "changed": 880
+          },
+          "firstMixedHand": 11,
+          "sessionsMixed": 54,
+          "firstChangeHand": 11
+        },
+        "bayes": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 169.30555555555554,
+          "blockBB100": [
+            166.83333333333334,
+            301.29629629629625,
+            154.75925925925924,
+            156.87037037037038,
+            112.44444444444446,
+            123.62962962962962
+          ],
+          "first50BB100": 121.59876543209873,
+          "last50BB100": 217.01234567901233,
+          "worstSessionBB": -301.6666666666667,
+          "descriptiveES5LossBB": 262.98148148148147,
+          "decisions": 8196,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 37.179,
+          "maxMs": 147.405,
+          "considered": 2921,
+          "mixed": 2921,
+          "moved": 2921,
+          "changed": 25,
+          "meanWeightWhenMixed": 0.01504278574320036,
+          "meanTvPerDecision": 0.0012461878863926094,
+          "through10": {
+            "mixed": 0,
+            "moved": 0,
+            "changed": 0
+          },
+          "through50": {
+            "mixed": 644,
+            "moved": 644,
+            "changed": 3
+          },
+          "firstMixedHand": 32,
+          "sessionsMixed": 54,
+          "firstChangeHand": 41
+        },
+        "adaptive": {
+          "sessions": 54,
+          "hands": 5400,
+          "bb100": 174.87037037037035,
+          "blockBB100": [
+            94.18518518518518,
+            332.05555555555554,
+            181.42592592592592,
+            120.2962962962963,
+            169.37037037037038,
+            151.8888888888889
+          ],
+          "first50BB100": 153.70370370370378,
+          "last50BB100": 196.03703703703698,
+          "worstSessionBB": -205,
+          "descriptiveES5LossBB": 202.09876543209873,
+          "decisions": 8182,
+          "timeouts": 0,
+          "limited": 0,
+          "fallbacks": 0,
+          "p99Ms": 44.512,
+          "maxMs": 110.281,
+          "considered": 7811,
+          "mixed": 6038,
+          "moved": 6038,
+          "changed": 535,
+          "meanWeightWhenMixed": 0.1589200329565305,
+          "meanTvPerDecision": 0.03568462708785862,
+          "through10": {
+            "mixed": 669,
+            "moved": 669,
+            "changed": 12
+          },
+          "through50": {
+            "mixed": 3488,
+            "moved": 3488,
+            "changed": 293
+          },
+          "firstMixedHand": 2,
+          "sessionsMixed": 54,
+          "firstChangeHand": 4
+        }
+      },
+      "adaptiveMinus": {
+        "plain": {
+          "ordinary95": {
+            "mean": 5.962962962962981,
+            "se": 26.141856515829037,
+            "lower": -61.236818546437966,
+            "upper": 73.16274447236393
+          },
+          "simultaneous95": {
+            "mean": 5.962962962962981,
+            "se": 26.141856515829037,
+            "lower": -115.73515655984637,
+            "upper": 127.66108248577233
+          }
+        },
+        "active": {
+          "ordinary95": {
+            "mean": -33.885802469135804,
+            "se": 31.09443976331593,
+            "lower": -113.81660451400327,
+            "upper": 46.04499957573166
+          },
+          "simultaneous95": {
+            "mean": -33.885802469135804,
+            "se": 31.09443976331593,
+            "lower": -178.63967044785045,
+            "upper": 110.86806550957886
+          }
+        },
+        "bayes": {
+          "ordinary95": {
+            "mean": 5.564814814814826,
+            "se": 20.10472851336846,
+            "lower": -46.116035112049616,
+            "upper": 57.24566474167926
+          },
+          "simultaneous95": {
+            "mean": 5.564814814814826,
+            "se": 20.10472851336846,
+            "lower": -88.02867775569382,
+            "upper": 99.15830738532347
+          }
+        }
+      }
+    }
+  ],
+  "all": {
+    "arms": {
+      "plain": {
+        "sessions": 108,
+        "hands": 10800,
+        "bb100": 152.27623456790124,
+        "blockBB100": [
+          267.3888888888889,
+          252.18518518518522,
+          96.37962962962963,
+          141.60185185185185,
+          36.85185185185185,
+          119.25
+        ],
+        "first50BB100": 110.47222222222223,
+        "last50BB100": 194.08024691358025,
+        "worstSessionBB": -291,
+        "descriptiveES5LossBB": 262.60493827160496,
+        "decisions": 16849,
+        "timeouts": 0,
+        "limited": 0,
+        "fallbacks": 0,
+        "p99Ms": 21.888,
+        "maxMs": 226.302,
+        "considered": 0,
+        "mixed": 0,
+        "moved": 0,
+        "changed": 0,
+        "meanWeightWhenMixed": null,
+        "meanTvPerDecision": 0,
+        "through10": {
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0
+        },
+        "through50": {
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0
+        },
+        "firstMixedHand": null,
+        "sessionsMixed": 0,
+        "firstChangeHand": null
+      },
+      "active": {
+        "sessions": 108,
+        "hands": 10800,
+        "bb100": 204.03395061728395,
+        "blockBB100": [
+          161.5648148148148,
+          296.89814814814815,
+          157.44444444444443,
+          177.00925925925924,
+          165.45370370370372,
+          265.8333333333333
+        ],
+        "first50BB100": 149.12345679012347,
+        "last50BB100": 258.94444444444446,
+        "worstSessionBB": -456.3333333333333,
+        "descriptiveES5LossBB": 311.35185185185185,
+        "decisions": 16900,
+        "timeouts": 0,
+        "limited": 0,
+        "fallbacks": 0,
+        "p99Ms": 43.617,
+        "maxMs": 278.089,
+        "considered": 14657,
+        "mixed": 14657,
+        "moved": 14656,
+        "changed": 3662,
+        "meanWeightWhenMixed": 0.5805582674720141,
+        "meanTvPerDecision": 0.17297251444474704,
+        "through10": {
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0
+        },
+        "through50": {
+          "mixed": 6971,
+          "moved": 6971,
+          "changed": 1568
+        },
+        "firstMixedHand": 11,
+        "sessionsMixed": 108,
+        "firstChangeHand": 11
+      },
+      "bayes": {
+        "sessions": 108,
+        "hands": 10800,
+        "bb100": 148.27314814814818,
+        "blockBB100": [
+          218.49074074074076,
+          214.03703703703704,
+          111.4537037037037,
+          152.4814814814815,
+          35.43518518518519,
+          157.74074074074073
+        ],
+        "first50BB100": 109.66975308641976,
+        "last50BB100": 186.87654320987647,
+        "worstSessionBB": -301.6666666666667,
+        "descriptiveES5LossBB": 265.1234567901235,
+        "decisions": 16833,
+        "timeouts": 0,
+        "limited": 0,
+        "fallbacks": 0,
+        "p99Ms": 36.928,
+        "maxMs": 275.068,
+        "considered": 7802,
+        "mixed": 7802,
+        "moved": 7801,
+        "changed": 119,
+        "meanWeightWhenMixed": 0.024324440924800676,
+        "meanTvPerDecision": 0.0033299609516013926,
+        "through10": {
+          "mixed": 0,
+          "moved": 0,
+          "changed": 0
+        },
+        "through50": {
+          "mixed": 1729,
+          "moved": 1729,
+          "changed": 6
+        },
+        "firstMixedHand": 32,
+        "sessionsMixed": 108,
+        "firstChangeHand": 36
+      },
+      "adaptive": {
+        "sessions": 108,
+        "hands": 10800,
+        "bb100": 168.02160493827162,
+        "blockBB100": [
+          232.64814814814812,
+          205,
+          169.11111111111114,
+          180.25000000000003,
+          97.07407407407408,
+          124.04629629629628
+        ],
+        "first50BB100": 133.24691358024688,
+        "last50BB100": 202.79629629629633,
+        "worstSessionBB": -354.5,
+        "descriptiveES5LossBB": 239.2469135802469,
+        "decisions": 16748,
+        "timeouts": 0,
+        "limited": 0,
+        "fallbacks": 0,
+        "p99Ms": 43.152,
+        "maxMs": 290.009,
+        "considered": 16174,
+        "mixed": 12557,
+        "moved": 12557,
+        "changed": 1269,
+        "meanWeightWhenMixed": 0.1807905702946278,
+        "meanTvPerDecision": 0.043793135146327586,
+        "through10": {
+          "mixed": 1267,
+          "moved": 1267,
+          "changed": 24
+        },
+        "through50": {
+          "mixed": 6671,
+          "moved": 6671,
+          "changed": 526
+        },
+        "firstMixedHand": 2,
+        "sessionsMixed": 108,
+        "firstChangeHand": 4
+      }
+    },
+    "adaptiveMinus": {
+      "plain": {
+        "ordinary95": {
+          "mean": 15.745370370370365,
+          "se": 20.313483946130994,
+          "lower": -36.472102480043844,
+          "upper": 67.96284322078458
+        },
+        "simultaneous95": {
+          "mean": 15.745370370370365,
+          "se": 20.313483946130994,
+          "lower": -78.81994084630014,
+          "upper": 110.31068158704088
+        }
+      },
+      "active": {
+        "ordinary95": {
+          "mean": -36.012345679012334,
+          "se": 31.959728197997315,
+          "lower": -118.16744245665794,
+          "upper": 46.142751098633276
+        },
+        "simultaneous95": {
+          "mean": -36.012345679012334,
+          "se": 31.959728197997315,
+          "lower": -184.7943887523993,
+          "upper": 112.76969739437465
+        }
+      },
+      "bayes": {
+        "ordinary95": {
+          "mean": 19.748456790123456,
+          "se": 15.244918726025258,
+          "lower": -19.439854372748968,
+          "upper": 58.93676795299588
+        },
+        "simultaneous95": {
+          "mean": 19.748456790123456,
+          "se": 15.244918726025258,
+          "lower": -51.22117538240245,
+          "upper": 90.71808896264936
+        }
+      }
+    }
+  },
+  "worstLineup": {
+    "plain": "R",
+    "active": "R",
+    "bayes": "R",
+    "adaptive": "R"
+  }
+}
